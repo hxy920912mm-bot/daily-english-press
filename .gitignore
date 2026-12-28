@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & temporary
+.DS_Store
+Thumbs.db
+tmp/
+*.tmp

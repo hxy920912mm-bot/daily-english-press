@@ -1,0 +1,26 @@
+{
+  "next_issue_num": 2,
+  "last_source_type": "机构稿",
+  "issues": [
+    {
+      "issue_num": 1,
+      "date": "2026-12-28",
+      "filename": "2026-12-28-睡眠重放记忆机制.html",
+      "category": "生活",
+      "difficulty": "六级 / 考研",
+      "en_title": "How Quiet Nights Help the Brain Replay What Matters",
+      "zh_title": "为什么安静的夜晚能帮大脑重放真正重要的记忆",
+      "summary_one_liner": "一项关于夜间神经活动的科普研究揭示了深睡如何筛选记忆、清除冗余信息，并给出可落地的睡眠习惯建议。",
+      "source_name": "MIT News (Demo Sample)",
+      "source_type": "机构稿",
+      "source_url": "https://news.mit.edu/",
+      "vocab_count": 15,
+      "topics": [
+        "睡眠",
+        "记忆巩固",
+        "神经科学",
+        "学习效率"
+      ]
+    }
+  ]
+}

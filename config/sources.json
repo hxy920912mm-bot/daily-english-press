@@ -1,0 +1,151 @@
+{
+  "category_priority": {
+    "生活": 1,
+    "科技": 2,
+    "兴趣": 3
+  },
+  "institutional": [
+    {
+      "name": "MIT News (Science, Tech & Society)",
+      "rss_url": "https://news.mit.edu/rss/topic/science-technology-and-society",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 1
+    },
+    {
+      "name": "MIT News (AI)",
+      "rss_url": "https://news.mit.edu/rss/topic/artificial-intelligence2",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "NIH Research Matters",
+      "rss_url": "https://www.nih.gov/news-events/nih-research-matters/feed",
+      "source_type": "institutional",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
+      "name": "Stanford Report",
+      "rss_url": "https://news.stanford.edu/feed/",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "Harvard Gazette",
+      "rss_url": "https://news.harvard.edu/gazette/feed/",
+      "source_type": "institutional",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
+      "name": "UCLA Newsroom",
+      "rss_url": "https://newsroom.ucla.edu/rss.xml",
+      "source_type": "institutional",
+      "category_hint": "生活",
+      "priority": 2
+    },
+    {
+      "name": "NASA Breaking News",
+      "rss_url": "https://www.nasa.gov/news-release/feed/",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 3
+    },
+    {
+      "name": "ETH Zurich News",
+      "rss_url": "https://ethz.ch/en/news-and-events/eth-news/news.rss.xml",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 3
+    }
+  ],
+  "media": [
+    {
+      "name": "NPR Health",
+      "rss_url": "https://feeds.npr.org/1128/rss.xml",
+      "source_type": "media",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
+      "name": "NPR Science",
+      "rss_url": "https://feeds.npr.org/1007/rss.xml",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 1
+    },
+    {
+      "name": "The Guardian Life & Style",
+      "rss_url": "https://www.theguardian.com/lifeandstyle/rss",
+      "source_type": "media",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
+      "name": "BBC Science & Environment",
+      "rss_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "BBC Technology",
+      "rss_url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "Live Science",
+      "rss_url": "https://www.livescience.com/feeds/all",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "ScienceAlert",
+      "rss_url": "https://www.sciencealert.com/feed",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "Popular Science",
+      "rss_url": "https://www.popsci.com/feed/",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "The Guardian Science",
+      "rss_url": "https://www.theguardian.com/science/rss",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "The Conversation",
+      "rss_url": "https://theconversation.com/us/articles.atom",
+      "source_type": "media",
+      "category_hint": "兴趣",
+      "priority": 2
+    },
+    {
+      "name": "Ars Technica",
+      "rss_url": "https://feeds.arstechnica.com/arstechnica/index",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 3
+    },
+    {
+      "name": "The Verge",
+      "rss_url": "https://www.theverge.com/rss/index.xml",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 3
+    }
+  ]
+}

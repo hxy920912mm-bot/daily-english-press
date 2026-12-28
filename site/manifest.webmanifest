@@ -1,0 +1,26 @@
+{
+  "name": "每日外刊精读",
+  "short_name": "外刊精读",
+  "description": "六级 / 考研每日英文外刊精读库，含词汇四步法与离线朗读。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#123038",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

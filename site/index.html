@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123038">
+  <title>每日外刊精读 · 六级 / 考研精读库</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>:root {
+  --deep: #123038;
+  --deep-2: #1b4450;
+  --teal: #3f7d8c;
+  --orange: #e0804c;
+  --paper: #f6f2e9;
+  --card: #fffdf9;
+  --ink: #1e2d31;
+  --muted: #56686e;
+  --line: #dcd4c4;
+  --serif: Georgia, "Songti SC", "STSong", serif;
+  --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+
+.topbar { background: var(--deep); color: var(--paper); border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 20; }
+.topbar-in { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.logo { font-family: var(--serif); font-size: 1.18rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); display: inline-block; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.top-link { font-size: 0.86rem; padding: 6px 14px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 600; }
+.top-link:hover { opacity: 0.92; }
+
+.hero { background: linear-gradient(135deg, var(--deep), var(--deep-2)); color: var(--paper); padding: 34px 20px 38px; }
+.hero-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.hero h1 { font-family: var(--serif); margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.hero p { margin: 0; color: #cadadd; font-size: 0.95rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat { background: rgba(246, 242, 233, 0.12); border: 1px solid rgba(246, 242, 233, 0.22); border-radius: 12px; padding: 10px 16px; min-width: 112px; text-align: center; }
+.stat-n { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: #f6c278; line-height: 1.15; }
+.stat-l { font-size: 0.78rem; color: #d6e4e7; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 26px 20px 60px; }
+.sec-title { font-family: var(--serif); font-size: 1.32rem; color: var(--deep); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.sec-title::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--orange); display: inline-block; }
+
+.today-card {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 28px rgba(18, 48, 56, 0.08);
+  margin-bottom: 34px;
+  align-items: center;
+}
+.today-art svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.badge { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.b-num { background: var(--deep); color: var(--paper); }
+.b-cat { background: var(--orange); color: #fff; }
+.b-src { background: #e6eff1; color: var(--deep); }
+.today-en { font-family: var(--serif); color: var(--muted); font-size: 0.96rem; margin: 0 0 6px; }
+.today-zh { font-family: var(--serif); color: var(--deep); font-size: 1.55rem; margin: 0 0 10px; line-height: 1.3; }
+.today-desc { margin: 0 0 10px; font-size: 0.94rem; }
+.today-meta { font-size: 0.84rem; color: var(--muted); margin: 0 0 16px; }
+.read-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 10px; background: var(--deep); color: var(--paper); font-weight: 600; font-size: 0.9rem; }
+.read-btn:hover { background: var(--orange); }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.search-in { flex: 1; min-width: 200px; max-width: 340px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-family: var(--sans); font-size: 0.9rem; }
+.cat-btn { border: 1px solid var(--line); background: #fff; color: var(--deep); padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; cursor: pointer; }
+.cat-btn.active { background: var(--deep); color: var(--paper); border-color: var(--deep); }
+
+.archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.a-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; transition: transform 0.14s, border-color 0.14s; }
+.a-card:hover { transform: translateY(-2px); border-color: var(--orange); }
+.atop { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+.a-cat { color: var(--orange); font-weight: 700; }
+.a-en { font-family: var(--serif); font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; }
+.a-zh { font-family: var(--serif); font-size: 1.06rem; color: var(--deep); margin: 0 0 12px; line-height: 1.4; }
+.a-link { font-size: 0.84rem; font-weight: 700; color: var(--teal); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 34px 16px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+
+footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 0 20px 36px; }
+
+@media (max-width: 860px) {
+  .today-card { grid-template-columns: 1fr; }
+  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .archive-grid { grid-template-columns: 1fr; }
+}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="logo" href="index.html"><span class="logo-dot"></span>每日外刊精读</a>
+      <div class="top-actions">
+        <a class="top-link" href="issues/2026-12-28-睡眠重放记忆机制.html">今日精读</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-in">
+      <div>
+        <h1>每天一篇英文外刊，拆透词根与长难句</h1>
+        <p>面向六级 / 考研水平 · 机构稿与媒体稿交替轮换 · 离线 PWA 可随时朗读</p>
+      </div>
+      <div class="stats" aria-label="学习进度">
+        <div class="stat"><span class="stat-n">1</span><span class="stat-l">已更新期数</span></div>
+        <div class="stat"><span class="stat-n">15</span><span class="stat-l">本期重点词</span></div>
+        <div class="stat"><span class="stat-n">1/0</span><span class="stat-l">机构 / 媒体</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2 class="sec-title">今日精读</h2>
+    <!-- TODAY:START -->
+    <article class="today-card"><div class="today-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" role="img" aria-label="低多边形岛屿插画"><defs><linearGradient id="bg-72304e31-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123038"/><stop offset="65%" stop-color="#1b4450"/><stop offset="100%" stop-color="#3f7d8c"/></linearGradient></defs><rect width="280" height="160" rx="12" fill="url(#bg-72304e31-s)"/><polygon points="0,0 162.4,0 84.0,76.8 0,56.0" fill="#3f7d8c" opacity="0.22"/><polygon points="162.4,0 280,0 280,67.2 201.6,83.2" fill="#6aa1ad" opacity="0.16"/><circle cx="231.5" cy="34.1" r="26.1" fill="#f0a36e" opacity="0.18"/><circle cx="231.5" cy="34.1" r="18.0" fill="#e0804c" opacity="0.92"/><polygon points="16.8,70.4 56.0,62.4 89.6,70.4" fill="#f6f2e9" opacity="0.14"/><polygon points="184.8,73.6 224.0,65.6 266.0,73.6" fill="#f6f2e9" opacity="0.12"/><polygon points="45.5,96.0 102.5,121.0 146.3,96.0" fill="#dfd6c3" opacity="0.88"/><polygon points="102.5,121.0 150.8,141.2 146.3,96.0" fill="#c8baa0"/><polygon points="146.3,96.0 150.8,141.2 177.1,121.0" fill="#9e8e76"/><polygon points="146.3,96.0 177.1,121.0 247.1,96.0" fill="#b7a78e"/><polygon points="45.5,96.0 247.1,96.0 177.1,101.0 102.5,100.0" fill="#123038" opacity="0.20"/><polygon points="45.5,96.0 73.8,77.7 138.3,96.0" fill="#6aa1ad"/><polygon points="73.8,77.7 124.2,59.0 146.3,96.0" fill="#f6f2e9" opacity="0.92"/><polygon points="124.2,59.0 172.5,77.6 146.3,96.0" fill="#dfd6c3"/><polygon points="124.2,59.0 148.4,73.1 172.5,77.6" fill="#f0a36e" opacity="0.45"/><polygon points="172.5,77.6 214.9,81.0 247.1,96.0" fill="#3f7d8c"/><polygon points="146.3,96.0 172.5,77.6 247.1,96.0" fill="#6aa1ad" opacity="0.82"/><polygon points="89.5,89.6 96.2,68.6 103.0,89.6" fill="#123038"/><polygon points="96.2,68.6 103.0,89.6 96.2,89.6" fill="#3f7d8c"/><polygon points="193.2,91.2 198.4,74.7 203.7,91.2" fill="#e0804c"/><polygon points="169.5,79.6 170.7,65.6 174.4,65.6 175.5,79.6" fill="#f6f2e9"/><circle cx="172.5" cy="63.4" r="2.4" fill="#e0804c"/><path d="M 67.2 42.2 q 3.8 -3.0 7.5 0 q 3.8 -3.0 7.5 0" fill="none" stroke="#f6f2e9" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/><path d="M 83.7 51.2 q 3.0 -2.2 6.0 0 q 3.0 -2.2 6.0 0" fill="none" stroke="#f6f2e9" stroke-width="1.0" stroke-linecap="round" opacity="0.55"/><polygon points="0,140.8 98.0,135.8 190.4,143.8 280,136.8 280,160 0,160" fill="#123038" opacity="0.45"/><polygon points="0,150.4 117.6,146.4 212.8,152.4 280,148.4 280,160 0,160" fill="#6aa1ad" opacity="0.22"/><line x1="110.1" y1="148.7" x2="182.6" y2="148.7" stroke="#f6f2e9" stroke-width="1.5" opacity="0.25" stroke-linecap="round"/></svg></div><div><div class="badge-row"><span class="badge b-num">第 1 期</span><span class="badge b-cat">生活</span><span class="badge b-src">机构稿</span></div><p class="today-en">How Quiet Nights Help the Brain Replay What Matters</p><h3 class="today-zh">为什么安静的夜晚能帮大脑重放真正重要的记忆</h3><p class="today-desc">一项关于夜间神经活动的科普研究揭示了深睡如何筛选记忆、清除冗余信息，并给出可落地的睡眠习惯建议。</p><p class="today-meta">2026-12-28 · MIT News (Demo Sample) · 六级 / 考研</p><a class="read-btn" href="issues/2026-12-28-睡眠重放记忆机制.html">开始今日精读 →</a></div></article>
+    <!-- TODAY:END -->
+
+    <h2 class="sec-title" id="archive">往期归档</h2>
+    <div class="filter-bar">
+      <input type="search" class="search-in" id="archiveSearch" placeholder="搜索标题、关键词或来源…" aria-label="搜索往期归档">
+      <button type="button" class="cat-btn active" data-cat="全部">全部</button>
+      <button type="button" class="cat-btn" data-cat="生活">生活</button>
+      <button type="button" class="cat-btn" data-cat="科技">科技</button>
+      <button type="button" class="cat-btn" data-cat="兴趣">兴趣</button>
+    </div>
+    <div class="archive-grid">
+      <!-- ARCHIVE:INSERT -->
+      <div class="empty" id="archiveEmpty">更多往期精读将在每天自动归档于此。</div>
+    </div>
+  </main>
+
+  <footer>
+    <p>每日外刊精读 · 云端自动生成 &amp; 离线 PWA ｜ 版权归各外刊与研究机构所有</p>
+  </footer>
+  <script>(() => {
+  const search = document.getElementById("archiveSearch");
+  const btns = document.querySelectorAll(".cat-btn");
+  const cards = document.querySelectorAll(".a-card");
+  let activeCat = "全部";
+
+  function applyFilter() {
+    const q = search ? search.value.trim().toLowerCase() : "";
+    cards.forEach(c => {
+      const cat = c.dataset.cat || "";
+      const hay = (c.textContent || "").toLowerCase();
+      const okCat = activeCat === "全部" || cat === activeCat;
+      const okQ = !q || hay.includes(q);
+      c.style.display = (okCat && okQ) ? "" : "none";
+    });
+  }
+
+  if (search) search.addEventListener("input", applyFilter);
+  btns.forEach(b => {
+    b.addEventListener("click", () => {
+      btns.forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      activeCat = b.dataset.cat || "全部";
+      applyFilter();
+    });
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+})();</script>
+</body>
+</html>

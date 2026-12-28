@@ -1,0 +1,495 @@
+{
+  "issue_num": 1,
+  "date": "2026-12-28",
+  "category": "生活",
+  "difficulty": "六级 / 考研",
+  "en_title": "How Quiet Nights Help the Brain Replay What Matters",
+  "zh_title": "为什么安静的夜晚能帮大脑重放真正重要的记忆",
+  "short_zh_title": "睡眠重放记忆机制",
+  "summary_one_liner": "一项关于夜间神经活动的科普研究揭示了深睡如何筛选记忆、清除冗余信息，并给出可落地的睡眠习惯建议。",
+  "source_name": "MIT News (Demo Sample)",
+  "source_type": "机构稿",
+  "source_url": "https://news.mit.edu/",
+  "source_date": "2026-12-27",
+  "primary_source_url": "https://www.nih.gov/",
+  "primary_source_label": "NIH 睡眠研究概览（示例）",
+  "topics": ["睡眠", "记忆巩固", "神经科学", "学习效率"],
+  "guide": {
+    "background": "很多备考同学习惯熬夜刷题，认为多挤出一小时就能多记住一些知识点。然而近年神经科学实验越来越清晰地表明，真正的“记忆存档”并不是在合上书本前完成，而是在入睡后的安静时段悄然发生。",
+    "what_it_says": "本文以轻松易读的科普视角介绍了大脑在深睡阶段如何以高速“重放”白天的关键经历，同时弱化无关紧要的感官噪音，从而在有限的神经资源内兼顾长期稳定与次日灵活学习。",
+    "why_read": "这篇演示样板既贴近日常生活与备考习惯，又集中覆盖了六级与考研阅读中高频出现的学术动词与词根家族（如 consolidate、interrupt、restore、retain、adapt），非常适合作为首期精读热身。",
+    "pre_questions": [
+      "回想一次通宵熬夜后的第二天，你觉得背过的单词或公式更容易回忆还是更容易混淆？",
+      "如果大脑必须在“记住所有细节”和“只保留核心规律”之间二选一，你认为哪种策略更有利？"
+    ]
+  },
+  "paragraphs": [
+    {
+      "en": "For decades, students facing high-stakes exams have treated sleep as a luxury that can be trimmed to buy extra study hours. Yet neuroscientists increasingly argue that the quietest hours of the night are not idle downtime at all. While the body rests, specific brain circuits systematically replay fragile daytime impressions, transferring them from temporary storage into more durable networks.",
+      "gloss": [
+        {"word": "high-stakes", "pos": "adj.", "meaning": "高风险的；关系重大的"},
+        {"word": "fragile", "pos": "adj.", "meaning": "脆弱的；易消散的"},
+        {"word": "durable", "pos": "adj.", "meaning": "持久的；稳固的"}
+      ]
+    },
+    {
+      "en": "The key to this nightly maintenance is selectivity. Rather than preserving every passing sound or scattered detail, the sleeping brain filters out background clutter and consolidates patterns tied to emotion, reward, or repeated effort. In laboratory observations, participants who slept soundly after learning a complex task outperformed peers who remained awake for the same period.",
+      "gloss": [
+        {"word": "selectivity", "pos": "n.", "meaning": "选择性"},
+        {"word": "clutter", "pos": "n.", "meaning": "杂乱信息；冗余噪音"},
+        {"word": "consolidate", "pos": "v.", "meaning": "巩固；整合强化"}
+      ]
+    },
+    {
+      "en": "Crucially, late-night screen habits and irregular bedtimes can interrupt this delicate cycle before the deepest stages take hold. When sleep is repeatedly fragmented, neural connections struggle to restore their baseline balance, leaving attention sluggish and short-term memory prone to error the following morning.",
+      "gloss": [
+        {"word": "interrupt", "pos": "v.", "meaning": "打断；中断"},
+        {"word": "fragmented", "pos": "adj.", "meaning": "碎片化的；支离破碎的"},
+        {"word": "sluggish", "pos": "adj.", "meaning": "迟缓的；低迷的"}
+      ]
+    },
+    {
+      "en": "Researchers note that the goal is not perfection every single night, but a steady rhythm that allows the mind to adapt to changing demands. Even brief, deliberate routines—dimming harsh lights an hour before bed and keeping wake times consistent—help retain both sharper focus and calmer judgment over the long run.",
+      "gloss": [
+        {"word": "adapt", "pos": "v.", "meaning": "适应；调整"},
+        {"word": "deliberate", "pos": "adj.", "meaning": "有意识的；从容审慎的"},
+        {"word": "retain", "pos": "v.", "meaning": "保留；保持"}
+      ]
+    },
+    {
+      "en": "In an era that celebrates constant productivity, rethinking sleep may be one of the most practical upgrades available to ordinary learners. Instead of viewing rest as lost time, treating it as the quiet partner of daytime study turns recovery into a quiet competitive advantage.",
+      "gloss": [
+        {"word": "productivity", "pos": "n.", "meaning": "生产力；效率"},
+        {"word": "practical", "pos": "adj.", "meaning": "切实可行的；实用的"},
+        {"word": "recovery", "pos": "n.", "meaning": "恢复；休整"}
+      ]
+    }
+  ],
+  "vocab": [
+    {"word": "consolidate", "phonetic": "/kənˈsɒlɪdeɪt/", "pos": "v.", "meaning": "巩固；加强；整合", "example": "The sleeping brain consolidates patterns tied to repeated effort."},
+    {"word": "interrupt", "phonetic": "/ˌɪntəˈrʌpt/", "pos": "v.", "meaning": "打断；中断；妨碍", "example": "Irregular bedtimes can interrupt this delicate cycle."},
+    {"word": "restore", "phonetic": "/rɪˈstɔː(r)/", "pos": "v.", "meaning": "恢复；修复；归还", "example": "Neural connections struggle to restore their baseline balance."},
+    {"word": "retain", "phonetic": "/rɪˈteɪn/", "pos": "v.", "meaning": "保留；记住；维持", "example": "Consistent wake times help retain sharper focus."},
+    {"word": "adapt", "phonetic": "/əˈdæpt/", "pos": "v.", "meaning": "适应；调整以适应", "example": "A steady rhythm allows the mind to adapt to changing demands."},
+    {"word": "fragile", "phonetic": "/ˈfrædʒaɪl/", "pos": "adj.", "meaning": "脆弱的；易受损害的", "example": "Brain circuits replay fragile daytime impressions."},
+    {"word": "durable", "phonetic": "/ˈdjʊərəbl/", "pos": "adj.", "meaning": "持久的；耐用的", "example": "It transfers memories into more durable networks."},
+    {"word": "clutter", "phonetic": "/ˈklʌtə(r)/", "pos": "n.", "meaning": "杂乱；冗余干扰信息", "example": "The sleeping brain filters out background clutter."},
+    {"word": "outperform", "phonetic": "/ˌaʊtpəˈfɔːm/", "pos": "v.", "meaning": "表现优于；胜过", "example": "Participants who slept soundly outperformed peers who stayed awake."},
+    {"word": "delicate", "phonetic": "/ˈdelɪkət/", "pos": "adj.", "meaning": "微妙的；精密易损的", "example": "Screen habits can interrupt this delicate cycle."},
+    {"word": "fragmented", "phonetic": "/ˈfræɡmentɪd/", "pos": "adj.", "meaning": "碎片化的；不连贯的", "example": "When sleep is repeatedly fragmented, attention suffers."},
+    {"word": "sluggish", "phonetic": "/ˈslʌɡɪʃ/", "pos": "adj.", "meaning": "迟缓的；乏力的", "example": "Poor rest leaves attention sluggish the next morning."},
+    {"word": "deliberate", "phonetic": "/dɪˈlɪbərət/", "pos": "adj.", "meaning": "有意的；审慎从容的", "example": "Brief, deliberate routines ease the transition to sleep."},
+    {"word": "consistent", "phonetic": "/kənˈsɪstənt/", "pos": "adj.", "meaning": "一贯的；持续稳定的", "example": "Keeping wake times consistent supports memory."},
+    {"word": "practical", "phonetic": "/ˈpræktɪkl/", "pos": "adj.", "meaning": "切实可行的；实用的", "example": "Rethinking sleep is a practical upgrade for learners."}
+  ],
+  "fsw": {
+    "words": [
+      {
+        "word": "consolidate",
+        "phonetic": "/kənˈsɒlɪdeɪt/",
+        "pos": "v.",
+        "brief_meaning": "巩固；把分散的东西整合成整体",
+        "morphemes": [
+          {"part": "con-", "kind": "pre", "meaning": "共同；加强"},
+          {"part": "solid", "kind": "rt", "meaning": "坚实；稳固"},
+          {"part": "-ate", "kind": "suf", "meaning": "使……（动词后缀）"}
+        ],
+        "tree": {
+          "root": "-solid-",
+          "root_meaning": "坚固、结实、成为一体",
+          "branches": [
+            {
+              "label": "核心动词派生",
+              "cards": [
+                {"word": "consolidate", "pos": "v.", "meaning": "巩固；合并整合", "breakdown": "con- 共同 + solid 稳固 + -ate 使", "is_core": true},
+                {"word": "solidify", "pos": "v.", "meaning": "使凝固；巩固立场", "breakdown": "solid 稳固 + -ify 使", "is_core": false}
+              ]
+            },
+            {
+              "label": "名词与状态",
+              "cards": [
+                {"word": "consolidation", "pos": "n.", "meaning": "巩固；记忆固化", "breakdown": "consolidate + -ion 名词", "is_core": false},
+                {"word": "solidarity", "pos": "n.", "meaning": "团结一致", "breakdown": "solid 紧密 + -arity 状态", "is_core": false}
+              ]
+            },
+            {
+              "label": "日常基础同源",
+              "cards": [
+                {"word": "solid", "pos": "adj./n.", "meaning": "固体的；可靠的", "breakdown": "核心词根原型", "is_core": false},
+                {"word": "soldier", "pos": "n.", "meaning": "士兵（源自一枚金币）", "breakdown": "同源历史借词", "is_core": false}
+              ]
+            }
+          ]
+        },
+        "etymology": {
+          "anchor_words": ["solid", "concrete"],
+          "origin_story": "源自拉丁语 consolidare，由 com-（一起、完全）与 solidus（坚固的、完整的）组合而成，本意是“把松散的部分压实成一块整体”，后来引申为巩固权力、整合业务与“巩固记忆”。",
+          "fun_fact": "英文 soldier（士兵）竟然也和 solid 同源：古罗马用一枚足量、沉甸甸的金币 solidus 发军饷，拿 solidus 钱的人就是 soldier。"
+        },
+        "meanings": {
+          "en_def": "to make something stronger and more certain, or to combine several things into one more effective unit.",
+          "senses": [
+            {"context": "神经科学 / 学习", "meaning": "巩固记忆；使印象固化", "examples": [{"en": "Deep sleep helps the brain consolidate newly learned vocabulary.", "zh": "深睡有助于大脑巩固新学的词汇。"}]},
+            {"context": "职场 / 地位", "meaning": "加强、稳固（优势或地位）", "examples": [{"en": "The team consolidated its lead in the final quarter.", "zh": "球队在最后一节稳固了领先优势。"}]},
+            {"context": "商业 / 组织", "meaning": "合并；整合分散资源", "examples": [{"en": "Two regional offices were consolidated into one hub.", "zh": "两家区域办事处合并为一个中心。"}]}
+          ]
+        },
+        "discrimination": {
+          "synonyms": [
+            {"word": "strengthen", "diff": "最通用，强调单纯增强力度；consolidate 强调把已有成果夯实、稳固。"},
+            {"word": "reinforce", "diff": "侧重通过反复补充外力来“强化/增援”（如规则、观念）。"},
+            {"word": "merge", "diff": "侧重物理或机构上的“合并”，不含“变牢固”含义。"}
+          ],
+          "antonyms": [
+            {"word": "weaken", "meaning": "削弱；使变弱"},
+            {"word": "scatter", "meaning": "分散；打散"},
+            {"word": "fragment", "meaning": "使碎片化"}
+          ],
+          "confusables": [
+            {"word": "console", "tip": "console 是“安慰/控制台”；consolidate 中间多了 solid（坚固），联想“变坚固就是巩固”。"}
+          ]
+        }
+      },
+      {
+        "word": "interrupt",
+        "phonetic": "/ˌɪntəˈrʌpt/",
+        "pos": "v.",
+        "brief_meaning": "打断；中断连续过程",
+        "morphemes": [
+          {"part": "inter-", "kind": "pre", "meaning": "在……之间"},
+          {"part": "rupt", "kind": "rt", "meaning": "断裂；破裂"}
+        ],
+        "tree": {
+          "root": "-rupt-",
+          "root_meaning": "打破、破裂、突然中断",
+          "branches": [
+            {
+              "label": "中断与破坏",
+              "cards": [
+                {"word": "interrupt", "pos": "v.", "meaning": "打断；中断", "breakdown": "inter- 中间 + rupt 断裂", "is_core": true},
+                {"word": "disrupt", "pos": "v.", "meaning": "扰乱；颠覆秩序", "breakdown": "dis- 分开 + rupt 破", "is_core": false}
+              ]
+            },
+            {
+              "label": "爆发与突变",
+              "cards": [
+                {"word": "erupt", "pos": "v.", "meaning": "喷发；突然爆发", "breakdown": "e- 向外 + rupt 破", "is_core": false},
+                {"word": "abrupt", "pos": "adj.", "meaning": "突然的；唐突的", "breakdown": "ab- 脱离 + rupt 断", "is_core": false}
+              ]
+            },
+            {
+              "label": "社会与经济",
+              "cards": [
+                {"word": "corrupt", "pos": "adj./v.", "meaning": "腐败的；腐蚀", "breakdown": "cor- 完全 + rupt 破", "is_core": false},
+                {"word": "bankrupt", "pos": "adj.", "meaning": "破产的", "breakdown": "bank 钱桌 + rupt 砸断", "is_core": false}
+              ]
+            }
+          ]
+        },
+        "etymology": {
+          "anchor_words": ["erupt", "bankrupt"],
+          "origin_story": "来自拉丁语 interrumpere（inter- 在中间 + rumpere 折断），字面就是“从中间折断一条正在流畅进行的线”，既可以指打断说话，也可以指中断睡眠周期。",
+          "fun_fact": "bankrupt 来自意大利语 banca rotta（被砸断的钱桌）：中世纪银行家一旦还不起钱，别人就会当街把他的交易长凳砸断。"
+        },
+        "meanings": {
+          "en_def": "to stop something from happening continuously for a short time, or to break in on someone speaking.",
+          "senses": [
+            {"context": "日常交谈", "meaning": "打断（某人说话）", "examples": [{"en": "Sorry to interrupt, but I have one quick question.", "zh": "抱歉打断一下，我有个小问题。"}]},
+            {"context": "生理 / 流程", "meaning": "中断（睡眠、信号、工作流）", "examples": [{"en": "Late messages often interrupt deep sleep cycles.", "zh": "深夜消息常常打断深睡周期。"}]},
+            {"context": "空间 / 视野", "meaning": "遮挡、切断连续的线条或风景", "examples": [{"en": "A tall tower interrupted the coastal skyline.", "zh": "一座高塔打断了海岸天际线。"}]}
+          ]
+        },
+        "discrimination": {
+          "synonyms": [
+            {"word": "disrupt", "diff": "语气更重，指系统性扰乱正常运转（如 disrupt traffic / industry）。"},
+            {"word": "disturb", "diff": "侧重打扰他人安静或情绪，不一定完全中断任务。"}
+          ],
+          "antonyms": [
+            {"word": "continue", "meaning": "继续"},
+            {"word": "sustain", "meaning": "维持；持续"},
+            {"word": "resume", "meaning": "恢复（中断后）"}
+          ],
+          "confusables": [
+            {"word": "interpret", "tip": "interpret 是“解释/口译”（中间含 pre/pret），interrupt 含 rupt（断），看到 rupt 就想“断”。"}
+          ]
+        }
+      },
+      {
+        "word": "restore",
+        "phonetic": "/rɪˈstɔː(r)/",
+        "pos": "v.",
+        "brief_meaning": "恢复；修复到原有良好状态",
+        "morphemes": [
+          {"part": "re-", "kind": "pre", "meaning": "重新；回"},
+          {"part": "store", "kind": "rt", "meaning": "立起；储备"}
+        ],
+        "tree": {
+          "root": "-staur- / -store-",
+          "root_meaning": "重新竖立、补足恢复",
+          "branches": [
+            {
+              "label": "修复与复原",
+              "cards": [
+                {"word": "restore", "pos": "v.", "meaning": "恢复；修复", "breakdown": "re- 重新 + store 竖立补足", "is_core": true},
+                {"word": "restoration", "pos": "n.", "meaning": "修复；恢复", "breakdown": "restore + -ation 名词", "is_core": false}
+              ]
+            },
+            {
+              "label": "储备与供应",
+              "cards": [
+                {"word": "store", "pos": "v./n.", "meaning": "储存；商店", "breakdown": "词根日常形式", "is_core": false},
+                {"word": "storage", "pos": "n.", "meaning": "存储；仓库", "breakdown": "store + -age 集合名词", "is_core": false}
+              ]
+            },
+            {
+              "label": "形容词与衍生",
+              "cards": [
+                {"word": "restorative", "pos": "adj.", "meaning": "恢复精力的；滋养的", "breakdown": "restore + -ative 形容词", "is_core": false},
+                {"word": "restaurant", "pos": "n.", "meaning": "餐馆（让人恢复元气之地）", "breakdown": "同源法语借词", "is_core": false}
+              ]
+            }
+          ]
+        },
+        "etymology": {
+          "anchor_words": ["store", "restaurant"],
+          "origin_story": "源自拉丁语 restaurare（再一次竖立、重建），经古法语进入英语。它最初常用来描述把倒塌的建筑、受损的秩序“扶回原位”。",
+          "fun_fact": "英文 restaurant（餐厅）字面意思是“能帮你恢复元气的地方”，18 世纪巴黎最初的餐厅正是靠一碗热气腾腾的肉汤（restorative broth）招揽客人。"
+        },
+        "meanings": {
+          "en_def": "to bring back a previous condition, feeling, building, or piece of data to its good original state.",
+          "senses": [
+            {"context": "健康 / 神经", "meaning": "恢复（体力、专注力、平衡）", "examples": [{"en": "A short walk can restore mental clarity.", "zh": "短暂散步能恢复头脑清醒。"}]},
+            {"context": "文物 / 建筑", "meaning": "修复、翻新（古迹或画作）", "examples": [{"en": "Experts spent years restoring the wooden library.", "zh": "专家花数年时间修复了这座木质图书馆。"}]},
+            {"context": "电脑 / 法律", "meaning": "还原数据；恢复（权利或秩序）", "examples": [{"en": "She managed to restore the deleted project files.", "zh": "她成功还原了被误删的项目文件。"}]}
+          ]
+        },
+        "discrimination": {
+          "synonyms": [
+            {"word": "recover", "diff": "主语常是人自己“康复/找回”；restore 强调主动“把某物修复回好状态”。"},
+            {"word": "renew", "diff": "侧重“更新、续期”，不一定恢复旧貌。"}
+          ],
+          "antonyms": [
+            {"word": "damage", "meaning": "损坏"},
+            {"word": "deplete", "meaning": "耗尽；削弱"},
+            {"word": "abolish", "meaning": "废除"}
+          ],
+          "confusables": [
+            {"word": "restrain", "tip": "restrain 是“克制、约束”；restore 里有 store（补满），联想“重新补满就是恢复”。"}
+          ]
+        }
+      },
+      {
+        "word": "retain",
+        "phonetic": "/rɪˈteɪn/",
+        "pos": "v.",
+        "brief_meaning": "保留；牢牢记住不流失",
+        "morphemes": [
+          {"part": "re-", "kind": "pre", "meaning": "回；持续"},
+          {"part": "tain", "kind": "rt", "meaning": "握住；持有"}
+        ],
+        "tree": {
+          "root": "-tain- / -ten-",
+          "root_meaning": "握住、保持、容纳",
+          "branches": [
+            {
+              "label": "保留与维持",
+              "cards": [
+                {"word": "retain", "pos": "v.", "meaning": "保留；记住", "breakdown": "re- 持续 + tain 握住", "is_core": true},
+                {"word": "maintain", "pos": "v.", "meaning": "维护；主张", "breakdown": "main 手 + tain 握住", "is_core": false}
+              ]
+            },
+            {
+              "label": "获得与容纳",
+              "cards": [
+                {"word": "obtain", "pos": "v.", "meaning": "获得；取得", "breakdown": "ob- 朝向 + tain 握", "is_core": false},
+                {"word": "contain", "pos": "v.", "meaning": "包含；克制", "breakdown": "con- 共同 + tain 持", "is_core": false}
+              ]
+            },
+            {
+              "label": "坚持与延续",
+              "cards": [
+                {"word": "sustain", "pos": "v.", "meaning": "支撑；维持", "breakdown": "sus- 在下 + tain 托住", "is_core": false},
+                {"word": "retention", "pos": "n.", "meaning": "保留；记忆留存率", "breakdown": "retain 变体 + -tion", "is_core": false}
+              ]
+            }
+          ]
+        },
+        "etymology": {
+          "anchor_words": ["contain", "maintain"],
+          "origin_story": "来自拉丁语 retinere（re- 往回 + tenere 握住），字面就是“牢牢抓在手里不放走”。这个高频词根族在考研阅读里几乎篇篇可见。",
+          "fun_fact": "英文里 “keep” 很口语，但在讲“记忆留存率（memory retention）”“员工留任（staff retention）”“土壤保水（retain moisture）”时，正式外刊几乎都会用 retain。"
+        },
+        "meanings": {
+          "en_def": "to keep something or continue to have it, especially something important such as information or quality.",
+          "senses": [
+            {"context": "学习 / 记忆", "meaning": "记住；留存（知识或技能）", "examples": [{"en": "Active recall helps learners retain far more facts.", "zh": "主动回忆能帮学习者留存多得多的知识。"}]},
+            {"context": "商业 / 制度", "meaning": "保留（员工、权利、原有特色）", "examples": [{"en": "The cafe retained its original brick walls.", "zh": "这家咖啡馆保留了原有的砖墙。"}]},
+            {"context": "物理 / 自然", "meaning": "蓄住、留住（热量、水分）", "examples": [{"en": "Dark roofs retain more heat during summer.", "zh": "深色屋顶在夏天会蓄住更多热量。"}]}
+          ]
+        },
+        "discrimination": {
+          "synonyms": [
+            {"word": "preserve", "diff": "强调防止腐烂、破坏而“妥善保护”，多用于文化、遗迹、食物。"},
+            {"word": "reserve", "diff": "侧重“提前预订”或“留作后用”。"}
+          ],
+          "antonyms": [
+            {"word": "lose", "meaning": "失去；遗忘"},
+            {"word": "release", "meaning": "释放"},
+            {"word": "discard", "meaning": "丢弃"}
+          ],
+          "confusables": [
+            {"word": "detain", "tip": "detain 是“扣留、拘留”（de- 往下按住）；retain 是“保留好东西”。"}
+          ]
+        }
+      },
+      {
+        "word": "adapt",
+        "phonetic": "/əˈdæpt/",
+        "pos": "v.",
+        "brief_meaning": "适应；调整以契合新环境",
+        "morphemes": [
+          {"part": "ad-", "kind": "pre", "meaning": "向；朝向"},
+          {"part": "apt", "kind": "rt", "meaning": "合适；贴合"}
+        ],
+        "tree": {
+          "root": "-apt-",
+          "root_meaning": "合适、贴合、灵巧契合",
+          "branches": [
+            {
+              "label": "调整与适配",
+              "cards": [
+                {"word": "adapt", "pos": "v.", "meaning": "适应；改编", "breakdown": "ad- 朝向 + apt 合适", "is_core": true},
+                {"word": "adaptable", "pos": "adj.", "meaning": "适应性强的", "breakdown": "adapt + -able 能……的", "is_core": false}
+              ]
+            },
+            {
+              "label": "名词与演化",
+              "cards": [
+                {"word": "adaptation", "pos": "n.", "meaning": "适应；改编作品", "breakdown": "adapt + -ation 名词", "is_core": false},
+                {"word": "aptitude", "pos": "n.", "meaning": "天资；潜能", "breakdown": "apt 合适 + -itude 性质", "is_core": false}
+              ]
+            },
+            {
+              "label": "基础词与反义",
+              "cards": [
+                {"word": "apt", "pos": "adj.", "meaning": "恰当的；易于……的", "breakdown": "词根原型", "is_core": false},
+                {"word": "inept", "pos": "adj.", "meaning": "笨拙的；不称职的", "breakdown": "in- 不 + ept(apt) 合适", "is_core": false}
+              ]
+            }
+          ]
+        },
+        "etymology": {
+          "anchor_words": ["apt", "attitude"],
+          "origin_story": "来自拉丁语 adaptare（ad- 朝向 + aptare 使其贴合），核心画面是把一个零件打磨得恰好卡进新接口。从生物进化到把小说改编成电影，都在用这个画面。",
+          "fun_fact": "英文 attitude（态度）最初其实来自同一组表示“适合某种姿势/状态”的词根，最早是美术术语，指画中人物的“身体姿态”。"
+        },
+        "meanings": {
+          "en_def": "to change your behavior or ideas to suit a new situation, or to modify a work for a new medium.",
+          "senses": [
+            {"context": "生活 / 心理", "meaning": "适应（新环境、节奏）", "examples": [{"en": "It takes about a week to adapt to a new time zone.", "zh": "适应新时区大约需要一周时间。"}]},
+            {"context": "科技 / 工程", "meaning": "改装；调整某物用于新用途", "examples": [{"en": "The app was adapted for older smartphones.", "zh": "这款应用针对老旧手机做了适配。"}]},
+            {"context": "影视 / 文学", "meaning": "改编（小说、剧本等）", "examples": [{"en": "The novel was adapted into a popular TV series.", "zh": "这部小说被改编成了热门电视剧。"}]}
+          ]
+        },
+        "discrimination": {
+          "synonyms": [
+            {"word": "adjust", "diff": "常指小幅度“微调”（如调亮度、调坐姿）；adapt 强调面对新环境的整体改变。"},
+            {"word": "modify", "diff": "强调修改某个具体参数或条款，不一定是为了适应环境。"}
+          ],
+          "antonyms": [
+            {"word": "resist", "meaning": "抗拒；抵制"},
+            {"word": "stagnate", "meaning": "停滞不前"}
+          ],
+          "confusables": [
+            {"word": "adopt / adept", "tip": "adapt（a-适应），adopt（o-收养/采纳，想象抱个圆圆的娃娃），adept（e-熟练内行）。"}
+          ]
+        }
+      }
+    ],
+    "quiz": [
+      {"sentence": "A full night of deep sleep helps the brain ______ newly learned concepts into long-term memory.", "answer": "consolidate", "hint": "c 开头动词，巩固", "explanation": "con-（共同）+ solid（稳固）+ -ate，表示“巩固/整合强化”。"},
+      {"sentence": "Frequent notifications at midnight can easily ______ your natural rest cycle.", "answer": "interrupt", "hint": "i 开头动词，打断", "explanation": "inter-（在中间）+ rupt（断），表示“从中间打断连续过程”。"},
+      {"sentence": "Taking a quiet walk outdoors helped ______ his energy after a tiring morning.", "answer": "restore", "hint": "r 开头动词，恢复", "explanation": "re-（重新）+ store（补足立起），指恢复精力或平衡。"},
+      {"sentence": "Students who review actively tend to ______ far more vocabulary than passive readers.", "answer": "retain", "hint": "r 开头动词，留存记住", "explanation": "re-（持续）+ tain（握住），正式表达“记忆留存”。"},
+      {"sentence": "Flexible routines make it easier for the mind to ______ to unexpected schedule changes.", "answer": "adapt", "hint": "a 开头动词，适应", "explanation": "ad-（朝向）+ apt（合适），常与介词 to 搭配表示“适应”。"}
+    ]
+  },
+  "long_sentences": [
+    {
+      "en": "While the body rests, specific brain circuits systematically replay fragile daytime impressions, transferring them from temporary storage into more durable networks.",
+      "backbone": "Specific brain circuits replay fragile daytime impressions.",
+      "structure_notes": [
+        "While the body rests 为时间/对比状语从句，铺陈“身体休息 vs 大脑活跃”的画面。",
+        "transferring them from ... into ... 为现在分词作伴随状语，说明“重放”的结果。",
+        "from temporary storage into more durable networks 是典型学术对照短语。"
+      ],
+      "zh": "当身体进入休息时，特定的大脑回路会有条理地重放白天那些易逝的印象，并将它们从临时存储转移到更稳固的网络之中。"
+    },
+    {
+      "en": "In laboratory observations, participants who slept soundly after learning a complex task outperformed peers who remained awake for the same period.",
+      "backbone": "Participants outperformed peers.",
+      "structure_notes": [
+        "In laboratory observations 为场景状语，引出实验证据。",
+        "两个 who 引导的定语从句分别修饰 participants 与 peers，形成工整对比。",
+        "outperform 在考研阅读里高频出现，等于 do better than。"
+      ],
+      "zh": "在实验室观察中，学习完复杂任务后睡得安稳的参与者，表现优于在同样时间里保持清醒的同伴。"
+    },
+    {
+      "en": "When sleep is repeatedly fragmented, neural connections struggle to restore their baseline balance, leaving attention sluggish and short-term memory prone to error the following morning.",
+      "backbone": "Neural connections struggle to restore their baseline balance.",
+      "structure_notes": [
+        "When 引导条件/时间状语从句。",
+        "leaving attention sluggish and short-term memory prone to error 为现在分词作结果状语，采用 leave + 宾语 + 形容词宾补结构。",
+        "prone to error 是极实用的考研写作短语，意为“容易出错”。"
+      ],
+      "zh": "当睡眠反复被切碎时，神经连接难以恢复原有的基线平衡，导致第二天早晨注意力迟缓、短期记忆也更容易出错。"
+    },
+    {
+      "en": "Instead of viewing rest as lost time, treating it as the quiet partner of daytime study turns recovery into a quiet competitive advantage.",
+      "backbone": "Treating it as the quiet partner turns recovery into an advantage.",
+      "structure_notes": [
+        "Instead of viewing A as B 引出常见误区。",
+        "动名词短语 treating it as ... 作主语，谓语动词用单数 turns。",
+        "turn A into B 适合直接迁移进六级/考研议论文。"
+      ],
+      "zh": "与其把休息看作被浪费掉的时间，不如将其视为白天学习的安静搭档，这会把休整转化为一项不动声色的竞争优势。"
+    }
+  ],
+  "summary": [
+    "安静的夜间睡眠并非“关机停工”，而是大脑把脆弱的短期记忆转移到稳固长期网络的关键窗口。",
+    "大脑会主动做“断舍离”：过滤掉白天无关的背景噪音，优先巩固与情绪、奖励和反复练习相关的模式。",
+    "睡前刷屏和作息不规律会切碎睡眠周期，导致次日注意力迟缓、短时记忆更容易出错。",
+    "不追求每晚完美，但保持相对固定的起床时间与睡前减弱强光，就能显著提高长期专注与判断力。",
+    "把睡眠视为学习的“安静搭档”而非浪费时间，才是普通学习者最划算的效率升级。"
+  ],
+  "practice": {
+    "blanks": [
+      {"sentence": "A newly learned phone number is often ______ unless you write it down or repeat it.", "answer": "fragile", "acceptable_alts": ["temporary", "fleeting", "weak"], "hint": "f 开头形容词，脆弱易逝的"},
+      {"sentence": "Clear notes help reduce mental ______ when reviewing before an exam.", "answer": "clutter", "acceptable_alts": ["noise", "confusion", "mess"], "hint": "c 开头名词，冗余杂乱信息"},
+      {"sentence": "The group that practiced daily managed to ______ everyone else on the test.", "answer": "outperform", "acceptable_alts": ["surpass", "beat", "exceed"], "hint": "o 开头动词，表现优于"},
+      {"sentence": "After three nights of poor rest, his reaction time became noticeably ______.", "answer": "sluggish", "acceptable_alts": ["slow", "dull", "lethargic"], "hint": "s 开头形容词，迟缓乏力的"},
+      {"sentence": "Setting a ______ bedtime is simpler and more effective than chasing weekend catch-up sleep.", "answer": "consistent", "acceptable_alts": ["regular", "steady", "fixed"], "hint": "c 开头形容词，持续一贯的"}
+    ],
+    "qa": [
+      {"question": "根据原文，睡眠对记忆起作用的“关键原则”是什么？", "answer": "关键在于选择性（selectivity）：大脑不是照单全收所有细节，而是过滤冗余噪音，重点巩固与情绪、奖励和反复努力有关的模式。"},
+      {"question": "为什么深夜看手机会影响第二天的学习状态？", "answer": "因为它会打断并切碎深睡周期，让神经连接难以恢复基线平衡，进而引发次日注意力迟缓和短时记忆易错。"},
+      {"question": "原文给普通学习者提出了哪些门槛很低的改善动作？", "answer": "无需追求每晚满分，可以从两个小动作开始：睡前一小时调暗强光，并尽量保持每天一致的起床时间。"}
+    ],
+    "writing": {
+      "pattern_formula": "Instead of viewing A as B, treating it as C turns A into D.",
+      "pattern_note": "非常适用于六级 / 考研议论文中“扭转刻板印象 + 提出积极观点”的开头段或结尾升华句。",
+      "prompt": "请仿照上述句型，围绕“适度运动”或“犯错复盘”写一句话，表达观念转变带来的积极结果。",
+      "sample_en": "Instead of viewing mistakes as embarrassing failures, treating them as clear feedback turns every setback into a reliable stepping stone.",
+      "sample_zh": "与其把错误视为令人尴尬的失败，不如把它看作清晰的反馈，这会让每一次挫折都成为可靠的垫脚石。"
+    }
+  },
+  "extend": {
+    "shadowing_tips": [
+      "朗读第 1、3 段时注意长元音与停顿：在 While the body rests, 与 When sleep is repeatedly fragmented, 后留半拍气口。",
+      "重点跟读 -ed 结尾词（consolidated / fragmented）和重音位置（con-SOL-i-date、in-ter-RUPT、re-STORE）。",
+      "尝试“盲听复述”：先遮住文字听两遍第 2 段，再用自己的英文说出大脑如何筛选记忆。"
+    ],
+    "culture_tags": ["神经科学", "睡眠卫生", "认知科学", "学习方法", "备考策略"]
+  }
+}
