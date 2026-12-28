@@ -1,4 +1,4 @@
-const CACHE_NAME = "dep-cache-v1-20261228144721";
+const CACHE_NAME = "dep-cache-v2-20261228145336";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const PRECACHE = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon.svg",
+  "./issues/2026-12-28-每周一通电话.html",
   "./issues/2026-12-28-睡眠重放记忆机制.html"
 ];
 
