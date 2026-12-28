@@ -1,4 +1,4 @@
-const CACHE_NAME = "dep-cache-v1-20261228143614";
+const CACHE_NAME = "dep-cache-v1-20261228144721";
 const PRECACHE = [
   "./",
   "./index.html",
