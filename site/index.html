@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F5">
 <title>每日外刊精读 · 六级 / 考研精读库</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -280,6 +280,7 @@ body{
   transition:background-color 260ms ease,color 260ms ease;
 }
 a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 .topbar{
@@ -294,8 +295,8 @@ a{color:inherit;text-decoration:none}
 .top-nav{display:flex;gap:16px;font-family:var(--ds-font-serif);font-size:.92rem;color:var(--ds-text-secondary)}
 .top-nav a:hover{color:var(--ds-accent-alt)}
 .mode-btn{
-  min-height:36px;padding:0 12px;border:1px solid var(--ds-border-strong);border-radius:2px;
-  background:transparent;color:var(--ds-text-primary);font-family:var(--ds-font-serif);font-size:.82rem;cursor:pointer;
+  min-height:40px;padding:0 12px;border:1px solid var(--ds-border-strong);border-radius:2px;
+  background:transparent;color:var(--ds-text-primary);font-family:var(--ds-font-serif);font-size:.82rem;cursor:pointer;white-space:nowrap;
 }
 .mode-btn:hover{border-color:var(--ds-accent-alt);color:var(--ds-accent-alt)}
 
@@ -376,12 +377,13 @@ main{padding:20px 0 56px}
   padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--ds-border);
 }
 #q{
-  flex:1 1 240px;max-width:340px;padding:8px 2px;border:none;border-bottom:1.5px solid var(--ds-border-strong);
-  background:transparent;color:var(--ds-text-primary);font:inherit;font-size:.94rem;border-radius:0;
+  flex:1 1 240px;max-width:340px;min-height:42px;padding:8px 2px;border:none;border-bottom:1.5px solid var(--ds-border-strong);
+  background:transparent;color:var(--ds-text-primary);font:inherit;font-size:16px;border-radius:0;
 }
 #q:focus{outline:none;border-bottom-color:var(--ds-accent-alt)}
 .cat-tabs{display:flex;gap:16px;flex-wrap:wrap}
 .cat-btn{
+  min-height:42px;display:inline-flex;align-items:center;
   border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ds-text-muted);
   padding:6px 2px;font-family:var(--ds-font-serif);font-size:.94rem;cursor:pointer;
 }
@@ -412,11 +414,11 @@ main{padding:20px 0 56px}
   font-size:.9rem;color:var(--ds-text-secondary);line-height:1.75;
 }
 footer{
-  padding:22px 22px 44px;text-align:center;color:var(--ds-text-muted);
+  padding:22px 22px max(40px,calc(24px + env(safe-area-inset-bottom)));text-align:center;color:var(--ds-text-muted);
   font-family:var(--ds-font-serif);font-style:italic;font-size:.84rem;
 }
 #toTop{
-  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:2px;
+  position:fixed;right:18px;bottom:max(18px,calc(12px + env(safe-area-inset-bottom)));width:44px;height:44px;border-radius:2px;
   border:1px solid var(--ds-text-primary);background:var(--ds-bg);color:var(--ds-text-primary);
   cursor:pointer;display:none;font-size:1.1rem;
 }
@@ -424,14 +426,29 @@ footer{
 #toTop:hover{background:var(--ds-text-primary);color:var(--ds-bg)}
 
 @media(max-width:920px){
-  .today{grid-template-columns:1fr;gap:20px}
+  .today{grid-template-columns:minmax(0,1fr);gap:20px}
+  .today-txt,.today-art{min-width:0;max-width:100%}
   .today-art{order:-1}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{text-align:left}
 }
 @media(max-width:600px){
-  .grid{grid-template-columns:1fr}
+  .top-in{padding:8px 16px;flex-wrap:nowrap;gap:8px}
+  .brand{font-size:1.05rem;white-space:nowrap}
+  .brand span{display:none}
+  .top-right{gap:10px;flex-wrap:nowrap}
+  .top-nav{gap:10px;font-size:.84rem;white-space:nowrap}
+  .top-nav a[href="#about"]{display:none}
+  .mode-btn{padding:0 9px;font-size:.78rem}
+  .wrap{padding:0 16px}
   .masthead{padding-top:20px}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:12px 16px}
+  .stat{text-align:left;min-width:0}
+  .sec-title{flex-wrap:wrap}
+  .today-btns .btn{min-height:44px;flex:1 1 auto;justify-content:center}
+  #q{flex:1 1 100%;max-width:100%}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  footer{padding:22px 16px max(40px,calc(24px + env(safe-area-inset-bottom)))}
 }
 
 </style>

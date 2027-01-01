@@ -58,6 +58,7 @@ body {
 
 a { color: var(--ds-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+a, button { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
   outline: 2px solid var(--ds-accent-alt);
   outline-offset: 2px;
@@ -99,7 +100,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .home-link:hover { color: var(--ds-accent-alt); text-decoration: none; }
 .mode-btn {
-  min-height: 36px;
+  min-height: 40px;
   padding: 0 12px;
   border: 1px solid var(--ds-border-strong);
   border-radius: 2px;
@@ -140,10 +141,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 /* --- Editorial Front-Page Hero (Paper & Double Ink Rule) --- */
 .hero {
   max-width: 1120px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 28px 20px 26px;
 }
 .hero-frame {
+  min-width: 0;
+  max-width: 100%;
   border-top: 3px solid var(--ds-text-primary);
   border-bottom: 1px solid var(--ds-border-strong);
   padding: 26px 0 28px;
@@ -262,6 +267,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 /* --- Editorial Shell: Left Sticky TOC + 760px Paper Column --- */
 .editorial-shell {
   max-width: 1120px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 18px 20px 64px;
   display: grid;
@@ -272,6 +279,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .toc-aside {
   position: sticky;
   top: 76px;
+  min-width: 0;
+  max-width: 100%;
 }
 .toc-label {
   font-family: var(--ds-font-mono);
@@ -306,10 +315,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-weight: 700;
 }
 
-main.column { min-width: 0; }
+main.column { min-width: 0; max-width: 100%; }
 
 /* --- Paper-Topline Sections (Zero Carditis!) --- */
 section.block {
+  min-width: 0;
+  max-width: 100%;
   border-top: 2px solid var(--ds-text-primary);
   padding: 26px 0 18px;
   margin-bottom: 34px;
@@ -439,6 +450,8 @@ section.block {
 .hintx { margin-left: auto; font-style: italic; font-family: var(--ds-font-serif); font-size: 0.82rem; color: var(--ds-text-muted); }
 
 .para {
+  min-width: 0;
+  max-width: 100%;
   padding: 18px 0 20px;
   border-bottom: 1px solid var(--ds-border);
   transition: background-color 220ms ease;
@@ -547,6 +560,8 @@ table.vocab {
 /* 04 FSW (Paper Editorial Word Families + Responsive Tree) */
 .fsw-intro { margin: 0 0 22px; font-size: 0.94rem; color: var(--ds-text-secondary); }
 .fw {
+  min-width: 0;
+  max-width: 100%;
   padding: 22px 0 26px;
   border-top: 1.5px solid var(--ds-border-strong);
 }
@@ -611,6 +626,8 @@ table.vocab {
 .morph-plus { color: var(--ds-text-muted); font-weight: 700; }
 
 .wt {
+  min-width: 0;
+  max-width: 100%;
   margin-top: 10px;
   padding: 14px 12px 12px;
   background: var(--ds-bg-secondary);
@@ -824,7 +841,7 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
 .to-top {
   position: fixed;
   right: 18px;
-  bottom: 20px;
+  bottom: max(20px, calc(12px + env(safe-area-inset-bottom)));
   width: 44px;
   height: 44px;
   border-radius: 2px;
@@ -839,43 +856,92 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
 }
 .to-top.show { opacity: 1; pointer-events: auto; }
 .to-top:hover { background: var(--ds-text-primary); color: var(--ds-bg); }
-.site-foot { text-align: center; color: var(--ds-text-muted); font-size: 0.82rem; font-family: var(--ds-font-serif); font-style: italic; padding: 8px 20px 40px; }
+.site-foot { text-align: center; color: var(--ds-text-muted); font-size: 0.82rem; font-family: var(--ds-font-serif); font-style: italic; padding: 8px 20px max(40px, calc(24px + env(safe-area-inset-bottom))); }
 
 /* Responsive collapse */
 @media (max-width: 1024px) {
-  .editorial-shell { grid-template-columns: 1fr; gap: 20px; padding-top: 8px; }
+  .topbar-inner { padding: 8px 20px; }
+  .editorial-shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 8px; }
   .toc-aside {
     position: sticky;
-    top: 57px;
+    top: 59px;
     z-index: 150;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     background: var(--ds-bg);
     border-bottom: 1px solid var(--ds-border-strong);
-    margin: 0 -20px;
-    padding: 8px 20px;
+    margin: 0;
+    padding: 4px 0;
   }
   .toc-label { display: none; }
-  .jump { flex-direction: row; overflow-x: auto; gap: 14px; padding-bottom: 2px; }
+  .jump {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    padding-bottom: 0;
+  }
+  .jump::-webkit-scrollbar { display: none; }
   .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     border-left: none;
     border-bottom: 2px solid transparent;
-    padding: 4px 2px;
+    padding: 0 2px;
     white-space: nowrap;
-    font-size: 0.83rem;
+    font-size: 0.84rem;
   }
   .jump a.is-active { border-left-color: transparent; border-bottom-color: var(--ds-accent-alt); }
+  section.block { scroll-margin-top: 118px; }
 }
 @media (max-width: 820px) {
-  .hero-frame { grid-template-columns: 1fr; gap: 20px; }
-  .disc-grid { grid-template-columns: 1fr; }
-  .culture-grid { grid-template-columns: 1fr; }
+  .hero-frame { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .disc-grid { grid-template-columns: minmax(0, 1fr); }
+  .culture-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .wt-cols { grid-template-columns: 1fr; }
+  .wt-cols { grid-template-columns: minmax(0, 1fr); }
   .wt-conn { display: none; }
-  .pager { grid-template-columns: 1fr; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
   .pg.next { text-align: left; }
   .hintx { margin-left: 0; width: 100%; }
   .sec-sub { margin-left: 0; width: 100%; }
+  .spk, .zh-btn { min-height: 40px; padding: 0 13px; font-size: 0.84rem; }
+  .btn, .btn-orig { min-height: 44px; }
+  .blank-input, .writing-ta, .speech-bar select { font-size: 16px; }
+  .blank-input { min-height: 40px; }
+  .speech-bar select { min-height: 40px; padding: 4px 10px; }
+  details.ans-box summary { min-height: 40px; display: flex; align-items: center; }
+}
+@media (max-width: 640px) {
+  .topbar-inner { padding: 8px 16px; gap: 8px; }
+  .brand-group { gap: 10px; min-width: 0; }
+  .home-link { padding-left: 10px; font-size: 0.82rem; }
+  .mode-btn { padding: 0 10px; font-size: 0.8rem; }
+  .hero { padding: 20px 16px 20px; }
+  .hero-frame { padding: 20px 0 22px; }
+  .editorial-shell { padding: 8px 16px 52px; }
+  .pager { padding: 20px 16px 0; }
+  .site-foot { padding: 8px 16px max(40px, calc(24px + env(safe-area-inset-bottom))); }
+  .table-wrap { overflow-x: visible; }
+  table.vocab { min-width: 0; display: block; }
+  .vocab thead { display: none; }
+  .vocab tbody { display: block; }
+  .vocab tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ds-border);
+  }
+  .vocab tr:last-child { border-bottom: none; }
+  .vocab td { display: block; padding: 0; border: none; white-space: normal; }
+  .vocab td:nth-child(4), .vocab td.ex { width: 100%; margin-top: 3px; }
 }
 """.strip()
 
@@ -1376,7 +1442,7 @@ def render_issue_html(
 <html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FAF8F5">
   <title>第 {issue_num} 期 · {_esc(issue_data["zh_title"])} | 每日外刊精读</title>
   <style>
@@ -1591,7 +1657,7 @@ def render_fallback_notice_html(date_str: str, reason: str, attempted_sources: l
 <html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{_esc(date_str)} 今日未出稿说明 | 每日外刊精读</title>
   <style>
 {tokens_css}
