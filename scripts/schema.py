@@ -1,4 +1,4 @@
-"""Strict schema & verbatim-evidence validator for Daily English Press v2."""
+"""Strict schema, depth, & verbatim-evidence validator for Daily English Press v3."""
 
 from __future__ import annotations
 
@@ -55,7 +55,6 @@ def is_verbatim_substring(needle: str, haystack: str) -> bool:
 
 
 def sanitize_filename_part(text: str) -> str:
-    """Keep Chinese/alphanumeric/hyphen chars safe for Windows & URLs."""
     cleaned = re.sub(r'[<>:"/\\|?*\s]+', "-", text.strip())
     cleaned = re.sub(r"-+", "-", cleaned).strip("-.")
     return cleaned or "每日精读"
@@ -73,7 +72,7 @@ def _is_article_url(url: str) -> bool:
 
 
 def compute_verbatim_stats(data: dict[str, Any]) -> dict[str, Any]:
-    """Return exact numerator/denominator verbatim hit stats for verification reporting."""
+    """Return exact numerator/denominator verbatim hit stats."""
     paras = data.get("paragraphs") or []
     combined = "\n".join(p.get("en", "") for p in paras if isinstance(p, dict))
 
@@ -130,12 +129,146 @@ def compute_verbatim_stats(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def validate_fsw_word(w: Any, prefix: str) -> list[str]:
+    """Validate a single FSW word entry strictly."""
+    errors: list[str] = []
+    if not isinstance(w, dict):
+        return [f"{prefix} must be an object."]
+    for wf in ("word", "phonetic", "pos", "brief_meaning"):
+        if not _is_nonempty_str(w.get(wf)):
+            errors.append(f"{prefix}.{wf} must be a non-empty string.")
+    if w.get("morph_summary") is not None and not isinstance(w.get("morph_summary"), str):
+        errors.append(f"{prefix}.morph_summary must be a string if provided.")
+
+    morphemes = w.get("morphemes")
+    if not isinstance(morphemes, list) or len(morphemes) < 1:
+        errors.append(f"{prefix}.morphemes must be a non-empty list.")
+    else:
+        for j, m in enumerate(morphemes):
+            if not isinstance(m, dict):
+                errors.append(f"{prefix}.morphemes[{j}] must be an object.")
+                continue
+            if not _is_nonempty_str(m.get("part")):
+                errors.append(f"{prefix}.morphemes[{j}].part must be non-empty.")
+            if m.get("kind") not in VALID_MORPHEME_KINDS:
+                errors.append(f"{prefix}.morphemes[{j}].kind must be one of {sorted(VALID_MORPHEME_KINDS)}.")
+            if not _is_nonempty_str(m.get("meaning")):
+                errors.append(f"{prefix}.morphemes[{j}].meaning must be non-empty.")
+
+    tree = w.get("tree")
+    if not isinstance(tree, dict):
+        errors.append(f"{prefix}.tree must be an object.")
+    else:
+        if not _is_nonempty_str(tree.get("root")):
+            errors.append(f"{prefix}.tree.root must be a non-empty string.")
+        if not _is_nonempty_str(tree.get("root_meaning")):
+            errors.append(f"{prefix}.tree.root_meaning must be a non-empty string.")
+        branches = tree.get("branches")
+        if not isinstance(branches, list) or len(branches) != 3:
+            errors.append(f"{prefix}.tree.branches must contain exactly 3 items.")
+        else:
+            core_count = 0
+            for b_idx, branch in enumerate(branches):
+                b_prefix = f"{prefix}.tree.branches[{b_idx}]"
+                if not isinstance(branch, dict):
+                    errors.append(f"{b_prefix} must be an object.")
+                    continue
+                if not _is_nonempty_str(branch.get("label")):
+                    errors.append(f"{b_prefix}.label must be non-empty.")
+                cards = branch.get("cards")
+                if not isinstance(cards, list) or len(cards) < 1:
+                    errors.append(f"{b_prefix}.cards must contain at least 1 card.")
+                    continue
+                for c_idx, card in enumerate(cards):
+                    c_prefix = f"{b_prefix}.cards[{c_idx}]"
+                    if not isinstance(card, dict):
+                        errors.append(f"{c_prefix} must be an object.")
+                        continue
+                    for cf in ("word", "pos", "meaning", "breakdown"):
+                        if not _is_nonempty_str(card.get(cf)):
+                            errors.append(f"{c_prefix}.{cf} must be non-empty.")
+                    if not isinstance(card.get("is_core"), bool):
+                        errors.append(f"{c_prefix}.is_core must be a boolean.")
+                    elif card.get("is_core"):
+                        core_count += 1
+            if core_count != 1:
+                errors.append(f"{prefix}.tree must have exactly 1 card with is_core=true (found {core_count}).")
+
+    ety = w.get("etymology")
+    if not isinstance(ety, dict):
+        errors.append(f"{prefix}.etymology must be an object.")
+    else:
+        if not _is_str_list(ety.get("anchor_words"), 1, 3):
+            errors.append(f"{prefix}.etymology.anchor_words must contain 1-3 strings.")
+        if not _is_nonempty_str(ety.get("origin_story")):
+            errors.append(f"{prefix}.etymology.origin_story must be non-empty.")
+        if not _is_nonempty_str(ety.get("fun_fact")):
+            errors.append(f"{prefix}.etymology.fun_fact must be non-empty.")
+
+    meanings = w.get("meanings")
+    if not isinstance(meanings, dict):
+        errors.append(f"{prefix}.meanings must be an object.")
+    else:
+        if not _is_nonempty_str(meanings.get("en_def")):
+            errors.append(f"{prefix}.meanings.en_def must be non-empty.")
+        senses = meanings.get("senses")
+        if not isinstance(senses, list) or not (3 <= len(senses) <= 4):
+            errors.append(f"{prefix}.meanings.senses must contain 3-4 items.")
+        else:
+            for s_idx, sense in enumerate(senses):
+                s_prefix = f"{prefix}.meanings.senses[{s_idx}]"
+                if not isinstance(sense, dict):
+                    errors.append(f"{s_prefix} must be an object.")
+                    continue
+                for sf in ("context", "meaning"):
+                    if not _is_nonempty_str(sense.get(sf)):
+                        errors.append(f"{s_prefix}.{sf} must be non-empty.")
+                examples = sense.get("examples")
+                if not isinstance(examples, list) or not (1 <= len(examples) <= 2):
+                    errors.append(f"{s_prefix}.examples must contain 1-2 items.")
+                else:
+                    for e_idx, ex in enumerate(examples):
+                        if not isinstance(ex, dict) or not _is_nonempty_str(ex.get("en")) or not _is_nonempty_str(ex.get("zh")):
+                            errors.append(f"{s_prefix}.examples[{e_idx}] requires en and zh.")
+
+    disc = w.get("discrimination")
+    if not isinstance(disc, dict):
+        errors.append(f"{prefix}.discrimination must be an object.")
+    else:
+        syns = disc.get("synonyms")
+        if not isinstance(syns, list) or not (2 <= len(syns) <= 3):
+            errors.append(f"{prefix}.discrimination.synonyms must contain 2-3 items.")
+        else:
+            for s_idx, item in enumerate(syns):
+                if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("diff")):
+                    errors.append(f"{prefix}.discrimination.synonyms[{s_idx}] requires word and diff.")
+
+        ants = disc.get("antonyms")
+        if not isinstance(ants, list) or not (2 <= len(ants) <= 3):
+            errors.append(f"{prefix}.discrimination.antonyms must contain 2-3 items.")
+        else:
+            for a_idx, item in enumerate(ants):
+                if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("meaning")):
+                    errors.append(f"{prefix}.discrimination.antonyms[{a_idx}] requires word and meaning.")
+
+        confs = disc.get("confusables")
+        if not isinstance(confs, list) or not (1 <= len(confs) <= 3):
+            errors.append(f"{prefix}.discrimination.confusables must contain 1-3 items.")
+        else:
+            for c_idx, item in enumerate(confs):
+                if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("tip")):
+                    errors.append(f"{prefix}.discrimination.confusables[{c_idx}] requires word and tip.")
+
+    return errors
+
+
 def validate_issue_data(
     data: dict[str, Any],
     source_body_words: int | None = None,
     allow_demo: bool = False,
+    enforce_depth: bool = False,
 ) -> list[str]:
-    """Validate structured issue JSON v2 and return a list of error strings."""
+    """Validate structured issue JSON v3 and return a list of error strings."""
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["Root JSON must be an object."]
@@ -153,13 +286,8 @@ def validate_issue_data(
         errors.append(f"category must be one of {sorted(VALID_CATEGORIES)}.")
 
     for field in (
-        "en_title",
-        "zh_title",
-        "short_zh_title",
-        "summary_one_liner",
-        "source_name",
-        "source_url",
-        "source_date",
+        "en_title", "zh_title", "short_zh_title", "summary_one_liner",
+        "source_name", "source_url", "source_date",
     ):
         if not _is_nonempty_str(data.get(field)):
             errors.append(f"{field} must be a non-empty string.")
@@ -188,13 +316,20 @@ def validate_issue_data(
     if not isinstance(guide, dict):
         errors.append("guide must be an object.")
     else:
+        total_guide_chars = 0
         for field in ("background", "what_it_says", "why_read"):
             if not _is_nonempty_str(guide.get(field)):
                 errors.append(f"guide.{field} must be a non-empty string.")
+            else:
+                total_guide_chars += len(guide[field].strip())
+        if enforce_depth and total_guide_chars < 650:
+            errors.append(
+                f"guide depth too thin ({total_guide_chars} chars < 650). Expand into column-grade guide with paragraphs and data."
+            )
         if not _is_str_list(guide.get("pre_questions"), 2, 2):
             errors.append("guide.pre_questions must be a list of exactly 2 strings.")
 
-    # --- 02 paragraphs (4-5 verbatim paragraphs + zh translation + 3 verbatim chunks each) ---
+    # --- 02 paragraphs ---
     paragraphs = data.get("paragraphs")
     selected_words = 0
     if not isinstance(paragraphs, list) or not (4 <= len(paragraphs) <= 5):
@@ -235,10 +370,10 @@ def validate_issue_data(
             )
         if selected_words < 240:
             errors.append(
-                f"selected_words={selected_words} is too short; select 4-5 richer paragraphs (target 350-450 words)."
+                f"selected_words={selected_words} is too short; select 4-5 richer paragraphs (target 320-450 words)."
             )
 
-    # --- 03 vocab (target 16, accept 14-16) ---
+    # --- 03 vocab ---
     vocab = data.get("vocab")
     if not isinstance(vocab, list) or not (14 <= len(vocab) <= 16):
         errors.append("vocab must contain 14-16 items (target 16).")
@@ -252,7 +387,7 @@ def validate_issue_data(
                 if not _is_nonempty_str(item.get(vf)):
                     errors.append(f"{prefix}.{vf} must be a non-empty string.")
 
-    # --- 04 fsw (词汇四步法: 5 words × 3 branches) ---
+    # --- 04 fsw ---
     fsw = data.get("fsw")
     fsw_word_set: set[str] = set()
     if not isinstance(fsw, dict):
@@ -263,142 +398,9 @@ def validate_issue_data(
             errors.append("fsw.words must contain exactly 5 items.")
         else:
             for i, w in enumerate(words):
-                prefix = f"fsw.words[{i}]"
-                if not isinstance(w, dict):
-                    errors.append(f"{prefix} must be an object.")
-                    continue
-                for wf in ("word", "phonetic", "pos", "brief_meaning"):
-                    if not _is_nonempty_str(w.get(wf)):
-                        errors.append(f"{prefix}.{wf} must be a non-empty string.")
-                if _is_nonempty_str(w.get("word")):
+                errors.extend(validate_fsw_word(w, f"fsw.words[{i}]"))
+                if isinstance(w, dict) and _is_nonempty_str(w.get("word")):
                     fsw_word_set.add(w["word"].strip().lower())
-
-                morphemes = w.get("morphemes")
-                if not isinstance(morphemes, list) or len(morphemes) < 1:
-                    errors.append(f"{prefix}.morphemes must be a non-empty list.")
-                else:
-                    for j, m in enumerate(morphemes):
-                        if not isinstance(m, dict):
-                            errors.append(f"{prefix}.morphemes[{j}] must be an object.")
-                            continue
-                        if not _is_nonempty_str(m.get("part")):
-                            errors.append(f"{prefix}.morphemes[{j}].part must be non-empty.")
-                        if m.get("kind") not in VALID_MORPHEME_KINDS:
-                            errors.append(
-                                f"{prefix}.morphemes[{j}].kind must be one of {sorted(VALID_MORPHEME_KINDS)}."
-                            )
-                        if not _is_nonempty_str(m.get("meaning")):
-                            errors.append(f"{prefix}.morphemes[{j}].meaning must be non-empty.")
-
-                tree = w.get("tree")
-                if not isinstance(tree, dict):
-                    errors.append(f"{prefix}.tree must be an object.")
-                else:
-                    if not _is_nonempty_str(tree.get("root")):
-                        errors.append(f"{prefix}.tree.root must be a non-empty string.")
-                    if not _is_nonempty_str(tree.get("root_meaning")):
-                        errors.append(f"{prefix}.tree.root_meaning must be a non-empty string.")
-                    branches = tree.get("branches")
-                    if not isinstance(branches, list) or len(branches) != 3:
-                        errors.append(f"{prefix}.tree.branches must contain exactly 3 items.")
-                    else:
-                        core_count = 0
-                        for b_idx, branch in enumerate(branches):
-                            b_prefix = f"{prefix}.tree.branches[{b_idx}]"
-                            if not isinstance(branch, dict):
-                                errors.append(f"{b_prefix} must be an object.")
-                                continue
-                            if not _is_nonempty_str(branch.get("label")):
-                                errors.append(f"{b_prefix}.label must be non-empty.")
-                            cards = branch.get("cards")
-                            if not isinstance(cards, list) or len(cards) < 1:
-                                errors.append(f"{b_prefix}.cards must contain at least 1 card.")
-                                continue
-                            for c_idx, card in enumerate(cards):
-                                c_prefix = f"{b_prefix}.cards[{c_idx}]"
-                                if not isinstance(card, dict):
-                                    errors.append(f"{c_prefix} must be an object.")
-                                    continue
-                                for cf in ("word", "pos", "meaning", "breakdown"):
-                                    if not _is_nonempty_str(card.get(cf)):
-                                        errors.append(f"{c_prefix}.{cf} must be non-empty.")
-                                if not isinstance(card.get("is_core"), bool):
-                                    errors.append(f"{c_prefix}.is_core must be a boolean.")
-                                elif card.get("is_core"):
-                                    core_count += 1
-                        if core_count != 1:
-                            errors.append(
-                                f"{prefix}.tree must have exactly 1 card with is_core=true (found {core_count})."
-                            )
-
-                ety = w.get("etymology")
-                if not isinstance(ety, dict):
-                    errors.append(f"{prefix}.etymology must be an object.")
-                else:
-                    if not _is_str_list(ety.get("anchor_words"), 1, 3):
-                        errors.append(f"{prefix}.etymology.anchor_words must contain 1-3 strings.")
-                    if not _is_nonempty_str(ety.get("origin_story")):
-                        errors.append(f"{prefix}.etymology.origin_story must be non-empty.")
-                    if not _is_nonempty_str(ety.get("fun_fact")):
-                        errors.append(f"{prefix}.etymology.fun_fact must be non-empty.")
-
-                meanings = w.get("meanings")
-                if not isinstance(meanings, dict):
-                    errors.append(f"{prefix}.meanings must be an object.")
-                else:
-                    if not _is_nonempty_str(meanings.get("en_def")):
-                        errors.append(f"{prefix}.meanings.en_def must be non-empty.")
-                    senses = meanings.get("senses")
-                    if not isinstance(senses, list) or not (3 <= len(senses) <= 4):
-                        errors.append(f"{prefix}.meanings.senses must contain 3-4 items.")
-                    else:
-                        for s_idx, sense in enumerate(senses):
-                            s_prefix = f"{prefix}.meanings.senses[{s_idx}]"
-                            if not isinstance(sense, dict):
-                                errors.append(f"{s_prefix} must be an object.")
-                                continue
-                            for sf in ("context", "meaning"):
-                                if not _is_nonempty_str(sense.get(sf)):
-                                    errors.append(f"{s_prefix}.{sf} must be non-empty.")
-                            examples = sense.get("examples")
-                            if not isinstance(examples, list) or not (1 <= len(examples) <= 2):
-                                errors.append(f"{s_prefix}.examples must contain 1-2 items.")
-                            else:
-                                for e_idx, ex in enumerate(examples):
-                                    if not isinstance(ex, dict):
-                                        errors.append(f"{s_prefix}.examples[{e_idx}] must be an object.")
-                                        continue
-                                    for ef in ("en", "zh"):
-                                        if not _is_nonempty_str(ex.get(ef)):
-                                            errors.append(f"{s_prefix}.examples[{e_idx}].{ef} must be non-empty.")
-
-                disc = w.get("discrimination")
-                if not isinstance(disc, dict):
-                    errors.append(f"{prefix}.discrimination must be an object.")
-                else:
-                    syns = disc.get("synonyms")
-                    if not isinstance(syns, list) or not (2 <= len(syns) <= 3):
-                        errors.append(f"{prefix}.discrimination.synonyms must contain 2-3 items.")
-                    else:
-                        for s_idx, item in enumerate(syns):
-                            if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("diff")):
-                                errors.append(f"{prefix}.discrimination.synonyms[{s_idx}] requires word and diff.")
-
-                    ants = disc.get("antonyms")
-                    if not isinstance(ants, list) or not (2 <= len(ants) <= 3):
-                        errors.append(f"{prefix}.discrimination.antonyms must contain 2-3 items.")
-                    else:
-                        for a_idx, item in enumerate(ants):
-                            if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("meaning")):
-                                errors.append(f"{prefix}.discrimination.antonyms[{a_idx}] requires word and meaning.")
-
-                    confs = disc.get("confusables")
-                    if not isinstance(confs, list) or not (1 <= len(confs) <= 3):
-                        errors.append(f"{prefix}.discrimination.confusables must contain 1-3 items.")
-                    else:
-                        for c_idx, item in enumerate(confs):
-                            if not isinstance(item, dict) or not _is_nonempty_str(item.get("word")) or not _is_nonempty_str(item.get("tip")):
-                                errors.append(f"{prefix}.discrimination.confusables[{c_idx}] requires word and tip.")
 
         quiz = fsw.get("quiz")
         if not isinstance(quiz, list) or len(quiz) != 5:
@@ -426,8 +428,8 @@ def validate_issue_data(
             for sf in ("en", "backbone", "zh"):
                 if not _is_nonempty_str(s.get(sf)):
                     errors.append(f"{prefix}.{sf} must be non-empty.")
-            if not _is_str_list(s.get("structure_notes"), 2, 6):
-                errors.append(f"{prefix}.structure_notes must contain 2-6 non-empty strings.")
+            if not _is_str_list(s.get("structure_notes"), 2, 7):
+                errors.append(f"{prefix}.structure_notes must contain 2-7 non-empty strings.")
 
     # --- 06 summary ---
     if not _is_str_list(data.get("summary"), 4, 5):
@@ -474,6 +476,8 @@ def validate_issue_data(
             for wf in ("pattern_formula", "pattern_note", "prompt", "sample_en", "sample_zh"):
                 if not _is_nonempty_str(writing.get(wf)):
                     errors.append(f"practice.writing.{wf} must be non-empty.")
+            if writing.get("craft_notes") is not None and not isinstance(writing.get("craft_notes"), str):
+                errors.append("practice.writing.craft_notes must be a string if provided.")
 
     # --- 08 extend ---
     extend = data.get("extend")
@@ -484,6 +488,17 @@ def validate_issue_data(
             errors.append("extend.shadowing_tips must contain 2-6 non-empty strings.")
         if not _is_str_list(extend.get("culture_tags"), 2, 8):
             errors.append("extend.culture_tags must contain 2-8 non-empty strings.")
+        for opt_s in ("source_context", "primary_study_note"):
+            if extend.get(opt_s) is not None and not isinstance(extend.get(opt_s), str):
+                errors.append(f"extend.{opt_s} must be a string if provided.")
+        cnotes = extend.get("cultural_notes")
+        if cnotes is not None:
+            if not isinstance(cnotes, list):
+                errors.append("extend.cultural_notes must be a list if provided.")
+            else:
+                for i, cn in enumerate(cnotes):
+                    if not isinstance(cn, dict) or not _is_nonempty_str(cn.get("title")) or not _is_nonempty_str(cn.get("body")):
+                        errors.append(f"extend.cultural_notes[{i}] requires title and body.")
 
     # --- HARD VERBATIM GATE (100% hit rate required) ---
     if not errors:

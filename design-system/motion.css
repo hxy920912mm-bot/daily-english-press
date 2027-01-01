@@ -1,0 +1,397 @@
+/* === Personal Design Studio v3.1 — Theme-Aware Motion Choreography Engine === */
+@keyframes dsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dsFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dsSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes dsSlideDownOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(8px); }
+}
+@keyframes dsScaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes dsScaleOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+@keyframes dsBlurIn {
+  from { opacity: 0; filter: blur(6px); transform: translateY(6px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes dsShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes dsPulseRing {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes dsCheckDraw {
+  from { stroke-dashoffset: 32; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dsSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Theme-aware enter & exit primitives */
+.ds-anim-enter { animation: dsSlideUp var(--ds-theme-duration, var(--ds-motion-base, 220ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both; }
+.ds-anim-fade-in { animation: dsFadeIn var(--ds-theme-duration, var(--ds-motion-base, 220ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both; }
+.ds-anim-slide-up { animation: dsSlideUp var(--ds-theme-duration, var(--ds-motion-moderate, 280ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both; }
+.ds-anim-scale-in { animation: dsScaleIn var(--ds-theme-duration, var(--ds-motion-base, 220ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both; }
+.ds-anim-blur-in { animation: dsBlurIn var(--ds-theme-duration, var(--ds-motion-slow, 360ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both; }
+.ds-anim-shake { animation: dsShake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+/* Snappier exits using --ds-motion-ease-exit */
+.ds-anim-fade-out, .is-exiting.ds-overlay-backdrop, .is-exiting.ds-drawer-backdrop {
+  animation: dsFadeOut var(--ds-motion-fast, 140ms) var(--ds-motion-ease-exit, cubic-bezier(0.4, 0, 1, 1)) forwards;
+  pointer-events: none;
+}
+.ds-anim-slide-down-out, .is-exiting.ds-toast {
+  animation: dsSlideDownOut var(--ds-motion-fast, 140ms) var(--ds-motion-ease-exit, cubic-bezier(0.4, 0, 1, 1)) forwards;
+  pointer-events: none;
+}
+.ds-anim-scale-out, .is-exiting.ds-modal {
+  animation: dsScaleOut var(--ds-motion-fast, 140ms) var(--ds-motion-ease-exit, cubic-bezier(0.4, 0, 1, 1)) forwards;
+  pointer-events: none;
+}
+
+/* Staggered List Reveal (capped cleanly at 10 items) */
+.ds-stagger > * {
+  animation: dsSlideUp var(--ds-theme-duration, var(--ds-motion-moderate, 280ms)) var(--ds-theme-ease, var(--ds-motion-ease-enter)) both;
+}
+.ds-stagger > *:nth-child(1) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 0); }
+.ds-stagger > *:nth-child(2) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 1); }
+.ds-stagger > *:nth-child(3) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 2); }
+.ds-stagger > *:nth-child(4) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 3); }
+.ds-stagger > *:nth-child(5) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 4); }
+.ds-stagger > *:nth-child(6) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 5); }
+.ds-stagger > *:nth-child(7) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 6); }
+.ds-stagger > *:nth-child(8) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 7); }
+.ds-stagger > *:nth-child(9) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 8); }
+.ds-stagger > *:nth-child(10) { animation-delay: calc(var(--ds-motion-stagger-delay, 45ms) * 9); }
+.ds-stagger > *:nth-child(n+11) { animation: none; }
+
+/* Micro-interactions (touch-safe hover guard) */
+.ds-hover-lift {
+  transition: transform var(--ds-motion-fast, 140ms) var(--ds-motion-ease-standard),
+              box-shadow var(--ds-motion-fast, 140ms) var(--ds-motion-ease-standard),
+              border-color var(--ds-motion-fast, 140ms) var(--ds-motion-ease-standard);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ds-hover-lift:hover {
+    transform: translateY(var(--ds-motion-lift-y, -2px));
+    box-shadow: var(--ds-shadow-md);
+  }
+}
+.ds-press:active { transform: scale(var(--ds-motion-press-scale, 0.98)); }
+
+/* Button loading state (locks dimensions, prevents double-click) */
+.ds-btn.is-loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+  cursor: progress;
+}
+.ds-btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  color: var(--ds-text-primary);
+  animation: dsSpin 650ms linear infinite;
+}
+.ds-btn-primary.is-loading::after {
+  color: var(--ds-accent-text);
+}
+
+.ds-pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ds-positive);
+}
+.ds-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ds-positive);
+  animation: dsPulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.ds-check-svg path {
+  stroke-dasharray: 32;
+  stroke-dashoffset: 0;
+  animation: dsCheckDraw 360ms var(--ds-motion-ease-enter) both;
+}
+
+/* Smooth Zero-JS Grid Collapse with Opacity Sync */
+.ds-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--ds-motion-base, 220ms) var(--ds-motion-ease-standard),
+              opacity var(--ds-motion-fast, 140ms) var(--ds-motion-ease-standard);
+}
+.ds-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.ds-collapse > div { overflow: hidden; }
+
+/* Progressive-Enhancement Zero-JS Scroll Reveal */
+@supports (animation-timeline: view()) {
+  .ds-scroll-reveal {
+    animation: dsSlideUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Restrained icon micro-interactions (hover-safe) */
+@keyframes dsBellRing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  45% { transform: rotate(9deg); }
+  70% { transform: rotate(-5deg); }
+}
+.ds-icon-spin-hover, .ds-icon-pop-hover, .ds-icon-ring-hover {
+  transform-origin: center;
+  transition: transform var(--ds-motion-fast, 140ms) var(--ds-theme-ease, var(--ds-motion-ease-standard));
+}
+@media (hover: hover) and (pointer: fine) {
+  .ds-icon-spin-hover:hover, :hover > .ds-icon-spin-hover { transform: rotate(45deg); }
+  .ds-icon-pop-hover:hover, :hover > .ds-icon-pop-hover { transform: scale(1.12); }
+  .ds-icon-ring-hover:hover, :hover > .ds-icon-ring-hover { animation: dsBellRing 420ms var(--ds-motion-ease-standard); }
+}
+
+/* Standalone accessibility fallback */
+@media (prefers-reduced-motion: reduce) {
+  .ds-anim-enter, .ds-anim-fade-in, .ds-anim-slide-up, .ds-anim-scale-in,
+  .ds-anim-blur-in, .ds-anim-shake, .ds-anim-fade-out, .ds-anim-slide-down-out,
+  .ds-anim-scale-out, .ds-stagger > *, .ds-scroll-reveal, .ds-pulse-dot::after,
+  .ds-check-svg path, .ds-btn.is-loading::after, .ds-icon-ring-hover:hover,
+  :hover > .ds-icon-ring-hover {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .ds-collapse, .ds-hover-lift, .ds-icon-spin-hover, .ds-icon-pop-hover, .ds-icon-ring-hover {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === Personal Design Studio — Theme-Native Progress System (v4.0) === */
+@keyframes dsProgSheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes dsProgStripe {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+@keyframes dsProgIndeterminate {
+  0% { transform: translateX(-105%); }
+  100% { transform: translateX(280%); }
+}
+@keyframes dsProgIosIndet {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(233%); }
+}
+@keyframes dsProgSwissBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+@keyframes dsProgSwissScan {
+  0% { left: 0%; }
+  100% { left: 95%; }
+}
+@keyframes dsProgInkPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes dsProgInkDrift {
+  0% { transform: translateX(-20%); }
+  100% { transform: translateX(460%); }
+}
+@keyframes dsProgCbJump {
+  0% { left: 0%; }
+  100% { left: 100%; }
+}
+@keyframes dsProgWaveDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+@keyframes dsProgUkiyoIndet {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(284%); }
+}
+@keyframes dsProgSealStamp {
+  0% { opacity: 0; transform: translateY(-50%) scale(1.6) rotate(-14deg); }
+  70% { opacity: 1; transform: translateY(-50%) scale(0.95) rotate(-5deg); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(-6deg); }
+}
+@keyframes dsProgMcSpark {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+@keyframes dsProgMcIndet {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(495%); }
+}
+@keyframes dsProgMcFlash {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.45); }
+}
+@keyframes dsProgMcLevelUp {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+@keyframes dsProgPop {
+  0% { opacity: 0; transform: translateY(-50%) scale(0.5); }
+  70% { opacity: 1; transform: translateY(-50%) scale(1.12); }
+  100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+@keyframes dsProgBlurMark {
+  0% { opacity: 0; filter: blur(4px); transform: translateY(-50%) translateX(4px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(-50%) translateX(0); }
+}
+@keyframes dsProgShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.ds-progress-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  --p: 0;
+}
+.ds-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--ds-text-muted);
+}
+.ds-progress-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-progress-value {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+}
+.ds-progress {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--ds-surface-alt, #E5E7EB);
+  overflow: hidden;
+}
+.ds-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(clamp(0, var(--p), 100) * 1%);
+  border-radius: inherit;
+  background-color: var(--ds-accent);
+  overflow: hidden;
+  transition: width var(--ds-progress-duration, 320ms) var(--ds-progress-ease, var(--ds-motion-ease-snappy)),
+              background-color 140ms ease;
+}
+.ds-progress-mark {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ds-progress-scale {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ds-font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--ds-text-muted);
+}
+
+/* Low-specificity core states (:where) so every theme overrides effortlessly */
+:where(.ds-progress-block[data-state="active"]) .ds-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: translateX(-100%);
+  animation: dsProgSheen 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+:where(.ds-progress-block[data-state="striped"]) .ds-progress-fill {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.22) 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 24px 24px;
+  animation: dsProgStripe 850ms linear infinite;
+}
+:where(.ds-progress-block[data-state="indeterminate"]) .ds-progress-fill {
+  width: 30%;
+  transform: translateX(-105%);
+  animation: dsProgIndeterminate 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+:where(.ds-progress-block[data-state="complete"]) .ds-progress-fill {
+  background-color: var(--ds-positive);
+}
+:where(.ds-progress-block[data-state="error"]) .ds-progress-fill {
+  background-color: var(--ds-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress-block,
+  .ds-progress-block *,
+  .ds-progress-block *::before,
+  .ds-progress-block *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ds-progress-block[data-state="indeterminate"] .ds-progress-fill {
+    width: 100% !important;
+    transform: none !important;
+    left: 0 !important;
+    opacity: 0.5 !important;
+  }
+}

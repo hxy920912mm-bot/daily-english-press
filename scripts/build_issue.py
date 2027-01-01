@@ -1,4 +1,4 @@
-"""Deterministic offline HTML renderer v2 (compatible with tools/build_site.py & Issue #46 layout)."""
+"""Editorial Notebook (Personal Design Studio) offline single-file HTML renderer v3."""
 
 from __future__ import annotations
 
@@ -10,156 +10,215 @@ from typing import Any
 
 from scripts.schema import count_words
 from scripts.svg_art import generate_island_svg
+from scripts.theme_tokens import get_editorial_tokens_css
 
 
 def _esc(val: Any) -> str:
     return html.escape(str(val), quote=True)
 
 
+def _fmt_bold(val: Any) -> str:
+    """Escape HTML first, then convert safe **bold** markers to <b>."""
+    escaped = _esc(val)
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
+
+
+def _rich_paras(text: str, dropcap_first: bool = False) -> str:
+    """Split text on blank lines into clean editorial paragraphs with safe bold."""
+    chunks = [c.strip() for c in re.split(r"\n{2,}", text.strip()) if c.strip()]
+    if not chunks:
+        return ""
+    out = []
+    for i, ch in enumerate(chunks):
+        cls = ' class="ds-dropcap"' if (dropcap_first and i == 0) else ""
+        inner = _fmt_bold(ch).replace("\n", "<br>")
+        out.append(f"<p{cls}>{inner}</p>")
+    return "".join(out)
+
+
 def _safe_json_for_script(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
 
 
-ISSUE_CSS = r"""
-:root {
-  --deep: #123038;
-  --deep-2: #1b4450;
-  --teal: #3f7d8c;
-  --teal-soft: #e6eff1;
-  --orange: #e0804c;
-  --orange-soft: #faece3;
-  --paper: #f6f2e9;
-  --card: #fffdf9;
-  --ink: #1e2d31;
-  --muted: #55666b;
-  --line: #dcd4c4;
-  --gold: #c98a1c;
-  --gold-bg: #fff6dc;
-  --gold-bd: #e3b34c;
-  --pre: #8b5a2b;
-  --pre-bg: #f5ebe0;
-  --rt: #b83227;
-  --rt-bg: #fbeaea;
-  --suf: #6c3483;
-  --suf-bg: #f2e9f7;
-  --ok: #1f6f50;
-  --ok-bg: #e6f4ee;
-  --warn: #9a6400;
-  --warn-bg: #fff5da;
-  --bad: #a62c2b;
-  --bad-bg: #fdeaea;
-  --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
-  --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --radius: 14px;
-  --shadow: 0 6px 24px rgba(18, 48, 56, 0.08);
-}
-
+ISSUE_LAYOUT_CSS = r"""
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  line-height: 1.72;
-  font-size: 16px;
+  background-color: var(--ds-bg);
+  background-image: var(--ds-canvas-pattern);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-sans);
+  font-size: 16.5px;
+  line-height: var(--ds-body-lh, 1.8);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
 }
 
-a { color: var(--teal); text-decoration: none; }
+a { color: var(--ds-accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--ds-accent-alt);
+  outline-offset: 2px;
+}
 
+/* --- Masthead & Reading Progress Hairline --- */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: rgba(18, 48, 56, 0.96);
-  color: var(--paper);
-  border-bottom: 2px solid var(--orange);
-  backdrop-filter: blur(6px);
+  z-index: 200;
+  background: var(--ds-bg);
+  border-bottom: 1px solid var(--ds-border-strong);
 }
 .topbar-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 18px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-group { display: flex; align-items: center; gap: 14px; }
+.brand {
+  font-family: var(--ds-font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ds-text-primary);
+  letter-spacing: -0.01em;
+}
+.brand span { color: var(--ds-accent-alt); font-style: italic; margin-left: 2px; }
+.brand:hover { text-decoration: none; }
+.home-link {
+  font-size: 0.84rem;
+  color: var(--ds-text-secondary);
+  border-left: 1px solid var(--ds-border-strong);
+  padding-left: 12px;
+  white-space: nowrap;
+}
+.home-link:hover { color: var(--ds-accent-alt); text-decoration: none; }
+.mode-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-serif);
+  font-size: 0.84rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mode-btn:hover { border-color: var(--ds-accent-alt); color: var(--ds-accent-alt); }
+
+.read-progress {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: var(--ds-border);
+}
+.read-progress-fill {
+  position: relative;
+  height: 100%;
+  width: 0%;
+  background: var(--ds-text-primary);
+  transition: width 80ms linear;
+}
+.read-progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ds-accent-alt);
+  transform: translateY(-50%);
+}
+
+/* --- Editorial Front-Page Hero (Paper & Double Ink Rule) --- */
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 26px;
+}
+.hero-frame {
+  border-top: 3px solid var(--ds-text-primary);
+  border-bottom: 1px solid var(--ds-border-strong);
+  padding: 26px 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.82fr);
+  gap: 32px;
+  align-items: center;
+}
+.badges {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px 12px;
+  margin-bottom: 14px;
 }
-.brand-group { display: flex; align-items: center; gap: 12px; }
-.brand { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--paper); }
-.brand:hover { text-decoration: none; opacity: 0.9; }
-.home-link {
-  font-size: 0.82rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(246, 242, 233, 0.14);
-  color: var(--paper);
-  white-space: nowrap;
-}
-.home-link:hover { background: rgba(246, 242, 233, 0.24); text-decoration: none; }
-
-.jump { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.jump a {
-  font-size: 0.78rem;
-  color: #e4ecef;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(246, 242, 233, 0.2);
-  white-space: nowrap;
-}
-.jump a:hover { background: var(--orange); border-color: var(--orange); color: #fff; text-decoration: none; }
-
-.hero {
-  background: linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 60%, #245764 100%);
-  color: var(--paper);
-  padding: 36px 18px 42px;
-  border-bottom: 4px solid var(--orange);
-}
-.hero-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
-  gap: 28px;
-  align-items: center;
-}
-.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  background: rgba(246, 242, 233, 0.14);
-  color: var(--paper);
+  font-family: var(--ds-font-serif);
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ds-text-secondary);
+  padding: 2px 8px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: transparent;
 }
-.badge.cat { background: var(--orange); color: #fff; }
-.badge.no { background: rgba(18, 48, 56, 0.55); border: 1px solid rgba(247, 201, 154, 0.55); color: #f7c99a; }
-.badge.type { background: rgba(63, 125, 140, 0.55); color: #eef7f9; border: 1px dashed rgba(255,255,255,0.42); }
+.badge.cat {
+  border-color: var(--ds-accent-alt);
+  color: var(--ds-accent-alt);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+.badge.no {
+  border-color: var(--ds-text-primary);
+  background: var(--ds-text-primary);
+  color: var(--ds-bg);
+  font-style: normal;
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+}
+.badge.type {
+  border-style: dashed;
+  color: var(--ds-accent);
+  border-color: var(--ds-border-strong);
+}
 
 .hero h1 {
-  font-family: var(--serif);
+  margin: 0 0 14px;
+  font-family: var(--ds-font-heading);
   font-size: clamp(1.18rem, 2.1vw, 1.48rem);
   font-weight: 400;
-  color: #e4eef0;
-  margin: 0 0 12px;
+  font-style: italic;
+  color: var(--ds-text-secondary);
   line-height: 1.4;
 }
 .hero h1 .zh {
   display: block;
   margin-top: 10px;
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-style: normal;
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
   font-weight: 700;
-  line-height: 1.28;
-  color: var(--paper);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ds-text-primary);
 }
-.meta { font-size: 0.9rem; color: #c8d8dc; margin: 0 0 20px; line-height: 1.7; }
-.meta b { color: #f7c99a; }
+.meta {
+  font-size: 0.9rem;
+  color: var(--ds-text-muted);
+  margin: 0 0 20px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.meta b { color: var(--ds-text-primary); font-weight: 600; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .btn-orig, .btn {
@@ -167,274 +226,656 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 16px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  font-family: var(--sans);
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 2px;
+  border: 1px solid var(--ds-text-primary);
+  font-family: var(--ds-font-sans);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
 }
-.btn-orig, .btn-primary { background: var(--orange); color: #fff; }
-.btn-orig:hover, .btn-primary:hover { background: #cc6d3a; text-decoration: none; }
-.btn-ghost { background: rgba(246, 242, 233, 0.12); color: var(--paper); border-color: rgba(246, 242, 233, 0.35); }
-.btn-ghost:hover { background: rgba(246, 242, 233, 0.22); text-decoration: none; }
-.btn-soft { background: var(--teal-soft); color: var(--deep); border-color: #c3d8dd; }
-.btn-soft:hover { background: #d5e5e9; }
-.btn-outline { background: #fff; color: var(--deep); border-color: var(--line); }
-.btn-outline:hover { background: var(--paper); }
+.btn-orig, .btn-primary {
+  background: var(--ds-text-primary);
+  color: var(--ds-bg);
+}
+.btn-orig:hover, .btn-primary:hover {
+  background: var(--ds-accent-alt);
+  border-color: var(--ds-accent-alt);
+  color: #FAF8F5;
+  text-decoration: none;
+}
+.btn-ghost, .btn-outline, .btn-soft {
+  background: transparent;
+  color: var(--ds-text-primary);
+  border-color: var(--ds-border-strong);
+}
+.btn-ghost:hover, .btn-outline:hover, .btn-soft:hover {
+  border-color: var(--ds-text-primary);
+  background: var(--ds-surface-alt);
+  text-decoration: none;
+}
 
-.hero-art svg.island { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28); }
+.hero-art svg.island { width: 100%; height: auto; display: block; }
 
-.wrap { max-width: 1020px; margin: 0 auto; padding: 28px 18px 60px; }
+/* --- Editorial Shell: Left Sticky TOC + 760px Paper Column --- */
+.editorial-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px 64px;
+  display: grid;
+  grid-template-columns: 188px minmax(0, 760px);
+  gap: 44px;
+  align-items: start;
+}
+.toc-aside {
+  position: sticky;
+  top: 76px;
+}
+.toc-label {
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ds-text-muted);
+  margin: 0 0 10px 12px;
+}
+.jump {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.jump a {
+  display: block;
+  padding: 6px 12px;
+  border-left: 2px solid var(--ds-border);
+  font-size: 0.85rem;
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-serif);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.jump a:hover {
+  color: var(--ds-text-primary);
+  border-left-color: var(--ds-border-strong);
+  text-decoration: none;
+}
+.jump a.is-active {
+  color: var(--ds-text-primary);
+  border-left-color: var(--ds-accent-alt);
+  font-weight: 700;
+}
 
+main.column { min-width: 0; }
+
+/* --- Paper-Topline Sections (Zero Carditis!) --- */
 section.block {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 26px 26px 28px;
-  margin-bottom: 24px;
-  box-shadow: var(--shadow);
+  border-top: 2px solid var(--ds-text-primary);
+  padding: 26px 0 18px;
+  margin-bottom: 34px;
   scroll-margin-top: 76px;
 }
-.sec-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2px solid var(--paper); }
-.sec-num { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--orange); line-height: 1; }
-.sec-title { margin: 0; font-family: var(--serif); font-size: 1.38rem; color: var(--deep); }
-.sec-sub { margin-left: auto; font-size: 0.82rem; color: var(--muted); }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ds-border);
+}
+.sec-num {
+  font-family: var(--ds-font-heading);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ds-accent-alt);
+  line-height: 1;
+  font-variant-numeric: oldstyle-nums;
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--ds-font-heading);
+  font-size: 1.48rem;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+  letter-spacing: -0.01em;
+}
+.sec-sub {
+  margin-left: auto;
+  font-family: var(--ds-font-serif);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ds-text-muted);
+}
 
-/* 01 Guide */
-.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
-.guide-card { background: var(--paper); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; }
-.guide-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--deep); }
-.guide-card p { margin: 0; font-size: 0.92rem; }
-.pre-q { background: var(--orange-soft); border: 1px solid #f0cfb9; border-radius: 10px; padding: 14px 18px; }
-.pre-q h3 { margin: 0 0 8px; font-size: 0.95rem; color: #8c3d15; }
-.pre-q ol { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+.ds-editorial-divider {
+  text-align: center;
+  letter-spacing: 0.5em;
+  color: var(--ds-accent-alt);
+  font-family: var(--ds-font-serif);
+  font-size: 0.9rem;
+  margin: 26px 0 6px;
+  opacity: 0.72;
+}
+.ds-editorial-quote {
+  margin: 12px 0;
+  padding: 12px 18px;
+  background: var(--ds-surface-alt);
+  border-left: 3px solid var(--ds-accent-alt);
+  font-family: var(--ds-font-kai);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: var(--ds-text-primary);
+}
+.ds-editorial-note {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: var(--ds-bg-secondary);
+  border-top: 1.5px solid var(--ds-text-primary);
+  border-bottom: 1px solid var(--ds-border-strong);
+}
+.ds-dropcap::first-letter {
+  float: left;
+  font-family: var(--ds-font-heading);
+  font-size: 3.1em;
+  line-height: 0.84;
+  padding-right: 9px;
+  padding-top: 4px;
+  color: var(--ds-accent-alt);
+  font-weight: 700;
+}
+
+/* 01 Guide (Column prose directly on paper) */
+.guide-sub {
+  margin: 22px 0 8px;
+  font-family: var(--ds-font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ds-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-sub::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--ds-accent-alt);
+  display: inline-block;
+}
+.guide-sub:first-of-type { margin-top: 4px; }
+.guide-prose p {
+  margin: 0 0 12px;
+  font-size: 1.01rem;
+  line-height: 1.86;
+  color: var(--ds-text-secondary);
+}
+.guide-prose b { color: var(--ds-text-primary); font-weight: 700; }
+.pre-q h3 { margin: 0 0 8px; font-family: var(--ds-font-heading); font-size: 0.98rem; color: var(--ds-accent-alt); }
+.pre-q ol { margin: 0; padding-left: 22px; font-size: 0.95rem; color: var(--ds-text-secondary); }
 .pre-q li + li { margin-top: 6px; }
 
-/* 02 Reading & TTS & Verbatim Chunks */
+/* 02 Reading & Marginalia */
 .speech-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 14px;
+  gap: 10px 16px;
+  padding: 10px 0 12px;
   margin-bottom: 18px;
+  border-bottom: 1px dashed var(--ds-border-strong);
   font-size: 0.86rem;
+  color: var(--ds-text-secondary);
 }
-.speech-bar select, .speech-bar input[type="range"] { accent-color: var(--orange); font-family: var(--sans); }
-.speech-bar select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--deep); }
-.hintx { margin-left: auto; color: var(--muted); font-size: 0.82rem; }
+.speech-bar select, .speech-bar input[type="range"] { accent-color: var(--ds-accent-alt); }
+.speech-bar select {
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-text-primary);
+}
+.hintx { margin-left: auto; font-style: italic; font-family: var(--ds-font-serif); font-size: 0.82rem; color: var(--ds-text-muted); }
 
 .para {
-  border: 1px solid #e6dfd2;
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 16px;
-  background: #fff;
-  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--ds-border);
+  transition: background-color 220ms ease;
 }
-.para.speaking { background: #fffaf0; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 128, 76, 0.16); }
-.para-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
-.para-no { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--teal); background: var(--teal-soft); padding: 3px 9px; border-radius: 999px; }
+.para:last-of-type { border-bottom: none; }
+.para.speaking {
+  background: var(--dep-hl-bg);
+  padding-left: 14px;
+  padding-right: 12px;
+  border-left: 3px solid var(--ds-accent-alt);
+}
+.para-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+.para-no {
+  font-family: var(--ds-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ds-accent-alt);
+  font-weight: 700;
+}
 .spk, .zh-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  border: 1px solid #c9d9dd;
-  background: var(--teal-soft);
-  color: var(--deep);
-  border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-size: 0.8rem;
+  font-family: var(--ds-font-sans);
   cursor: pointer;
 }
-.spk:hover, .zh-btn:hover { background: #d2e4e8; }
-.spk.active { background: var(--orange); color: #fff; border-color: var(--orange); }
-.zh-btn.active { background: var(--deep); color: var(--paper); border-color: var(--deep); }
-.para p.en { margin: 0; font-family: var(--serif); font-size: 1.07rem; line-height: 1.82; color: #16262a; }
-.zh-trans {
-  margin-top: 12px;
-  padding: 10px 14px;
-  background: #f3f7f8;
-  border-left: 3px solid var(--teal);
-  border-radius: 8px;
-  font-size: 0.92rem;
-  color: #274046;
+.spk:hover, .zh-btn:hover { border-color: var(--ds-text-primary); color: var(--ds-text-primary); }
+.spk.active, .zh-btn.active {
+  background: var(--ds-text-primary);
+  border-color: var(--ds-text-primary);
+  color: var(--ds-bg);
+}
+.para p.en {
+  margin: 0;
+  font-family: var(--ds-font-serif);
+  font-size: 1.12rem;
+  line-height: 1.88;
+  color: var(--ds-text-primary);
 }
 .notes {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ds-border-strong);
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-top: 12px;
-  padding-top: 11px;
-  border-top: 1px dashed #e3dccf;
 }
 .notes .note {
   display: block;
-  font-size: 0.85rem;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 7px 11px;
-  border-radius: 8px;
-  border: 1px solid #e4dccd;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ds-text-secondary);
+}
+.notes .note b {
+  font-family: var(--ds-font-serif);
+  color: var(--ds-accent);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* 03 Vocab Classic Three-Line Academic Table */
+.table-wrap { width: 100%; overflow-x: auto; }
+table.vocab {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.92rem;
+  border-top: 2px solid var(--ds-text-primary);
+  border-bottom: 2px solid var(--ds-text-primary);
+}
+.vocab th {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--ds-text-primary);
+  font-family: var(--ds-font-serif);
+  font-size: 0.86rem;
+  color: var(--ds-text-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vocab td {
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--ds-border);
+  vertical-align: top;
   line-height: 1.55;
 }
-.notes .note b { font-family: var(--serif); color: var(--deep); }
-
-/* 03 Vocab table */
-.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
-table.vocab { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem; }
-.vocab th { background: var(--deep); color: var(--paper); text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
-.vocab td { padding: 10px 12px; border-bottom: 1px solid #ece5d8; vertical-align: top; }
-.vocab tr:nth-child(even) td { background: #fbf8f2; }
 .vocab tr:last-child td { border-bottom: none; }
-.vw { font-family: var(--serif); font-weight: 700; color: var(--deep); white-space: nowrap; }
-.ph { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
-.pos { font-size: 0.82rem; color: var(--teal); font-weight: 600; white-space: nowrap; }
-.ex { font-family: var(--serif); font-size: 0.88rem; color: #314449; line-height: 1.55; }
+.vw { font-family: var(--ds-font-serif); font-weight: 700; color: var(--ds-text-primary); white-space: nowrap; }
+.ph { font-family: var(--ds-font-mono); font-size: 0.78rem; color: var(--ds-text-muted); white-space: nowrap; }
+.pos { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.86rem; color: var(--ds-accent-alt); white-space: nowrap; }
+.ex { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.88rem; color: var(--ds-text-secondary); }
 
-/* 04 FSW */
-.fsw-intro { background: var(--paper); border-left: 4px solid var(--orange); padding: 11px 15px; border-radius: 8px; margin: 0 0 20px; font-size: 0.9rem; }
-.fw { border: 1px solid var(--line); border-top: 4px solid var(--deep); border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; background: #fff; }
-.fw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #eae2d3; }
-.fw-idx { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--deep); color: var(--paper); font-size: 0.82rem; font-weight: 700; }
-.fw-word { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--deep); }
-.fw-phon { font-size: 0.88rem; color: var(--muted); }
-.fw-pos { font-size: 0.84rem; font-weight: 700; color: var(--orange); }
-.fw-brief { font-size: 0.94rem; }
-.fw-step { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #faf7f1; border: 1px solid #ebe3d4; }
-.fw-step-title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: var(--deep); display: flex; align-items: center; gap: 8px; }
-.fw-step-tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: var(--deep); color: var(--paper); }
+/* 04 FSW (Paper Editorial Word Families + Responsive Tree) */
+.fsw-intro { margin: 0 0 22px; font-size: 0.94rem; color: var(--ds-text-secondary); }
+.fw {
+  padding: 22px 0 26px;
+  border-top: 1.5px solid var(--ds-border-strong);
+}
+.fw:first-of-type { border-top: none; padding-top: 4px; }
+.fw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.fw-idx {
+  font-family: var(--ds-font-heading);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--ds-accent-alt);
+}
+.fw-word { font-family: var(--ds-font-heading); font-size: 1.52rem; font-weight: 700; color: var(--ds-text-primary); }
+.fw-phon { font-family: var(--ds-font-mono); font-size: 0.82rem; color: var(--ds-text-muted); }
+.fw-pos { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.92rem; color: var(--ds-accent); font-weight: 700; }
+.fw-brief { font-size: 0.96rem; color: var(--ds-text-secondary); }
 
-.morph-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.92rem; }
-.k-pre, .k-rt, .k-suf { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 9px; border-radius: 6px; font-weight: 700; border: 1px solid transparent; }
-.k-pre { color: var(--pre); background: var(--pre-bg); border-color: #dec8ae; }
-.k-rt  { color: var(--rt);  background: var(--rt-bg);  border-color: #eabcbc; }
-.k-suf { color: var(--suf); background: var(--suf-bg); border-color: #d6bee3; }
-.morph-line small { font-weight: 400; opacity: 0.88; font-size: 0.8rem; }
-.morph-plus { color: var(--muted); font-weight: 700; }
+.fw-step {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ds-border);
+}
+.fw-step-title {
+  margin: 0 0 10px;
+  font-family: var(--ds-font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ds-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fw-step-tag {
+  font-family: var(--ds-font-mono);
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border: 1px solid var(--ds-accent-alt);
+  color: var(--ds-accent-alt);
+  border-radius: 2px;
+}
+.morph-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 0.92rem; }
+.morph-summary { margin: 0 0 12px; font-size: 0.9rem; color: var(--ds-text-secondary); }
+.k-pre, .k-rt, .k-suf {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.k-pre { color: var(--dep-pre); background: var(--dep-pre-bg); border-color: var(--dep-pre-bd); }
+.k-rt  { color: var(--dep-rt);  background: var(--dep-rt-bg);  border-color: var(--dep-rt-bd); }
+.k-suf { color: var(--dep-suf); background: var(--dep-suf-bg); border-color: var(--dep-suf-bd); }
+.morph-line small { font-weight: 400; opacity: 0.9; font-size: 0.8rem; }
+.morph-plus { color: var(--ds-text-muted); font-weight: 700; }
 
-.wt { margin-top: 10px; padding: 14px 12px 12px; background: #fff; border: 1px dashed #d6cbb7; border-radius: 10px; }
-.wt-root { max-width: 360px; margin: 0 auto; text-align: center; padding: 8px 14px; border-radius: 10px; background: var(--deep); color: var(--paper); font-size: 0.9rem; }
-.wt-root strong { font-family: var(--serif); font-size: 1.04rem; color: #f6c278; margin-right: 6px; }
-.wt-conn { width: 100%; height: 30px; display: block; }
+.wt {
+  margin-top: 10px;
+  padding: 14px 12px 12px;
+  background: var(--ds-bg-secondary);
+  border-top: 1px solid var(--ds-border-strong);
+  border-bottom: 1px solid var(--ds-border-strong);
+}
+.wt-root {
+  max-width: 390px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 8px 14px;
+  border-top: 2px solid var(--ds-text-primary);
+  border-bottom: 1px solid var(--ds-border-strong);
+  background: var(--ds-surface);
+  color: var(--ds-text-primary);
+  font-size: 0.9rem;
+}
+.wt-root strong { font-family: var(--ds-font-heading); font-size: 1.02rem; color: var(--ds-accent-alt); margin-right: 6px; }
+.wt-conn { width: 100%; height: 28px; display: block; }
 .wt-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.wt-b { display: flex; flex-direction: column; gap: 8px; background: var(--paper); border: 1px solid #e2dacb; border-top: 3px solid var(--teal); border-radius: 9px; padding: 10px; min-width: 0; }
-.wt-b:nth-child(2) { border-top-color: var(--orange); }
-.wt-b:nth-child(3) { border-top-color: var(--suf); }
-.wt-b-label { font-size: 0.78rem; font-weight: 700; color: var(--deep); text-align: center; padding-bottom: 4px; border-bottom: 1px solid #e3dacb; }
-.wt-card { background: #fff; border: 1px solid #dfd7c7; border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere; }
-.wt-card.hi { background: var(--gold-bg); border: 2px solid var(--gold-bd); box-shadow: 0 3px 10px rgba(201, 138, 28, 0.16); }
+.wt-b {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 2px solid var(--ds-accent);
+  padding-top: 8px;
+  min-width: 0;
+}
+.wt-b:nth-child(2) { border-top-color: var(--ds-accent-alt); }
+.wt-b:nth-child(3) { border-top-color: var(--dep-suf); }
+.wt-b-label { font-size: 0.78rem; font-weight: 700; color: var(--ds-text-primary); text-align: center; letter-spacing: 0.02em; }
+.wt-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 2px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.wt-card.hi {
+  background: var(--dep-core-bg);
+  border: 1.5px solid var(--dep-core-bd);
+}
 .wt-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
-.wt-card-word { font-family: var(--serif); font-weight: 700; color: var(--deep); font-size: 0.92rem; }
-.wt-badge { font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #fff; white-space: nowrap; }
-.wt-card-meta { font-size: 0.78rem; color: var(--muted); }
-.wt-card-bd { font-size: 0.76rem; color: var(--teal); margin-top: 2px; }
+.wt-card-word { font-family: var(--ds-font-serif); font-weight: 700; color: var(--ds-text-primary); font-size: 0.94rem; }
+.wt-badge { font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 2px; background: var(--dep-core-badge); color: #FAF8F5; white-space: nowrap; }
+.wt-card-meta { font-size: 0.78rem; color: var(--ds-text-muted); }
+.wt-card-bd { font-size: 0.76rem; color: var(--ds-accent); margin-top: 2px; }
 
 .ety-anchors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; font-size: 0.88rem; }
-.anchor-pill { background: var(--teal-soft); color: var(--deep); border-radius: 999px; padding: 2px 10px; font-family: var(--serif); font-weight: 700; font-size: 0.85rem; }
-.ety-story { margin: 0 0 8px; font-size: 0.92rem; }
-.ety-fun { margin: 0; font-size: 0.87rem; color: #5b4322; background: #fcf3e1; border-left: 3px solid var(--gold); padding: 7px 11px; border-radius: 6px; }
-.en-def { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-size: 0.92rem; color: var(--deep-2); background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #e4ddd0; }
-.sense-list { display: flex; flex-direction: column; gap: 10px; }
-.sense-item { background: #fff; border: 1px solid #e5dfd3; border-radius: 8px; padding: 10px 12px; }
-.sense-head { font-size: 0.9rem; margin-bottom: 4px; }
-.sense-ctx { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 1px 7px; border-radius: 6px; margin-right: 6px; }
-.sense-ex { margin: 4px 0 0; font-size: 0.86rem; color: #2b3d42; }
-.sense-ex .en { font-family: var(--serif); }
-.sense-ex .zh { color: var(--muted); display: block; font-size: 0.84rem; }
-.disc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.disc-box { background: #fff; border: 1px solid #e4ddd0; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
-.disc-box h4 { margin: 0 0 6px; font-size: 0.84rem; color: var(--deep); border-bottom: 1px solid #eee7da; padding-bottom: 4px; }
-.disc-box ul { margin: 0; padding-left: 16px; }
-.disc-box li + li { margin-top: 5px; }
-.disc-box strong { font-family: var(--serif); color: var(--deep); }
+.anchor-pill { font-family: var(--ds-font-serif); font-style: italic; font-weight: 700; color: var(--ds-accent); border-bottom: 1px solid var(--ds-border-strong); padding: 0 4px; }
+.ety-story { margin: 0 0 8px; font-size: 0.95rem; color: var(--ds-text-secondary); line-height: 1.8; }
 
-.fw-step.fw-quiz { margin-top: 18px; background: var(--orange-soft); border: 1px solid #edc9b0; }
-.fw-quiz ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.93rem; }
+.en-def { margin: 0 0 12px; font-family: var(--ds-font-serif); font-style: italic; font-size: 0.96rem; color: var(--ds-text-primary); border-left: 2px solid var(--ds-accent); padding: 2px 0 2px 12px; }
+.sense-list { display: flex; flex-direction: column; gap: 10px; }
+.sense-item { padding: 8px 0; border-bottom: 1px solid var(--ds-border); }
+.sense-item:last-child { border-bottom: none; }
+.sense-head { font-size: 0.92rem; margin-bottom: 4px; color: var(--ds-text-primary); }
+.sense-ctx { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.82rem; font-weight: 700; color: var(--ds-accent-alt); margin-right: 8px; }
+.sense-ex { margin: 4px 0 0; font-size: 0.89rem; line-height: 1.62; }
+.sense-ex .en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.sense-ex .zh { display: block; color: var(--ds-text-muted); font-size: 0.86rem; }
+
+.disc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.disc-box { border-top: 1.5px solid var(--ds-border-strong); padding-top: 8px; font-size: 0.87rem; }
+.disc-box h4 { margin: 0 0 6px; font-family: var(--ds-font-serif); font-size: 0.88rem; color: var(--ds-text-primary); }
+.disc-box ul { margin: 0; padding-left: 16px; color: var(--ds-text-secondary); }
+.disc-box li + li { margin-top: 5px; }
+.disc-box strong { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+
+.fw-step.fw-quiz {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: var(--ds-bg-secondary);
+  border-top: 2px solid var(--ds-text-primary);
+  border-bottom: 1px solid var(--ds-border-strong);
+}
+.fw-quiz ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.94rem; }
 .fw-quiz li + li { margin-top: 8px; }
-.fw-quiz .q-en { font-family: var(--serif); }
-.fw-quiz .q-hint { font-size: 0.82rem; color: #7e4b2c; margin-left: 6px; }
-details.ans-box { background: #fff; border: 1px solid #e2d8c7; border-radius: 8px; padding: 10px 14px; }
-details.ans-box summary { cursor: pointer; font-weight: 700; color: var(--deep); font-size: 0.9rem; }
-details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.88rem; }
+.fw-quiz .q-en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.fw-quiz .q-hint { font-size: 0.83rem; color: var(--ds-text-muted); margin-left: 6px; }
+details.ans-box { margin-top: 10px; border-top: 1px dashed var(--ds-border-strong); padding-top: 10px; }
+details.ans-box summary { cursor: pointer; font-weight: 700; color: var(--ds-accent-alt); font-size: 0.9rem; }
+details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; color: var(--ds-text-secondary); }
 
 /* 05 Hard sentences */
-.hard { border: 1px solid #e2dacb; border-left: 4px solid var(--teal); border-radius: 10px; padding: 15px 18px; margin-bottom: 14px; background: #fff; }
-.hard .orig { font-family: var(--serif); font-size: 1.03rem; line-height: 1.72; color: var(--deep); margin: 0 0 10px; }
-.hard .hl { background: #fff4df; padding: 1px 4px; border-radius: 4px; }
-.hard .backbone { font-size: 0.89rem; margin: 6px 0; }
-.ls-label { font-weight: 700; color: var(--orange); margin-right: 4px; }
-.hard .ls-notes { margin: 6px 0 8px; padding-left: 18px; font-size: 0.88rem; }
-.hard .tr { background: var(--paper); padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; margin: 0; }
+.hard { padding: 18px 0 22px; border-bottom: 1px solid var(--ds-border); }
+.hard:last-of-type { border-bottom: none; }
+.hard .orig { font-family: var(--ds-font-serif); font-size: 1.09rem; line-height: 1.78; color: var(--ds-text-primary); margin: 0 0 10px; }
+.hard .hl { background: var(--dep-hl-bg); padding: 1px 4px; border-radius: 2px; }
+.hard .backbone { font-size: 0.92rem; margin: 6px 0 10px; color: var(--ds-text-secondary); }
+.ls-label { font-weight: 700; color: var(--ds-accent-alt); margin-right: 4px; }
+.hard .ls-notes { margin: 6px 0 12px; padding-left: 20px; font-size: 0.93rem; line-height: 1.8; color: var(--ds-text-secondary); }
+.hard .ls-notes li + li { margin-top: 6px; }
+.hard .tr { margin: 0; }
 
 /* 06 Gist */
-.sum-list { list-style: none; padding: 0; margin: 0; counter-reset: sum; display: grid; gap: 10px; }
-.sum-list li { counter-increment: sum; display: flex; gap: 12px; align-items: flex-start; background: var(--paper); padding: 12px 15px; border-radius: 10px; font-size: 0.94rem; }
-.sum-list li::before { content: counter(sum); flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--deep); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+.sum-list { list-style: none; padding: 0; margin: 0; counter-reset: sum; }
+.sum-list li {
+  counter-increment: sum;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ds-border);
+  font-size: 0.97rem;
+  line-height: 1.78;
+  color: var(--ds-text-secondary);
+}
+.sum-list li:last-child { border-bottom: none; }
+.sum-list li b { color: var(--ds-text-primary); }
+.sum-list li::before {
+  content: "0" counter(sum);
+  flex-shrink: 0;
+  font-family: var(--ds-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ds-accent-alt);
+  margin-top: 3px;
+}
 
-/* 07 Practice */
-.sub-h { font-size: 1.02rem; color: var(--deep); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--orange); }
+/* 07 Practice (Workbook style) */
+.sub-h { font-family: var(--ds-font-heading); font-size: 1.06rem; color: var(--ds-text-primary); margin: 22px 0 10px; }
 .sub-h:first-of-type { margin-top: 4px; }
-.blank-item { border: 1px solid #e3dacb; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
-.blank-sent { font-family: var(--serif); font-size: 0.98rem; margin: 0 0 8px; }
-.blank-input { width: min(210px, 100%); padding: 5px 10px; border: 1px solid #b9c8cc; border-radius: 7px; font-family: var(--serif); font-size: 0.96rem; color: var(--deep); background: #fafcfd; }
-.blank-hint { font-size: 0.82rem; color: var(--muted); }
-.blank-fb { margin-top: 7px; font-size: 0.86rem; padding: 6px 10px; border-radius: 7px; display: none; }
+.blank-item { padding: 12px 0; border-bottom: 1px solid var(--ds-border); }
+.blank-sent { font-family: var(--ds-font-serif); font-size: 1.02rem; margin: 0 0 6px; line-height: 1.75; }
+.blank-input {
+  width: min(195px, 100%);
+  padding: 2px 6px;
+  border: none;
+  border-bottom: 1.5px solid var(--ds-text-primary);
+  background: transparent;
+  font-family: var(--ds-font-serif);
+  font-size: 1rem;
+  color: var(--ds-accent);
+  font-weight: 700;
+}
+.blank-hint { font-size: 0.83rem; color: var(--ds-text-muted); }
+.blank-fb { margin-top: 7px; font-size: 0.88rem; padding: 6px 12px; display: none; border-left: 3px solid transparent; }
 .blank-fb.show { display: block; }
-.blank-fb.ok { background: var(--ok-bg); color: var(--ok); }
-.blank-fb.warn { background: var(--warn-bg); color: var(--warn); }
-.blank-fb.bad { background: var(--bad-bg); color: var(--bad); }
-.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+.blank-fb.ok { background: var(--ds-positive-soft); color: var(--ds-positive); border-left-color: var(--ds-positive); }
+.blank-fb.warn { background: var(--ds-warning-soft); color: var(--ds-warning); border-left-color: var(--ds-warning); }
+.blank-fb.bad { background: var(--ds-danger-soft); color: var(--ds-danger); border-left-color: var(--ds-danger); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
 
-.qa-card { border: 1px solid #e3dacb; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
-.qa-q { margin: 0 0 8px; font-weight: 600; color: var(--deep); font-size: 0.94rem; }
-.qa-a { display: none; margin-top: 8px; background: var(--paper); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+.qa-card { padding: 14px 0; border-bottom: 1px solid var(--ds-border); }
+.qa-q { margin: 0 0 8px; font-weight: 700; color: var(--ds-text-primary); font-size: 0.96rem; }
+.qa-a { display: none; margin-top: 10px; }
 .qa-a.open { display: block; }
 
-.writing-box { border: 1px solid #e3dacb; background: #fbf8f2; border-radius: 10px; padding: 15px 16px; }
-.pattern-pill { display: inline-block; font-family: var(--serif); font-weight: 700; color: var(--deep); background: var(--teal-soft); padding: 4px 10px; border-radius: 7px; font-size: 0.9rem; margin-bottom: 6px; }
-.writing-ta { width: 100%; min-height: 92px; padding: 10px 12px; border: 1px solid #c9c0af; border-radius: 8px; font-family: var(--serif); font-size: 0.96rem; resize: vertical; margin: 8px 0 10px; }
-.writing-sample { display: none; margin-top: 10px; background: #fff; border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; }
+.writing-box {
+  padding: 18px 20px;
+  background: var(--ds-bg-secondary);
+  border-top: 2px solid var(--ds-text-primary);
+  border-bottom: 1px solid var(--ds-border-strong);
+}
+.pattern-pill { font-family: var(--ds-font-serif); font-style: italic; font-weight: 700; font-size: 1.02rem; color: var(--ds-accent); margin-bottom: 6px; }
+.writing-ta {
+  width: 100%;
+  min-height: 98px;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: var(--ds-surface);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-serif);
+  font-size: 0.98rem;
+  resize: vertical;
+  margin: 10px 0 12px;
+}
+.writing-sample { display: none; margin-top: 12px; }
 .writing-sample.open { display: block; }
+.craft-note { margin: 8px 0 0; font-size: 0.89rem; color: var(--ds-text-secondary); line-height: 1.72; }
 
 /* 08 Further */
-.ext-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.tip-list { margin: 0 0 14px; padding-left: 20px; font-size: 0.92rem; }
+.ext-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.ext-block { margin: 14px 0; padding: 12px 16px; border-left: 3px solid var(--ds-accent); background: var(--ds-bg-secondary); font-size: 0.92rem; line-height: 1.75; color: var(--ds-text-secondary); }
+.ext-block strong { color: var(--ds-text-primary); }
+.culture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.culture-item { border-top: 1.5px solid var(--ds-border-strong); padding-top: 10px; }
+.culture-item h4 { margin: 0 0 6px; font-family: var(--ds-font-heading); font-size: 0.98rem; color: var(--ds-text-primary); }
+.culture-item p { margin: 0; font-size: 0.89rem; line-height: 1.75; color: var(--ds-text-secondary); }
+.tip-list { margin: 10px 0 16px; padding-left: 20px; font-size: 0.93rem; color: var(--ds-text-secondary); line-height: 1.75; }
 .tip-list li + li { margin-top: 6px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.tag { font-size: 0.8rem; padding: 4px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--deep); font-weight: 600; }
+.tag { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.82rem; padding: 2px 9px; border: 1px solid var(--ds-border-strong); border-radius: 2px; color: var(--ds-text-secondary); }
 
-/* Pager */
-.pager { max-width: 1020px; margin: 0 auto 38px; padding: 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.pg { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; color: var(--deep); box-shadow: var(--shadow); font-weight: 600; font-size: 0.92rem; }
-.pg:hover { border-color: var(--orange); text-decoration: none; }
-.pg.disabled { opacity: 0.58; cursor: default; background: #f1ece2; }
+/* Footer Pager */
+.pager {
+  max-width: 1120px;
+  margin: 0 auto 32px;
+  padding: 20px 20px 0;
+  border-top: 2px solid var(--ds-text-primary);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pg {
+  display: block;
+  padding: 12px 0;
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-serif);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.pg:hover { color: var(--ds-accent-alt); text-decoration: none; }
+.pg.disabled { color: var(--ds-text-muted); font-weight: 400; font-style: italic; cursor: default; }
 .pg.next { text-align: right; }
 
-.to-top { position: fixed; right: 18px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--deep); color: var(--paper); font-size: 1.15rem; cursor: pointer; box-shadow: 0 6px 18px rgba(18, 48, 56, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.2s, background 0.15s; }
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  border: 1px solid var(--ds-text-primary);
+  background: var(--ds-bg);
+  color: var(--ds-text-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease, background 180ms ease;
+}
 .to-top.show { opacity: 1; pointer-events: auto; }
-.to-top:hover { background: var(--orange); }
-.site-foot { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 0 18px 34px; }
+.to-top:hover { background: var(--ds-text-primary); color: var(--ds-bg); }
+.site-foot { text-align: center; color: var(--ds-text-muted); font-size: 0.82rem; font-family: var(--ds-font-serif); font-style: italic; padding: 8px 20px 40px; }
 
-@media (max-width: 860px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .guide-grid { grid-template-columns: 1fr; }
+/* Responsive collapse */
+@media (max-width: 1024px) {
+  .editorial-shell { grid-template-columns: 1fr; gap: 20px; padding-top: 8px; }
+  .toc-aside {
+    position: sticky;
+    top: 57px;
+    z-index: 150;
+    background: var(--ds-bg);
+    border-bottom: 1px solid var(--ds-border-strong);
+    margin: 0 -20px;
+    padding: 8px 20px;
+  }
+  .toc-label { display: none; }
+  .jump { flex-direction: row; overflow-x: auto; gap: 14px; padding-bottom: 2px; }
+  .jump a {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 4px 2px;
+    white-space: nowrap;
+    font-size: 0.83rem;
+  }
+  .jump a.is-active { border-left-color: transparent; border-bottom-color: var(--ds-accent-alt); }
+}
+@media (max-width: 820px) {
+  .hero-frame { grid-template-columns: 1fr; gap: 20px; }
   .disc-grid { grid-template-columns: 1fr; }
+  .culture-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .wt-cols { grid-template-columns: 1fr; }
   .wt-conn { display: none; }
-  section.block { padding: 20px 16px 22px; }
-  .fw { padding: 14px 13px; }
   .pager { grid-template-columns: 1fr; }
   .pg.next { text-align: left; }
   .hintx { margin-left: 0; width: 100%; }
+  .sec-sub { margin-left: 0; width: 100%; }
 }
 """.strip()
 
@@ -444,16 +885,46 @@ ISSUE_JS_TEMPLATE = r"""
   const BLANKS = __BLANKS_JSON__;
   const DRAFT_KEY = "dep_writing_" + __ISSUE_KEY__;
 
-  // Back to top
-  const toTop = document.getElementById("toTopBtn");
-  if (toTop) {
-    window.addEventListener("scroll", () => {
-      toTop.classList.toggle("show", window.scrollY > 360);
-    }, { passive: true });
-    toTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  // Light / Dark theme mode (synced with homepage)
+  const root = document.documentElement;
+  const modeBtn = document.getElementById("themeToggle");
+  function applyMode(m) {
+    root.setAttribute("data-mode", m);
+    if (modeBtn) modeBtn.textContent = m === "dark" ? "☀ 日间纸色" : "☾ 夜间护眼";
+  }
+  try {
+    const savedMode = localStorage.getItem("dep_mode");
+    const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyMode(savedMode || (sysDark ? "dark" : "light"));
+  } catch (_) { applyMode("light"); }
+  if (modeBtn) {
+    modeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      applyMode(next);
+      try { localStorage.setItem("dep_mode", next); } catch (_) {}
     });
   }
+
+  // Reading progress hairline + Back to top + TOC scrollspy
+  const progFill = document.getElementById("readProgFill");
+  const toTop = document.getElementById("toTopBtn");
+  const jumpLinks = Array.from(document.querySelectorAll(".jump a"));
+  const sections = jumpLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+  function onScroll() {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (progFill) progFill.style.width = Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(2) + "%";
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 420);
+    let activeId = sections.length ? sections[0].id : "";
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= 140) activeId = sec.id;
+    }
+    jumpLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + activeId));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   // Per-paragraph Chinese translation toggle
   document.querySelectorAll(".zh-btn").forEach(btn => {
@@ -465,7 +936,7 @@ ISSUE_JS_TEMPLATE = r"""
         target.removeAttribute("hidden");
         btn.setAttribute("aria-expanded", "true");
         btn.classList.add("active");
-        btn.textContent = "收起翻译";
+        btn.textContent = "收起译文";
       } else {
         target.setAttribute("hidden", "");
         btn.setAttribute("aria-expanded", "false");
@@ -485,17 +956,9 @@ ISSUE_JS_TEMPLATE = r"""
   let activeCard = null;
 
   function clearSpeaking() {
-    if (activeBtn) {
-      activeBtn.classList.remove("active");
-      activeBtn.textContent = "🔊 朗读";
-      activeBtn = null;
-    }
-    if (activeCard) {
-      activeCard.classList.remove("speaking");
-      activeCard = null;
-    }
+    if (activeBtn) { activeBtn.classList.remove("active"); activeBtn.textContent = "🔊 朗读"; activeBtn = null; }
+    if (activeCard) { activeCard.classList.remove("speaking"); activeCard = null; }
   }
-
   function pickVoice(langPref) {
     if (!synth) return null;
     const voices = synth.getVoices() || [];
@@ -503,32 +966,20 @@ ISSUE_JS_TEMPLATE = r"""
     return (
       voices.find(v => v.lang && v.lang.toLowerCase() === target) ||
       voices.find(v => v.lang && v.lang.toLowerCase().startsWith(target.slice(0, 5))) ||
-      voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
-      null
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || null
     );
   }
-
   if (rateInput && rateVal) {
-    rateInput.addEventListener("input", () => {
-      rateVal.textContent = Number(rateInput.value).toFixed(2) + "×";
-    });
+    rateInput.addEventListener("input", () => { rateVal.textContent = Number(rateInput.value).toFixed(2) + "×"; });
   }
-
   document.querySelectorAll(".spk").forEach(btn => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".para");
       const text = card ? card.querySelector("p.en").textContent : "";
-      if (!synth) {
-        if (ttsHint) ttsHint.textContent = "当前浏览器不支持系统朗读（speechSynthesis）";
-        return;
-      }
+      if (!synth) { if (ttsHint) ttsHint.textContent = "当前浏览器不支持系统朗读"; return; }
       const wasActive = activeBtn === btn;
-      synth.cancel();
-      clearSpeaking();
-      if (wasActive) {
-        if (ttsHint) ttsHint.textContent = "已停止朗读";
-        return;
-      }
+      synth.cancel(); clearSpeaking();
+      if (wasActive) { if (ttsHint) ttsHint.textContent = "已停止朗读"; return; }
       const utter = new SpeechSynthesisUtterance(text);
       const langPref = accentSel ? accentSel.value : "en-GB";
       utter.lang = langPref;
@@ -536,33 +987,25 @@ ISSUE_JS_TEMPLATE = r"""
       if (v) utter.voice = v;
       utter.rate = rateInput ? parseFloat(rateInput.value) : 0.9;
       utter.onend = () => { clearSpeaking(); if (ttsHint) ttsHint.textContent = "朗读完成"; };
-      utter.onerror = () => { clearSpeaking(); if (ttsHint) ttsHint.textContent = "朗读中断，请再试一次"; };
-      activeBtn = btn;
-      activeCard = card;
-      btn.classList.add("active");
-      btn.textContent = "⏹ 停止";
+      utter.onerror = () => { clearSpeaking(); if (ttsHint) ttsHint.textContent = "朗读中断"; };
+      activeBtn = btn; activeCard = card;
+      btn.classList.add("active"); btn.textContent = "⏹ 停止";
       if (card) card.classList.add("speaking");
       if (ttsHint) ttsHint.textContent = "正在朗读（" + (langPref === "en-GB" ? "英音" : "美音") + "）…";
       synth.speak(utter);
     });
   });
 
-  if (synth && "onvoiceschanged" in synth) {
-    synth.onvoiceschanged = () => {};
-  }
-
   // Practice blanks (3-state feedback)
   const checkBtn = document.getElementById("checkBlanksBtn");
   const showBtn = document.getElementById("showBlanksBtn");
   const resetBtn = document.getElementById("resetBlanksBtn");
-
   function setFb(idx, kind, msg) {
     const fb = document.getElementById("blank-fb-" + idx);
     if (!fb) return;
     fb.className = "blank-fb show " + kind;
     fb.textContent = msg;
   }
-
   if (checkBtn) {
     checkBtn.addEventListener("click", () => {
       BLANKS.forEach((item, idx) => {
@@ -571,31 +1014,24 @@ ISSUE_JS_TEMPLATE = r"""
         const val = input.value.trim().toLowerCase();
         const ans = item.answer.trim().toLowerCase();
         const alts = (item.acceptable_alts || []).map(x => x.trim().toLowerCase());
-        if (!val) {
-          setFb(idx, "warn", "还没有填写哦，提示：" + item.hint);
-        } else if (val === ans) {
-          setFb(idx, "ok", "✅ 正确！就是本期核心词「" + item.answer + "」。");
-        } else if (alts.includes(val)) {
-          setFb(idx, "warn", "👍 该词也对，语法和语境都成立；但本题考查本期词「" + item.answer + "」。");
-        } else {
-          setFb(idx, "bad", "❌ 再试试看。提示：" + item.hint);
-        }
+        if (!val) setFb(idx, "warn", "还未填写，提示：" + item.hint);
+        else if (val === ans) setFb(idx, "ok", "✓ 正确！就是本期词「" + item.answer + "」。");
+        else if (alts.includes(val)) setFb(idx, "warn", "该词也成立；但本题考查本期词「" + item.answer + "」。");
+        else setFb(idx, "bad", "再试试看。提示：" + item.hint);
       });
     });
   }
-
   if (showBtn) {
     showBtn.addEventListener("click", () => {
       BLANKS.forEach((item, idx) => {
         const input = document.getElementById("blank-in-" + idx);
         if (input) input.value = item.answer;
         const altStr = (item.acceptable_alts && item.acceptable_alts.length)
-          ? "（常见近义替代：" + item.acceptable_alts.join(" / ") + "）" : "";
+          ? "（常见替代：" + item.acceptable_alts.join(" / ") + "）" : "";
         setFb(idx, "ok", "参考答案：" + item.answer + altStr);
       });
     });
   }
-
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       BLANKS.forEach((_, idx) => {
@@ -631,7 +1067,7 @@ ISSUE_JS_TEMPLATE = r"""
   if (writingToggle && writingSample) {
     writingToggle.addEventListener("click", () => {
       const open = writingSample.classList.toggle("open");
-      writingToggle.textContent = open ? "收起参考示例" : "展开参考示例";
+      writingToggle.textContent = open ? "收起参考示例与拆解" : "展开参考示例与拆解";
     });
   }
 })();
@@ -640,12 +1076,12 @@ ISSUE_JS_TEMPLATE = r"""
 
 def _tree_html(tree: dict[str, Any]) -> str:
     conn_svg = (
-        '<svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true">'
-        '<line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/>'
-        '<line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/>'
-        '<line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/>'
-        '<line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/>'
-        '<line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/>'
+        '<svg class="wt-conn" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true">'
+        '<line x1="300" y1="0" x2="300" y2="12" stroke="var(--ds-border-strong)" stroke-width="1.6"/>'
+        '<line x1="100" y1="12" x2="500" y2="12" stroke="var(--ds-border-strong)" stroke-width="1.6"/>'
+        '<line x1="100" y1="12" x2="100" y2="28" stroke="var(--ds-accent)" stroke-width="2"/>'
+        '<line x1="300" y1="12" x2="300" y2="28" stroke="var(--ds-accent-alt)" stroke-width="2"/>'
+        '<line x1="500" y1="12" x2="500" y2="28" stroke="var(--dep-suf)" stroke-width="2"/>'
         "</svg>"
     )
     branches_html: list[str] = []
@@ -684,6 +1120,7 @@ def _word_html(idx: int, w: dict[str, Any]) -> str:
         morph_parts.append(
             f'<span class="{cls}">{_esc(m["part"])}<small>（{_esc(m["meaning"])}）</small></span>'
         )
+    msum = f'<p class="morph-summary">{_fmt_bold(w["morph_summary"])}</p>' if w.get("morph_summary") else ""
 
     ety = w["etymology"]
     anchors = "".join(f'<span class="anchor-pill">{_esc(a)}</span>' for a in ety["anchor_words"])
@@ -708,7 +1145,7 @@ def _word_html(idx: int, w: dict[str, Any]) -> str:
     return (
         '<article class="fw">'
         '<div class="fw-head">'
-        f'<span class="fw-idx">{idx}</span>'
+        f'<span class="fw-idx">{idx}.</span>'
         f'<span class="fw-word">{_esc(w["word"])}</span>'
         f'<span class="fw-phon">{_esc(w["phonetic"])}</span>'
         f'<span class="fw-pos">{_esc(w["pos"])}</span>'
@@ -717,13 +1154,14 @@ def _word_html(idx: int, w: dict[str, Any]) -> str:
         '<div class="fw-step">'
         '<h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4>'
         f'<div class="morph-line">{"".join(morph_parts)}</div>'
+        f"{msum}"
         f'{_tree_html(w["tree"])}'
         "</div>"
         '<div class="fw-step">'
         '<h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4>'
         f'<div class="ety-anchors"><span>熟词搭桥：</span>{anchors}</div>'
-        f'<p class="ety-story">{_esc(ety["origin_story"])}</p>'
-        f'<p class="ety-fun">彩蛋：{_esc(ety["fun_fact"])}</p>'
+        f'<p class="ety-story">{_fmt_bold(ety["origin_story"])}</p>'
+        f'<div class="ds-editorial-quote"><strong>词源彩蛋：</strong>{_fmt_bold(ety["fun_fact"])}</div>'
         "</div>"
         '<div class="fw-step">'
         '<h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4>'
@@ -749,7 +1187,7 @@ def _build_fsw_section(fsw: dict[str, Any]) -> str:
         for q in fsw["quiz"]
     )
     quiz_a = "".join(
-        f'<li><strong>{_esc(q["answer"])}</strong> — {_esc(q["explanation"])}</li>'
+        f'<li><strong>{_esc(q["answer"])}</strong> — {_fmt_bold(q["explanation"])}</li>'
         for q in fsw["quiz"]
     )
     return (
@@ -759,14 +1197,15 @@ def _build_fsw_section(fsw: dict[str, Any]) -> str:
         '<h2 class="sec-title">词汇四步法</h2>'
         '<span class="sec-sub">5 个核心词根家族 · 构词 / 词源 / 词义 / 辨析</span>'
         "</div>"
-        '<p class="fsw-intro">从本期重点词表中精选 5 个构词能力最强的词根家族，按「构词树 → 词源 → 多义语境 → 辨析」四步打通记忆网。棕色前缀、红色词根、紫色后缀一眼拆解，金色卡片为本期核心词。</p>'
+        '<p class="fsw-intro">从本期词表精选 5 个构词能力最强的词根家族，按「构词树 → 词源 → 多义语境 → 辨析」四步打通记忆网。棕色前缀、赤红词根、梅紫后缀一眼拆解，金色卡片为本期核心词。</p>'
         f"{words_html}"
         '<div class="fw-step fw-quiz">'
-        '<h4 class="fw-step-title"><span class="fw-step-tag">五</span>随堂自测（5 题覆盖上述词根词）</h4>'
+        '<h4 class="fw-step-title"><span class="fw-step-tag">五</span>随堂自测</h4>'
         f"<ol>{quiz_q}</ol>"
         '<details class="ans-box"><summary>点击展开参考答案与解析</summary>'
         f"<ol>{quiz_a}</ol>"
         "</details></div>"
+        '<div class="ds-editorial-divider">* * *</div>'
         "</section>"
     )
 
@@ -785,7 +1224,7 @@ def render_issue_html(
     prev_issue: dict[str, Any] | None = None,
     next_issue: dict[str, Any] | None = None,
 ) -> str:
-    """Render an offline single-file v2 issue HTML compatible with tools/build_site.py."""
+    """Render an offline single-file v3 Editorial Notebook issue HTML."""
     issue_num = issue_data["issue_num"]
     date_str = issue_data["date"]
     cat = issue_data["category"]
@@ -798,14 +1237,14 @@ def render_issue_html(
 
     # 01 Guide
     guide = issue_data["guide"]
-    pre_qs = "".join(f"<li>{_esc(q)}</li>" for q in guide["pre_questions"])
+    pre_qs = "".join(f"<li>{_fmt_bold(q)}</li>" for q in guide["pre_questions"])
 
     # 02 Reading
     para_cards = []
     for p_i, para in enumerate(issue_data["paragraphs"], 1):
         chunks = para.get("chunks") or []
         notes_html = "".join(
-            f'<span class="note"><b>{_esc(ch["phrase"])}</b> {_esc(ch["meaning"])}（{_esc(ch["note"])}）</span>'
+            f'<span class="note"><b>{_esc(ch["phrase"])}</b>{_esc(ch["meaning"])}（{_fmt_bold(ch["note"])}）</span>'
             for ch in chunks
         )
         para_cards.append(
@@ -816,7 +1255,7 @@ def render_issue_html(
             f'<button class="zh-btn" type="button" data-zh="p{p_i}" aria-expanded="false" aria-controls="zh-p{p_i}">中文翻译</button>'
             "</div>"
             f'<p class="en">{_esc(para["en"])}</p>'
-            f'<div class="zh-trans" id="zh-p{p_i}" hidden>{_esc(para["zh"])}</div>'
+            f'<div class="ds-editorial-quote zh-trans" id="zh-p{p_i}" hidden>{_esc(para["zh"])}</div>'
             f'<div class="notes">{notes_html}</div>'
             "</div>"
         )
@@ -838,19 +1277,19 @@ def render_issue_html(
 
     # 05 Hard sentences
     ls_cards = []
-    for idx, s in enumerate(issue_data["long_sentences"], 1):
-        notes_li = "".join(f"<li>{_esc(n)}</li>" for n in s["structure_notes"])
+    for s in issue_data["long_sentences"]:
+        notes_li = "".join(f"<li>{_fmt_bold(n)}</li>" for n in s["structure_notes"])
         ls_cards.append(
             '<div class="hard">'
             f'<p class="orig"><span class="hl">{_esc(s["en"])}</span></p>'
             f'<p class="backbone"><span class="ls-label">主干：</span>{_esc(s["backbone"])}</p>'
             f'<ul class="ls-notes">{notes_li}</ul>'
-            f'<p class="tr"><span class="ls-label">译文：</span>{_esc(s["zh"])}</p>'
+            f'<div class="ds-editorial-quote tr"><span class="ls-label">参考译文：</span>{_esc(s["zh"])}</div>'
             "</div>"
         )
 
-    # 06 Summary
-    sum_items = "".join(f"<li><span>{_esc(pt)}</span></li>" for pt in issue_data["summary"])
+    # 06 Gist
+    sum_items = "".join(f"<li><span>{_fmt_bold(pt)}</span></li>" for pt in issue_data["summary"])
 
     # 07 Practice
     practice = issue_data["practice"]
@@ -861,12 +1300,11 @@ def render_issue_html(
             f'<input type="text" class="blank-input" id="blank-in-{idx}" '
             'autocomplete="off" spellcheck="false" aria-label="填空作答">'
         )
-        if "______" in sent_esc:
-            sent_rendered = sent_esc.replace("______", input_tag, 1)
-        elif "____" in sent_esc:
-            sent_rendered = sent_esc.replace("____", input_tag, 1)
-        else:
-            sent_rendered = sent_esc + " " + input_tag
+        sent_rendered = (
+            sent_esc.replace("______", input_tag, 1)
+            if "______" in sent_esc
+            else sent_esc.replace("____", input_tag, 1) if "____" in sent_esc else sent_esc + " " + input_tag
+        )
         blanks_html.append(
             '<div class="blank-item">'
             f'<p class="blank-sent">{idx + 1}. {sent_rendered}</p>'
@@ -879,11 +1317,16 @@ def render_issue_html(
         '<div class="qa-card">'
         f'<p class="qa-q">Q{idx + 1}：{_esc(q["question"])}</p>'
         f'<button type="button" class="btn btn-soft qa-toggle" data-target="qa-a-{idx}">查看参考答案</button>'
-        f'<div class="qa-a" id="qa-a-{idx}">{_esc(q["answer"])}</div>'
+        f'<div class="ds-editorial-quote qa-a" id="qa-a-{idx}">{_fmt_bold(q["answer"])}</div>'
         "</div>"
         for idx, q in enumerate(practice["qa"])
     )
     writing = practice["writing"]
+    craft_html = (
+        f'<p class="craft-note"><strong>仿写拆解：</strong>{_fmt_bold(writing["craft_notes"])}</p>'
+        if writing.get("craft_notes")
+        else ""
+    )
 
     # 08 Further
     ext = issue_data["extend"]
@@ -894,55 +1337,67 @@ def render_issue_html(
         primary_line = f'原论文/官方稿：<b>{_esc(label)}</b><br>'
         primary_btn = (
             f'<a class="btn btn-soft" href="{_esc(issue_data["primary_source_url"])}" '
-            f'target="_blank" rel="noopener">🔬 {_esc(label)}</a>'
+            f'target="_blank" rel="noopener">一手来源 · {_esc(label)} ↗</a>'
         )
-    tips_li = "".join(f"<li>{_esc(t)}</li>" for t in ext["shadowing_tips"])
+    src_ctx_html = (
+        f'<div class="ext-block"><strong>刊物 / 机构背景：</strong>{_fmt_bold(ext["source_context"])}</div>'
+        if ext.get("source_context")
+        else ""
+    )
+    pri_note_html = (
+        f'<div class="ext-block"><strong>研究核验与延伸：</strong>{_fmt_bold(ext["primary_study_note"])}</div>'
+        if ext.get("primary_study_note")
+        else ""
+    )
+    culture_cards = ""
+    if ext.get("cultural_notes"):
+        citems = "".join(
+            f'<div class="culture-item"><h4>{_esc(cn["title"])}</h4><p>{_fmt_bold(cn["body"])}</p></div>'
+            for cn in ext["cultural_notes"]
+        )
+        culture_cards = f'<div class="culture-grid">{citems}</div>'
+    tips_li = "".join(f"<li>{_fmt_bold(t)}</li>" for t in ext["shadowing_tips"])
     tags_html = "".join(f'<span class="tag"># {_esc(t)}</span>' for t in ext["culture_tags"])
 
-    if prev_issue and prev_issue.get("filename"):
-        prev_nav = (
-            f'<a class="pg prev" href="{_esc(prev_issue["filename"])}">'
-            f'← 上一期 · 第 {prev_issue["issue_num"]} 期《{_esc(prev_issue["zh_title"])}》</a>'
-        )
-    else:
-        prev_nav = '<span class="pg prev disabled">← 已是最早一期</span>'
+    prev_nav = (
+        f'<a class="pg prev" href="{_esc(prev_issue["filename"])}">'
+        f'← 上一期 · 第 {prev_issue["issue_num"]} 期《{_esc(prev_issue["zh_title"])}》</a>'
+        if (prev_issue and prev_issue.get("filename"))
+        else '<span class="pg prev disabled">← 已是最早一期</span>'
+    )
     next_nav = render_next_nav_html(next_issue)
 
+    tokens_css = get_editorial_tokens_css()
     js_code = ISSUE_JS_TEMPLATE.replace(
         "__BLANKS_JSON__", _safe_json_for_script(practice["blanks"])
     ).replace("__ISSUE_KEY__", _safe_json_for_script(f"{date_str}-{issue_num}"))
 
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123038">
+  <meta name="theme-color" content="#FAF8F5">
   <title>第 {issue_num} 期 · {_esc(issue_data["zh_title"])} | 每日外刊精读</title>
-  <style>{ISSUE_CSS}</style>
+  <style>
+{tokens_css}
+{ISSUE_LAYOUT_CSS}
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <a class="brand" href="../index.html">每日外刊精读</a>
+        <a class="brand" href="../index.html">每日外刊<span>精读</span></a>
         <a class="home-link" href="../index.html">← 返回主页</a>
       </div>
-      <nav class="jump" aria-label="章节快速跳转">
-        <a href="#lead">01 导读</a>
-        <a href="#reading">02 精读</a>
-        <a href="#vocab">03 词汇</a>
-        <a href="#fsw">04 四步法</a>
-        <a href="#hard">05 长难句</a>
-        <a href="#gist">06 总结</a>
-        <a href="#practice">07 练习</a>
-        <a href="#further">08 拓展</a>
-      </nav>
+      <button type="button" class="mode-btn" id="themeToggle" aria-label="切换日间或夜间阅读模式">☾ 夜间护眼</button>
     </div>
+    <div class="read-progress" aria-hidden="true"><div class="read-progress-fill" id="readProgFill"></div></div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
+  <div class="hero">
+    <div class="hero-frame">
       <div>
         <div class="badges">
           <span class="badge cat">{_esc(cat)}</span>
@@ -954,135 +1409,165 @@ def render_issue_html(
         <h1>{_esc(issue_data["en_title"])}<span class="zh">{_esc(issue_data["zh_title"])}</span></h1>
         <div class="meta">
           来源：<b>{_esc(issue_data["source_name"])}</b> · {_esc(issue_data["source_date"])}<br>
-          {primary_line}本期精读：节选 {len(issue_data["paragraphs"])} 段（{selected_words} 词{ratio_str}）· 建议 15 分钟
+          {primary_line}本期精读：逐字节选 {len(issue_data["paragraphs"])} 段（{selected_words} 词{ratio_str}）· 建议 15–20 分钟
         </div>
         <div class="hero-actions">
           <a class="btn-orig" href="{_esc(issue_data["source_url"])}" target="_blank" rel="noopener">阅读英文原文（{_esc(issue_data["source_name"])}） ↗</a>
-          <a class="btn btn-ghost" href="#reading">开始精读</a>
+          <a class="btn btn-ghost" href="#reading">跳至原文精读</a>
         </div>
       </div>
       <div class="hero-art">{hero_svg}</div>
     </div>
-  </section>
+  </div>
 
-  <main class="wrap">
-    <section class="block" id="lead">
-      <div class="sec-head">
-        <span class="sec-num">01</span>
-        <h2 class="sec-title">中文导读</h2>
-        <span class="sec-sub">读前建立背景与抓手</span>
-      </div>
-      <div class="guide-grid">
-        <div class="guide-card"><h3>背景</h3><p>{_esc(guide["background"])}</p></div>
-        <div class="guide-card"><h3>讲了什么</h3><p>{_esc(guide["what_it_says"])}</p></div>
-        <div class="guide-card"><h3>为什么值得读</h3><p>{_esc(guide["why_read"])}</p></div>
-      </div>
-      <div class="pre-q">
-        <h3>读前思考题</h3>
-        <ol>{pre_qs}</ol>
-      </div>
-    </section>
+  <div class="editorial-shell">
+    <aside class="toc-aside" aria-label="本期目录">
+      <div class="toc-label">Contents</div>
+      <nav class="jump" aria-label="章节快速跳转">
+        <a href="#lead">01 中文导读</a>
+        <a href="#reading">02 原文精读</a>
+        <a href="#vocab">03 重点词汇</a>
+        <a href="#fsw">04 词汇四步法</a>
+        <a href="#hard">05 长难句拆解</a>
+        <a href="#gist">06 中文总结</a>
+        <a href="#practice">07 学以致用</a>
+        <a href="#further">08 拓展与跟读</a>
+      </nav>
+    </aside>
 
-    <section class="block" id="reading">
-      <div class="sec-head">
-        <span class="sec-num">02</span>
-        <h2 class="sec-title">原文精读</h2>
-        <span class="sec-sub">逐字节选 {len(issue_data["paragraphs"])} 段 · 含译文与语块精注</span>
-      </div>
-      <div class="speech-bar" aria-label="语音朗读">
-        <b>语音朗读</b>
-        <select id="accent" aria-label="口音">
-          <option value="en-GB">英音 UK</option>
-          <option value="en-US">美音 US</option>
-        </select>
-        <label>语速
-          <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
-          <span id="rateVal">0.90×</span>
-        </label>
-        <span class="hintx" id="ttsHint">点段落按钮开始朗读，再点一次停止</span>
-      </div>
-      {"".join(para_cards)}
-    </section>
-
-    <section class="block" id="vocab">
-      <div class="sec-head">
-        <span class="sec-num">03</span>
-        <h2 class="sec-title">重点词汇</h2>
-        <span class="sec-sub">本期共 {len(issue_data["vocab"])} 词 · 例句逐字取自原文</span>
-      </div>
-      <div class="table-wrap">
-        <table class="vocab">
-          <thead>
-            <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
-          </thead>
-          <tbody>{vocab_rows}</tbody>
-        </table>
-      </div>
-    </section>
-
-    {fsw_html}
-
-    <section class="block" id="hard">
-      <div class="sec-head">
-        <span class="sec-num">05</span>
-        <h2 class="sec-title">长难句拆解</h2>
-        <span class="sec-sub">集中精析 4 条逐字原句</span>
-      </div>
-      {"".join(ls_cards)}
-    </section>
-
-    <section class="block" id="gist">
-      <div class="sec-head">
-        <span class="sec-num">06</span>
-        <h2 class="sec-title">中文总结</h2>
-        <span class="sec-sub">一分钟复盘核心观点</span>
-      </div>
-      <ol class="sum-list">{sum_items}</ol>
-    </section>
-
-    <section class="block" id="practice">
-      <div class="sec-head">
-        <span class="sec-num">07</span>
-        <h2 class="sec-title">学以致用</h2>
-        <span class="sec-sub">词汇填空 · 阅读问答 · 句型仿写</span>
-      </div>
-      <h3 class="sub-h">一、词汇填空（避开四步法 5 词，覆盖本期其他高频词）</h3>
-      {"".join(blanks_html)}
-      <div class="practice-actions">
-        <button type="button" class="btn btn-primary" id="checkBlanksBtn">核对答案</button>
-        <button type="button" class="btn btn-soft" id="showBlanksBtn">显示答案</button>
-        <button type="button" class="btn btn-outline" id="resetBlanksBtn">清空重填</button>
-      </div>
-      <h3 class="sub-h">二、理解问答</h3>
-      {qa_html}
-      <h3 class="sub-h">三、句型仿写</h3>
-      <div class="writing-box">
-        <div class="pattern-pill">{_esc(writing["pattern_formula"])}</div>
-        <p style="margin:4px 0 8px;font-size:0.86rem;color:#55666b;">{_esc(writing["pattern_note"])}</p>
-        <p style="margin:0 0 4px;font-size:0.93rem;"><strong>仿写题目：</strong>{_esc(writing["prompt"])}</p>
-        <textarea class="writing-ta" id="writingDraft" aria-label="写下你的仿写句子"></textarea>
-        <button type="button" class="btn btn-soft" id="writingToggleBtn">展开参考示例</button>
-        <div class="writing-sample" id="writingSample">
-          <p style="margin:0 0 6px;font-family:var(--serif);color:var(--deep);">{_esc(writing["sample_en"])}</p>
-          <p style="margin:0;color:var(--muted);">{_esc(writing["sample_zh"])}</p>
+    <main class="column">
+      <section class="block" id="lead">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">中文导读</h2>
+          <span class="sec-sub">Editorial Note</span>
         </div>
-      </div>
-    </section>
+        <h3 class="guide-sub">背景</h3>
+        <div class="guide-prose">{_rich_paras(guide["background"], dropcap_first=True)}</div>
+        <h3 class="guide-sub">讲了什么</h3>
+        <div class="guide-prose">{_rich_paras(guide["what_it_says"])}</div>
+        <h3 class="guide-sub">为什么值得读</h3>
+        <div class="guide-prose">{_rich_paras(guide["why_read"])}</div>
+        <div class="ds-editorial-note pre-q">
+          <h3>读前思考题</h3>
+          <ol>{pre_qs}</ol>
+        </div>
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
 
-    <section class="block" id="further">
-      <div class="sec-head">
-        <span class="sec-num">08</span>
-        <h2 class="sec-title">拓展与跟读</h2>
-        <span class="sec-sub">版权署名与训练建议</span>
-      </div>
-      <div class="ext-links">
-        <a class="btn btn-primary" href="{_esc(issue_data["source_url"])}" target="_blank" rel="noopener">↗ 原文链接：{_esc(issue_data["source_name"])}</a>
-        {primary_btn}
-      </div>
-      <ul class="tip-list">{tips_li}</ul>
-      <div class="tag-row">{tags_html}</div>
-    </section>
-  </main>
+      <section class="block" id="reading">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">原文精读</h2>
+          <span class="sec-sub">逐字节选 {len(issue_data["paragraphs"])} 段 · 纸边语块批注</span>
+        </div>
+        <div class="speech-bar" aria-label="语音朗读">
+          <b>语音朗读</b>
+          <select id="accent" aria-label="口音">
+            <option value="en-GB">英音 UK</option>
+            <option value="en-US">美音 US</option>
+          </select>
+          <label>语速
+            <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+            <span id="rateVal">0.90×</span>
+          </label>
+          <span class="hintx" id="ttsHint">点击朗读开始，再点一次停止</span>
+        </div>
+        {"".join(para_cards)}
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
+
+      <section class="block" id="vocab">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">重点词汇</h2>
+          <span class="sec-sub">本期共 {len(issue_data["vocab"])} 词 · 例句逐字取自原文</span>
+        </div>
+        <div class="table-wrap">
+          <table class="vocab">
+            <thead>
+              <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+            </thead>
+            <tbody>{vocab_rows}</tbody>
+          </table>
+        </div>
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
+
+      {fsw_html}
+
+      <section class="block" id="hard">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">长难句拆解</h2>
+          <span class="sec-sub">名师精析 4 条逐字原句</span>
+        </div>
+        {"".join(ls_cards)}
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
+
+      <section class="block" id="gist">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <h2 class="sec-title">中文总结</h2>
+          <span class="sec-sub">Key Takeaways</span>
+        </div>
+        <ol class="sum-list">{sum_items}</ol>
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
+
+      <section class="block" id="practice">
+        <div class="sec-head">
+          <span class="sec-num">07</span>
+          <h2 class="sec-title">学以致用</h2>
+          <span class="sec-sub">填空 · 问答 · 仿写练习册</span>
+        </div>
+        <h3 class="sub-h">一、词汇填空（避开四步法 5 词，覆盖本期其他高频词）</h3>
+        {"".join(blanks_html)}
+        <div class="practice-actions">
+          <button type="button" class="btn btn-primary" id="checkBlanksBtn">核对答案</button>
+          <button type="button" class="btn btn-soft" id="showBlanksBtn">显示答案</button>
+          <button type="button" class="btn btn-outline" id="resetBlanksBtn">清空重填</button>
+        </div>
+        <h3 class="sub-h">二、理解问答</h3>
+        {qa_html}
+        <h3 class="sub-h">三、句型仿写</h3>
+        <div class="writing-box">
+          <div class="pattern-pill">{_esc(writing["pattern_formula"])}</div>
+          <p style="margin:4px 0 8px;font-size:0.88rem;color:var(--ds-text-muted);">{_esc(writing["pattern_note"])}</p>
+          <p style="margin:0 0 4px;font-size:0.94rem;"><strong>仿写题目：</strong>{_esc(writing["prompt"])}</p>
+          <textarea class="writing-ta" id="writingDraft" aria-label="写下你的仿写句子"></textarea>
+          <button type="button" class="btn btn-soft" id="writingToggleBtn">展开参考示例与拆解</button>
+          <div class="writing-sample" id="writingSample">
+            <div class="ds-editorial-quote">
+              <p style="margin:0 0 6px;font-family:var(--ds-font-serif);color:var(--ds-text-primary);">{_esc(writing["sample_en"])}</p>
+              <p style="margin:0;color:var(--ds-text-muted);font-size:0.9rem;">{_esc(writing["sample_zh"])}</p>
+            </div>
+            {craft_html}
+          </div>
+        </div>
+        <div class="ds-editorial-divider">* * *</div>
+      </section>
+
+      <section class="block" id="further">
+        <div class="sec-head">
+          <span class="sec-num">08</span>
+          <h2 class="sec-title">拓展与跟读</h2>
+          <span class="sec-sub">Colophon &amp; Further Reading</span>
+        </div>
+        <div class="ext-links">
+          <a class="btn btn-primary" href="{_esc(issue_data["source_url"])}" target="_blank" rel="noopener">阅读原文 · {_esc(issue_data["source_name"])} ↗</a>
+          {primary_btn}
+        </div>
+        {src_ctx_html}
+        {pri_note_html}
+        {culture_cards}
+        <h3 class="sub-h">逐段跟读与语音建议</h3>
+        <ul class="tip-list">{tips_li}</ul>
+        <div class="tag-row">{tags_html}</div>
+      </section>
+    </main>
+  </div>
 
   <nav class="pager" aria-label="期数导航">
     {prev_nav}
@@ -1090,7 +1575,7 @@ def render_issue_html(
   </nav>
 
   <footer class="site-foot">
-    <p>每日外刊精读 · 离线单文件版本 ｜ 仅节选核心段落做学习精读，版权归原作者与出版方所有。</p>
+    每日外刊精读 · Editorial Notebook 离线版 ｜ 仅节选核心段落做学习精读，版权归原作者与出版方所有。
   </footer>
   <button type="button" class="to-top" id="toTopBtn" aria-label="回到顶部">↑</button>
   <script>{js_code}</script>
@@ -1101,28 +1586,29 @@ def render_issue_html(
 
 def render_fallback_notice_html(date_str: str, reason: str, attempted_sources: list[str]) -> str:
     items = "".join(f"<li>{_esc(s)}</li>" for s in attempted_sources[:24]) or "<li>无可用抓取记录</li>"
+    tokens_css = get_editorial_tokens_css()
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{_esc(date_str)} 今日未出稿说明 | 每日外刊精读</title>
   <style>
-    body {{ margin:0; background:#f6f2e9; color:#1e2d31; font-family:"Microsoft YaHei",sans-serif; line-height:1.7; }}
-    .box {{ max-width:760px; margin:48px auto; padding:28px; background:#fffdf9; border:1px solid #dcd4c4; border-top:5px solid #e0804c; border-radius:14px; }}
-    h1 {{ font-family:Georgia,"Songti SC",serif; color:#123038; margin-top:0; }}
-    a {{ color:#3f7d8c; font-weight:700; }}
-    ul {{ font-size:0.9rem; color:#42555a; }}
+{tokens_css}
+    body {{ margin:0; background:var(--ds-bg); background-image:var(--ds-canvas-pattern); color:var(--ds-text-primary); font-family:var(--ds-font-sans); line-height:1.8; }}
+    .box {{ max-width:740px; margin:56px auto; padding:28px 24px; border-top:3px solid var(--ds-text-primary); border-bottom:1px solid var(--ds-border-strong); }}
+    h1 {{ font-family:var(--ds-font-heading); margin-top:0; }}
+    a {{ color:var(--ds-accent-alt); font-weight:700; }}
+    ul {{ font-size:0.9rem; color:var(--ds-text-secondary); }}
   </style>
 </head>
 <body>
   <div class="box">
     <h1>{_esc(date_str)} 今日未出稿说明</h1>
-    <p>今日未能抓到符合<strong>取证标准（文章页 + HTTP 200 + 正文 ≥ 600 词 + robots.txt 合规）</strong>的外刊原文。为保证站内每期可核对，系统<strong>绝不编造文章，也不消耗期号</strong>。</p>
+    <p>今日未能抓到符合<strong>取证标准（文章页 + HTTP 200 + 正文 ≥ 600 词 + robots.txt 合规）</strong>的外刊原文。系统<strong>绝不编造文章，也不消耗期号</strong>。</p>
     <p><strong>原因：</strong>{_esc(reason)}</p>
     <h3>本次尝试与拒绝记录</h3>
     <ul>{items}</ul>
-    <p><strong>阅读建议：</strong>今日可先在往期归档里挑 1 篇复读跟读，重点回忆四步法词根树与 5 个填空搭配。</p>
     <p><a href="../index.html">← 返回每日外刊精读主页</a></p>
   </div>
 </body>
@@ -1131,7 +1617,6 @@ def render_fallback_notice_html(date_str: str, reason: str, attempted_sources: l
 
 
 def patch_prev_issue_next_link(prev_html_path: Path, next_filename: str, next_issue_num: int, next_zh_title: str) -> bool:
-    """Update the previous issue's next-issue nav block via marker comments (v2 or Issue #46 style)."""
     if not prev_html_path.exists():
         return False
     text = prev_html_path.read_text(encoding="utf-8")
@@ -1140,10 +1625,8 @@ def patch_prev_issue_next_link(prev_html_path: Path, next_filename: str, next_is
     )
     pattern = re.compile(r"<!-- NAV_NEXT:START -->.*?<!-- NAV_NEXT:END -->", re.DOTALL)
     if pattern.search(text):
-        new_text = pattern.sub("<!-- NAV_NEXT:START -->" + replacement + "<!-- NAV_NEXT:END -->", text, count=1)
-        prev_html_path.write_text(new_text, encoding="utf-8")
+        prev_html_path.write_text(pattern.sub("<!-- NAV_NEXT:START -->" + replacement + "<!-- NAV_NEXT:END -->", text, count=1), encoding="utf-8")
         return True
-    # Support historical Issue #46 placeholder span inside <nav class="pager">
     old_span = '<span class="pg disabled">这是目前最新一期</span>'
     if old_span in text:
         prev_html_path.write_text(text.replace(old_span, replacement, 1), encoding="utf-8")

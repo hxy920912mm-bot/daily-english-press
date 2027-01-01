@@ -1,24 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_site.py — 把 issues/ 里的精读页组装成一个可直接部署的静态站（GitHub Pages / 任意静态托管）。
-
-用法（在本机项目根目录）：
-    python tools/build_site.py --root . --out site
-    python tools/build_site.py --root . --out site --title "每日外刊精读"
-
-产出：
-    site/index.html              首页（今日卡 + 全部归档 + 搜索/分类筛选 + PWA 注册）
-    site/issues/*.html           精读页副本（返回主页链接改成 ../index.html）
-    site/sw.js                   预缓存清单（条目数 = 首页 + 全部期数 + 图标）
-    site/manifest.webmanifest    可安装
-    site/icons/icon-192.png / icon-512.png / icon.svg
-    site/site.json               本次构建清单（期号、文件、字数、MD5），供校验脚本用
-
-纪律：
-  * 首页不手写，全部从精读页里解析出来；
-  * 期号取自页面徽章，不用文件数猜；
-  * 缺期（例如第 1–14 期还没拷进来）会如实显示为缺口，不编造。
+build_site.py — Editorial Notebook 风格静态站组装器（Personal Design Studio）。
+保持与 parse_issue / site.json / sw.js / verify_site.py 100% 契约兼容。
 """
 import argparse
 import hashlib
@@ -28,10 +12,14 @@ import os
 import re
 import sys
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
 PALETTE = {
-    "生活": ("#e0804c", "#f6e2d3"),
-    "科技": ("#3f7d8c", "#d9e8e8"),
-    "兴趣": ("#8a6b3f", "#eadfca"),
+    "生活": ("#B5482F", "#F4EAE4"),
+    "科技": ("#2B4C7E", "#E8EEF5"),
+    "兴趣": ("#2A6F4E", "#E6F2EC"),
 }
 
 
@@ -73,8 +61,8 @@ def parse_issue(path):
     info["island"] = m.group(0) if m else ""
     m = re.search(r'<section class="block" id="lead">(.*?)</section>', s, re.S)
     lead = text_of(m.group(1)) if m else ""
-    lead = re.sub(r"^\d*\s*中文导读\s*", "", lead)
-    info["desc"] = lead[:110]
+    lead = re.sub(r"^\d*\s*中文导读\s*(?:Editorial Note\s*)?(?:背景\s*)?", "", lead)
+    info["desc"] = lead[:125]
     m = re.search(r'<section class="block" id="vocab">(.*?)</section>', s, re.S)
     info["vocab"] = max(0, len(re.findall(r"<tr>", m.group(1) if m else "")) - 1)
     return info
@@ -91,21 +79,19 @@ def patch_backlink(html):
     return html.replace('href="../每日外刊精读主页.html"', 'href="../index.html"')
 
 
-def short_stars(stars):
-    return stars.replace("★", "★").replace("☆", "☆")
-
-
 def card_html(it):
     k = cat_key(it["cat"])
-    return f'''      <article class="a-card" data-cat="{k}" data-text="{it['en']} {it['zh']} {it['cat']}">
-        <div class="a-art c-{k}" aria-hidden="true">
-          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+    return f'''      <article class="a-card" data-cat="{k}" data-text="{it['en']} {it['zh']} {it['cat']} {it['source']}">
+        <div class="a-meta">
+          <span class="a-no">No. {it['no']}</span>
+          <span>{it['date']}</span>
+          <span class="a-cat c-{k}">{it['cat']}</span>
         </div>
-        <div class="a-body">
-          <div class="a-meta"><span class="a-no">第 {it['no']} 期</span><span>{it['date']}</span><span>{it['cat']}</span></div>
-          <h3>{it['en']}</h3>
-          <div class="a-zh">{it['zh']}</div>
-          <div class="a-foot"><span>{it['source']}</span><a class="a-link" href="issues/{it['file']}">开始阅读 →</a></div>
+        <h3><a href="issues/{it['file']}">{it['en']}</a></h3>
+        <div class="a-zh">{it['zh']}</div>
+        <div class="a-foot">
+          <span class="a-src">{it['source']}</span>
+          <a class="a-link" href="issues/{it['file']}">阅读 →</a>
         </div>
       </article>'''
 
@@ -118,14 +104,14 @@ def today_html(it):
             <span class="badge no">第 {it['no']} 期</span>
             <span class="badge type">{it['type']}</span>
             <span class="badge">{it['date']}</span>
-            <span class="badge">难度 {short_stars(it['stars'])}</span>
+            <span class="badge">难度 {it['stars']}</span>
           </div>
           <h2>{it['en']}</h2>
           <div class="today-zh">{it['zh']}</div>
-          <p class="today-desc">{it['desc']}</p>
-          <div class="today-meta">来源 <b>{it['source']}</b> · {it['vocab']} 个重点词 · 约 15 分钟</div>
+          <p class="today-desc ds-dropcap">{it['desc']}…</p>
+          <div class="today-meta">来源 <b>{it['source']}</b> · {it['vocab']} 个重点词 · 约 15–20 分钟</div>
           <div class="today-btns">
-            <a class="btn primary" href="issues/{it['file']}">开始今日精读</a>
+            <a class="btn primary" href="issues/{it['file']}">开始今日精读 →</a>
             <a class="btn ghost" href="{it['url']}" target="_blank" rel="noopener">阅读英文原文 ↗</a>
           </div>
         </div>
@@ -133,80 +119,195 @@ def today_html(it):
       </article>'''
 
 
-CSS = """
-:root{
-  --deep:#123038; --deep2:#1b4450; --teal:#3f7d8c; --orange:#e0804c;
-  --paper:#f6f2e9; --card:#fffdf9; --ink:#1e2d31; --muted:#56686e; --line:#dcd4c4;
-  --serif:Georgia,"Songti SC","STSong",serif;
-  --sans:"Microsoft YaHei","PingFang SC",sans-serif;
-}
+LAYOUT_CSS = """
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+body{
+  margin:0;
+  background-color:var(--ds-bg);
+  background-image:var(--ds-canvas-pattern);
+  color:var(--ds-text-primary);
+  font-family:var(--ds-font-sans);
+  line-height:1.72;
+  overflow-x:hidden;
+  transition:background-color 260ms ease,color 260ms ease;
+}
 a{color:inherit;text-decoration:none}
-.topbar{background:var(--deep);color:var(--paper);border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:20}
-.top-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-family:var(--serif);font-size:1.16rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.brand i{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block}
-.top-nav{display:flex;gap:16px;font-size:.95rem;color:#cfe0e1}
-.top-nav a:hover{color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.hero{background:var(--deep);color:var(--paper);border-bottom:3px solid var(--orange);padding:34px 0 30px}
-.hero h1{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 8px;line-height:1.3}
-.hero p{margin:0;color:#cfe0e1;font-size:.98rem}
-.stats{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 18px;min-width:120px}
-.stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:#f7c99a;line-height:1.2}
-.stat span{font-size:.82rem;color:#cfe0e1}
-main{padding:26px 0 40px}
-.sec-title{font-family:var(--serif);font-size:1.3rem;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
-.sec-title::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--orange)}
-.today{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 26px rgba(18,48,56,.07)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:var(--ds-bg);
+  border-bottom:1px solid var(--ds-border-strong);
+}
+.top-in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--ds-font-heading);font-size:1.18rem;font-weight:700;letter-spacing:-0.01em}
+.brand span{color:var(--ds-accent-alt);font-style:italic;margin-left:2px}
+.top-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top-nav{display:flex;gap:16px;font-family:var(--ds-font-serif);font-size:.92rem;color:var(--ds-text-secondary)}
+.top-nav a:hover{color:var(--ds-accent-alt)}
+.mode-btn{
+  min-height:36px;padding:0 12px;border:1px solid var(--ds-border-strong);border-radius:2px;
+  background:transparent;color:var(--ds-text-primary);font-family:var(--ds-font-serif);font-size:.82rem;cursor:pointer;
+}
+.mode-btn:hover{border-color:var(--ds-accent-alt);color:var(--ds-accent-alt)}
+
+/* Newspaper Masthead */
+.masthead{padding:34px 0 22px}
+.masthead-in{
+  border-top:3px solid var(--ds-text-primary);
+  border-bottom:1px solid var(--ds-border-strong);
+  padding:24px 0 22px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.eyebrow{
+  font-family:var(--ds-font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ds-accent-alt);margin-bottom:8px;
+}
+.masthead h1{
+  font-family:var(--ds-font-heading);font-size:clamp(1.75rem,3.4vw,2.55rem);
+  font-weight:700;line-height:1.15;margin:0 0 8px;letter-spacing:-0.02em;
+}
+.masthead p{margin:0;color:var(--ds-text-muted);font-family:var(--ds-font-serif);font-style:italic;font-size:.98rem}
+.stats{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}
+.stat{text-align:right;min-width:72px}
+.stat b{display:block;font-family:var(--ds-font-heading);font-size:1.65rem;line-height:1.1;color:var(--ds-text-primary);font-variant-numeric:tabular-nums}
+.stat span{font-family:var(--ds-font-serif);font-size:.8rem;color:var(--ds-text-muted)}
+
+main{padding:20px 0 56px}
+.sec-title{
+  font-family:var(--ds-font-heading);font-size:1.35rem;font-weight:600;
+  margin:30px 0 16px;padding-bottom:8px;
+  border-bottom:2px solid var(--ds-text-primary);
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+}
+.sec-title small{font-family:var(--ds-font-serif);font-style:italic;font-size:.84rem;color:var(--ds-text-muted);font-weight:400}
+
+/* Lead Feature (paper layout, zero heavy card box) */
+.today{
+  display:grid;grid-template-columns:1.32fr .88fr;gap:34px;
+  padding:8px 0 26px;border-bottom:1px solid var(--ds-border-strong);align-items:center;
+}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.badge{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff}
-.badge.cat{background:var(--orange);color:#3a2214;border-color:transparent;font-weight:700}
-.badge.no{background:var(--deep);color:#f7c99a;border-color:transparent}
-.badge.type{border-style:dashed;color:var(--teal)}
-.today h2{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.32;margin:0 0 6px}
-.today-zh{font-size:1.18rem;color:var(--orange);font-weight:700;margin-bottom:10px}
-.today-desc{margin:0 0 12px;color:#3c4f54}
-.today-meta{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+.badge{
+  font-family:var(--ds-font-serif);font-style:italic;font-size:.8rem;
+  padding:2px 8px;border:1px solid var(--ds-border-strong);border-radius:2px;color:var(--ds-text-secondary);
+}
+.badge.cat{border-color:var(--ds-accent-alt);color:var(--ds-accent-alt);font-style:normal;font-weight:700}
+.badge.no{background:var(--ds-text-primary);color:var(--ds-bg);border-color:var(--ds-text-primary);font-style:normal;font-family:var(--ds-font-mono);font-variant-numeric:tabular-nums;font-size:.76rem}
+.badge.type{border-style:dashed;color:var(--ds-accent)}
+.today h2{
+  font-family:var(--ds-font-heading);font-size:clamp(1.18rem,2vw,1.42rem);
+  font-weight:400;font-style:italic;color:var(--ds-text-secondary);line-height:1.36;margin:0 0 8px;
+}
+.today-zh{
+  font-family:var(--ds-font-heading);font-size:clamp(1.55rem,2.8vw,2.1rem);
+  font-weight:700;color:var(--ds-text-primary);line-height:1.25;margin-bottom:12px;letter-spacing:-0.015em;
+}
+.today-desc{margin:0 0 12px;color:var(--ds-text-secondary);font-size:.98rem;line-height:1.82}
+.ds-dropcap::first-letter{
+  float:left;font-family:var(--ds-font-heading);font-size:2.9em;line-height:.84;
+  padding-right:8px;padding-top:3px;color:var(--ds-accent-alt);font-weight:700;
+}
+.today-meta{font-size:.88rem;color:var(--ds-text-muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.today-meta b{color:var(--ds-text-primary)}
 .today-btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:11px 18px;font-weight:700;font-size:.94rem}
-.btn.primary{background:var(--orange);color:#2c1a10}
-.btn.ghost{border:1px solid var(--line);color:var(--deep);background:#fff}
-.today-art svg{width:100%;height:auto;max-height:300px}
-.archive-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-#q{flex:1 1 220px;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.cat-btn{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
-.cat-btn.active{background:var(--deep);color:#f7c99a;border-color:var(--deep)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.a-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.a-art{height:92px;display:flex;align-items:flex-end;justify-content:center;background:#e9f0ef}
-.a-art.c-生活{background:#f5e4d8}
-.a-art.c-科技{background:#dfeceb}
-.a-art.c-兴趣{background:#eee4d2}
-.a-art svg{width:120px;height:76px}
-.a-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.a-meta{display:flex;gap:8px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
-.a-no{color:var(--orange);font-weight:700}
-.a-body h3{font-family:var(--serif);font-size:1.02rem;line-height:1.4;margin:0}
-.a-zh{font-size:.9rem;color:var(--teal);font-weight:700}
-.a-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:.82rem;color:var(--muted)}
-.a-link{color:var(--orange);font-weight:700;white-space:nowrap}
-.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.92rem}
-.note{margin-top:26px;padding:16px 18px;border-left:4px solid var(--teal);background:#fff;border-radius:0 12px 12px 0;font-size:.92rem;color:#3c4f54}
-footer{padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:.85rem}
-#toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--deep);color:#f7c99a;border:none;cursor:pointer;display:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;
+  border-radius:2px;font-weight:600;font-size:.9rem;border:1px solid var(--ds-text-primary);
+  transition:background 200ms ease,color 200ms ease;
+}
+.btn.primary{background:var(--ds-text-primary);color:var(--ds-bg)}
+.btn.primary:hover{background:var(--ds-accent-alt);border-color:var(--ds-accent-alt);color:#FAF8F5}
+.btn.ghost{background:transparent;color:var(--ds-text-primary);border-color:var(--ds-border-strong)}
+.btn.ghost:hover{background:var(--ds-surface-alt);border-color:var(--ds-text-primary)}
+.today-art svg{width:100%;height:auto;max-height:290px;display:block}
+
+/* Archive Tools (Underline Tabs + Hairline Search) */
+.archive-tools{
+  display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--ds-border);
+}
+#q{
+  flex:1 1 240px;max-width:340px;padding:8px 2px;border:none;border-bottom:1.5px solid var(--ds-border-strong);
+  background:transparent;color:var(--ds-text-primary);font:inherit;font-size:.94rem;border-radius:0;
+}
+#q:focus{outline:none;border-bottom-color:var(--ds-accent-alt)}
+.cat-tabs{display:flex;gap:16px;flex-wrap:wrap}
+.cat-btn{
+  border:none;border-bottom:2px solid transparent;background:transparent;color:var(--ds-text-muted);
+  padding:6px 2px;font-family:var(--ds-font-serif);font-size:.94rem;cursor:pointer;
+}
+.cat-btn:hover{color:var(--ds-text-primary)}
+.cat-btn.active{color:var(--ds-text-primary);border-bottom-color:var(--ds-accent-alt);font-weight:700}
+
+/* Editorial Archive Index Grid (Zero shadow Carditis) */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 26px}
+.a-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:14px 0 18px;border-top:1.5px solid var(--ds-border-strong);
+  transition:border-color 200ms ease;
+}
+.a-card:hover{border-top-color:var(--ds-accent-alt)}
+.a-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;color:var(--ds-text-muted);font-variant-numeric:tabular-nums}
+.a-no{font-family:var(--ds-font-mono);color:var(--ds-accent-alt);font-weight:700}
+.a-cat{font-family:var(--ds-font-serif);font-style:italic}
+.a-card h3{font-family:var(--ds-font-heading);font-size:1.02rem;font-weight:600;line-height:1.42;margin:2px 0;color:var(--ds-text-primary)}
+.a-card h3 a:hover{color:var(--ds-accent-alt)}
+.a-zh{font-size:.9rem;color:var(--ds-text-secondary);line-height:1.5}
+.a-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--ds-text-muted)}
+.a-link{font-family:var(--ds-font-serif);font-style:italic;color:var(--ds-accent);font-weight:700;white-space:nowrap}
+.a-link:hover{color:var(--ds-accent-alt)}
+
+.note{
+  margin-top:34px;padding:16px 20px;background:var(--ds-bg-secondary);
+  border-top:1.5px solid var(--ds-text-primary);border-bottom:1px solid var(--ds-border-strong);
+  font-size:.9rem;color:var(--ds-text-secondary);line-height:1.75;
+}
+footer{
+  padding:22px 22px 44px;text-align:center;color:var(--ds-text-muted);
+  font-family:var(--ds-font-serif);font-style:italic;font-size:.84rem;
+}
+#toTop{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:2px;
+  border:1px solid var(--ds-text-primary);background:var(--ds-bg);color:var(--ds-text-primary);
+  cursor:pointer;display:none;font-size:1.1rem;
+}
 #toTop.show{display:block}
-@media(max-width:820px){
-  .today{grid-template-columns:1fr;padding:18px}
+#toTop:hover{background:var(--ds-text-primary);color:var(--ds-bg)}
+
+@media(max-width:920px){
+  .today{grid-template-columns:1fr;gap:20px}
   .today-art{order:-1}
-  .today-art svg{max-height:240px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{text-align:left}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .masthead{padding-top:20px}
 }
 """
 
 JS = """
 (() => {
+  const root = document.documentElement;
+  const modeBtn = document.getElementById('themeToggle');
+  function applyMode(m) {
+    root.setAttribute('data-mode', m);
+    if (modeBtn) modeBtn.textContent = m === 'dark' ? '☀ 日间纸色' : '☾ 夜间护眼';
+  }
+  try {
+    const saved = localStorage.getItem('dep_mode');
+    const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyMode(saved || (sysDark ? 'dark' : 'light'));
+  } catch (_) { applyMode('light'); }
+  if (modeBtn) {
+    modeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+      applyMode(next);
+      try { localStorage.setItem('dep_mode', next); } catch (_) {}
+    });
+  }
+
   const q = document.getElementById('q');
   const btns = document.querySelectorAll('.cat-btn');
   const cards = document.querySelectorAll('.a-card');
@@ -228,7 +329,7 @@ JS = """
   }));
   const t = document.getElementById('toTop');
   if (t) {
-    addEventListener('scroll', () => t.classList.toggle('show', scrollY > 420));
+    addEventListener('scroll', () => t.classList.toggle('show', scrollY > 420), { passive: true });
     t.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   }
   if ('serviceWorker' in navigator) {
@@ -237,18 +338,24 @@ JS = """
 })();
 """
 
-MINI_SVG = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="mini" viewBox="0 0 120 76">
-  <ellipse cx="60" cy="64" rx="40" ry="6" fill="#123038" opacity=".10"/>
-  <polygon points="22,62 44,30 66,62" fill="#3f7d8c"/>
-  <polygon points="58,62 82,26 106,62" fill="#e0804c"/>
-  <polygon points="34,62 52,44 70,62" fill="#7aa7a1"/>
-  <polygon points="12,62 108,62 60,52" fill="#123038" opacity=".85"/>
-  <circle cx="96" cy="18" r="7" fill="#f7c99a" opacity=".9"/>
-</symbol></defs></svg>'''
+
+def _load_theme_css(root_dir):
+    try:
+        from scripts.theme_tokens import get_editorial_tokens_css
+        from pathlib import Path
+        return get_editorial_tokens_css(Path(root_dir))
+    except Exception:
+        return (
+            ':root,[data-theme="editorial-notebook"]{--ds-bg:#FAF8F5;--ds-bg-secondary:#F3EFE8;'
+            '--ds-surface:#FFFFFF;--ds-surface-alt:#EFEAE1;--ds-text-primary:#1C1917;--ds-text-secondary:#44403C;'
+            '--ds-text-muted:#78716C;--ds-border:#E2DDD3;--ds-border-strong:#C7BFB3;--ds-accent:#2B4C7E;'
+            '--ds-accent-alt:#B5482F;--ds-font-heading:Georgia,"Songti SC",serif;'
+            '--ds-font-sans:"Microsoft YaHei","PingFang SC",sans-serif;--ds-font-serif:Georgia,"Songti SC",serif;'
+            '--ds-font-mono:ui-monospace,Consolas,monospace;--ds-canvas-pattern:none}'
+        )
 
 
-def build_index(issues, title, ledger_note):
+def build_index(issues, title, ledger_note, root_dir=ROOT_DIR):
     issues = sorted(issues, key=lambda x: (x["date"], x["no"] or 0), reverse=True)
     today = issues[0]
     rest = issues[1:]
@@ -260,44 +367,53 @@ def build_index(issues, title, ledger_note):
         f'<button class="cat-btn{" active" if c == "全部" else ""}" data-cat="{c}">{c}</button>' for c in cats
     )
     cards = "\n".join(card_html(i) for i in rest)
+    tokens_css = _load_theme_css(root_dir)
     return f'''<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="editorial-notebook" data-mode="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#123038">
+<meta name="theme-color" content="#FAF8F5">
 <title>{title} · 六级 / 考研精读库</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<style>{CSS}</style>
+<style>
+{tokens_css}
+{LAYOUT_CSS}
+</style>
 </head>
 <body>
-{MINI_SVG}
 <header class="topbar"><div class="top-in">
-  <div class="brand"><i></i>{title}</div>
-  <nav class="top-nav"><a href="index.html">今日精读</a><a href="#archive">全部期数</a><a href="#about">说明</a></nav>
+  <a class="brand" href="index.html">{title}<span>· Press</span></a>
+  <div class="top-right">
+    <nav class="top-nav"><a href="issues/{today['file']}">今日精读</a><a href="#archive">往期归档</a><a href="#about">说明</a></nav>
+    <button type="button" class="mode-btn" id="themeToggle" aria-label="切换日间或夜间阅读模式">☾ 夜间护眼</button>
+  </div>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <h1>每天一篇英文外刊，拆透词根与长难句</h1>
-  <p>面向六级 / 考研水平 · 机构稿与媒体稿交替 · 单文件离线可读 · 手机可装到桌面</p>
-  <div class="stats">
+<section class="masthead"><div class="wrap"><div class="masthead-in">
+  <div>
+    <div class="eyebrow">Daily English Press · Editorial Notebook</div>
+    <h1>每天一篇英文外刊，拆透词根与长难句</h1>
+    <p>面向六级 / 考研水平 · 机构稿与媒体稿交替 · 逐字可核对 · 离线 PWA 可跟读</p>
+  </div>
+  <div class="stats" aria-label="站点统计">
     <div class="stat"><b>{latest_no}</b><span>已更新期数</span></div>
     <div class="stat"><b>{today['vocab']}</b><span>本期重点词</span></div>
     <div class="stat"><b>{inst}/{media}</b><span>机构 / 媒体</span></div>
     <div class="stat"><b>{len(issues)}</b><span>本站收录</span></div>
   </div>
-</div></section>
+</div></div></section>
 
 <main class="wrap">
-  <h2 class="sec-title">今日精读</h2>
+  <h2 class="sec-title">今日精读<small>Front Page · Latest Edition</small></h2>
 {today_html(today)}
 
-  <h2 class="sec-title" id="archive">往期归档</h2>
+  <h2 class="sec-title" id="archive">往期归档<small>Archive Index</small></h2>
   <div class="archive-tools">
-    <input id="q" type="search" placeholder="搜标题 / 中文关键词，例如“睡眠”“AI”">
-    {cat_btns}
+    <input id="q" type="search" placeholder="检索标题、中文关键词或来源…" aria-label="搜索往期归档">
+    <div class="cat-tabs">{cat_btns}</div>
   </div>
   <div class="grid" id="grid">
 {cards}
@@ -305,7 +421,7 @@ def build_index(issues, title, ledger_note):
   <div class="note" id="about">{ledger_note}</div>
 </main>
 
-<footer>{title} · 内容来自公开外刊，逐段引用并附原文链接 · 抓不到原文时只出说明页，不编造文章</footer>
+<footer>{title} · Editorial Notebook ｜ 内容取自公开外刊，逐段引用并附原文链接 · 抓不到原文时只出说明页，绝不编造。</footer>
 <button id="toTop" aria-label="回到顶部">↑</button>
 <script>{JS}</script>
 </body>
@@ -348,12 +464,12 @@ self.addEventListener("fetch", (e) => {{
 MANIFEST = {
     "name": "每日外刊精读",
     "short_name": "外刊精读",
-    "description": "六级 / 考研每日英文外刊精读库，含词汇四步法与离线朗读。",
+    "description": "六级 / 考研每日英文外刊精读库，Editorial Notebook 离线阅读与词汇四步法。",
     "start_url": "./index.html",
     "scope": "./",
     "display": "standalone",
-    "background_color": "#f6f2e9",
-    "theme_color": "#123038",
+    "background_color": "#FAF8F5",
+    "theme_color": "#1C1917",
     "lang": "zh-CN",
     "icons": [
         {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -363,13 +479,12 @@ MANIFEST = {
 }
 
 ICON_SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="108" fill="#123038"/>
-<ellipse cx="256" cy="398" rx="150" ry="26" fill="#0c2127"/>
-<polygon points="120,392 214,236 308,392" fill="#3f7d8c"/>
-<polygon points="246,392 330,214 446,392" fill="#e0804c"/>
-<polygon points="150,392 232,286 314,392" fill="#7aa7a1"/>
-<polygon points="86,392 452,392 256,352" fill="#123038"/>
-<circle cx="392" cy="140" r="34" fill="#f7c99a"/>
+<rect width="512" height="512" rx="92" fill="#1C1917"/>
+<rect x="28" y="28" width="456" height="456" rx="68" fill="none" stroke="#E2DDD3" stroke-width="6" opacity="0.35"/>
+<polygon points="118,386 218,224 318,386" fill="#2B4C7E"/>
+<polygon points="244,386 336,204 440,386" fill="#B5482F"/>
+<polygon points="148,386 238,274 328,386" fill="#FAF8F5" opacity="0.88"/>
+<circle cx="386" cy="138" r="34" fill="#E07A5F"/>
 </svg>
 '''
 
@@ -383,12 +498,8 @@ def make_icons(out_dir):
         from PIL import Image, ImageDraw
     except Exception:
         try:
-            root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-            if root_dir not in sys.path:
-                sys.path.insert(0, root_dir)
             from pathlib import Path
             from scripts.build_pwa_icons import build_icons
-
             build_icons(Path(icon_dir))
             return True
         except Exception:
@@ -396,13 +507,13 @@ def make_icons(out_dir):
     for size in (192, 512):
         im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        r = size // 5
-        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill="#123038")
+        r = size // 6
+        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill="#1C1917")
         s = size / 512.0
-        d.polygon([(120 * s, 392 * s), (214 * s, 236 * s), (308 * s, 392 * s)], fill="#3f7d8c")
-        d.polygon([(246 * s, 392 * s), (330 * s, 214 * s), (446 * s, 392 * s)], fill="#e0804c")
-        d.polygon([(150 * s, 392 * s), (232 * s, 286 * s), (314 * s, 392 * s)], fill="#7aa7a1")
-        d.ellipse([358 * s, 106 * s, 426 * s, 174 * s], fill="#f7c99a")
+        d.polygon([(118 * s, 386 * s), (218 * s, 224 * s), (318 * s, 386 * s)], fill="#2B4C7E")
+        d.polygon([(244 * s, 386 * s), (336 * s, 204 * s), (440 * s, 386 * s)], fill="#B5482F")
+        d.polygon([(148 * s, 386 * s), (238 * s, 274 * s), (328 * s, 386 * s)], fill="#FAF8F5")
+        d.ellipse([352 * s, 104 * s, 420 * s, 172 * s], fill="#E07A5F")
         im.save(os.path.join(icon_dir, "icon-%d.png" % size), "PNG")
     return True
 
@@ -445,7 +556,6 @@ def main():
         with io.open(os.path.join(out, "issues", nf), "w", encoding="utf-8", newline="") as f:
             f.write(html)
 
-    # Remove stale html files inside out/issues/ not present in src/issues/
     valid_out_files = {i["file"] for i in issues} | set(notices)
     for existing in os.listdir(os.path.join(out, "issues")):
         if existing.endswith(".html") and existing not in valid_out_files:
@@ -462,8 +572,8 @@ def main():
 
     missing = [n for n in range(1, max(nos) + 1) if n not in nos]
     note = (
-        "本站由 issues/ 目录自动生成：首页卡片、归档、预缓存清单都来自页面本身，不靠手改。"
-        "本期内容逐段引用公开外刊并附原文链接；抓不到原文时只生成说明页，不编造文章。"
+        "本站由 issues/ 目录自动生成：首页卡片、归档、预缓存清单均来自页面本身与 data/ledger.csv。"
+        "每期逐段引用公开外刊并附原文链接；抓不到原文时只出说明页，绝不编造。"
     )
     if missing:
         gaps = []
@@ -477,17 +587,17 @@ def main():
         gaps.append((start, prev))
         note += " 注意：当前缺第 " + "、".join(
             ("%d" % a) if a == b else ("%d–%d" % (a, b)) for a, b in gaps
-        ) + " 期（本机补齐后重跑本脚本即自动纳入）。"
+        ) + " 期（本机补齐后重跑 build_site.py 即自动纳入）。"
 
-    index = build_index(issues, args.title, note)
+    index = build_index(issues, args.title, note, root_dir=root)
     if latest_notice:
         n_date, n_file = latest_notice
         banner = (
-            f'<div class="note" style="margin:0 0 18px;border-left-color:#e0804c;background:#fff8f2;">'
+            f'<div class="note" style="margin:0 0 18px;border-top-color:#B5482F;">'
             f'<b>今日暂无（{n_date}）：</b>未能抓到符合取证与版权标准的外刊原文，绝不编造。'
-            f'<a href="issues/{n_file}" style="color:#c1572f;font-weight:700;margin-left:6px;">查看今日未出稿说明 →</a></div>\n'
+            f'<a href="issues/{n_file}" style="color:#B5482F;font-weight:700;margin-left:6px;">查看今日未出稿说明 →</a></div>\n'
         )
-        index = index.replace('<h2 class="sec-title">今日精读</h2>\n', '<h2 class="sec-title">今日精读</h2>\n' + banner, 1)
+        index = index.replace('<h2 class="sec-title">今日精读<small>Front Page · Latest Edition</small></h2>\n', '<h2 class="sec-title">今日精读<small>Front Page · Latest Edition</small></h2>\n' + banner, 1)
     with io.open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="") as f:
         f.write(index)
 

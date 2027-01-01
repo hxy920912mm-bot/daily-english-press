@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01 20:05:38",
+  "generated_at": "2027-01-01 20:28:45",
   "title": "每日外刊精读",
-  "issues": 33,
-  "latest": 47,
+  "issues": 32,
+  "latest": 46,
   "missing": [
     1,
     2,
@@ -19,7 +19,7 @@
     17,
     20
   ],
-  "precache_entries": 39,
+  "precache_entries": 38,
   "files": [
     {
       "no": 12,
@@ -276,14 +276,6 @@
       "md5": "f336cb5f998a1bd617cba6b6b00f02af",
       "vocab": 16,
       "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
-    },
-    {
-      "no": 47,
-      "date": "2027-01-01",
-      "file": "2027-01-01-新年决心真的有用吗.html",
-      "md5": "06f96dd425cf44665e42800f2db2acc7",
-      "vocab": 16,
-      "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm"
     }
   ]
 }
