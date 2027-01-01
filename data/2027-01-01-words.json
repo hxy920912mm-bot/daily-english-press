@@ -1,0 +1,114 @@
+[
+  {
+    "word": "resolution",
+    "phonetic": "/ˌrezəˈluːʃn/",
+    "pos": "n.",
+    "meaning": "决心；决议",
+    "example": "keeping your New Year's resolution"
+  },
+  {
+    "word": "motivation",
+    "phonetic": "/ˌməʊtɪˈveɪʃn/",
+    "pos": "n.",
+    "meaning": "动机；积极性",
+    "example": "when your motivation begins to fade"
+  },
+  {
+    "word": "fade",
+    "phonetic": "/feɪd/",
+    "pos": "v.",
+    "meaning": "逐渐减弱；消退",
+    "example": "begins to fade"
+  },
+  {
+    "word": "encouraging",
+    "phonetic": "/ɪnˈkʌrɪdʒɪŋ/",
+    "pos": "adj.",
+    "meaning": "令人鼓舞的",
+    "example": "offers an encouraging answer"
+  },
+  {
+    "word": "respond",
+    "phonetic": "/rɪˈspɒnd/",
+    "pos": "v.",
+    "meaning": "回应；回答",
+    "example": "responded to a survey"
+  },
+  {
+    "word": "strategy",
+    "phonetic": "/ˈstrætədʒi/",
+    "pos": "n.",
+    "meaning": "策略；方法",
+    "example": "strategies for achieving personal goals"
+  },
+  {
+    "word": "advantage",
+    "phonetic": "/ədˈvɑːntɪdʒ/",
+    "pos": "n.",
+    "meaning": "优势；益处",
+    "example": "offered no clear advantage"
+  },
+  {
+    "word": "journal",
+    "phonetic": "/ˈdʒɜːnl/",
+    "pos": "n.",
+    "meaning": "期刊；杂志",
+    "example": "the scientific journal PLOS One"
+  },
+  {
+    "word": "conduct",
+    "phonetic": "/kənˈdʌkt/",
+    "pos": "v.",
+    "meaning": "开展；进行",
+    "example": "conducted by the same team in 2020"
+  },
+  {
+    "word": "questionnaire",
+    "phonetic": "/ˌkwestʃəˈneə(r)/",
+    "pos": "n.",
+    "meaning": "问卷",
+    "example": "completed the initial questionnaire"
+  },
+  {
+    "word": "respondent",
+    "phonetic": "/rɪˈspɒndənt/",
+    "pos": "n.",
+    "meaning": "受访者；调查对象",
+    "example": "81 percent of respondents"
+  },
+  {
+    "word": "commitment",
+    "phonetic": "/kəˈmɪtmənt/",
+    "pos": "n.",
+    "meaning": "承诺；投入",
+    "example": "following through on their commitments"
+  },
+  {
+    "word": "partially",
+    "phonetic": "/ˈpɑːʃəli/",
+    "pos": "adv.",
+    "meaning": "部分地",
+    "example": "either fully or partially"
+  },
+  {
+    "word": "measurable",
+    "phonetic": "/ˈmeʒərəbl/",
+    "pos": "adj.",
+    "meaning": "可衡量的",
+    "example": "specific, measurable, attractive, realistic and time-bound"
+  },
+  {
+    "word": "overall",
+    "phonetic": "/ˌəʊvərˈɔːl/",
+    "pos": "adj.",
+    "meaning": "总体的；全面的",
+    "example": "no clear overall benefit"
+  },
+  {
+    "word": "receive",
+    "phonetic": "/rɪˈsiːv/",
+    "pos": "v.",
+    "meaning": "收到；接受",
+    "example": "those who received no advice"
+  }
+]

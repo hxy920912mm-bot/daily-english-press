@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123038">
+  <title>第 47 期 · 新年决心真的有用吗？科学家给出意外答案 | 每日外刊精读</title>
+  <style>:root {
+  --deep: #123038;
+  --deep-2: #1b4450;
+  --teal: #3f7d8c;
+  --teal-soft: #e6eff1;
+  --orange: #e0804c;
+  --orange-soft: #faece3;
+  --paper: #f6f2e9;
+  --card: #fffdf9;
+  --ink: #1e2d31;
+  --muted: #55666b;
+  --line: #dcd4c4;
+  --gold: #c98a1c;
+  --gold-bg: #fff6dc;
+  --gold-bd: #e3b34c;
+  --pre: #8b5a2b;
+  --pre-bg: #f5ebe0;
+  --rt: #b83227;
+  --rt-bg: #fbeaea;
+  --suf: #6c3483;
+  --suf-bg: #f2e9f7;
+  --ok: #1f6f50;
+  --ok-bg: #e6f4ee;
+  --warn: #9a6400;
+  --warn-bg: #fff5da;
+  --bad: #a62c2b;
+  --bad-bg: #fdeaea;
+  --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(18, 48, 56, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.72;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(18, 48, 56, 0.96);
+  color: var(--paper);
+  border-bottom: 2px solid var(--orange);
+  backdrop-filter: blur(6px);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand-group { display: flex; align-items: center; gap: 12px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; color: var(--paper); }
+.brand:hover { text-decoration: none; opacity: 0.9; }
+.home-link {
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(246, 242, 233, 0.14);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.home-link:hover { background: rgba(246, 242, 233, 0.24); text-decoration: none; }
+
+.jump { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.jump a {
+  font-size: 0.78rem;
+  color: #e4ecef;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 242, 233, 0.2);
+  white-space: nowrap;
+}
+.jump a:hover { background: var(--orange); border-color: var(--orange); color: #fff; text-decoration: none; }
+
+.hero {
+  background: linear-gradient(135deg, var(--deep) 0%, var(--deep-2) 60%, #245764 100%);
+  color: var(--paper);
+  padding: 36px 18px 42px;
+  border-bottom: 4px solid var(--orange);
+}
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+  gap: 28px;
+  align-items: center;
+}
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(246, 242, 233, 0.14);
+  color: var(--paper);
+}
+.badge.cat { background: var(--orange); color: #fff; }
+.badge.no { background: rgba(18, 48, 56, 0.55); border: 1px solid rgba(247, 201, 154, 0.55); color: #f7c99a; }
+.badge.type { background: rgba(63, 125, 140, 0.55); color: #eef7f9; border: 1px dashed rgba(255,255,255,0.42); }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 2.1vw, 1.48rem);
+  font-weight: 400;
+  color: #e4eef0;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.hero h1 .zh {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--paper);
+}
+.meta { font-size: 0.9rem; color: #c8d8dc; margin: 0 0 20px; line-height: 1.7; }
+.meta b { color: #f7c99a; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn-orig, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-orig, .btn-primary { background: var(--orange); color: #fff; }
+.btn-orig:hover, .btn-primary:hover { background: #cc6d3a; text-decoration: none; }
+.btn-ghost { background: rgba(246, 242, 233, 0.12); color: var(--paper); border-color: rgba(246, 242, 233, 0.35); }
+.btn-ghost:hover { background: rgba(246, 242, 233, 0.22); text-decoration: none; }
+.btn-soft { background: var(--teal-soft); color: var(--deep); border-color: #c3d8dd; }
+.btn-soft:hover { background: #d5e5e9; }
+.btn-outline { background: #fff; color: var(--deep); border-color: var(--line); }
+.btn-outline:hover { background: var(--paper); }
+
+.hero-art svg.island { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28); }
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 28px 18px 60px; }
+
+section.block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 26px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 76px;
+}
+.sec-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 2px solid var(--paper); }
+.sec-num { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--orange); line-height: 1; }
+.sec-title { margin: 0; font-family: var(--serif); font-size: 1.38rem; color: var(--deep); }
+.sec-sub { margin-left: auto; font-size: 0.82rem; color: var(--muted); }
+
+/* 01 Guide */
+.guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.guide-card { background: var(--paper); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 16px; }
+.guide-card h3 { margin: 0 0 6px; font-size: 0.94rem; color: var(--deep); }
+.guide-card p { margin: 0; font-size: 0.92rem; }
+.pre-q { background: var(--orange-soft); border: 1px solid #f0cfb9; border-radius: 10px; padding: 14px 18px; }
+.pre-q h3 { margin: 0 0 8px; font-size: 0.95rem; color: #8c3d15; }
+.pre-q ol { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+.pre-q li + li { margin-top: 6px; }
+
+/* 02 Reading & TTS & Verbatim Chunks */
+.speech-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+}
+.speech-bar select, .speech-bar input[type="range"] { accent-color: var(--orange); font-family: var(--sans); }
+.speech-bar select { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--deep); }
+.hintx { margin-left: auto; color: var(--muted); font-size: 0.82rem; }
+
+.para {
+  border: 1px solid #e6dfd2;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  background: #fff;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.para.speaking { background: #fffaf0; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(224, 128, 76, 0.16); }
+.para-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.para-no { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; color: var(--teal); background: var(--teal-soft); padding: 3px 9px; border-radius: 999px; }
+.spk, .zh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #c9d9dd;
+  background: var(--teal-soft);
+  color: var(--deep);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.spk:hover, .zh-btn:hover { background: #d2e4e8; }
+.spk.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+.zh-btn.active { background: var(--deep); color: var(--paper); border-color: var(--deep); }
+.para p.en { margin: 0; font-family: var(--serif); font-size: 1.07rem; line-height: 1.82; color: #16262a; }
+.zh-trans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #f3f7f8;
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  color: #274046;
+}
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed #e3dccf;
+}
+.notes .note {
+  display: block;
+  font-size: 0.85rem;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid #e4dccd;
+  line-height: 1.55;
+}
+.notes .note b { font-family: var(--serif); color: var(--deep); }
+
+/* 03 Vocab table */
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table.vocab { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.9rem; }
+.vocab th { background: var(--deep); color: var(--paper); text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+.vocab td { padding: 10px 12px; border-bottom: 1px solid #ece5d8; vertical-align: top; }
+.vocab tr:nth-child(even) td { background: #fbf8f2; }
+.vocab tr:last-child td { border-bottom: none; }
+.vw { font-family: var(--serif); font-weight: 700; color: var(--deep); white-space: nowrap; }
+.ph { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.pos { font-size: 0.82rem; color: var(--teal); font-weight: 600; white-space: nowrap; }
+.ex { font-family: var(--serif); font-size: 0.88rem; color: #314449; line-height: 1.55; }
+
+/* 04 FSW */
+.fsw-intro { background: var(--paper); border-left: 4px solid var(--orange); padding: 11px 15px; border-radius: 8px; margin: 0 0 20px; font-size: 0.9rem; }
+.fw { border: 1px solid var(--line); border-top: 4px solid var(--deep); border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; background: #fff; }
+.fw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #eae2d3; }
+.fw-idx { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--deep); color: var(--paper); font-size: 0.82rem; font-weight: 700; }
+.fw-word { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--deep); }
+.fw-phon { font-size: 0.88rem; color: var(--muted); }
+.fw-pos { font-size: 0.84rem; font-weight: 700; color: var(--orange); }
+.fw-brief { font-size: 0.94rem; }
+.fw-step { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #faf7f1; border: 1px solid #ebe3d4; }
+.fw-step-title { margin: 0 0 10px; font-size: 0.95rem; font-weight: 700; color: var(--deep); display: flex; align-items: center; gap: 8px; }
+.fw-step-tag { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: var(--deep); color: var(--paper); }
+
+.morph-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.92rem; }
+.k-pre, .k-rt, .k-suf { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 9px; border-radius: 6px; font-weight: 700; border: 1px solid transparent; }
+.k-pre { color: var(--pre); background: var(--pre-bg); border-color: #dec8ae; }
+.k-rt  { color: var(--rt);  background: var(--rt-bg);  border-color: #eabcbc; }
+.k-suf { color: var(--suf); background: var(--suf-bg); border-color: #d6bee3; }
+.morph-line small { font-weight: 400; opacity: 0.88; font-size: 0.8rem; }
+.morph-plus { color: var(--muted); font-weight: 700; }
+
+.wt { margin-top: 10px; padding: 14px 12px 12px; background: #fff; border: 1px dashed #d6cbb7; border-radius: 10px; }
+.wt-root { max-width: 360px; margin: 0 auto; text-align: center; padding: 8px 14px; border-radius: 10px; background: var(--deep); color: var(--paper); font-size: 0.9rem; }
+.wt-root strong { font-family: var(--serif); font-size: 1.04rem; color: #f6c278; margin-right: 6px; }
+.wt-conn { width: 100%; height: 30px; display: block; }
+.wt-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wt-b { display: flex; flex-direction: column; gap: 8px; background: var(--paper); border: 1px solid #e2dacb; border-top: 3px solid var(--teal); border-radius: 9px; padding: 10px; min-width: 0; }
+.wt-b:nth-child(2) { border-top-color: var(--orange); }
+.wt-b:nth-child(3) { border-top-color: var(--suf); }
+.wt-b-label { font-size: 0.78rem; font-weight: 700; color: var(--deep); text-align: center; padding-bottom: 4px; border-bottom: 1px solid #e3dacb; }
+.wt-card { background: #fff; border: 1px solid #dfd7c7; border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; line-height: 1.45; overflow-wrap: anywhere; }
+.wt-card.hi { background: var(--gold-bg); border: 2px solid var(--gold-bd); box-shadow: 0 3px 10px rgba(201, 138, 28, 0.16); }
+.wt-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.wt-card-word { font-family: var(--serif); font-weight: 700; color: var(--deep); font-size: 0.92rem; }
+.wt-badge { font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #fff; white-space: nowrap; }
+.wt-card-meta { font-size: 0.78rem; color: var(--muted); }
+.wt-card-bd { font-size: 0.76rem; color: var(--teal); margin-top: 2px; }
+
+.ety-anchors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; font-size: 0.88rem; }
+.anchor-pill { background: var(--teal-soft); color: var(--deep); border-radius: 999px; padding: 2px 10px; font-family: var(--serif); font-weight: 700; font-size: 0.85rem; }
+.ety-story { margin: 0 0 8px; font-size: 0.92rem; }
+.ety-fun { margin: 0; font-size: 0.87rem; color: #5b4322; background: #fcf3e1; border-left: 3px solid var(--gold); padding: 7px 11px; border-radius: 6px; }
+.en-def { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-size: 0.92rem; color: var(--deep-2); background: #fff; padding: 8px 12px; border-radius: 8px; border: 1px solid #e4ddd0; }
+.sense-list { display: flex; flex-direction: column; gap: 10px; }
+.sense-item { background: #fff; border: 1px solid #e5dfd3; border-radius: 8px; padding: 10px 12px; }
+.sense-head { font-size: 0.9rem; margin-bottom: 4px; }
+.sense-ctx { display: inline-block; font-size: 0.76rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); padding: 1px 7px; border-radius: 6px; margin-right: 6px; }
+.sense-ex { margin: 4px 0 0; font-size: 0.86rem; color: #2b3d42; }
+.sense-ex .en { font-family: var(--serif); }
+.sense-ex .zh { color: var(--muted); display: block; font-size: 0.84rem; }
+.disc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.disc-box { background: #fff; border: 1px solid #e4ddd0; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
+.disc-box h4 { margin: 0 0 6px; font-size: 0.84rem; color: var(--deep); border-bottom: 1px solid #eee7da; padding-bottom: 4px; }
+.disc-box ul { margin: 0; padding-left: 16px; }
+.disc-box li + li { margin-top: 5px; }
+.disc-box strong { font-family: var(--serif); color: var(--deep); }
+
+.fw-step.fw-quiz { margin-top: 18px; background: var(--orange-soft); border: 1px solid #edc9b0; }
+.fw-quiz ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.93rem; }
+.fw-quiz li + li { margin-top: 8px; }
+.fw-quiz .q-en { font-family: var(--serif); }
+.fw-quiz .q-hint { font-size: 0.82rem; color: #7e4b2c; margin-left: 6px; }
+details.ans-box { background: #fff; border: 1px solid #e2d8c7; border-radius: 8px; padding: 10px 14px; }
+details.ans-box summary { cursor: pointer; font-weight: 700; color: var(--deep); font-size: 0.9rem; }
+details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.88rem; }
+
+/* 05 Hard sentences */
+.hard { border: 1px solid #e2dacb; border-left: 4px solid var(--teal); border-radius: 10px; padding: 15px 18px; margin-bottom: 14px; background: #fff; }
+.hard .orig { font-family: var(--serif); font-size: 1.03rem; line-height: 1.72; color: var(--deep); margin: 0 0 10px; }
+.hard .hl { background: #fff4df; padding: 1px 4px; border-radius: 4px; }
+.hard .backbone { font-size: 0.89rem; margin: 6px 0; }
+.ls-label { font-weight: 700; color: var(--orange); margin-right: 4px; }
+.hard .ls-notes { margin: 6px 0 8px; padding-left: 18px; font-size: 0.88rem; }
+.hard .tr { background: var(--paper); padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; margin: 0; }
+
+/* 06 Gist */
+.sum-list { list-style: none; padding: 0; margin: 0; counter-reset: sum; display: grid; gap: 10px; }
+.sum-list li { counter-increment: sum; display: flex; gap: 12px; align-items: flex-start; background: var(--paper); padding: 12px 15px; border-radius: 10px; font-size: 0.94rem; }
+.sum-list li::before { content: counter(sum); flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--deep); color: var(--paper); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; margin-top: 2px; }
+
+/* 07 Practice */
+.sub-h { font-size: 1.02rem; color: var(--deep); margin: 20px 0 10px; padding-left: 10px; border-left: 4px solid var(--orange); }
+.sub-h:first-of-type { margin-top: 4px; }
+.blank-item { border: 1px solid #e3dacb; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+.blank-sent { font-family: var(--serif); font-size: 0.98rem; margin: 0 0 8px; }
+.blank-input { width: min(210px, 100%); padding: 5px 10px; border: 1px solid #b9c8cc; border-radius: 7px; font-family: var(--serif); font-size: 0.96rem; color: var(--deep); background: #fafcfd; }
+.blank-hint { font-size: 0.82rem; color: var(--muted); }
+.blank-fb { margin-top: 7px; font-size: 0.86rem; padding: 6px 10px; border-radius: 7px; display: none; }
+.blank-fb.show { display: block; }
+.blank-fb.ok { background: var(--ok-bg); color: var(--ok); }
+.blank-fb.warn { background: var(--warn-bg); color: var(--warn); }
+.blank-fb.bad { background: var(--bad-bg); color: var(--bad); }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+
+.qa-card { border: 1px solid #e3dacb; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fff; }
+.qa-q { margin: 0 0 8px; font-weight: 600; color: var(--deep); font-size: 0.94rem; }
+.qa-a { display: none; margin-top: 8px; background: var(--paper); border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+.qa-a.open { display: block; }
+
+.writing-box { border: 1px solid #e3dacb; background: #fbf8f2; border-radius: 10px; padding: 15px 16px; }
+.pattern-pill { display: inline-block; font-family: var(--serif); font-weight: 700; color: var(--deep); background: var(--teal-soft); padding: 4px 10px; border-radius: 7px; font-size: 0.9rem; margin-bottom: 6px; }
+.writing-ta { width: 100%; min-height: 92px; padding: 10px 12px; border: 1px solid #c9c0af; border-radius: 8px; font-family: var(--serif); font-size: 0.96rem; resize: vertical; margin: 8px 0 10px; }
+.writing-sample { display: none; margin-top: 10px; background: #fff; border-left: 4px solid var(--ok); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; }
+.writing-sample.open { display: block; }
+
+/* 08 Further */
+.ext-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.tip-list { margin: 0 0 14px; padding-left: 20px; font-size: 0.92rem; }
+.tip-list li + li { margin-top: 6px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 0.8rem; padding: 4px 11px; border-radius: 999px; background: var(--teal-soft); color: var(--deep); font-weight: 600; }
+
+/* Pager */
+.pager { max-width: 1020px; margin: 0 auto 38px; padding: 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pg { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; color: var(--deep); box-shadow: var(--shadow); font-weight: 600; font-size: 0.92rem; }
+.pg:hover { border-color: var(--orange); text-decoration: none; }
+.pg.disabled { opacity: 0.58; cursor: default; background: #f1ece2; }
+.pg.next { text-align: right; }
+
+.to-top { position: fixed; right: 18px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--deep); color: var(--paper); font-size: 1.15rem; cursor: pointer; box-shadow: 0 6px 18px rgba(18, 48, 56, 0.28); opacity: 0; pointer-events: none; transition: opacity 0.2s, background 0.15s; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top:hover { background: var(--orange); }
+.site-foot { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 0 18px 34px; }
+
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .disc-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .wt-cols { grid-template-columns: 1fr; }
+  .wt-conn { display: none; }
+  section.block { padding: 20px 16px 22px; }
+  .fw { padding: 14px 13px; }
+  .pager { grid-template-columns: 1fr; }
+  .pg.next { text-align: left; }
+  .hintx { margin-left: 0; width: 100%; }
+}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand" href="../index.html">每日外刊精读</a>
+        <a class="home-link" href="../index.html">← 返回主页</a>
+      </div>
+      <nav class="jump" aria-label="章节快速跳转">
+        <a href="#lead">01 导读</a>
+        <a href="#reading">02 精读</a>
+        <a href="#vocab">03 词汇</a>
+        <a href="#fsw">04 四步法</a>
+        <a href="#hard">05 长难句</a>
+        <a href="#gist">06 总结</a>
+        <a href="#practice">07 练习</a>
+        <a href="#further">08 拓展</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活</span>
+          <span class="badge no">第 47 期</span>
+          <span class="badge type">机构稿 · ScienceDaily</span>
+          <span class="badge">2027-01-01</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>Do New Year’s resolutions really work? Scientists have a surprising answer<span class="zh">新年决心真的有用吗？科学家给出意外答案</span></h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b> · 2026-12-30<br>
+          原论文/官方稿：<b>PLOS One</b><br>本期精读：节选 5 段（240 词 / 占原文 33.1%）· 建议 15 分钟
+        </div>
+        <div class="hero-actions">
+          <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/12/261230080910.htm" target="_blank" rel="noopener">阅读英文原文（ScienceDaily） ↗</a>
+          <a class="btn btn-ghost" href="#reading">开始精读</a>
+        </div>
+      </div>
+      <div class="hero-art"><svg class="island" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" role="img" aria-label="低多边形岛屿插画"><defs><linearGradient id="bg-17676242-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123038"/><stop offset="65%" stop-color="#1b4450"/><stop offset="100%" stop-color="#3f7d8c"/></linearGradient></defs><rect width="420" height="260" rx="18" fill="url(#bg-17676242-l)"/><polygon points="0,0 243.6,0 126.0,124.8 0,91.0" fill="#3f7d8c" opacity="0.22"/><polygon points="243.6,0 420,0 420,109.2 302.4,135.2" fill="#6aa1ad" opacity="0.16"/><circle cx="113.4" cy="54.7" r="46.7" fill="#f0a36e" opacity="0.18"/><circle cx="113.4" cy="54.7" r="32.2" fill="#e0804c" opacity="0.92"/><polygon points="25.2,114.4 84.0,101.4 134.4,114.4" fill="#f6f2e9" opacity="0.14"/><polygon points="277.2,119.6 336.0,106.6 399.0,119.6" fill="#f6f2e9" opacity="0.12"/><polygon points="72.7,150.8 152.1,192.6 219.7,150.8" fill="#dfd6c3" opacity="0.88"/><polygon points="152.1,192.6 233.4,217.6 219.7,150.8" fill="#c8baa0"/><polygon points="219.7,150.8 233.4,217.6 263.6,192.6" fill="#9e8e76"/><polygon points="219.7,150.8 263.6,192.6 366.7,150.8" fill="#b7a78e"/><polygon points="72.7,150.8 366.7,150.8 263.6,155.8 152.1,154.8" fill="#123038" opacity="0.20"/><polygon points="72.7,150.8 113.9,117.3 208.0,150.8" fill="#6aa1ad"/><polygon points="113.9,117.3 187.4,95.1 219.7,150.8" fill="#f6f2e9" opacity="0.92"/><polygon points="187.4,95.1 258.0,104.7 219.7,150.8" fill="#dfd6c3"/><polygon points="187.4,95.1 222.7,116.3 258.0,104.7" fill="#f0a36e" opacity="0.45"/><polygon points="258.0,104.7 319.7,130.6 366.7,150.8" fill="#3f7d8c"/><polygon points="219.7,150.8 258.0,104.7 366.7,150.8" fill="#6aa1ad" opacity="0.82"/><polygon points="134.7,140.4 143.7,112.4 152.7,140.4" fill="#123038"/><polygon points="143.7,112.4 152.7,140.4 143.7,140.4" fill="#3f7d8c"/><polygon points="291.2,143.0 298.2,121.0 305.2,143.0" fill="#e0804c"/><polygon points="254.0,106.7 255.5,88.7 260.5,88.7 262.0,106.7" fill="#f6f2e9"/><circle cx="258.0" cy="85.7" r="3.2" fill="#e0804c"/><path d="M 285.6 65.8 q 5.0 -4.0 10.0 0 q 5.0 -4.0 10.0 0" fill="none" stroke="#f6f2e9" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/><path d="M 307.6 77.8 q 4.0 -3.0 8.0 0 q 4.0 -3.0 8.0 0" fill="none" stroke="#f6f2e9" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/><polygon points="0,228.8 147.0,223.8 285.6,231.8 420,224.8 420,260 0,260" fill="#123038" opacity="0.45"/><polygon points="0,244.4 176.4,240.4 319.2,246.4 420,242.4 420,260 0,260" fill="#6aa1ad" opacity="0.22"/><line x1="166.8" y1="227.6" x2="272.7" y2="227.6" stroke="#f6f2e9" stroke-width="1.5" opacity="0.25" stroke-linecap="round"/></svg></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="block" id="lead">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">中文导读</h2>
+        <span class="sec-sub">读前建立背景与抓手</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card"><h3>背景</h3><p>每到新年，人们常立下健身、存钱、少刷手机等决心，但“新年决心注定失败”的调侃也广为流传。斯德哥尔摩大学团队在《PLOS One》发表追踪研究，基于2020年554人初始问卷、453人一年后回访的数据，按月追踪2024与2025年的决心执行情况，试图回答：决心到底有没有用？哪些目标策略真正有效？</p></div>
+        <div class="guide-card"><h3>讲了什么</h3><p>研究显示，一年后仍有59.4%的受访者表示基本坚持了决心，1月底为81%，4月降至67%。令人意外的是，接受传统建议（如找朋友支持、设中间目标、让目标具体可衡量）的组别与未获建议组表现无显著差异；SMART目标组成功率约70%，无建议组57.8%，支持者组53%，中间目标组56%。最热门决心是锻炼（32%）、减肥（13%）和健康饮食（11%），男女成功率相近（59%对60%）。</p></div>
+        <div class="guide-card"><h3>为什么值得读</h3><p>文章用具体数据打破“新年决心必败”的刻板印象，并提醒读者：动机暂时下滑不等于失败，长期方向才重要。对备考六级/考研的学习者而言，既是贴近生活的话题素材，也包含研究设计、数据表达和引语写作的实用表达。</p></div>
+      </div>
+      <div class="pre-q">
+        <h3>读前思考题</h3>
+        <ol><li>你过去的新年决心通常能坚持多久？中途放弃的主要原因是什么？</li><li>如果传统目标建议效果不明显，你认为什么方法更可能帮助人坚持长期目标？</li></ol>
+      </div>
+    </section>
+
+    <section class="block" id="reading">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">原文精读</h2>
+        <span class="sec-sub">逐字节选 5 段 · 含译文与语块精注</span>
+      </div>
+      <div class="speech-bar" aria-label="语音朗读">
+        <b>语音朗读</b>
+        <select id="accent" aria-label="口音">
+          <option value="en-GB">英音 UK</option>
+          <option value="en-US">美音 US</option>
+        </select>
+        <label>语速
+          <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+          <span id="rateVal">0.90×</span>
+        </label>
+        <span class="hintx" id="ttsHint">点段落按钮开始朗读，再点一次停止</span>
+      </div>
+      <div class="para" id="p1"><div class="para-head"><span class="para-no">PARA 01</span><button class="spk" type="button" data-say="p1" aria-label="朗读第1段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button></div><p class="en">Whether your goal is to exercise more, save money, or spend less time scrolling through your phone, the key to keeping your New Year&#x27;s resolution may lie in how you respond when your motivation begins to fade.</p><div class="zh-trans" id="zh-p1" hidden>无论你的目标是多锻炼、多存钱，还是少花时间刷手机，能否坚持新年决心的关键，可能在于动机开始消退时你如何应对。</div><div class="notes"><span class="note"><b>Whether your goal is to exercise more, save money, or spend less time scrolling through your phone</b> 无论你的目标是多锻炼、多存钱，还是少花时间刷手机（Whether...or...引导让步状语从句；scroll through 意为“刷（手机）”。）</span><span class="note"><b>the key to keeping your New Year&#x27;s resolution</b> 坚持新年决心的关键（the key to doing sth. 中 to 为介词，后接动名词；resolution 此处指“决心”。）</span><span class="note"><b>how you respond when your motivation begins to fade</b> 动机开始消退时你如何应对（how 引导表语从句；fade 意为“逐渐减弱、消退”。）</span></div></div><div class="para" id="p2"><div class="para-head"><span class="para-no">PARA 02</span><button class="spk" type="button" data-say="p2" aria-label="朗读第2段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button></div><p class="en">New research led by Stockholm University offers an encouraging answer. Nearly 60 percent of people who responded to a survey a year after making their resolutions reported that they were still largely following through. Surprisingly, some of the most widely recommended strategies for achieving personal goals offered no clear advantage.</p><div class="zh-trans" id="zh-p2" hidden>斯德哥尔摩大学牵头的新研究给出了一个令人鼓舞的答案。在立下决心一年后接受调查的人中，近60%表示自己仍在很大程度上坚持执行。令人意外的是，一些最受推崇的个人目标实现策略并没有带来明显优势。</div><div class="notes"><span class="note"><b>New research led by Stockholm University offers an encouraging answer</b> 斯德哥尔摩大学牵头的新研究给出了一个令人鼓舞的答案（led by...为过去分词短语作后置定语；encouraging 意为“令人鼓舞的”。）</span><span class="note"><b>Nearly 60 percent of people who responded to a survey a year after making their resolutions</b> 在立下决心一年后接受调查的人中，近60%（who 引导定语从句修饰 people；respond to a survey 意为“回应调查”。）</span><span class="note"><b>some of the most widely recommended strategies for achieving personal goals offered no clear advantage</b> 一些最受推崇的个人目标实现策略并没有带来明显优势（widely recommended 为“被广泛推荐的”；offer no clear advantage 意为“没有明显优势”。）</span></div></div><div class="para" id="p3"><div class="para-head"><span class="para-no">PARA 03</span><button class="spk" type="button" data-say="p3" aria-label="朗读第3段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button></div><p class="en">Published in the scientific journal PLOS One , the research builds on an earlier study of New Year&#x27;s resolutions conducted by the same team in 2020. Of the 554 people who completed the initial questionnaire, 453 responded to the final survey one year later.</p><div class="zh-trans" id="zh-p3" hidden>这项研究发表在科学期刊《PLOS One》上，建立在同一团队2020年开展的一项新年决心早期研究的基础之上。在完成初始问卷的554人中，有453人在一年后回应了最终调查。</div><div class="notes"><span class="note"><b>Published in the scientific journal PLOS One</b> 发表在科学期刊《PLOS One》上（Published...为过去分词短语作状语，逻辑主语为 the research。）</span><span class="note"><b>builds on an earlier study of New Year&#x27;s resolutions conducted by the same team in 2020</b> 建立在同一团队2020年开展的一项新年决心早期研究的基础之上（build on 意为“以……为基础”；conducted by...为过去分词短语修饰 study。）</span><span class="note"><b>Of the 554 people who completed the initial questionnaire, 453 responded to the final survey one year later</b> 在完成初始问卷的554人中，有453人在一年后回应了最终调查（Of the...people 表示范围；who 引导定语从句；respond to 意为“回应”。）</span></div></div><div class="para" id="p4"><div class="para-head"><span class="para-no">PARA 04</span><button class="spk" type="button" data-say="p4" aria-label="朗读第4段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button></div><p class="en">By the end of January, 81 percent of respondents reported following through on their commitments, either fully or partially. That percentage dropped to 67 percent by April. By December, 59.4 percent reported successfully keeping their resolution.</p><div class="zh-trans" id="zh-p4" hidden>到1月底，81%的受访者表示完全或部分履行了自己的承诺。到4月，这一比例降至67%。到12月，59.4%的人表示成功坚持了决心。</div><div class="notes"><span class="note"><b>By the end of January, 81 percent of respondents reported following through on their commitments</b> 到1月底，81%的受访者表示履行了自己的承诺（by the end of 意为“到……结束时”；follow through on 意为“坚持完成、履行”。）</span><span class="note"><b>either fully or partially</b> 完全或部分地（either...or...连接并列副词，修饰 following through。）</span><span class="note"><b>That percentage dropped to 67 percent by April</b> 到4月，这一比例降至67%（drop to 意为“降至”；by April 表示截止时间。）</span></div></div><div class="para" id="p5"><div class="para-head"><span class="para-no">PARA 05</span><button class="spk" type="button" data-say="p5" aria-label="朗读第5段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button></div><p class="en">Among the four groups studied, participants who set SMART goals (specific, measurable, attractive, realistic and time-bound) reported the highest success rate at around 70 percent, compared with 57.8 percent of those who received no advice. Just over 53 percent of those who enlisted a support person and just over 56 percent of those who set intermediate goals succeeded. Despite these differences, the researchers found no clear overall benefit from receiving traditional advice.</p><div class="zh-trans" id="zh-p5" hidden>在研究的四个组别中，设定SMART目标（具体、可衡量、有吸引力、现实且有时限）的参与者报告的成功率最高，约为70%，而未获建议者为57.8%。寻求支持者的人中略高于53%成功，设定中间目标者中略高于56%成功。尽管存在这些差异，研究人员并未发现接受传统建议有明确的总体益处。</div><div class="notes"><span class="note"><b>participants who set SMART goals (specific, measurable, attractive, realistic and time-bound) reported the highest success rate at around 70 percent</b> 设定SMART目标（具体、可衡量、有吸引力、现实且有时限）的参与者报告的成功率最高，约为70%（who 引导定语从句；time-bound 意为“有时限的”；at around 70 percent 表示比率。）</span><span class="note"><b>compared with 57.8 percent of those who received no advice</b> 相比之下，未获建议者为57.8%（compared with 作比较状语；those who...表示“……的人”。）</span><span class="note"><b>the researchers found no clear overall benefit from receiving traditional advice</b> 研究人员并未发现接受传统建议有明确的总体益处（find no clear benefit from...意为“未发现……有明显益处”；overall 为“总体的”。）</span></div></div>
+    </section>
+
+    <section class="block" id="vocab">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">重点词汇</h2>
+        <span class="sec-sub">本期共 16 词 · 例句逐字取自原文</span>
+      </div>
+      <div class="table-wrap">
+        <table class="vocab">
+          <thead>
+            <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+          </thead>
+          <tbody><tr><td class="vw">resolution</td><td class="ph">/ˌrezəˈluːʃn/</td><td class="pos">n.</td><td>决心；决议</td><td class="ex">keeping your New Year&#x27;s resolution</td></tr><tr><td class="vw">motivation</td><td class="ph">/ˌməʊtɪˈveɪʃn/</td><td class="pos">n.</td><td>动机；积极性</td><td class="ex">when your motivation begins to fade</td></tr><tr><td class="vw">fade</td><td class="ph">/feɪd/</td><td class="pos">v.</td><td>逐渐减弱；消退</td><td class="ex">begins to fade</td></tr><tr><td class="vw">encouraging</td><td class="ph">/ɪnˈkʌrɪdʒɪŋ/</td><td class="pos">adj.</td><td>令人鼓舞的</td><td class="ex">offers an encouraging answer</td></tr><tr><td class="vw">respond</td><td class="ph">/rɪˈspɒnd/</td><td class="pos">v.</td><td>回应；回答</td><td class="ex">responded to a survey</td></tr><tr><td class="vw">strategy</td><td class="ph">/ˈstrætədʒi/</td><td class="pos">n.</td><td>策略；方法</td><td class="ex">strategies for achieving personal goals</td></tr><tr><td class="vw">advantage</td><td class="ph">/ədˈvɑːntɪdʒ/</td><td class="pos">n.</td><td>优势；益处</td><td class="ex">offered no clear advantage</td></tr><tr><td class="vw">journal</td><td class="ph">/ˈdʒɜːnl/</td><td class="pos">n.</td><td>期刊；杂志</td><td class="ex">the scientific journal PLOS One</td></tr><tr><td class="vw">conduct</td><td class="ph">/kənˈdʌkt/</td><td class="pos">v.</td><td>开展；进行</td><td class="ex">conducted by the same team in 2020</td></tr><tr><td class="vw">questionnaire</td><td class="ph">/ˌkwestʃəˈneə(r)/</td><td class="pos">n.</td><td>问卷</td><td class="ex">completed the initial questionnaire</td></tr><tr><td class="vw">respondent</td><td class="ph">/rɪˈspɒndənt/</td><td class="pos">n.</td><td>受访者；调查对象</td><td class="ex">81 percent of respondents</td></tr><tr><td class="vw">commitment</td><td class="ph">/kəˈmɪtmənt/</td><td class="pos">n.</td><td>承诺；投入</td><td class="ex">following through on their commitments</td></tr><tr><td class="vw">partially</td><td class="ph">/ˈpɑːʃəli/</td><td class="pos">adv.</td><td>部分地</td><td class="ex">either fully or partially</td></tr><tr><td class="vw">measurable</td><td class="ph">/ˈmeʒərəbl/</td><td class="pos">adj.</td><td>可衡量的</td><td class="ex">specific, measurable, attractive, realistic and time-bound</td></tr><tr><td class="vw">overall</td><td class="ph">/ˌəʊvərˈɔːl/</td><td class="pos">adj.</td><td>总体的；全面的</td><td class="ex">no clear overall benefit</td></tr><tr><td class="vw">receive</td><td class="ph">/rɪˈsiːv/</td><td class="pos">v.</td><td>收到；接受</td><td class="ex">those who received no advice</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="fsw"><div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">词汇四步法</h2><span class="sec-sub">5 个核心词根家族 · 构词 / 词源 / 词义 / 辨析</span></div><p class="fsw-intro">从本期重点词表中精选 5 个构词能力最强的词根家族，按「构词树 → 词源 → 多义语境 → 辨析」四步打通记忆网。棕色前缀、红色词根、紫色后缀一眼拆解，金色卡片为本期核心词。</p><article class="fw"><div class="fw-head"><span class="fw-idx">1</span><span class="fw-word">resolution</span><span class="fw-phon">/ˌrezəˈluːʃn/</span><span class="fw-pos">n.</span><span class="fw-brief">决心；决议；解决</span></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4><div class="morph-line"><span class="k-pre">re-<small>（再/回）</small></span><span class="morph-plus">+</span><span class="k-rt">-solut-<small>（解开/松开）</small></span><span class="morph-plus">+</span><span class="k-suf">-ion<small>（名词后缀）</small></span></div><div class="wt"><div class="wt-root"><strong>-solut-</strong><span>解开、松开</span></div><svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/><line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/></svg><div class="wt-cols"><div class="wt-b"><div class="wt-b-label">解开→解决</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">resolve</span></div><div class="wt-card-meta">v. · 解决；决心</div><div class="wt-card-bd">re-（再）+ solut（解开）→ 彻底解开</div></div><div class="wt-card hi"><div class="wt-card-top"><span class="wt-card-word">resolution</span><span class="wt-badge">本期核心</span></div><div class="wt-card-meta">n. · 决心；决议；解决</div><div class="wt-card-bd">re- + solut + -ion → 解开的结果</div></div></div><div class="wt-b"><div class="wt-b-label">松开→溶解</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">dissolve</span></div><div class="wt-card-meta">v. · 溶解；解散</div><div class="wt-card-bd">dis-（分开）+ solv（松开）→ 分开松开</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">soluble</span></div><div class="wt-card-meta">adj. · 可溶的</div><div class="wt-card-bd">solut（松开）+ -ible（能…的）→ 能被解开的</div></div></div><div class="wt-b"><div class="wt-b-label">解开→绝对</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">absolute</span></div><div class="wt-card-meta">adj. · 绝对的</div><div class="wt-card-bd">ab-（离开）+ solut（解开）→ 脱离束缚的</div></div></div></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4><div class="ety-anchors"><span>熟词搭桥：</span><span class="anchor-pill">solve</span><span class="anchor-pill">solution</span></div><p class="ety-story">源自拉丁语 resolutio，由 re-（回、再）与 solvere（解开、松开）构成，本义是“把纠结的东西重新解开”。中世纪进入英语后，先指“分解、解析”，后引申为“问题的解决”，再进一步指“下定决心、作出决议”——把心中的犹豫解开，就是决心。</p><p class="ety-fun">彩蛋：英语中“New Year&#x27;s resolution”这一说法在19世纪才流行起来；而“resolution”在光学里还指“分辨率”，同样是“把模糊的东西解开看清楚”的延伸。</p></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4><p class="en-def">a firm decision to do or not to do something; the action of solving a problem</p><div class="sense-list"><div class="sense-item"><div class="sense-head"><span class="sense-ctx">个人决心</span>决心；新年计划</div><p class="sense-ex"><span class="en">Keeping your New Year&#x27;s resolution is harder than making it.</span><span class="zh">坚持新年决心比下决心更难。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">正式决议</span>决议；正式决定</div><p class="sense-ex"><span class="en">The committee passed a resolution to cut costs.</span><span class="zh">委员会通过了一项削减成本的决议。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">问题解决</span>解决；化解</div><p class="sense-ex"><span class="en">The resolution of the conflict took months of talks.</span><span class="zh">这场冲突的化解花了数月的谈判。</span></p></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">四</span>近反与辨析</h4><div class="disc-grid"><div class="disc-box"><h4>同义辨析</h4><ul><li><strong>decision</strong>：泛指“决定”，中性；resolution 强调下定决心并坚持，语气更坚定</li><li><strong>resolve</strong>：作名词时指“决心、毅力”，不可数，比 resolution 更抽象</li></ul></div><div class="disc-box"><h4>反义对照</h4><ul><li><strong>hesitation</strong>：犹豫</li><li><strong>indecision</strong>：优柔寡断</li></ul></div><div class="disc-box"><h4>形近易混</h4><ul><li><strong>revolution</strong>：re- + volut（滚动）→ 旋转、革命；resolution 是 solut（解开），记“解开纠结”</li></ul></div></div></div></article><article class="fw"><div class="fw-head"><span class="fw-idx">2</span><span class="fw-word">motivation</span><span class="fw-phon">/ˌməʊtɪˈveɪʃn/</span><span class="fw-pos">n.</span><span class="fw-brief">动机；积极性</span></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4><div class="morph-line"><span class="k-rt">-mot-<small>（移动）</small></span><span class="morph-plus">+</span><span class="k-suf">-iv-<small>（形容词后缀）</small></span><span class="morph-plus">+</span><span class="k-suf">-ation<small>（名词后缀）</small></span></div><div class="wt"><div class="wt-root"><strong>-mot-</strong><span>移动</span></div><svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/><line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/></svg><div class="wt-cols"><div class="wt-b"><div class="wt-b-label">移动→推动</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">motive</span></div><div class="wt-card-meta">n. · 动机</div><div class="wt-card-bd">mot（移动）+ -ive → 推动人行动的东西</div></div><div class="wt-card hi"><div class="wt-card-top"><span class="wt-card-word">motivation</span><span class="wt-badge">本期核心</span></div><div class="wt-card-meta">n. · 动机；积极性</div><div class="wt-card-bd">mot + -iv + -ation → 被推动的状态</div></div></div><div class="wt-b"><div class="wt-b-label">移动→运动</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">motion</span></div><div class="wt-card-meta">n. · 运动；动议</div><div class="wt-card-bd">mot（移动）+ -ion → 移动的行为</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">motionless</span></div><div class="wt-card-meta">adj. · 静止的</div><div class="wt-card-bd">motion + -less（无）→ 没有移动的</div></div></div><div class="wt-b"><div class="wt-b-label">移动→促进</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">promote</span></div><div class="wt-card-meta">v. · 促进；晋升</div><div class="wt-card-bd">pro-（向前）+ mot（移动）→ 向前推</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">emotion</span></div><div class="wt-card-meta">n. · 情感</div><div class="wt-card-bd">e-（向外）+ mot（移动）→ 内心向外涌动</div></div></div></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4><div class="ety-anchors"><span>熟词搭桥：</span><span class="anchor-pill">move</span><span class="anchor-pill">motion</span></div><p class="ety-story">来自拉丁语 movere（移动）的派生词 motivus（推动的）。motivation 是19世纪才造出的词，最初用于心理学，指“驱使行为的内在力量”。词根 mot- 与英语熟词 move 同源，所以“动机”本质上是“推动你动起来的东西”。</p><p class="ety-fun">彩蛋：心理学家把动机分为“内在动机”和“外在动机”；研究发现，过度依赖奖励（外在动机）反而会削弱人们对事情本身的兴趣，这被称为“过度理由效应”。</p></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4><p class="en-def">the reason or desire that makes someone want to do something</p><div class="sense-list"><div class="sense-item"><div class="sense-head"><span class="sense-ctx">内在动力</span>积极性；干劲</div><p class="sense-ex"><span class="en">When your motivation begins to fade, remind yourself why you started.</span><span class="zh">当你的积极性开始消退时，提醒自己当初为何出发。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">行为原因</span>动机；动因</div><p class="sense-ex"><span class="en">The police questioned his motivation for the crime.</span><span class="zh">警方质询他犯罪的动机。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">激励行为</span>激励；调动积极性</div><p class="sense-ex"><span class="en">Good teachers know how to build motivation in class.</span><span class="zh">好老师懂得如何在课堂上激发积极性。</span></p></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">四</span>近反与辨析</h4><div class="disc-grid"><div class="disc-box"><h4>同义辨析</h4><ul><li><strong>incentive</strong>：指外在的“激励、诱因”，如奖金；motivation 可指内在动力</li><li><strong>drive</strong>：指强烈的内在驱动力，语气比 motivation 更本能、更强烈</li></ul></div><div class="disc-box"><h4>反义对照</h4><ul><li><strong>discouragement</strong>：气馁</li><li><strong>apathy</strong>：冷漠；无动于衷</li></ul></div><div class="disc-box"><h4>形近易混</h4><ul><li><strong>motion</strong>：motion 是“运动、动议”，motivation 是“动机”；-ation 表状态，记“被推动的状态”</li></ul></div></div></div></article><article class="fw"><div class="fw-head"><span class="fw-idx">3</span><span class="fw-word">strategy</span><span class="fw-phon">/ˈstrætədʒi/</span><span class="fw-pos">n.</span><span class="fw-brief">策略；方法</span></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4><div class="morph-line"><span class="k-rt">strat-<small>（军队）</small></span><span class="morph-plus">+</span><span class="k-rt">-eg-<small>（引导）</small></span><span class="morph-plus">+</span><span class="k-suf">-y<small>（名词后缀）</small></span></div><div class="wt"><div class="wt-root"><strong>strat-</strong><span>军队、统帅</span></div><svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/><line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/></svg><div class="wt-cols"><div class="wt-b"><div class="wt-b-label">统帅→战略</div><div class="wt-card hi"><div class="wt-card-top"><span class="wt-card-word">strategy</span><span class="wt-badge">本期核心</span></div><div class="wt-card-meta">n. · 策略；战略</div><div class="wt-card-bd">strat（军队）+ eg（引导）+ -y → 统帅之道</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">strategic</span></div><div class="wt-card-meta">adj. · 战略性的</div><div class="wt-card-bd">strategy + -ic → 关乎战略的</div></div></div><div class="wt-b"><div class="wt-b-label">军队→将领</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">strategist</span></div><div class="wt-card-meta">n. · 战略家</div><div class="wt-card-bd">strategy + -ist（人）→ 善用策略的人</div></div></div><div class="wt-b"><div class="wt-b-label">层级→层次</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">stratify</span></div><div class="wt-card-meta">v. · 分层</div><div class="wt-card-bd">strat（层）+ -ify（使）→ 使成层</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">stratum</span></div><div class="wt-card-meta">n. · 层；阶层</div><div class="wt-card-bd">拉丁语 stratum → 铺开的一层</div></div></div></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4><div class="ety-anchors"><span>熟词搭桥：</span><span class="anchor-pill">strategic</span><span class="anchor-pill">stratum</span></div><p class="ety-story">源自希腊语 stratēgia，由 stratos（军队）与 agein（引导）构成，本义是“统帅军队的技艺”。19世纪进入英语后，从军事领域扩展到商业、体育和个人目标管理，泛指“为达成目标而设计的整体方案”。</p><p class="ety-fun">彩蛋：古希腊雅典的“将军”（strategos）不仅要打仗，还要参与城邦政治；英语里的 strategy 与“将军”一词同源，所以“策略”最初是将军的专属技能。</p></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4><p class="en-def">a plan or method for achieving a particular goal, especially over a long period</p><div class="sense-list"><div class="sense-item"><div class="sense-head"><span class="sense-ctx">目标管理</span>策略；方法</div><p class="sense-ex"><span class="en">Researchers studied strategies for achieving personal goals.</span><span class="zh">研究者考察了实现个人目标的策略。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">军事商业</span>战略</div><p class="sense-ex"><span class="en">The company changed its marketing strategy last year.</span><span class="zh">公司去年调整了营销战略。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">技巧层面</span>（具体）招数；办法</div><p class="sense-ex"><span class="en">Splitting the task into small steps is a useful strategy.</span><span class="zh">把任务拆成小步骤是个有用的办法。</span></p></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">四</span>近反与辨析</h4><div class="disc-grid"><div class="disc-box"><h4>同义辨析</h4><ul><li><strong>tactic</strong>：指具体“战术、招数”，短期；strategy 是整体“战略”，长期</li><li><strong>approach</strong>：指“方法、途径”，更中性宽泛；strategy 强调有计划的全局安排</li></ul></div><div class="disc-box"><h4>反义对照</h4><ul><li><strong>improvisation</strong>：即兴发挥</li><li><strong>randomness</strong>：随意性</li></ul></div><div class="disc-box"><h4>形近易混</h4><ul><li><strong>stratagem</strong>：stratagem 指“计谋、诡计”，带欺骗色彩；strategy 是正当的整体策略</li></ul></div></div></div></article><article class="fw"><div class="fw-head"><span class="fw-idx">4</span><span class="fw-word">conduct</span><span class="fw-phon">/kənˈdʌkt/</span><span class="fw-pos">v.</span><span class="fw-brief">开展；进行；引导</span></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4><div class="morph-line"><span class="k-pre">con-<small>（共同/一起）</small></span><span class="morph-plus">+</span><span class="k-rt">-duct-<small>（引导）</small></span></div><div class="wt"><div class="wt-root"><strong>-duct-</strong><span>引导、带领</span></div><svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/><line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/></svg><div class="wt-cols"><div class="wt-b"><div class="wt-b-label">引导→带领</div><div class="wt-card hi"><div class="wt-card-top"><span class="wt-card-word">conduct</span><span class="wt-badge">本期核心</span></div><div class="wt-card-meta">v. · 开展；进行；引导</div><div class="wt-card-bd">con-（一起）+ duct（引导）→ 带着一起走</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">conductor</span></div><div class="wt-card-meta">n. · 指挥；导体；售票员</div><div class="wt-card-bd">conduct + -or（人/物）→ 引导者</div></div></div><div class="wt-b"><div class="wt-b-label">引导→引出</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">produce</span></div><div class="wt-card-meta">v. · 生产；产生</div><div class="wt-card-bd">pro-（向前）+ duc（引导）→ 向前引出</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">introduce</span></div><div class="wt-card-meta">v. · 介绍；引入</div><div class="wt-card-bd">intro-（向内）+ duc（引导）→ 引进来</div></div></div><div class="wt-b"><div class="wt-b-label">引导→管道</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">duct</span></div><div class="wt-card-meta">n. · 管道；导管</div><div class="wt-card-bd">duct（引导）→ 引导流体的管子</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">deduct</span></div><div class="wt-card-meta">v. · 扣除</div><div class="wt-card-bd">de-（向下）+ duct（引导）→ 往下引走</div></div></div></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4><div class="ety-anchors"><span>熟词搭桥：</span><span class="anchor-pill">produce</span><span class="anchor-pill">introduce</span></div><p class="ety-story">源自拉丁语 conducere，由 con-（一起）与 ducere（引导）构成，本义是“把大家带到一起、带领”。进入英语后，动词义发展出“引导、管理、实施”，名词义则指“行为、举止”，读音也随词性变化（动词重音在后，名词在前）。</p><p class="ety-fun">彩蛋：conduct 作动词读 /kənˈdʌkt/，作名词“行为”读 /ˈkɒndʌkt/——英语中不少“动名同形”词靠重音区分词性，如 record、present、object。</p></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4><p class="en-def">to organize and carry out an activity; to lead or guide</p><div class="sense-list"><div class="sense-item"><div class="sense-head"><span class="sense-ctx">开展研究</span>开展；进行</div><p class="sense-ex"><span class="en">The study was conducted by the same team in 2020.</span><span class="zh">这项研究由同一团队于2020年开展。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">引导带领</span>引导；指挥</div><p class="sense-ex"><span class="en">She conducted the orchestra with great energy.</span><span class="zh">她充满活力地指挥了管弦乐队。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">行为表现</span>（名词）行为；举止</div><p class="sense-ex"><span class="en">The school has strict rules about student conduct.</span><span class="zh">学校对学生行为有严格规定。</span></p></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">四</span>近反与辨析</h4><div class="disc-grid"><div class="disc-box"><h4>同义辨析</h4><ul><li><strong>carry out</strong>：口语化短语，泛指“执行”；conduct 更正式，常用于研究、调查、实验</li><li><strong>perform</strong>：强调“履行、表演”，侧重完成任务或展示；conduct 侧重组织并引导过程</li></ul></div><div class="disc-box"><h4>反义对照</h4><ul><li><strong>neglect</strong>：忽视；疏忽</li><li><strong>mismanage</strong>：管理不善</li></ul></div><div class="disc-box"><h4>形近易混</h4><ul><li><strong>conduce</strong>：conduce to 意为“有助于”，是罕见正式词；conduct 是“开展、引导”，注意词尾 -ct</li></ul></div></div></div></article><article class="fw"><div class="fw-head"><span class="fw-idx">5</span><span class="fw-word">commitment</span><span class="fw-phon">/kəˈmɪtmənt/</span><span class="fw-pos">n.</span><span class="fw-brief">承诺；投入；奉献</span></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">一</span>构词与同根词树</h4><div class="morph-line"><span class="k-pre">com-<small>（共同/完全）</small></span><span class="morph-plus">+</span><span class="k-rt">-mit-<small>（送、放）</small></span><span class="morph-plus">+</span><span class="k-suf">-ment<small>（名词后缀）</small></span></div><div class="wt"><div class="wt-root"><strong>-mit-</strong><span>送、放</span></div><svg class="wt-conn" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><line x1="300" y1="0" x2="300" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="500" y2="14" stroke="#3f7d8c" stroke-width="2"/><line x1="100" y1="14" x2="100" y2="30" stroke="#3f7d8c" stroke-width="2"/><line x1="300" y1="14" x2="300" y2="30" stroke="#e0804c" stroke-width="2"/><line x1="500" y1="14" x2="500" y2="30" stroke="#6c3483" stroke-width="2"/></svg><div class="wt-cols"><div class="wt-b"><div class="wt-b-label">送出→托付</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">commit</span></div><div class="wt-card-meta">v. · 承诺；犯（罪）；投入</div><div class="wt-card-bd">com-（完全）+ mit（送）→ 完全交出去</div></div><div class="wt-card hi"><div class="wt-card-top"><span class="wt-card-word">commitment</span><span class="wt-badge">本期核心</span></div><div class="wt-card-meta">n. · 承诺；投入</div><div class="wt-card-bd">commit + -ment → 交托出去的状态</div></div></div><div class="wt-b"><div class="wt-b-label">送出→提交</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">submit</span></div><div class="wt-card-meta">v. · 提交；屈服</div><div class="wt-card-bd">sub-（向下）+ mit（送）→ 向下送交</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">transmit</span></div><div class="wt-card-meta">v. · 传送；传播</div><div class="wt-card-bd">trans-（跨越）+ mit（送）→ 送过去</div></div></div><div class="wt-b"><div class="wt-b-label">送出→允许</div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">permit</span></div><div class="wt-card-meta">v. · 允许</div><div class="wt-card-bd">per-（通过）+ mit（送）→ 放行通过</div></div><div class="wt-card"><div class="wt-card-top"><span class="wt-card-word">admit</span></div><div class="wt-card-meta">v. · 承认；准许进入</div><div class="wt-card-bd">ad-（向）+ mit（送）→ 送进来</div></div></div></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">二</span>词源溯源</h4><div class="ety-anchors"><span>熟词搭桥：</span><span class="anchor-pill">commit</span><span class="anchor-pill">submit</span></div><p class="ety-story">源自拉丁语 committere，由 com-（完全）与 mittere（送、放）构成，本义是“把某物完全交托出去”。进入英语后，commit 发展出“承诺、投入、犯罪”等义，commitment 则指“交托之后所承担的责任与投入”。</p><p class="ety-fun">彩蛋：心理学中的“承诺装置”（commitment device）指人为设置障碍来约束未来自己的做法，比如把健身卡钱先付掉——正是 commit 本义“把自己交出去”的现代应用。</p></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">三</span>词义拓展</h4><p class="en-def">a promise to do something; the willingness to give time and energy to something</p><div class="sense-list"><div class="sense-item"><div class="sense-head"><span class="sense-ctx">履行承诺</span>承诺；许诺</div><p class="sense-ex"><span class="en">People who follow through on their commitments are more likely to succeed.</span><span class="zh">能兑现承诺的人更有可能成功。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">时间精力投入</span>投入；奉献</div><p class="sense-ex"><span class="en">Learning a language requires long-term commitment.</span><span class="zh">学一门语言需要长期的投入。</span></p></div><div class="sense-item"><div class="sense-head"><span class="sense-ctx">义务责任</span>义务；承担</div><p class="sense-ex"><span class="en">He has a commitment to his family that he never breaks.</span><span class="zh">他对家庭有一份从不违背的责任。</span></p></div></div></div><div class="fw-step"><h4 class="fw-step-title"><span class="fw-step-tag">四</span>近反与辨析</h4><div class="disc-grid"><div class="disc-box"><h4>同义辨析</h4><ul><li><strong>promise</strong>：指口头“许诺”，较轻松；commitment 强调随之而来的责任与持续投入</li><li><strong>dedication</strong>：强调“奉献、专注”，情感色彩更浓；commitment 更中性，可指具体义务</li></ul></div><div class="disc-box"><h4>反义对照</h4><ul><li><strong>indifference</strong>：漠不关心</li><li><strong>betrayal</strong>：背叛；辜负</li></ul></div><div class="disc-box"><h4>形近易混</h4><ul><li><strong>commission</strong>：commission 是“委员会；佣金；委托”，词根 miss（送）同源但后缀不同；commitment 是“承诺、投入”</li></ul></div></div></div></article><div class="fw-step fw-quiz"><h4 class="fw-step-title"><span class="fw-step-tag">五</span>随堂自测（5 题覆盖上述词根词）</h4><ol><li><span class="q-en">Many people give up on their New Year&#x27;s ______ within the first two weeks.</span><span class="q-hint">（提示：r 开头，新年“决心”）</span></li><li><span class="q-en">When your ______ begins to fade, it helps to break the goal into smaller steps.</span><span class="q-hint">（提示：m 开头，内在“积极性”）</span></li><li><span class="q-en">Researchers tested several ______ for achieving personal goals over a year.</span><span class="q-hint">（提示：s 开头，复数“策略”）</span></li><li><span class="q-en">The survey was ______ by the same team in 2020.</span><span class="q-hint">（提示：c 开头，过去分词“开展”）</span></li><li><span class="q-en">People who follow through on their ______ are more likely to keep their goals.</span><span class="q-hint">（提示：c 开头，复数“承诺”）</span></li></ol><details class="ans-box"><summary>点击展开参考答案与解析</summary><ol><li><strong>resolution</strong> — re-（再）+ solut（解开）+ -ion → 把犹豫解开，即“决心”。</li><li><strong>motivation</strong> — mot（移动）+ -iv + -ation → 推动你行动的内在力量。</li><li><strong>strategies</strong> — strat（军队）+ eg（引导）+ -y → 统帅之道，引申为“策略”。</li><li><strong>conducted</strong> — con-（一起）+ duct（引导）→ 带着一起走，即“开展、进行”。</li><li><strong>commitments</strong> — com-（完全）+ mit（送）+ -ment → 完全交托出去的责任，即“承诺”。</li></ol></details></div></section>
+
+    <section class="block" id="hard">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">长难句拆解</h2>
+        <span class="sec-sub">集中精析 4 条逐字原句</span>
+      </div>
+      <div class="hard"><p class="orig"><span class="hl">Whether your goal is to exercise more, save money, or spend less time scrolling through your phone, the key to keeping your New Year&#x27;s resolution may lie in how you respond when your motivation begins to fade.</span></p><p class="backbone"><span class="ls-label">主干：</span>the key may lie in how you respond</p><ul class="ls-notes"><li>① Whether...or...引导让步状语从句，列举三种目标。</li><li>② the key to keeping...中 to 为介词，后接动名词。</li><li>③ how you respond 为介词 in 的宾语从句；when 引导时间状语从句。</li><li>④ 朗读时在 Whether 从句后稍作停顿，重读 key 与 how you respond。</li></ul><p class="tr"><span class="ls-label">译文：</span>无论你的目标是多锻炼、多存钱，还是少花时间刷手机，能否坚持新年决心的关键，可能在于动机开始消退时你如何应对。</p></div><div class="hard"><p class="orig"><span class="hl">Nearly 60 percent of people who responded to a survey a year after making their resolutions reported that they were still largely following through.</span></p><p class="backbone"><span class="ls-label">主干：</span>Nearly 60 percent of people reported that...</p><ul class="ls-notes"><li>① 主语中心词为 people，who 引导定语从句。</li><li>② a year after making their resolutions 为时间状语。</li><li>③ that 引导宾语从句，following through 为过去进行时。</li><li>④ 重读 Nearly 60 percent 与 still largely。</li></ul><p class="tr"><span class="ls-label">译文：</span>在立下决心一年后接受调查的人中，近60%表示自己仍在很大程度上坚持执行。</p></div><div class="hard"><p class="orig"><span class="hl">Of the 554 people who completed the initial questionnaire, 453 responded to the final survey one year later.</span></p><p class="backbone"><span class="ls-label">主干：</span>453 responded to the final survey</p><ul class="ls-notes"><li>① Of the 554 people 表示范围，置于句首。</li><li>② who completed the initial questionnaire 为定语从句。</li><li>③ one year later 为时间状语。</li><li>④ 朗读时在 questionnaire 后停顿，突出 453。</li></ul><p class="tr"><span class="ls-label">译文：</span>在完成初始问卷的554人中，有453人在一年后回应了最终调查。</p></div><div class="hard"><p class="orig"><span class="hl">Among the four groups studied, participants who set SMART goals (specific, measurable, attractive, realistic and time-bound) reported the highest success rate at around 70 percent, compared with 57.8 percent of those who received no advice.</span></p><p class="backbone"><span class="ls-label">主干：</span>participants reported the highest success rate</p><ul class="ls-notes"><li>① Among the four groups studied 为介词短语作状语，studied 为过去分词后置定语。</li><li>② who set SMART goals 为定语从句，括号内解释 SMART。</li><li>③ compared with...为比较状语，those who received no advice 为比较对象。</li><li>④ 重读 highest success rate 与 57.8 percent。</li></ul><p class="tr"><span class="ls-label">译文：</span>在研究的四个组别中，设定SMART目标（具体、可衡量、有吸引力、现实且有时限）的参与者报告的成功率最高，约为70%，而未获建议者为57.8%。</p></div>
+    </section>
+
+    <section class="block" id="gist">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">中文总结</h2>
+        <span class="sec-sub">一分钟复盘核心观点</span>
+      </div>
+      <ol class="sum-list"><li><span>斯德哥尔摩大学追踪研究显示，立下新年决心一年后仍有59.4%的受访者基本坚持，1月底为81%，4月降至67%。</span></li><li><span>传统目标建议（找朋友支持、设中间目标、让目标具体可衡量）与未获建议组相比没有明显总体优势。</span></li><li><span>SMART目标组成功率约70%，高于无建议组的57.8%，但研究者认为传统建议整体效果不明确。</span></li><li><span>最热门决心是锻炼（32%）、减肥（13%）和健康饮食（11%），男女成功率相近（59%对60%）。</span></li><li><span>研究者提醒，动机暂时下滑不等于失败，应把目标视为长期航向，并计划用AI教练检验定期反馈的效果。</span></li></ol>
+    </section>
+
+    <section class="block" id="practice">
+      <div class="sec-head">
+        <span class="sec-num">07</span>
+        <h2 class="sec-title">学以致用</h2>
+        <span class="sec-sub">词汇填空 · 阅读问答 · 句型仿写</span>
+      </div>
+      <h3 class="sub-h">一、词汇填空（避开四步法 5 词，覆盖本期其他高频词）</h3>
+      <div class="blank-item"><p class="blank-sent">1. The key to keeping your New Year&#x27;s <input type="text" class="blank-input" id="blank-in-0" autocomplete="off" spellcheck="false" aria-label="填空作答"> may lie in how you respond when your motivation begins to fade.</p><div class="blank-hint">提示：逐渐减弱；消退</div><div class="blank-fb" id="blank-fb-0"></div></div><div class="blank-item"><p class="blank-sent">2. Some of the most widely recommended <input type="text" class="blank-input" id="blank-in-1" autocomplete="off" spellcheck="false" aria-label="填空作答"> for achieving personal goals offered no clear advantage.</p><div class="blank-hint">提示：策略；方法</div><div class="blank-fb" id="blank-fb-1"></div></div><div class="blank-item"><p class="blank-sent">3. Of the 554 people who completed the initial <input type="text" class="blank-input" id="blank-in-2" autocomplete="off" spellcheck="false" aria-label="填空作答">, 453 responded to the final survey one year later.</p><div class="blank-hint">提示：问卷</div><div class="blank-fb" id="blank-fb-2"></div></div><div class="blank-item"><p class="blank-sent">4. By the end of January, 81 percent of <input type="text" class="blank-input" id="blank-in-3" autocomplete="off" spellcheck="false" aria-label="填空作答"> reported following through on their commitments.</p><div class="blank-hint">提示：受访者</div><div class="blank-fb" id="blank-fb-3"></div></div><div class="blank-item"><p class="blank-sent">5. Despite these differences, the researchers found no clear <input type="text" class="blank-input" id="blank-in-4" autocomplete="off" spellcheck="false" aria-label="填空作答"> benefit from receiving traditional advice.</p><div class="blank-hint">提示：总体的；全面的</div><div class="blank-fb" id="blank-fb-4"></div></div>
+      <div class="practice-actions">
+        <button type="button" class="btn btn-primary" id="checkBlanksBtn">核对答案</button>
+        <button type="button" class="btn btn-soft" id="showBlanksBtn">显示答案</button>
+        <button type="button" class="btn btn-outline" id="resetBlanksBtn">清空重填</button>
+      </div>
+      <h3 class="sub-h">二、理解问答</h3>
+      <div class="qa-card"><p class="qa-q">Q1：研究显示，立下新年决心一年后仍坚持的比例是多少？</p><button type="button" class="btn btn-soft qa-toggle" data-target="qa-a-0">查看参考答案</button><div class="qa-a" id="qa-a-0">59.4%的受访者表示成功坚持了决心；1月底为81%，4月降至67%。</div></div><div class="qa-card"><p class="qa-q">Q2：接受传统目标建议的组别与未获建议组相比，效果如何？</p><button type="button" class="btn btn-soft qa-toggle" data-target="qa-a-1">查看参考答案</button><div class="qa-a" id="qa-a-1">研究人员未发现接受传统建议有明确的总体益处；SMART目标组成功率约70%，无建议组57.8%，支持者组53%，中间目标组56%。</div></div><div class="qa-card"><p class="qa-q">Q3：研究者对动机暂时下滑的人有什么建议？</p><button type="button" class="btn btn-soft qa-toggle" data-target="qa-a-2">查看参考答案</button><div class="qa-a" id="qa-a-2">动机或进展暂时下滑并不意味着决心注定失败，应把目标视为长期航向，关注长期方向而非短期波动。</div></div>
+      <h3 class="sub-h">三、句型仿写</h3>
+      <div class="writing-box">
+        <div class="pattern-pill">Whether your goal is to A, B, or C, the key to doing sth. may lie in how you respond when...</div>
+        <p style="margin:4px 0 8px;font-size:0.86rem;color:#55666b;">适用于讨论坚持、习惯养成、应对挫折等话题的议论文开头或主题句。</p>
+        <p style="margin:0 0 4px;font-size:0.93rem;"><strong>仿写题目：</strong>请仿写一句：无论你的目标是提高英语、坚持锻炼，还是早睡早起，成功的关键可能在于遇到挫折时你如何调整。</p>
+        <textarea class="writing-ta" id="writingDraft" aria-label="写下你的仿写句子"></textarea>
+        <button type="button" class="btn btn-soft" id="writingToggleBtn">展开参考示例</button>
+        <div class="writing-sample" id="writingSample">
+          <p style="margin:0 0 6px;font-family:var(--serif);color:var(--deep);">Whether your goal is to improve your English, keep exercising, or go to bed earlier, the key to success may lie in how you adjust when you meet setbacks.</p>
+          <p style="margin:0;color:var(--muted);">无论你的目标是提高英语、坚持锻炼，还是早睡早起，成功的关键可能在于遇到挫折时你如何调整。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="further">
+      <div class="sec-head">
+        <span class="sec-num">08</span>
+        <h2 class="sec-title">拓展与跟读</h2>
+        <span class="sec-sub">版权署名与训练建议</span>
+      </div>
+      <div class="ext-links">
+        <a class="btn btn-primary" href="https://www.sciencedaily.com/releases/2026/12/261230080910.htm" target="_blank" rel="noopener">↗ 原文链接：ScienceDaily</a>
+        <a class="btn btn-soft" href="http://dx.doi.org/10.1371/journal.pone.0356164" target="_blank" rel="noopener">🔬 PLOS One</a>
+      </div>
+      <ul class="tip-list"><li>先听整段，注意数字（81%、67%、59.4%、70%、57.8%）的连读与重音。</li><li>跟读时在 Whether...or... 从句后稍作停顿，突出主句 the key may lie in...。</li><li>模仿引语部分的语调起伏，尤其是 Surprisingly 和 Despite these differences 后的转折语气。</li></ul>
+      <div class="tag-row"><span class="tag"># 新年决心（New Year&#x27;s resolutions）</span><span class="tag"># SMART目标原则</span><span class="tag"># 行为心理学与习惯养成</span><span class="tag"># 追踪研究（longitudinal study）</span><span class="tag"># AI教练与目标反馈</span></div>
+    </section>
+  </main>
+
+  <nav class="pager" aria-label="期数导航">
+    <a class="pg prev" href="2026-12-31-你一坚持AI就改口.html">← 上一期 · 第 46 期《你一坚持，AI 就改口》</a>
+    <!-- NAV_NEXT:START --><span class="pg next disabled">这是目前最新一期</span><!-- NAV_NEXT:END -->
+  </nav>
+
+  <footer class="site-foot">
+    <p>每日外刊精读 · 离线单文件版本 ｜ 仅节选核心段落做学习精读，版权归原作者与出版方所有。</p>
+  </footer>
+  <button type="button" class="to-top" id="toTopBtn" aria-label="回到顶部">↑</button>
+  <script>(() => {
+  const BLANKS = [{"sentence": "The key to keeping your New Year's ______ may lie in how you respond when your motivation begins to fade.", "answer": "fade", "acceptable_alts": ["fade", "fades", "fading", "weaken"], "hint": "逐渐减弱；消退"}, {"sentence": "Some of the most widely recommended ______ for achieving personal goals offered no clear advantage.", "answer": "strategies", "acceptable_alts": ["strategies", "strategy", "approaches", "methods"], "hint": "策略；方法"}, {"sentence": "Of the 554 people who completed the initial ______, 453 responded to the final survey one year later.", "answer": "questionnaire", "acceptable_alts": ["questionnaire", "questionnaires", "survey", "form"], "hint": "问卷"}, {"sentence": "By the end of January, 81 percent of ______ reported following through on their commitments.", "answer": "respondents", "acceptable_alts": ["respondents", "respondent", "participants", "subjects"], "hint": "受访者"}, {"sentence": "Despite these differences, the researchers found no clear ______ benefit from receiving traditional advice.", "answer": "overall", "acceptable_alts": ["overall", "general", "overall", "overall"], "hint": "总体的；全面的"}];
+  const DRAFT_KEY = "dep_writing_" + "2027-01-01-47";
+
+  // Back to top
+  const toTop = document.getElementById("toTopBtn");
+  if (toTop) {
+    window.addEventListener("scroll", () => {
+      toTop.classList.toggle("show", window.scrollY > 360);
+    }, { passive: true });
+    toTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Per-paragraph Chinese translation toggle
+  document.querySelectorAll(".zh-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!target) return;
+      const isHidden = target.hasAttribute("hidden");
+      if (isHidden) {
+        target.removeAttribute("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        btn.classList.add("active");
+        btn.textContent = "收起翻译";
+      } else {
+        target.setAttribute("hidden", "");
+        btn.setAttribute("aria-expanded", "false");
+        btn.classList.remove("active");
+        btn.textContent = "中文翻译";
+      }
+    });
+  });
+
+  // Web Speech TTS
+  const synth = window.speechSynthesis || null;
+  const accentSel = document.getElementById("accent");
+  const rateInput = document.getElementById("rate");
+  const rateVal = document.getElementById("rateVal");
+  const ttsHint = document.getElementById("ttsHint");
+  let activeBtn = null;
+  let activeCard = null;
+
+  function clearSpeaking() {
+    if (activeBtn) {
+      activeBtn.classList.remove("active");
+      activeBtn.textContent = "🔊 朗读";
+      activeBtn = null;
+    }
+    if (activeCard) {
+      activeCard.classList.remove("speaking");
+      activeCard = null;
+    }
+  }
+
+  function pickVoice(langPref) {
+    if (!synth) return null;
+    const voices = synth.getVoices() || [];
+    const target = langPref.toLowerCase();
+    return (
+      voices.find(v => v.lang && v.lang.toLowerCase() === target) ||
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith(target.slice(0, 5))) ||
+      voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+      null
+    );
+  }
+
+  if (rateInput && rateVal) {
+    rateInput.addEventListener("input", () => {
+      rateVal.textContent = Number(rateInput.value).toFixed(2) + "×";
+    });
+  }
+
+  document.querySelectorAll(".spk").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".para");
+      const text = card ? card.querySelector("p.en").textContent : "";
+      if (!synth) {
+        if (ttsHint) ttsHint.textContent = "当前浏览器不支持系统朗读（speechSynthesis）";
+        return;
+      }
+      const wasActive = activeBtn === btn;
+      synth.cancel();
+      clearSpeaking();
+      if (wasActive) {
+        if (ttsHint) ttsHint.textContent = "已停止朗读";
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      const langPref = accentSel ? accentSel.value : "en-GB";
+      utter.lang = langPref;
+      const v = pickVoice(langPref);
+      if (v) utter.voice = v;
+      utter.rate = rateInput ? parseFloat(rateInput.value) : 0.9;
+      utter.onend = () => { clearSpeaking(); if (ttsHint) ttsHint.textContent = "朗读完成"; };
+      utter.onerror = () => { clearSpeaking(); if (ttsHint) ttsHint.textContent = "朗读中断，请再试一次"; };
+      activeBtn = btn;
+      activeCard = card;
+      btn.classList.add("active");
+      btn.textContent = "⏹ 停止";
+      if (card) card.classList.add("speaking");
+      if (ttsHint) ttsHint.textContent = "正在朗读（" + (langPref === "en-GB" ? "英音" : "美音") + "）…";
+      synth.speak(utter);
+    });
+  });
+
+  if (synth && "onvoiceschanged" in synth) {
+    synth.onvoiceschanged = () => {};
+  }
+
+  // Practice blanks (3-state feedback)
+  const checkBtn = document.getElementById("checkBlanksBtn");
+  const showBtn = document.getElementById("showBlanksBtn");
+  const resetBtn = document.getElementById("resetBlanksBtn");
+
+  function setFb(idx, kind, msg) {
+    const fb = document.getElementById("blank-fb-" + idx);
+    if (!fb) return;
+    fb.className = "blank-fb show " + kind;
+    fb.textContent = msg;
+  }
+
+  if (checkBtn) {
+    checkBtn.addEventListener("click", () => {
+      BLANKS.forEach((item, idx) => {
+        const input = document.getElementById("blank-in-" + idx);
+        if (!input) return;
+        const val = input.value.trim().toLowerCase();
+        const ans = item.answer.trim().toLowerCase();
+        const alts = (item.acceptable_alts || []).map(x => x.trim().toLowerCase());
+        if (!val) {
+          setFb(idx, "warn", "还没有填写哦，提示：" + item.hint);
+        } else if (val === ans) {
+          setFb(idx, "ok", "✅ 正确！就是本期核心词「" + item.answer + "」。");
+        } else if (alts.includes(val)) {
+          setFb(idx, "warn", "👍 该词也对，语法和语境都成立；但本题考查本期词「" + item.answer + "」。");
+        } else {
+          setFb(idx, "bad", "❌ 再试试看。提示：" + item.hint);
+        }
+      });
+    });
+  }
+
+  if (showBtn) {
+    showBtn.addEventListener("click", () => {
+      BLANKS.forEach((item, idx) => {
+        const input = document.getElementById("blank-in-" + idx);
+        if (input) input.value = item.answer;
+        const altStr = (item.acceptable_alts && item.acceptable_alts.length)
+          ? "（常见近义替代：" + item.acceptable_alts.join(" / ") + "）" : "";
+        setFb(idx, "ok", "参考答案：" + item.answer + altStr);
+      });
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      BLANKS.forEach((_, idx) => {
+        const input = document.getElementById("blank-in-" + idx);
+        const fb = document.getElementById("blank-fb-" + idx);
+        if (input) input.value = "";
+        if (fb) { fb.className = "blank-fb"; fb.textContent = ""; }
+      });
+    });
+  }
+
+  // Q&A toggles
+  document.querySelectorAll(".qa-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const open = target.classList.toggle("open");
+      btn.textContent = open ? "收起参考答案" : "查看参考答案";
+    });
+  });
+
+  // Writing draft & sample toggle
+  const writingTa = document.getElementById("writingDraft");
+  if (writingTa) {
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) writingTa.value = saved;
+      writingTa.addEventListener("input", () => localStorage.setItem(DRAFT_KEY, writingTa.value));
+    } catch (_) {}
+  }
+  const writingToggle = document.getElementById("writingToggleBtn");
+  const writingSample = document.getElementById("writingSample");
+  if (writingToggle && writingSample) {
+    writingToggle.addEventListener("click", () => {
+      const open = writingSample.classList.toggle("open");
+      writingToggle.textContent = open ? "收起参考示例" : "展开参考示例";
+    });
+  }
+})();</script>
+</body>
+</html>
