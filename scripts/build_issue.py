@@ -23,6 +23,12 @@ def _fmt_bold(val: Any) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escaped)
 
 
+def _fmt_strong(val: Any) -> str:
+    """Escape HTML first, then convert safe **bold** markers to <strong> (keeps .notes .note b clean)."""
+    escaped = _esc(val)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+
+
 def _rich_paras(text: str, dropcap_first: bool = False) -> str:
     """Split text on blank lines into clean editorial paragraphs with safe bold."""
     chunks = [c.strip() for c in re.split(r"\n{2,}", text.strip()) if c.strip()]
@@ -42,7 +48,7 @@ def _safe_json_for_script(obj: Any) -> str:
 
 ISSUE_LAYOUT_CSS = r"""
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--ds-bg);
@@ -448,6 +454,27 @@ section.block {
   color: var(--ds-text-primary);
 }
 .hintx { margin-left: auto; font-style: italic; font-family: var(--ds-font-serif); font-size: 0.82rem; color: var(--ds-text-muted); }
+.bar-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-size: 0.8rem;
+  font-family: var(--ds-font-sans);
+  cursor: pointer;
+}
+.bar-btn:hover { border-color: var(--ds-text-primary); color: var(--ds-text-primary); }
+.bar-btn.active {
+  background: var(--ds-text-primary);
+  border-color: var(--ds-text-primary);
+  color: var(--ds-bg);
+}
+#reading.hide-notes .notes { display: none; }
 
 .para {
   min-width: 0;
@@ -505,24 +532,59 @@ section.block {
   color: var(--ds-text-primary);
 }
 .notes {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--ds-border-strong);
+  margin-top: 16px;
+  padding: 4px 14px;
+  background: var(--ds-bg-secondary);
+  border-top: 1.5px solid var(--ds-border-strong);
+  border-bottom: 1px solid var(--ds-border);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0;
+}
+.notes::before {
+  content: "语块精讲 · 中英分行";
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ds-text-muted);
+  padding: 7px 0 6px;
+  border-bottom: 1px solid var(--ds-border);
 }
 .notes .note {
   display: block;
-  font-size: 0.89rem;
-  line-height: 1.6;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--ds-border);
+  font-size: 0.9rem;
+  line-height: 1.62;
   color: var(--ds-text-secondary);
 }
+.notes .note:last-child { border-bottom: none; }
 .notes .note b {
+  display: block;
   font-family: var(--ds-font-serif);
-  color: var(--ds-accent);
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: var(--dep-chunk, var(--ds-accent));
   font-weight: 700;
-  margin-right: 4px;
+  margin: 0 0 5px;
+}
+.notes .note-zh {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+.notes .note-tip {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ds-text-muted);
+  line-height: 1.68;
+}
+.notes .note-tip strong {
+  color: var(--ds-text-secondary);
+  font-weight: 600;
 }
 
 /* 03 Vocab Classic Three-Line Academic Table */
@@ -689,7 +751,7 @@ table.vocab {
 .sense-head { font-size: 0.92rem; margin-bottom: 4px; color: var(--ds-text-primary); }
 .sense-ctx { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.82rem; font-weight: 700; color: var(--ds-accent-alt); margin-right: 8px; }
 .sense-ex { margin: 4px 0 0; font-size: 0.89rem; line-height: 1.62; }
-.sense-ex .en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.sense-ex .en { display: block; margin-bottom: 2px; font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
 .sense-ex .zh { display: block; color: var(--ds-text-muted); font-size: 0.86rem; }
 
 .disc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -708,8 +770,8 @@ table.vocab {
 }
 .fw-quiz ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.94rem; }
 .fw-quiz li + li { margin-top: 8px; }
-.fw-quiz .q-en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
-.fw-quiz .q-hint { font-size: 0.83rem; color: var(--ds-text-muted); margin-left: 6px; }
+.fw-quiz .q-en { display: block; font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.fw-quiz .q-hint { display: block; font-size: 0.83rem; color: var(--ds-text-muted); margin: 3px 0 0; }
 details.ans-box { margin-top: 10px; border-top: 1px dashed var(--ds-border-strong); padding-top: 10px; }
 details.ans-box summary { cursor: pointer; font-weight: 700; color: var(--ds-accent-alt); font-size: 0.9rem; }
 details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; color: var(--ds-text-secondary); }
@@ -883,6 +945,9 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
     scrollbar-width: none;
     gap: 14px;
     padding-bottom: 0;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
   }
   .jump::-webkit-scrollbar { display: none; }
   .jump a {
@@ -910,7 +975,7 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   .pg.next { text-align: left; }
   .hintx { margin-left: 0; width: 100%; }
   .sec-sub { margin-left: 0; width: 100%; }
-  .spk, .zh-btn { min-height: 40px; padding: 0 13px; font-size: 0.84rem; }
+  .spk, .zh-btn, .bar-btn { min-height: 40px; padding: 0 13px; font-size: 0.84rem; }
   .btn, .btn-orig { min-height: 44px; }
   .blank-input, .writing-ta, .speech-bar select { font-size: 16px; }
   .blank-input { min-height: 40px; }
@@ -918,13 +983,33 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   details.ans-box summary { min-height: 40px; display: flex; align-items: center; }
 }
 @media (max-width: 640px) {
+  body { font-size: 15.5px; line-height: 1.74; }
+  .topbar { position: static; }
+  .read-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 210; }
+  .toc-aside { top: 2px; padding: 2px 0; }
+  section.block { scroll-margin-top: 56px; }
   .topbar-inner { padding: 8px 16px; gap: 8px; }
   .brand-group { gap: 10px; min-width: 0; }
   .home-link { padding-left: 10px; font-size: 0.82rem; }
   .mode-btn { padding: 0 10px; font-size: 0.8rem; }
   .hero { padding: 20px 16px 20px; }
   .hero-frame { padding: 20px 0 22px; }
+  .hero h1 { font-size: 1.08rem; line-height: 1.42; }
+  .hero h1 .zh { font-size: clamp(1.52rem, 6.2vw, 2.05rem); line-height: 1.28; }
+  .sec-title { font-size: 1.28rem; }
   .editorial-shell { padding: 8px 16px 52px; }
+  .guide-prose p { font-size: 0.96rem; line-height: 1.8; }
+  .ds-dropcap::first-letter { font-size: 2.45em; padding-right: 7px; }
+  .para { padding: 14px 0 18px; }
+  .para p.en { font-size: 1.03rem; line-height: 1.72; letter-spacing: 0.005em; overflow-wrap: break-word; }
+  .notes { padding: 2px 12px; margin-top: 14px; }
+  .notes .note { padding: 10px 0; }
+  .notes .note b { font-size: 0.93rem; line-height: 1.46; }
+  .notes .note-zh { font-size: 0.9rem; }
+  .notes .note-tip { font-size: 0.83rem; line-height: 1.65; }
+  .hard .orig { font-size: 1.02rem; line-height: 1.7; }
+  .ds-editorial-quote { padding: 10px 14px; font-size: 0.93rem; line-height: 1.72; }
+  .fw-brief { width: 100%; margin-top: 2px; }
   .pager { padding: 20px 16px 0; }
   .site-foot { padding: 8px 16px max(40px, calc(24px + env(safe-area-inset-bottom))); }
   .table-wrap { overflow-x: visible; }
@@ -942,6 +1027,21 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   .vocab tr:last-child { border-bottom: none; }
   .vocab td { display: block; padding: 0; border: none; white-space: normal; }
   .vocab td:nth-child(4), .vocab td.ex { width: 100%; margin-top: 3px; }
+  .vocab td:nth-child(4) { color: var(--ds-text-primary); }
+  .vocab td.ex { margin-top: 5px; padding-left: 10px; border-left: 2px solid var(--ds-border-strong); }
+  .to-top {
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1rem;
+    border-color: var(--ds-border-strong);
+    background: color-mix(in srgb, var(--ds-bg) 80%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  }
+  .to-top.show { opacity: 0.84; }
 }
 """.strip()
 
@@ -1011,6 +1111,43 @@ ISSUE_JS_TEMPLATE = r"""
       }
     });
   });
+
+  // Toggle all Chinese translations & notes visibility (bilingual separation mode)
+  const toggleAllZhBtn = document.getElementById("toggleAllZhBtn");
+  const toggleNotesBtn = document.getElementById("toggleNotesBtn");
+  const readingSec = document.getElementById("reading");
+  if (toggleAllZhBtn) {
+    let allOpen = false;
+    toggleAllZhBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      document.querySelectorAll(".zh-btn").forEach(btn => {
+        const target = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!target) return;
+        if (allOpen) {
+          target.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.classList.add("active");
+          btn.textContent = "收起译文";
+        } else {
+          target.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.classList.remove("active");
+          btn.textContent = "中文翻译";
+        }
+      });
+      toggleAllZhBtn.classList.toggle("active", allOpen);
+      toggleAllZhBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
+      toggleAllZhBtn.textContent = allOpen ? "收起全部译文" : "展开全部译文";
+    });
+  }
+  if (toggleNotesBtn && readingSec) {
+    toggleNotesBtn.addEventListener("click", () => {
+      const hidden = readingSec.classList.toggle("hide-notes");
+      toggleNotesBtn.classList.toggle("active", hidden);
+      toggleNotesBtn.setAttribute("aria-pressed", hidden ? "true" : "false");
+      toggleNotesBtn.textContent = hidden ? "显示语块批注" : "隐去语块批注";
+    });
+  }
 
   // Web Speech TTS
   const synth = window.speechSynthesis || null;
@@ -1310,7 +1447,9 @@ def render_issue_html(
     for p_i, para in enumerate(issue_data["paragraphs"], 1):
         chunks = para.get("chunks") or []
         notes_html = "".join(
-            f'<span class="note"><b>{_esc(ch["phrase"])}</b>{_esc(ch["meaning"])}（{_fmt_bold(ch["note"])}）</span>'
+            f'<span class="note"><b>{_esc(ch["phrase"])}</b>'
+            f'<span class="note-zh">{_esc(ch["meaning"])}</span>'
+            f'<span class="note-tip">{_fmt_strong(ch["note"])}</span></span>'
             for ch in chunks
         )
         para_cards.append(
@@ -1537,6 +1676,10 @@ def render_issue_html(
             <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
             <span id="rateVal">0.90×</span>
           </label>
+          <div class="bar-toggles">
+            <button type="button" class="bar-btn" id="toggleAllZhBtn" aria-pressed="false">展开全部译文</button>
+            <button type="button" class="bar-btn" id="toggleNotesBtn" aria-pressed="false">隐去语块批注</button>
+          </div>
           <span class="hintx" id="ttsHint">点击朗读开始，再点一次停止</span>
         </div>
         {"".join(para_cards)}

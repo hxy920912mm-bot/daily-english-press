@@ -121,6 +121,7 @@ def today_html(it):
 
 LAYOUT_CSS = """
 *,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;
   background-color:var(--ds-bg);
@@ -301,6 +302,7 @@ footer{
   #q{flex:1 1 100%;max-width:100%}
   .grid{grid-template-columns:minmax(0,1fr)}
   footer{padding:22px 16px max(40px,calc(24px + env(safe-area-inset-bottom)))}
+  #toTop{right:10px;width:40px;height:40px;border-radius:50%;border-color:var(--ds-border-strong);background:color-mix(in srgb,var(--ds-bg) 80%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:.84}
 }
 """
 

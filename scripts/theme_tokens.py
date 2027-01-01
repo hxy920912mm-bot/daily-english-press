@@ -72,6 +72,7 @@ def get_editorial_tokens_css(root_dir: Path = ROOT) -> str:
   --dep-core-bd: #c68a1b;
   --dep-core-badge: #a87010;
   --dep-hl-bg: rgba(181, 72, 47, 0.10);
+  --dep-chunk: #2B4C7E;
 }
 [data-theme="editorial-notebook"][data-mode="dark"], .dark {
   --dep-pre: #e6b385;
@@ -87,6 +88,25 @@ def get_editorial_tokens_css(root_dir: Path = ROOT) -> str:
   --dep-core-bd: #e5b34c;
   --dep-core-badge: #c98e1e;
   --dep-hl-bg: rgba(224, 122, 95, 0.18);
+  --dep-chunk: #F0A58C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    --dep-pre: #e6b385;
+    --dep-pre-bg: rgba(230, 179, 133, 0.14);
+    --dep-pre-bd: rgba(230, 179, 133, 0.35);
+    --dep-rt: #f29a8f;
+    --dep-rt-bg: rgba(242, 154, 143, 0.14);
+    --dep-rt-bd: rgba(242, 154, 143, 0.35);
+    --dep-suf: #d4b0e6;
+    --dep-suf-bg: rgba(212, 176, 230, 0.14);
+    --dep-suf-bd: rgba(212, 176, 230, 0.35);
+    --dep-core-bg: rgba(244, 190, 82, 0.16);
+    --dep-core-bd: #e5b34c;
+    --dep-core-badge: #c98e1e;
+    --dep-hl-bg: rgba(224, 122, 95, 0.18);
+    --dep-chunk: #F0A58C;
+  }
 }
 """.strip()
 

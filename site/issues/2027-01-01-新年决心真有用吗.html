@@ -248,6 +248,7 @@
   --dep-core-bd: #c68a1b;
   --dep-core-badge: #a87010;
   --dep-hl-bg: rgba(181, 72, 47, 0.10);
+  --dep-chunk: #2B4C7E;
 }
 [data-theme="editorial-notebook"][data-mode="dark"], .dark {
   --dep-pre: #e6b385;
@@ -263,9 +264,28 @@
   --dep-core-bd: #e5b34c;
   --dep-core-badge: #c98e1e;
   --dep-hl-bg: rgba(224, 122, 95, 0.18);
+  --dep-chunk: #F0A58C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    --dep-pre: #e6b385;
+    --dep-pre-bg: rgba(230, 179, 133, 0.14);
+    --dep-pre-bd: rgba(230, 179, 133, 0.35);
+    --dep-rt: #f29a8f;
+    --dep-rt-bg: rgba(242, 154, 143, 0.14);
+    --dep-rt-bd: rgba(242, 154, 143, 0.35);
+    --dep-suf: #d4b0e6;
+    --dep-suf-bg: rgba(212, 176, 230, 0.14);
+    --dep-suf-bd: rgba(212, 176, 230, 0.35);
+    --dep-core-bg: rgba(244, 190, 82, 0.16);
+    --dep-core-bd: #e5b34c;
+    --dep-core-badge: #c98e1e;
+    --dep-hl-bg: rgba(224, 122, 95, 0.18);
+    --dep-chunk: #F0A58C;
+  }
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--ds-bg);
@@ -671,6 +691,27 @@ section.block {
   color: var(--ds-text-primary);
 }
 .hintx { margin-left: auto; font-style: italic; font-family: var(--ds-font-serif); font-size: 0.82rem; color: var(--ds-text-muted); }
+.bar-toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-size: 0.8rem;
+  font-family: var(--ds-font-sans);
+  cursor: pointer;
+}
+.bar-btn:hover { border-color: var(--ds-text-primary); color: var(--ds-text-primary); }
+.bar-btn.active {
+  background: var(--ds-text-primary);
+  border-color: var(--ds-text-primary);
+  color: var(--ds-bg);
+}
+#reading.hide-notes .notes { display: none; }
 
 .para {
   min-width: 0;
@@ -728,24 +769,59 @@ section.block {
   color: var(--ds-text-primary);
 }
 .notes {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--ds-border-strong);
+  margin-top: 16px;
+  padding: 4px 14px;
+  background: var(--ds-bg-secondary);
+  border-top: 1.5px solid var(--ds-border-strong);
+  border-bottom: 1px solid var(--ds-border);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0;
+}
+.notes::before {
+  content: "语块精讲 · 中英分行";
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ds-text-muted);
+  padding: 7px 0 6px;
+  border-bottom: 1px solid var(--ds-border);
 }
 .notes .note {
   display: block;
-  font-size: 0.89rem;
-  line-height: 1.6;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--ds-border);
+  font-size: 0.9rem;
+  line-height: 1.62;
   color: var(--ds-text-secondary);
 }
+.notes .note:last-child { border-bottom: none; }
 .notes .note b {
+  display: block;
   font-family: var(--ds-font-serif);
-  color: var(--ds-accent);
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: var(--dep-chunk, var(--ds-accent));
   font-weight: 700;
-  margin-right: 4px;
+  margin: 0 0 5px;
+}
+.notes .note-zh {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+.notes .note-tip {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ds-text-muted);
+  line-height: 1.68;
+}
+.notes .note-tip strong {
+  color: var(--ds-text-secondary);
+  font-weight: 600;
 }
 
 /* 03 Vocab Classic Three-Line Academic Table */
@@ -912,7 +988,7 @@ table.vocab {
 .sense-head { font-size: 0.92rem; margin-bottom: 4px; color: var(--ds-text-primary); }
 .sense-ctx { font-family: var(--ds-font-serif); font-style: italic; font-size: 0.82rem; font-weight: 700; color: var(--ds-accent-alt); margin-right: 8px; }
 .sense-ex { margin: 4px 0 0; font-size: 0.89rem; line-height: 1.62; }
-.sense-ex .en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.sense-ex .en { display: block; margin-bottom: 2px; font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
 .sense-ex .zh { display: block; color: var(--ds-text-muted); font-size: 0.86rem; }
 
 .disc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -931,8 +1007,8 @@ table.vocab {
 }
 .fw-quiz ol { margin: 0 0 12px; padding-left: 20px; font-size: 0.94rem; }
 .fw-quiz li + li { margin-top: 8px; }
-.fw-quiz .q-en { font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
-.fw-quiz .q-hint { font-size: 0.83rem; color: var(--ds-text-muted); margin-left: 6px; }
+.fw-quiz .q-en { display: block; font-family: var(--ds-font-serif); color: var(--ds-text-primary); }
+.fw-quiz .q-hint { display: block; font-size: 0.83rem; color: var(--ds-text-muted); margin: 3px 0 0; }
 details.ans-box { margin-top: 10px; border-top: 1px dashed var(--ds-border-strong); padding-top: 10px; }
 details.ans-box summary { cursor: pointer; font-weight: 700; color: var(--ds-accent-alt); font-size: 0.9rem; }
 details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; color: var(--ds-text-secondary); }
@@ -1106,6 +1182,9 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
     scrollbar-width: none;
     gap: 14px;
     padding-bottom: 0;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
   }
   .jump::-webkit-scrollbar { display: none; }
   .jump a {
@@ -1133,7 +1212,7 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   .pg.next { text-align: left; }
   .hintx { margin-left: 0; width: 100%; }
   .sec-sub { margin-left: 0; width: 100%; }
-  .spk, .zh-btn { min-height: 40px; padding: 0 13px; font-size: 0.84rem; }
+  .spk, .zh-btn, .bar-btn { min-height: 40px; padding: 0 13px; font-size: 0.84rem; }
   .btn, .btn-orig { min-height: 44px; }
   .blank-input, .writing-ta, .speech-bar select { font-size: 16px; }
   .blank-input { min-height: 40px; }
@@ -1141,13 +1220,33 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   details.ans-box summary { min-height: 40px; display: flex; align-items: center; }
 }
 @media (max-width: 640px) {
+  body { font-size: 15.5px; line-height: 1.74; }
+  .topbar { position: static; }
+  .read-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 210; }
+  .toc-aside { top: 2px; padding: 2px 0; }
+  section.block { scroll-margin-top: 56px; }
   .topbar-inner { padding: 8px 16px; gap: 8px; }
   .brand-group { gap: 10px; min-width: 0; }
   .home-link { padding-left: 10px; font-size: 0.82rem; }
   .mode-btn { padding: 0 10px; font-size: 0.8rem; }
   .hero { padding: 20px 16px 20px; }
   .hero-frame { padding: 20px 0 22px; }
+  .hero h1 { font-size: 1.08rem; line-height: 1.42; }
+  .hero h1 .zh { font-size: clamp(1.52rem, 6.2vw, 2.05rem); line-height: 1.28; }
+  .sec-title { font-size: 1.28rem; }
   .editorial-shell { padding: 8px 16px 52px; }
+  .guide-prose p { font-size: 0.96rem; line-height: 1.8; }
+  .ds-dropcap::first-letter { font-size: 2.45em; padding-right: 7px; }
+  .para { padding: 14px 0 18px; }
+  .para p.en { font-size: 1.03rem; line-height: 1.72; letter-spacing: 0.005em; overflow-wrap: break-word; }
+  .notes { padding: 2px 12px; margin-top: 14px; }
+  .notes .note { padding: 10px 0; }
+  .notes .note b { font-size: 0.93rem; line-height: 1.46; }
+  .notes .note-zh { font-size: 0.9rem; }
+  .notes .note-tip { font-size: 0.83rem; line-height: 1.65; }
+  .hard .orig { font-size: 1.02rem; line-height: 1.7; }
+  .ds-editorial-quote { padding: 10px 14px; font-size: 0.93rem; line-height: 1.72; }
+  .fw-brief { width: 100%; margin-top: 2px; }
   .pager { padding: 20px 16px 0; }
   .site-foot { padding: 8px 16px max(40px, calc(24px + env(safe-area-inset-bottom))); }
   .table-wrap { overflow-x: visible; }
@@ -1165,6 +1264,21 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
   .vocab tr:last-child { border-bottom: none; }
   .vocab td { display: block; padding: 0; border: none; white-space: normal; }
   .vocab td:nth-child(4), .vocab td.ex { width: 100%; margin-top: 3px; }
+  .vocab td:nth-child(4) { color: var(--ds-text-primary); }
+  .vocab td.ex { margin-top: 5px; padding-left: 10px; border-left: 2px solid var(--ds-border-strong); }
+  .to-top {
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1rem;
+    border-color: var(--ds-border-strong);
+    background: color-mix(in srgb, var(--ds-bg) 80%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  }
+  .to-top.show { opacity: 0.84; }
 }
   </style>
 </head>
@@ -1255,9 +1369,13 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
             <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
             <span id="rateVal">0.90×</span>
           </label>
+          <div class="bar-toggles">
+            <button type="button" class="bar-btn" id="toggleAllZhBtn" aria-pressed="false">展开全部译文</button>
+            <button type="button" class="bar-btn" id="toggleNotesBtn" aria-pressed="false">隐去语块批注</button>
+          </div>
           <span class="hintx" id="ttsHint">点击朗读开始，再点一次停止</span>
         </div>
-        <div class="para" id="p1"><div class="para-head"><span class="para-no">PARA 01</span><button class="spk" type="button" data-say="p1" aria-label="朗读第1段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button></div><p class="en">Whether your goal is to exercise more, save money, or spend less time scrolling through your phone, the key to keeping your New Year&#x27;s resolution may lie in how you respond when your motivation begins to fade.</p><div class="ds-editorial-quote zh-trans" id="zh-p1" hidden>无论你的目标是多锻炼、多存钱，还是少花时间刷手机，能否守住新年决心的关键，可能在于动力开始消退时你如何应对。</div><div class="notes"><span class="note"><b>Whether your goal is to exercise more, save money, or spend less time scrolling through your phone</b>无论你的目标是多锻炼、多存钱，还是少花时间刷手机（Whether...or... 引导让步状语从句，三个并列不定式构成排比，先铺开读者熟悉的日常场景；scroll through 是“滑动浏览”的固定搭配，比 browse 更贴合手机语境。）</span><span class="note"><b>the key to keeping your New Year&#x27;s resolution</b>守住新年决心的关键（the key to doing sth 中 to 是介词，后接动名词；keep a resolution 是“坚持决心”的地道搭配，比 stick to 更简洁。）</span><span class="note"><b>how you respond when your motivation begins to fade</b>动力开始消退时你如何应对（how 引导表语从句，when 引导时间状语从句；fade 本义“褪色、逐渐消失”，此处形容动力减弱，比 decrease 更有画面感。）</span></div></div><div class="para" id="p2"><div class="para-head"><span class="para-no">PARA 02</span><button class="spk" type="button" data-say="p2" aria-label="朗读第2段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button></div><p class="en">New research led by Stockholm University offers an encouraging answer. Nearly 60 percent of people who responded to a survey a year after making their resolutions reported that they were still largely following through. Surprisingly, some of the most widely recommended strategies for achieving personal goals offered no clear advantage.</p><div class="ds-editorial-quote zh-trans" id="zh-p2" hidden>斯德哥尔摩大学领衔的新研究给出了一个令人鼓舞的答案。在立下决心一年后回复调查的人中，近 60% 表示自己仍在很大程度上坚持着。令人意外的是，一些最被广泛推荐的个人目标达成策略并没有带来明显优势。</div><div class="notes"><span class="note"><b>offers an encouraging answer</b>给出了一个令人鼓舞的答案（offer 后接名词，encouraging 是现在分词转化的形容词，表示“令人鼓舞的”；这一短语常用来引出与悲观预期相反的研究结论。）</span><span class="note"><b>reported that they were still largely following through</b>表示自己仍在很大程度上坚持着（follow through 是“坚持到底、落实”的动词短语，比 continue 更强调把承诺执行下去；largely 修饰程度，留有余地，避免绝对化。）</span><span class="note"><b>some of the most widely recommended strategies for achieving personal goals offered no clear advantage</b>一些最被广泛推荐的个人目标达成策略并没有带来明显优势（widely recommended 是“被广泛推荐”的过去分词前置定语；offer no clear advantage 用“没有明显优势”而非“完全无效”，措辞严谨，体现科研报道的分寸感。）</span></div></div><div class="para" id="p3"><div class="para-head"><span class="para-no">PARA 03</span><button class="spk" type="button" data-say="p3" aria-label="朗读第3段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button></div><p class="en">Published in the scientific journal PLOS One , the research builds on an earlier study of New Year&#x27;s resolutions conducted by the same team in 2020. Of the 554 people who completed the initial questionnaire, 453 responded to the final survey one year later.</p><div class="ds-editorial-quote zh-trans" id="zh-p3" hidden>这项研究发表在科学期刊《PLOS One》上，建立在同一团队 2020 年一项关于新年决心的早期研究基础之上。在完成初始问卷的 554 人中，有 453 人在一年后回复了最终调查。</div><div class="notes"><span class="note"><b>builds on an earlier study</b>建立在早期研究的基础之上（build on 是“以……为基础继续发展”的固定搭配，学术写作中常用来交代研究脉络；此处用一般现在时，强调研究的延续性。）</span><span class="note"><b>Of the 554 people who completed the initial questionnaire</b>在完成初始问卷的 554 人中（Of + 数字 + 名词 置于句首，表示“在……之中”，后接 who 引导的定语从句；initial questionnaire 与后文 final survey 形成前后呼应。）</span><span class="note"><b>responded to the final survey one year later</b>在一年后回复了最终调查（respond to 是“回应、回复”的正式搭配；one year later 作时间状语后置，突出追踪周期，为后文的数据曲线埋下伏笔。）</span></div></div><div class="para" id="p4"><div class="para-head"><span class="para-no">PARA 04</span><button class="spk" type="button" data-say="p4" aria-label="朗读第4段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button></div><p class="en">By the end of January, 81 percent of respondents reported following through on their commitments, either fully or partially. That percentage dropped to 67 percent by April. By December, 59.4 percent reported successfully keeping their resolution.</p><div class="ds-editorial-quote zh-trans" id="zh-p4" hidden>到一月底，81% 的受访者表示完全或部分履行了自己的承诺。这一比例到四月降至 67%。到十二月，59.4% 的人报告成功守住了决心。</div><div class="notes"><span class="note"><b>following through on their commitments</b>履行自己的承诺（follow through on sth 是“把承诺贯彻到底”的完整搭配，on 不可省略；commitments 与 resolution 同义替换，避免重复。）</span><span class="note"><b>That percentage dropped to 67 percent by April</b>这一比例到四月降至 67%（That percentage 回指前句的 81%，是英文避免重复的指代手法；drop to 表示“降至”，by April 表示“到四月为止”，时间介词精准。）</span><span class="note"><b>reported successfully keeping their resolution</b>报告成功守住了决心（report doing sth 表示“报告做了某事”；successfully 修饰 keeping，强调结果而非过程，与前面的 following through 形成语义递进。）</span></div></div><div class="para" id="p5"><div class="para-head"><span class="para-no">PARA 05</span><button class="spk" type="button" data-say="p5" aria-label="朗读第5段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button></div><p class="en">Among the four groups studied, participants who set SMART goals (specific, measurable, attractive, realistic and time-bound) reported the highest success rate at around 70 percent, compared with 57.8 percent of those who received no advice. Just over 53 percent of those who enlisted a support person and just over 56 percent of those who set intermediate goals succeeded. Despite these differences, the researchers found no clear overall benefit from receiving traditional advice.</p><div class="ds-editorial-quote zh-trans" id="zh-p5" hidden>在研究的四组人中，设定 SMART 目标（具体、可衡量、有吸引力、现实、有时限）的参与者报告的成功率最高，约为 70%，而收到任何建议的对照组为 57.8%。请了支持者的成功率略高于 53%，设中间目标的略高于 56%。尽管存在这些差异，研究者发现接受传统建议总体上并没有明确的好处。</div><div class="notes"><span class="note"><b>reported the highest success rate at around 70 percent</b>报告的成功率最高，约为 70%（at around 70 percent 中 at 表示“达到某一数值”，around 表示“大约”，体现数据报道的模糊性；success rate 是“成功率”的标准表达。）</span><span class="note"><b>compared with 57.8 percent of those who received no advice</b>而收到任何建议的对照组为 57.8%（compared with 引出对比对象，those who 是“那些……的人”的定语从句结构；no advice 与前面的 traditional advice 形成对照，凸显实验分组。）</span><span class="note"><b>Despite these differences, the researchers found no clear overall benefit</b>尽管存在这些差异，研究者发现总体上并没有明确的好处（Despite 后接名词短语表让步，与主句的 no clear overall benefit 形成转折；overall 修饰 benefit，强调“总体而言”，避免以偏概全。）</span></div></div>
+        <div class="para" id="p1"><div class="para-head"><span class="para-no">PARA 01</span><button class="spk" type="button" data-say="p1" aria-label="朗读第1段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button></div><p class="en">Whether your goal is to exercise more, save money, or spend less time scrolling through your phone, the key to keeping your New Year&#x27;s resolution may lie in how you respond when your motivation begins to fade.</p><div class="ds-editorial-quote zh-trans" id="zh-p1" hidden>无论你的目标是多锻炼、多存钱，还是少花时间刷手机，能否守住新年决心的关键，可能在于动力开始消退时你如何应对。</div><div class="notes"><span class="note"><b>Whether your goal is to exercise more, save money, or spend less time scrolling through your phone</b><span class="note-zh">无论你的目标是多锻炼、多存钱，还是少花时间刷手机</span><span class="note-tip">Whether...or... 引导让步状语从句，三个并列不定式构成排比，先铺开读者熟悉的日常场景；scroll through 是“滑动浏览”的固定搭配，比 browse 更贴合手机语境。</span></span><span class="note"><b>the key to keeping your New Year&#x27;s resolution</b><span class="note-zh">守住新年决心的关键</span><span class="note-tip">the key to doing sth 中 to 是介词，后接动名词；keep a resolution 是“坚持决心”的地道搭配，比 stick to 更简洁。</span></span><span class="note"><b>how you respond when your motivation begins to fade</b><span class="note-zh">动力开始消退时你如何应对</span><span class="note-tip">how 引导表语从句，when 引导时间状语从句；fade 本义“褪色、逐渐消失”，此处形容动力减弱，比 decrease 更有画面感。</span></span></div></div><div class="para" id="p2"><div class="para-head"><span class="para-no">PARA 02</span><button class="spk" type="button" data-say="p2" aria-label="朗读第2段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button></div><p class="en">New research led by Stockholm University offers an encouraging answer. Nearly 60 percent of people who responded to a survey a year after making their resolutions reported that they were still largely following through. Surprisingly, some of the most widely recommended strategies for achieving personal goals offered no clear advantage.</p><div class="ds-editorial-quote zh-trans" id="zh-p2" hidden>斯德哥尔摩大学领衔的新研究给出了一个令人鼓舞的答案。在立下决心一年后回复调查的人中，近 60% 表示自己仍在很大程度上坚持着。令人意外的是，一些最被广泛推荐的个人目标达成策略并没有带来明显优势。</div><div class="notes"><span class="note"><b>offers an encouraging answer</b><span class="note-zh">给出了一个令人鼓舞的答案</span><span class="note-tip">offer 后接名词，encouraging 是现在分词转化的形容词，表示“令人鼓舞的”；这一短语常用来引出与悲观预期相反的研究结论。</span></span><span class="note"><b>reported that they were still largely following through</b><span class="note-zh">表示自己仍在很大程度上坚持着</span><span class="note-tip">follow through 是“坚持到底、落实”的动词短语，比 continue 更强调把承诺执行下去；largely 修饰程度，留有余地，避免绝对化。</span></span><span class="note"><b>some of the most widely recommended strategies for achieving personal goals offered no clear advantage</b><span class="note-zh">一些最被广泛推荐的个人目标达成策略并没有带来明显优势</span><span class="note-tip">widely recommended 是“被广泛推荐”的过去分词前置定语；offer no clear advantage 用“没有明显优势”而非“完全无效”，措辞严谨，体现科研报道的分寸感。</span></span></div></div><div class="para" id="p3"><div class="para-head"><span class="para-no">PARA 03</span><button class="spk" type="button" data-say="p3" aria-label="朗读第3段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button></div><p class="en">Published in the scientific journal PLOS One , the research builds on an earlier study of New Year&#x27;s resolutions conducted by the same team in 2020. Of the 554 people who completed the initial questionnaire, 453 responded to the final survey one year later.</p><div class="ds-editorial-quote zh-trans" id="zh-p3" hidden>这项研究发表在科学期刊《PLOS One》上，建立在同一团队 2020 年一项关于新年决心的早期研究基础之上。在完成初始问卷的 554 人中，有 453 人在一年后回复了最终调查。</div><div class="notes"><span class="note"><b>builds on an earlier study</b><span class="note-zh">建立在早期研究的基础之上</span><span class="note-tip">build on 是“以……为基础继续发展”的固定搭配，学术写作中常用来交代研究脉络；此处用一般现在时，强调研究的延续性。</span></span><span class="note"><b>Of the 554 people who completed the initial questionnaire</b><span class="note-zh">在完成初始问卷的 554 人中</span><span class="note-tip">Of + 数字 + 名词 置于句首，表示“在……之中”，后接 who 引导的定语从句；initial questionnaire 与后文 final survey 形成前后呼应。</span></span><span class="note"><b>responded to the final survey one year later</b><span class="note-zh">在一年后回复了最终调查</span><span class="note-tip">respond to 是“回应、回复”的正式搭配；one year later 作时间状语后置，突出追踪周期，为后文的数据曲线埋下伏笔。</span></span></div></div><div class="para" id="p4"><div class="para-head"><span class="para-no">PARA 04</span><button class="spk" type="button" data-say="p4" aria-label="朗读第4段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button></div><p class="en">By the end of January, 81 percent of respondents reported following through on their commitments, either fully or partially. That percentage dropped to 67 percent by April. By December, 59.4 percent reported successfully keeping their resolution.</p><div class="ds-editorial-quote zh-trans" id="zh-p4" hidden>到一月底，81% 的受访者表示完全或部分履行了自己的承诺。这一比例到四月降至 67%。到十二月，59.4% 的人报告成功守住了决心。</div><div class="notes"><span class="note"><b>following through on their commitments</b><span class="note-zh">履行自己的承诺</span><span class="note-tip">follow through on sth 是“把承诺贯彻到底”的完整搭配，on 不可省略；commitments 与 resolution 同义替换，避免重复。</span></span><span class="note"><b>That percentage dropped to 67 percent by April</b><span class="note-zh">这一比例到四月降至 67%</span><span class="note-tip">That percentage 回指前句的 81%，是英文避免重复的指代手法；drop to 表示“降至”，by April 表示“到四月为止”，时间介词精准。</span></span><span class="note"><b>reported successfully keeping their resolution</b><span class="note-zh">报告成功守住了决心</span><span class="note-tip">report doing sth 表示“报告做了某事”；successfully 修饰 keeping，强调结果而非过程，与前面的 following through 形成语义递进。</span></span></div></div><div class="para" id="p5"><div class="para-head"><span class="para-no">PARA 05</span><button class="spk" type="button" data-say="p5" aria-label="朗读第5段">🔊 朗读</button><button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button></div><p class="en">Among the four groups studied, participants who set SMART goals (specific, measurable, attractive, realistic and time-bound) reported the highest success rate at around 70 percent, compared with 57.8 percent of those who received no advice. Just over 53 percent of those who enlisted a support person and just over 56 percent of those who set intermediate goals succeeded. Despite these differences, the researchers found no clear overall benefit from receiving traditional advice.</p><div class="ds-editorial-quote zh-trans" id="zh-p5" hidden>在研究的四组人中，设定 SMART 目标（具体、可衡量、有吸引力、现实、有时限）的参与者报告的成功率最高，约为 70%，而收到任何建议的对照组为 57.8%。请了支持者的成功率略高于 53%，设中间目标的略高于 56%。尽管存在这些差异，研究者发现接受传统建议总体上并没有明确的好处。</div><div class="notes"><span class="note"><b>reported the highest success rate at around 70 percent</b><span class="note-zh">报告的成功率最高，约为 70%</span><span class="note-tip">at around 70 percent 中 at 表示“达到某一数值”，around 表示“大约”，体现数据报道的模糊性；success rate 是“成功率”的标准表达。</span></span><span class="note"><b>compared with 57.8 percent of those who received no advice</b><span class="note-zh">而收到任何建议的对照组为 57.8%</span><span class="note-tip">compared with 引出对比对象，those who 是“那些……的人”的定语从句结构；no advice 与前面的 traditional advice 形成对照，凸显实验分组。</span></span><span class="note"><b>Despite these differences, the researchers found no clear overall benefit</b><span class="note-zh">尽管存在这些差异，研究者发现总体上并没有明确的好处</span><span class="note-tip">Despite 后接名词短语表让步，与主句的 no clear overall benefit 形成转折；overall 修饰 benefit，强调“总体而言”，避免以偏概全。</span></span></div></div>
         <div class="ds-editorial-divider">* * *</div>
       </section>
 
@@ -1426,6 +1544,43 @@ details.ans-box ol { margin: 10px 0 0; padding-left: 20px; font-size: 0.89rem; c
       }
     });
   });
+
+  // Toggle all Chinese translations & notes visibility (bilingual separation mode)
+  const toggleAllZhBtn = document.getElementById("toggleAllZhBtn");
+  const toggleNotesBtn = document.getElementById("toggleNotesBtn");
+  const readingSec = document.getElementById("reading");
+  if (toggleAllZhBtn) {
+    let allOpen = false;
+    toggleAllZhBtn.addEventListener("click", () => {
+      allOpen = !allOpen;
+      document.querySelectorAll(".zh-btn").forEach(btn => {
+        const target = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!target) return;
+        if (allOpen) {
+          target.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.classList.add("active");
+          btn.textContent = "收起译文";
+        } else {
+          target.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+          btn.classList.remove("active");
+          btn.textContent = "中文翻译";
+        }
+      });
+      toggleAllZhBtn.classList.toggle("active", allOpen);
+      toggleAllZhBtn.setAttribute("aria-pressed", allOpen ? "true" : "false");
+      toggleAllZhBtn.textContent = allOpen ? "收起全部译文" : "展开全部译文";
+    });
+  }
+  if (toggleNotesBtn && readingSec) {
+    toggleNotesBtn.addEventListener("click", () => {
+      const hidden = readingSec.classList.toggle("hide-notes");
+      toggleNotesBtn.classList.toggle("active", hidden);
+      toggleNotesBtn.setAttribute("aria-pressed", hidden ? "true" : "false");
+      toggleNotesBtn.textContent = hidden ? "显示语块批注" : "隐去语块批注";
+    });
+  }
 
   // Web Speech TTS
   const synth = window.speechSynthesis || null;
