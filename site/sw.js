@@ -1,4 +1,4 @@
-const CACHE = "dep-fa676baba1";
+const CACHE = "dep-e1dc53fc84";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -37,7 +37,8 @@ const PRECACHE = [
   "./issues/2026-12-28-肠道里的黑匣子.html",
   "./issues/2026-12-29-长寿药还在半路.html",
   "./issues/2026-12-30-蚂蚁死后还抓十个月.html",
-  "./issues/2026-12-31-你一坚持AI就改口.html"
+  "./issues/2026-12-31-你一坚持AI就改口.html",
+  "./issues/2027-01-01-新年决心真有用吗.html"
 ];
 
 self.addEventListener("install", (e) => {

@@ -1,0 +1,114 @@
+[
+  {
+    "word": "resolution",
+    "phonetic": "/ˌrezəˈluːʃn/",
+    "pos": "n.",
+    "meaning": "决心；决议；解决；分辨率",
+    "example": "the key to keeping your New Year's resolution"
+  },
+  {
+    "word": "motivation",
+    "phonetic": "/ˌməʊtɪˈveɪʃn/",
+    "pos": "n.",
+    "meaning": "动力；积极性；动机",
+    "example": "when your motivation begins to fade"
+  },
+  {
+    "word": "fade",
+    "phonetic": "/feɪd/",
+    "pos": "v.",
+    "meaning": "逐渐减弱；褪色；消退",
+    "example": "when your motivation begins to fade"
+  },
+  {
+    "word": "encouraging",
+    "phonetic": "/ɪnˈkʌrɪdʒɪŋ/",
+    "pos": "adj.",
+    "meaning": "令人鼓舞的；振奋人心的",
+    "example": "offers an encouraging answer"
+  },
+  {
+    "word": "survey",
+    "phonetic": "/ˈsɜːveɪ/",
+    "pos": "n./v.",
+    "meaning": "调查；问卷调查；审视",
+    "example": "responded to a survey a year after making their resolutions"
+  },
+  {
+    "word": "largely",
+    "phonetic": "/ˈlɑːdʒli/",
+    "pos": "adv.",
+    "meaning": "在很大程度上；主要地",
+    "example": "they were still largely following through"
+  },
+  {
+    "word": "strategy",
+    "phonetic": "/ˈstrætədʒi/",
+    "pos": "n.",
+    "meaning": "策略；战略；方法",
+    "example": "the most widely recommended strategies for achieving personal goals"
+  },
+  {
+    "word": "advantage",
+    "phonetic": "/ədˈvɑːntɪdʒ/",
+    "pos": "n.",
+    "meaning": "优势；有利条件；好处",
+    "example": "offered no clear advantage"
+  },
+  {
+    "word": "questionnaire",
+    "phonetic": "/ˌkwestʃəˈneə(r)/",
+    "pos": "n.",
+    "meaning": "问卷；调查表",
+    "example": "Of the 554 people who completed the initial questionnaire"
+  },
+  {
+    "word": "initial",
+    "phonetic": "/ɪˈnɪʃl/",
+    "pos": "adj.",
+    "meaning": "最初的；开始的；初始的",
+    "example": "completed the initial questionnaire"
+  },
+  {
+    "word": "respond",
+    "phonetic": "/rɪˈspɒnd/",
+    "pos": "v.",
+    "meaning": "回应；回复；作出反应",
+    "example": "responded to the final survey one year later"
+  },
+  {
+    "word": "commitment",
+    "phonetic": "/kəˈmɪtmənt/",
+    "pos": "n.",
+    "meaning": "承诺；投入；义务",
+    "example": "following through on their commitments"
+  },
+  {
+    "word": "percentage",
+    "phonetic": "/pəˈsentɪdʒ/",
+    "pos": "n.",
+    "meaning": "百分比；比例",
+    "example": "That percentage dropped to 67 percent by April"
+  },
+  {
+    "word": "intermediate",
+    "phonetic": "/ˌɪntəˈmiːdiət/",
+    "pos": "adj.",
+    "meaning": "中间的；中级的；过渡的",
+    "example": "those who set intermediate goals"
+  },
+  {
+    "word": "measurable",
+    "phonetic": "/ˈmeʒərəbl/",
+    "pos": "adj.",
+    "meaning": "可衡量的；可测量的；显著的",
+    "example": "specific, measurable, attractive, realistic and time-bound"
+  },
+  {
+    "word": "overall",
+    "phonetic": "/ˌəʊvərˈɔːl/",
+    "pos": "adj./adv.",
+    "meaning": "总体的；全面的；总体上",
+    "example": "the researchers found no clear overall benefit"
+  }
+]
