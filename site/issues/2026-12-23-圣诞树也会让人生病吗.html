@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第38期 · 圣诞树也会让人生病吗？ | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 健康</span>
+          <span class="badge no">第 38 期</span>
+          <span class="badge type" title="科普杂志记者/编辑采写的专栏文章（媒体稿），与大学新闻室研究报道相对">媒体稿 · Popular Science（美国《大众科学》）</span>
+          <span class="badge">2026-12-23 周三</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Can Christmas trees make you sick?
+          <span class="zh">圣诞树，也会让人生病吗？</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Popular Science</b>（美国《大众科学》杂志，作者 Jennifer Byrne）<br>
+          发表日期：<b>2026 年 12 月 22 日</b> · 体裁：<b>科普专栏 Ask Us Anything</b>（媒体稿，采访两位过敏专科医生）<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.popsci.com/science/can-christmas-trees-make-you-sick/" target="_blank" rel="noopener">
+          阅读英文原文（Popular Science）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：夜色下海湾中的小岛，岛上一棵挂着暖橙色小灯的三层圣诞树、顶上亮着一颗星，树旁一间亮着窗的小屋，烟囱冒着烟，海面有小船和波纹，夜空点缀星星">
+        <circle cx="170" cy="118" r="78" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="118" r="46" fill="#f7c99a" opacity="0.07"/>
+        <path d="M34 56l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M304 46l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.30"/>
+        <path d="M292 96l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M58 112l1.1-2.6 1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M96 36l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M246 36l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.2"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="36,238 100,206 170,196 240,208 304,238 246,282 92,282" fill="#8a6845"/>
+        <polygon points="36,238 100,206 170,196 170,282 92,282" fill="#9d7a52"/>
+        <polygon points="170,196 240,208 304,238 246,282 170,282" fill="#73543a"/>
+        <polygon points="36,238 100,206 170,196 240,208 304,238 170,250" fill="#5f9a84"/>
+        <polygon points="36,238 100,206 170,196 170,250" fill="#79b199"/>
+        <polygon points="170,196 240,208 304,238 170,250" fill="#4f8672"/>
+        <path d="M36 238 100 206 170 196 240 208 304 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.5"/>
+        <g>
+          <rect x="142" y="234" width="16" height="16" fill="#5a3f2b"/>
+          <polygon points="150,112 112,186 188,186" fill="#2f6b5c"/>
+          <polygon points="150,112 150,186 188,186" fill="#245448"/>
+          <polygon points="150,142 106,210 194,210" fill="#3b7f6c"/>
+          <polygon points="150,142 150,210 194,210" fill="#2e6657"/>
+          <polygon points="150,174 100,236 200,236" fill="#4a927c"/>
+          <polygon points="150,174 150,236 200,236" fill="#3a7764"/>
+          <polygon points="150,96 154,106 165,106 156,112 159,122 150,116 141,122 144,112 135,106 146,106" fill="#f7c99a"/>
+          <circle cx="138" cy="176" r="3.4" fill="#e0804c"/>
+          <circle cx="160" cy="160" r="3.2" fill="#f7c99a"/>
+          <circle cx="172" cy="196" r="3.4" fill="#e0804c"/>
+          <circle cx="130" cy="220" r="3.6" fill="#f7c99a"/>
+          <circle cx="151" cy="214" r="3.2" fill="#e0804c"/>
+          <circle cx="174" cy="228" r="3.6" fill="#f7c99a"/>
+          <circle cx="126" cy="140" r="2.6" fill="#e0804c"/>
+          <path d="M112 186h76M106 210h88M100 236h100" stroke="#123038" stroke-width="1.4" opacity="0.25"/>
+        </g>
+        <g>
+          <polygon points="204,236 204,198 232,186 260,198 260,236" fill="#f6f2e9"/>
+          <polygon points="232,186 260,198 260,236 232,236" fill="#dfe9e6"/>
+          <polygon points="196,200 232,178 268,200 260,206 232,190 204,206" fill="#e0804c"/>
+          <rect x="244" y="170" width="7" height="18" fill="#8a6845"/>
+          <rect x="214" y="206" width="14" height="14" rx="1.5" fill="#f7c99a"/>
+          <path d="M221 206v14M214 213h14" stroke="#c96a3a" stroke-width="1.4"/>
+          <rect x="240" y="216" width="10" height="20" rx="1.5" fill="#5a3f2b"/>
+          <circle cx="249" cy="164" r="3" fill="#cfe3e2" opacity="0.55"/>
+          <circle cx="254" cy="155" r="4" fill="#cfe3e2" opacity="0.4"/>
+          <circle cx="262" cy="146" r="5" fill="#cfe3e2" opacity="0.24"/>
+        </g>
+        <g>
+          <polygon points="228,270 272,270 262,281 238,281" fill="#73543a"/>
+          <polygon points="228,270 272,270 266,275 234,275" fill="#9d7a52"/>
+          <rect x="249" y="246" width="3" height="25" fill="#5a3f2b"/>
+          <polygon points="252,248 252,268 274,268" fill="#f6f2e9"/>
+          <polygon points="247,253 247,268 229,268" fill="#e0804c"/>
+        </g>
+        <g>
+          <path d="M46 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.6"/>
+          <path d="M270 286 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M88 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+        <g>
+          <circle cx="62" cy="252" r="2.4" fill="#f7c99a" opacity="0.8"/>
+          <circle cx="82" cy="240" r="2" fill="#f7c99a" opacity="0.55"/>
+          <circle cx="286" cy="250" r="2.2" fill="#e0804c" opacity="0.65"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>12 月 22 日，美国老牌科普杂志《<b>Popular Science</b>》（《大众科学》，1872 年创刊）在“<b>Ask Us Anything</b>”（“有问必答”）专栏刊出科普作者 <b>Jennifer Byrne</b> 的文章《Can Christmas trees make you sick?》。每年 12 月，许多家庭把真的冷杉、云杉搬进客厅；有些人刚把树装好，就开始打喷嚏、流鼻涕、眼睛发痒，民间把这一串症状叫作 <b>Christmas tree syndrome</b>（圣诞树综合征）。</p>
+    <p>文章采访了两位过敏专科医生：<b>Lawrence E. Kurlandsky</b>（纽约州立大学上州医科大学 SUNY Upstate Medical University 儿科过敏专科医生，2011 年发表过圣诞树霉菌鉴定研究）和 <b>Philip Hemmers</b>（康涅狄格州布里奇波特市 St. Vincent’s Medical Center 过敏与免疫科医生），并回顾了 1970 年《加拿大医学会杂志》（CMAJ）的一项早期调查。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一个节日里的怪现象。</b>文章从《绿毛怪格林奇》偷圣诞树的经典场景切入：如果格林奇懂点科学，他本可以说自己是为“圣诞树综合征”患者着想。所谓综合征，是一组症状的俗称——打喷嚏、流鼻涕、眼睛发痒、咳嗽、支气管炎，甚至哮喘发作，偏偏出现在人们把活树搬回家装饰的前后。</p>
+    <p><b>第二层：头号嫌疑人——霉菌。</b>在户外的干冷空气里，霉菌不太会在新砍的树上旺盛生长；可一旦把树搬进温暖、潮湿的客厅，原本就住在枝条上的霉菌便“开足马力”，孢子产量“爆炸式增长”（their spore production explodes）。</p>
+    <p><b>第三层：老解释站不住，于是去测空气。</b>1970 年的研究把矛头指向花粉和树液；但 Kurlandsky 指出，美国中西部北部冬天针叶树根本不产花粉。几乎同时，康涅狄格州的 Hemmers 发现患者本该在春秋加重，却在圣诞前后集中“发作”。他们在一位员工家的圣诞树旁摆空气采样器，采样两周：霉菌孢子从每立方米 <b>800 个</b>飙升到 <b>5,000 个</b>。不过每个人阈值不同，有人 1,500 就难受，有人要到 4,000。</p>
+    <p><b>第四层：孢子数里到底有什么？</b>Kurlandsky 拿到一笔年底前必须花完的小额经费，请儿科同事把自家圣诞树剪一小截装进干净的自封袋送来——<b>26 份标本</b>。他同时用传统培养法和新的 DNA 测序分析鉴定，列出曲霉（Aspergillus）、青霉（Penicillium）、枝孢霉（Cladosporium）、链格孢霉（Alternaria）等常见致敏霉菌：一张“喷嚏制造者”的通缉名单。</p>
+    <p><b>第五层：怎么办，以及别走到另一个极端。</b>有已知霉菌过敏的人可以提前用抗组胺药；挑新砍的树、进屋前摇一摇甚至冲水晾干；树在室内最多两周；放在阴凉处，用除湿机把湿度压到 50% 以下，远离热源；孩子别在树下逗留太久；装饰品擦灰；人造树也不是自动更好，要看存放是否干净。专家没有像格林奇那样劝大家别摆树——喜欢就摆，只要采取一些预防措施。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，节日里的实用健康科普。</b>圣诞树、潮湿、霉菌、过敏，全是生活里会遇到的场景；读完既知道“为什么会这样”，也知道“明天该怎么做”。</p>
+    <p><b>二，标准的“现象 → 旧解释 → 新证据 → 建议”结构。</b>六级、考研科普阅读最爱考这种行文：开头用故事抛出现象，中间用旧研究与新数据“打架”，最后给出平衡的建议。把每段的“功能”标出来，主旨题和段落作用题会好做很多。</p>
+    <p><b>三，语言鲜活，适合模仿。</b>作者爱用比喻和俏皮话（main villain、goes into overdrive、most-wanted list、stop short of going full Grinch），又把医生的直接引语原样放进文章；长难句有插入语、分词状语、宾语从句，很接近真题难度。词根也漂亮：drom-、flor-、pel-、spec-、hum-。</p>
+    <p><b>四，顺带练“证据的分寸感”。</b>一个员工家、两周采样、26 份标本——都是小样本；原文也没有说“所有人都会过敏”。读科普时把“作者说了什么”“证据有多强”分开看，是很重要的能力。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>你家里有没有这样的经验：一到某个季节或某个时刻，鼻子、皮肤或嗓子就开始不舒服？你以前把它归因于什么？</li>
+        <li>如果怀疑“一个症状是某样东西引起的”，你会怎样设计一个小实验来验证？至少需要测什么、和什么比？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">It’s one of the most memorable—and most devastating—scenes in Dr. Seuss’s How the Grinch Stole Christmas: The moment a sleepy Cindy Lou Who sees the Grinch, midway through cruelly stealing a Who family’s Christmas tree. When asked why he was taking their tree, the nefarious faux Santa improvises a lie about a defective light bulb. Had the Grinch been up on his science, though, he could have come up with a better excuse: a phenomenon known as “Christmas tree syndrome.” For people who suffer from it, the tree theft would almost qualify as a gift.</p>
+      <div class="zh-trans" id="zh-p1" hidden>这是苏斯博士《绿毛怪格林奇》中最令人难忘、也最令人揪心的场景之一：睡眼惺忪的小女孩辛迪·露撞见格林奇，它正残忍地偷走一户人家的圣诞树。被问起为什么要拿走树时，这个邪恶的假圣诞老人临时编了个谎，说灯泡坏了。<br><br>不过，要是格林奇懂点科学，他本可以找一个更好的借口：一种叫作“圣诞树综合征”的现象。对受这种综合征困扰的人来说，偷走圣诞树几乎算得上一份礼物。</div>
+      <div class="notes"><span class="note"><b>Had the Grinch been up on his science</b> 要是格林奇懂点科学（Had … been 是省略 if 的倒装虚拟语气，= If the Grinch had been…；be up on 熟悉、懂行）</span><span class="note"><b>improvises a lie about a defective light bulb</b> 临时编了个“灯泡坏了”的谎（improvise 即兴编造；defective 有缺陷的、坏了的）</span><span class="note"><b>a phenomenon known as “Christmas tree syndrome.”</b> 一种被称为“圣诞树综合征”的现象（a phenomenon known as… 一种叫作……的现象；syndrome 综合征）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Mold is likely the main villain in this story: Outside, in cold dry air, mold is less likely to flourish on a cut tree, but bring that same tree into a warm living room and the mold already living on the branches goes into overdrive. The molds most likely to trigger allergies thrive in warm, humid conditions, and once a tree comes indoors, “their spore production explodes,” says Dr. Lawrence E. Kurlandsky, a pediatric allergist who studied Christmas tree syndrome at SUNY Upstate Medical University.</p>
+      <div class="zh-trans" id="zh-p2" hidden>霉菌很可能是这个故事里的头号反派：在户外的干冷空气里，霉菌不太可能在一棵砍下的树上大量繁殖；但把同一棵树搬进温暖的客厅，原本就住在枝条上的霉菌便会开足马力。<br><br>最容易引发过敏的霉菌在温暖潮湿的环境里长得最旺；而一旦树进了屋，“它们的孢子产量就会爆炸式增长，”研究圣诞树综合征的纽约州立大学上州医科大学（SUNY Upstate Medical University）儿科过敏专科医生 Lawrence E. Kurlandsky 博士说。</div>
+      <div class="notes"><span class="note"><b>Mold is likely the main villain in this story</b> 霉菌很可能是这个故事里的头号反派（mold 霉菌；villain 反派、恶棍）</span><span class="note"><b>the mold already living on the branches goes into overdrive</b> 原本就住在枝条上的霉菌便“开足马力”（go into overdrive 进入超速运转、全力运转）</span><span class="note"><b>their spore production explodes</b> 它们的孢子产量会“爆炸式”增长（spore 孢子；production 产量；explode 激增）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">“It basically draws air in through a vacuum and deposits it onto a slide, which we can take and stain and put under a microscope and measure the amount or count of mold spores in the air,” Hemmers says. After collecting two weeks’ worth of samples, the researchers found that the mold spore counts in the family’s home soared from 800 to 5,000 per cubic meter. “It’s a very significant jump,” Hemmers notes. “And for a patient with allergies to mold, that’s going to trigger symptoms of allergic rhinitis, runny nose, sneezing, itchy, watery eyes, or potentially asthma, coughing, wheezing, and shortness of breath.”</p>
+      <div class="zh-trans" id="zh-p3" hidden>“它基本上是通过真空把空气吸进来，再沉积到一块载玻片上；我们可以把玻片拿去染色、放到显微镜下，测出空气中霉菌孢子的数量或计数，”Hemmers 说。<br><br>收集了两周的样本后，研究者发现，这户人家家里的霉菌孢子计数从每立方米 800 个猛增到 5000 个。<br><br>“这是一个非常显著的跃升，”Hemmers 指出，“对霉菌过敏的患者来说，这会引发过敏性鼻炎、流鼻涕、打喷嚏、眼睛发痒流泪，甚至可能诱发哮喘、咳嗽、喘鸣和气短。”</div>
+      <div class="notes"><span class="note"><b>draws air in through a vacuum and deposits it onto a slide</b> 靠真空把空气吸进来，再沉积到一块载玻片上（draw in 吸入；deposit 沉积、附着；slide 载玻片）</span><span class="note"><b>soared from 800 to 5,000 per cubic meter</b> 从每立方米 800 个猛增到 5000 个（soar 飙升；per cubic meter 每立方米）</span><span class="note"><b>allergic rhinitis</b> 过敏性鼻炎（rhinitis 鼻炎）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">With a timeline as fleeting as the stress-inducing holiday shopping season, Kurlandsky got right to work, collaborating with the hospital’s microbiology department to identify mold samples from Christmas trees, both through traditional culture methods and also by new DNA sequence analysis. There was just one problem: how to collect the samples. “I circulated a memo through the pediatric department, asking for a snippet of their Christmas tree placed into an unused, resealable, plastic zipper bag, brought to me and delivered to the lab,” he says. “Twenty-six specimens were obtained.” The molds identified in the study were like a most-wanted list of common sneeze-inducers, including Aspergillus, Penicillium, Cladosporium, and Alternaria. “These are the molds that most allergic children and adults are allergic to by skin testing,” he says. “Our report filled in the blank of what spore counts consisted of and their significance.”</p>
+      <div class="zh-trans" id="zh-p4" hidden>带着一张像令人压力山大的假日购物季一样短暂的时间表，Kurlandsky 立刻投入工作：他与医院的微生物科合作，通过传统的培养方法以及新的 DNA 测序分析，鉴定圣诞树上的霉菌样本。只有一个问题：样本该怎么收集。<br><br>“我在儿科传阅了一份通知，请大家把自家圣诞树的一小截放进一个没用过的可密封塑料拉链袋里，带给我、送到实验室，”他说，“最后收来了 26 份标本。”<br><br>研究鉴定出的霉菌，就像一张常见“喷嚏制造者”的通缉名单，包括曲霉（Aspergillus）、青霉（Penicillium）、枝孢霉（Cladosporium）和链格孢霉（Alternaria）。<br><br>“这些正是多数过敏儿童和成人在皮肤测试中呈阳性的霉菌，”他说，“我们的报告补上了空白：那些孢子计数里到底有哪些霉菌，以及它们意味着什么。”</div>
+      <div class="notes"><span class="note"><b>With a timeline as fleeting as the stress-inducing holiday shopping season</b> 时间表像令人压力山大的假日购物季一样短暂（fleeting 短暂的；stress-inducing 让人紧张的）</span><span class="note"><b>circulated a memo through the pediatric department</b> 在儿科部门传阅了一份通知（circulate 传阅、流转；memo 通知、备忘录；pediatric 儿科的）</span><span class="note"><b>like a most-wanted list of common sneeze-inducers</b> 就像一张列着常见“喷嚏制造者”的通缉名单（most-wanted list 通缉名单；inducer 诱发者，来自 induce 引起）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">“It could be better, but I wouldn’t say it’s automatically better,” Hemmers says. “Most people are going to keep these in their attic or basement. I think if it’s stored properly, if you take it out, you wipe it, you vacuum, it could be a better solution for those patients who have mold allergies.” Kurlandsky agrees that if it is dusted off before use, “an artificial tree might suffice” in mitigating allergic symptoms. But above all, our Christmas tree rituals should be guided by the joy they bring—a truth even the Grinch eventually recognized. “If you’re a mold allergy patient and you love the tree, go ahead, put it up,” Hemmers says—just take some precautions.</p>
+      <div class="zh-trans" id="zh-p5" hidden>“它可能更好，但我不会说它一定更好，”Hemmers 说，“大多数人会把这些人造树放在阁楼或地下室。我认为，如果存放得当，拿出来时擦一擦、用吸尘器吸一吸，对霉菌过敏的患者来说，它可能是个更好的选择。”<br><br>Kurlandsky 也同意：如果在使用前掸去灰尘，“一棵人造树或许就足够了”，能缓解过敏症状。<br><br>但最重要的是，我们的圣诞树仪式应当由它带来的快乐来引导——就连格林奇最终也明白了这一点。<br><br>“如果你是霉菌过敏患者，又很喜欢圣诞树，那就动手把它摆起来吧，”Hemmers 说，“只要采取一些预防措施就好。”</div>
+      <div class="notes"><span class="note"><b>keep these in their attic or basement</b> 把这些人造树放在阁楼或地下室（attic 阁楼；basement 地下室）</span><span class="note"><b>an artificial tree might suffice</b> 一棵人造树或许就足够了（artificial 人造的；suffice 足够、够用）</span><span class="note"><b>just take some precautions</b> 只要采取一些预防措施（take precautions 采取预防措施）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">syndrome</td><td class="ph">/ˈsɪndrəʊm/</td><td class="pos">n.</td><td>综合征；症候群</td><td class="ex">a phenomenon known as “Christmas tree syndrome.”</td></tr>
+        <tr><td class="vw">symptom</td><td class="ph">/ˈsɪmptəm/</td><td class="pos">n.</td><td>症状；征兆</td><td class="ex">a collection of symptoms—sneezing, runny nose, itchy eyes</td></tr>
+        <tr><td class="vw">lurk</td><td class="ph">/lɜːk/</td><td class="pos">v.</td><td>潜藏；潜伏；暗藏</td><td class="ex">Here’s what might be lurking on your tree</td></tr>
+        <tr><td class="vw">flourish</td><td class="ph">/ˈflʌrɪʃ/</td><td class="pos">v.</td><td>茂盛生长；繁荣；挥舞</td><td class="ex">in cold dry air, mold is less likely to flourish on a cut tree</td></tr>
+        <tr><td class="vw">trigger</td><td class="ph">/ˈtrɪɡə(r)/</td><td class="pos">v./n.</td><td>触发；引发；扳机；诱因</td><td class="ex">The molds most likely to trigger allergies thrive in warm, humid conditions</td></tr>
+        <tr><td class="vw">spore</td><td class="ph">/spɔː(r)/</td><td class="pos">n.</td><td>孢子</td><td class="ex">their spore production explodes</td></tr>
+        <tr><td class="vw">culprit</td><td class="ph">/ˈkʌlprɪt/</td><td class="pos">n.</td><td>元凶；肇事者；罪犯</td><td class="ex">This study pointed mostly to pollen and sap as the culprits.</td></tr>
+        <tr><td class="vw">flare</td><td class="ph">/fleə(r)/</td><td class="pos">n./v.</td><td>（病情）发作；加剧；突然烧旺</td><td class="ex">were having a flare or an increase in their symptoms in the middle of the winter</td></tr>
+        <tr><td class="vw">compelling</td><td class="ph">/kəmˈpelɪŋ/</td><td class="pos">adj.</td><td>令人信服的；引人注目的；紧迫的</td><td class="ex">That holiday peak was compelling, because outdoor mold levels generally decline by winter</td></tr>
+        <tr><td class="vw">soar</td><td class="ph">/sɔː(r)/</td><td class="pos">v.</td><td>猛增；飙升；高飞</td><td class="ex">the mold spore counts in the family’s home soared from 800 to 5,000 per cubic meter</td></tr>
+        <tr><td class="vw">threshold</td><td class="ph">/ˈθreʃhəʊld/</td><td class="pos">n.</td><td>阈值；门槛；临界点</td><td class="ex">Patients have different thresholds, so not everyone would be the same</td></tr>
+        <tr><td class="vw">specimen</td><td class="ph">/ˈspesɪmən/</td><td class="pos">n.</td><td>标本；样本；检验样本</td><td class="ex">Twenty-six specimens were obtained.</td></tr>
+        <tr><td class="vw">precaution</td><td class="ph">/prɪˈkɔːʃn/</td><td class="pos">n.</td><td>预防措施；防范</td><td class="ex">Only some of us might want to take precautions</td></tr>
+        <tr><td class="vw">humidity</td><td class="ph">/hjuːˈmɪdəti/</td><td class="pos">n.</td><td>湿度；潮湿</td><td class="ex">keeping that humidity under 50 percent</td></tr>
+        <tr><td class="vw">linger</td><td class="ph">/ˈlɪŋɡə(r)/</td><td class="pos">v.</td><td>逗留；徘徊；持续存在</td><td class="ex">discourage kids with mold allergies from lingering too long around the tree</td></tr>
+        <tr><td class="vw">mitigate</td><td class="ph">/ˈmɪtɪɡeɪt/</td><td class="pos">v.</td><td>缓解；减轻；缓和</td><td class="ex">“an artificial tree might suffice” in mitigating allergic symptoms</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-syndrome">
+    <h3 class="fw-h"><span class="fw-w">1. syndrome</span><span class="fw-ph">/ˈsɪndrəʊm/</span><span class="fw-pos">n.</span><span class="fw-zh">综合征；症候群</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">syn-</span>（一起，希腊语）＋ <span class="k-rt">drom-</span>（跑、跑道，希腊 dromos）＋ <span class="k-suf">-e</span>（名词词尾）。字面义：好几样东西“一起跑”——一组症状结伴出现 → 综合征。</p><div class="wt"><div class="wt-root"><b>希腊 syn- · 一起 ｜ dromos · 跑道、跑</b><span>run together —— 一组症状结伴跑出来，就成了“综合征”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 dromos · 跑道</b><span>主干形态 -drome / drom- ｜ 跑、跑道、赛跑的地方</span></div>
+<div class="wt-card hi"><div class="wt-cw">syndrome <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">drom-</span>（跑）＋ <span class="k-suf">-e</span>（名词）</div><div class="wt-m">综合征；症候群（原文 Christmas tree syndrome）</div></div>
+<div class="wt-card"><div class="wt-cw">hippodrome</div><div class="wt-bd"><span class="k-rt">hippo-</span>（马）＋ <span class="k-rt">drome</span>（跑道）</div><div class="wt-m">赛马场；马戏场（古代供赛马的长跑道）</div></div>
+<div class="wt-card"><div class="wt-cw">aerodrome</div><div class="wt-bd"><span class="k-rt">aero-</span>（航空）＋ <span class="k-rt">drome</span>（跑道）</div><div class="wt-m">机场（英式旧称；现在多说 airport）</div></div>
+<div class="wt-card"><div class="wt-cw">dromedary</div><div class="wt-bd"><span class="k-rt">dromed-</span>（奔跑的）＋ <span class="k-suf">-ary</span>（名词）</div><div class="wt-m">单峰骆驼（以善跑著称）</div></div>
+<div class="wt-note"><b>搭配</b><span>Christmas tree syndrome 圣诞树综合征（原文）</span><span>metabolic syndrome 代谢综合征</span><span>a rare genetic syndrome 罕见遗传综合征</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>syn- “一起”的一家</b><span>希腊 syn- 放到动词前：走到一起、合在一块</span></div>
+<div class="wt-card"><div class="wt-cw">synthesis</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">thes-</span>（放）＋ <span class="k-suf">-is</span></div><div class="wt-m">放到一起 → 合成；综合</div></div>
+<div class="wt-card"><div class="wt-cw">synergy</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">erg-</span>（工作）＋ <span class="k-suf">-y</span></div><div class="wt-m">一起干活 → 协同效应；合力</div></div>
+<div class="wt-card"><div class="wt-cw">synonym</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">onym-</span>（名字）</div><div class="wt-m">同一个名字 → 同义词</div></div>
+<div class="wt-card"><div class="wt-cw">synopsis</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">ops-</span>（看）＋ <span class="k-suf">-is</span></div><div class="wt-m">放在一起看 → 梗概；提要</div></div>
+<div class="wt-note"><b>彩蛋</b><span>syn- 来自希腊语“一起、共同”，和拉丁 com- 是“远房亲戚”</span><span>synthetic（合成的）、sympathy（同情）都属于这一大家</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>sym- · syn- 的变体</b><span>在 b / m / p 前，syn- 常变成 sym-，为了好念</span></div>
+<div class="wt-card"><div class="wt-cw">symptom</div><div class="wt-bd"><span class="k-pre">sym-</span>（一起）＋ <span class="k-rt">ptom-</span>（落下）</div><div class="wt-m">和病一起落下的现象 → 症状（原文）</div></div>
+<div class="wt-card"><div class="wt-cw">sympathy</div><div class="wt-bd"><span class="k-pre">sym-</span>（一起）＋ <span class="k-rt">path-</span>（感受）＋ <span class="k-suf">-y</span></div><div class="wt-m">一起感受 → 同情；体谅</div></div>
+<div class="wt-card"><div class="wt-cw">symmetry</div><div class="wt-bd"><span class="k-pre">sym-</span>（一起）＋ <span class="k-rt">metr-</span>（量）＋ <span class="k-suf">-y</span></div><div class="wt-m">两边量得一样 → 对称</div></div>
+<div class="wt-card"><div class="wt-cw">symphony</div><div class="wt-bd"><span class="k-pre">sym-</span>（一起）＋ <span class="k-rt">phon-</span>（声音）＋ <span class="k-suf">-y</span></div><div class="wt-m">一起发声 → 交响乐</div></div>
+<div class="wt-note"><b>防混</b><span>syn- 在 b / m / p 前多写成 sym-：symptom、sympathy、symmetry</span><span>syndrome 重音在最前 /ˈsɪndrəʊm/，不是 syn-DROME</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · symptom（症状）与 sympathy（同情）。</b>它们和 syndrome 一样，都顶着希腊前缀 syn-“一起”。symptom 字面是“和病一起落下来的东西”，sympathy 是“和对方一起感受”。</p><p><b>历史演变。</b>希腊语 dromos 本义“跑、跑道”（hippodrome 赛马场、aerodrome 机场都保留了“跑道”）。syn- ＋ dromos 合成 syndromos，意思是“一起奔跑、同时发生”。医学拉丁语把它变成 syndrome，16 世纪进入英语，最初指“一组同时出现的现象”；19 世纪末现代医学分科后固定为“一组症状同时出现、常常指向同一种病”的组合，如 Down syndrome（唐氏综合征）。原文 <b>Christmas tree syndrome</b> 是俗称：把“摆树后一起出现的那组症状”打包起了个名字——注意它不是正式病名，文中也说只有部分人会中招。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a set of symptoms or medical signs that occur together and suggest a particular disease or condition; a characteristic combination of opinions, features, or behaviours.</p><p><b>基本义 → 衍生义。</b>基本义：一组症状同时出现 → ① 医学：综合征、症候群（metabolic syndrome、Down syndrome）；② 广义：一组现象的组合（a syndrome of complaints 一连串抱怨）；③ 习惯用法：X syndrome 常用来调侃“某场景下的通病”（Christmas tree syndrome 圣诞树综合征；not-invented-here syndrome “不是我们发明的”排外综合征）；④ 形容词 syndromic（综合征的）。</p><ul class="fw-ex"><li>Christmas tree syndrome is the name for a collection of symptoms—sneezing, runny nose, itchy eyes, cough, bronchitis, and even asthma attacks—some people experience right around the time they’ve adorned their home with a live Christmas tree.<span>原文：圣诞树综合征是一组症状的总称——打喷嚏、流鼻涕、眼睛发痒、咳嗽、支气管炎，甚至哮喘发作；有些人在把一棵真的圣诞树搬回家装饰起来前后，就会出现这些症状。</span></li><li>Doctors look for a cluster of signs that together make up a syndrome, rather than a single symptom.<span>医生寻找的是一起构成某个综合征的一组体征，而不是孤立的单一症状。</span></li><li>Office workers often joke about “Monday syndrome”: a sudden headache on the way back to the desk.<span>上班族常开玩笑说“周一综合征”：一回到工位，头就突然疼起来。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>condition（状况、疾病，最宽泛）；disorder（功能紊乱，偏医学）；disease（有明确病理机制的疾病）；cluster of symptoms（一组症状，解释性说法）。</p><p><b>反义 · </b>isolated symptom（孤立症状）；a clean bill of health（健康证明，语义反向）。</p><p><b>形近 · </b>syndrome（综合征，syn- 一起）vs. symptom（症状，sym- 一起落下）——一个是“一组”，一个是“单个”；别拼成 syndrom。</p></div>
+  </article>
+
+  <article class="fw" id="fw-flourish">
+    <h3 class="fw-h"><span class="fw-w">2. flourish</span><span class="fw-ph">/ˈflʌrɪʃ/</span><span class="fw-pos">v.</span><span class="fw-zh">茂盛生长；繁荣；挥舞；炫耀</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">flor-</span>（花，拉丁 flos, floris）＋ <span class="k-suf">-ish</span>（动词词尾，经古法语 florir）。字面义：开花 → 长势旺盛 → 兴旺、繁荣。</p><div class="wt"><div class="wt-root"><b>拉丁 flos / floris · 花</b><span>flower —— 先开花，再“开花结果”地兴旺起来</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 florere · 开花、兴旺</b><span>主干形态 flor- ｜ 从“开花”到“兴盛”，再到“花式动作”</span></div>
+<div class="wt-card hi"><div class="wt-cw">flourish <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-suf">-ish</span>（动词词尾）</div><div class="wt-m">茂盛生长；繁荣；挥舞（原文 mold is less likely to flourish）</div></div>
+<div class="wt-card"><div class="wt-cw">flourishing</div><div class="wt-bd"><span class="k-rt">flourish</span> ＋ <span class="k-suf">-ing</span></div><div class="wt-m">欣欣向荣的；蓬勃发展的</div></div>
+<div class="wt-card"><div class="wt-cw">flourished</div><div class="wt-bd"><span class="k-rt">flourish</span> ＋ <span class="k-suf">-ed</span></div><div class="wt-m">茂盛过；繁荣过（过去式 / 过去分词）</div></div>
+<div class="wt-card"><div class="wt-cw">a flourish</div><div class="wt-bd"><span class="k-rt">flourish</span>（名词用法）</div><div class="wt-m">花式动作；华丽辞藻（with a flourish 一挥而就）</div></div>
+<div class="wt-note"><b>搭配</b><span>plants flourish in warm, wet weather 植物在湿热天气里长得旺</span><span>a flourishing business 欣欣向荣的生意</span><span>with a flourish 漂亮地 / 带着花式动作</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>flor- 花的一家</b><span>同一个“花”，长成不同的词</span></div>
+<div class="wt-card"><div class="wt-cw">flower</div><div class="wt-bd"><span class="k-rt">flor-</span> → 古法语 flor → 英语 flour / flower</div><div class="wt-m">花；开花（词形和中古拼写一起演变）</div></div>
+<div class="wt-card"><div class="wt-cw">floral</div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">花的；花卉图案的（floral dress 碎花裙）</div></div>
+<div class="wt-card"><div class="wt-cw">florist</div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-suf">-ist</span>（人）</div><div class="wt-m">花商；花艺师</div></div>
+<div class="wt-card"><div class="wt-cw">floriculture</div><div class="wt-bd"><span class="k-rt">flori-</span>（花）＋ <span class="k-rt">culture</span>（栽培）</div><div class="wt-m">花卉栽培；花艺业</div></div>
+<div class="wt-note"><b>彩蛋</b><span>flower 与 flour（面粉）曾是同一串字母的拼写变体</span><span>flour 本义是谷物磨出的“精华部分”，和“花”是同一个思路</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>flor- 的“彩蛋词”</b><span>地名、状态、时期——都从“花”出发</span></div>
+<div class="wt-card"><div class="wt-cw">florid</div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-suf">-id</span>（……的，拉丁 floridus）</div><div class="wt-m">花一般的 → 红润的（florid face）；过分华丽的（florid prose）</div></div>
+<div class="wt-card"><div class="wt-cw">Florida</div><div class="wt-bd">西班牙语 <span class="k-rt">florida</span> “a flower”</div><div class="wt-m">佛罗里达：西班牙语“鲜花之地”</div></div>
+<div class="wt-card"><div class="wt-cw">florescence</div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-rt">escence</span>（开始出现）</div><div class="wt-m">开花期；全盛期</div></div>
+<div class="wt-card"><div class="wt-cw">floret</div><div class="wt-bd"><span class="k-rt">flor-</span>（花）＋ <span class="k-suf">-et</span>（小）</div><div class="wt-m">小花（如西兰花的一朵朵小花球）</div></div>
+<div class="wt-note"><b>防混</b><span>flourish 主要表示“长得好、生意兴隆”，也可指“挥舞”；不常用作“开花”</span><span>“开花”用 bloom / blossom；florid 是“红润 / 花哨”，不是“正在开花”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · flower（花）与 floral（花的）。</b>它们和 flourish 共享拉丁词根 flos / floris“花”。从“花”到动词，中间是拉丁 florere“开花、兴旺”，再经古法语 florir，进入英语时写作 florisshen，后来元音和拼写逐渐简化成 flourish。</p><p><b>历史演变。</b>13 世纪英语里已有 florisshen（“开花、兴旺”）；到 16 世纪，flourish 开始有了更生动的引申义：“挥舞（剑、手帕）”“大谈特谈”“写花体字”——都是像开花一样“把动作铺展开”。原文 <b>mold is less likely to flourish on a cut tree</b>：在户外干冷空气里，霉菌在砍下的树上“长不起来”；一进暖屋子就反过来了。另有一个跨界彩蛋：<b>Florida</b> 是西班牙语 florida“开满花的”，Spanish 探险者看到遍地鲜花，就给它起了这个名字。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to grow or develop successfully; to be healthy and strong; to wave something in the air so that people notice it; (noun) a dramatic or stylish movement or phrase.</p><p><b>基本义 → 衍生义。</b>基本义：植物长得旺、开花 → ① 生物：旺盛生长（mold flourishes in warm, humid conditions）；② 社会：繁荣、兴旺（trade / arts flourish）；③ 动作：挥舞、炫耀（flourish a ticket / a sword）；④ 名词：花式动作或华丽辞藻（with a flourish）；⑤ 派生：flourishing 繁荣的；flourish 的过去式可直接加 -ed。</p><ul class="fw-ex"><li>Outside, in cold dry air, mold is less likely to flourish on a cut tree, but bring that same tree into a warm living room and the mold already living on the branches goes into overdrive.<span>原文：在户外的干冷空气里，霉菌不太可能在一棵砍下的树上大量繁殖；但把同一棵树搬进温暖的客厅，原本就住在枝条上的霉菌便会开足马力。</span></li><li>With the windows closed and the heating on, house dust mites can flourish all winter.<span>窗户紧闭、暖气一开，屋里的尘螨就能整个冬天旺盛繁殖。</span></li><li>She signed the report, then added her name with a flourish.<span>她在报告上签了字，又用一个花式的笔锋添上了自己的名字。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>thrive（茁壮成长，最中性，也常用于动物/企业）；bloom（开花；蓬勃发展，偏开花本身）；prosper（繁荣，多指经济、事业）；grow well（长得好，口语）。</p><p><b>反义 · </b>wither（枯萎）；wilt（蔫掉）；decline（衰退）；dwindle（日渐减少）。</p><p><b>形近 · </b>flourish（茂盛；繁荣）vs. flour（面粉）vs. floral（花的）vs. florid（红润的；花哨的）——看词尾：-ish 是动词，-al 是形容词，-id 是形容词“带……特性的”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-compelling">
+    <h3 class="fw-h"><span class="fw-w">3. compelling</span><span class="fw-ph">/kəmˈpelɪŋ/</span><span class="fw-pos">adj.</span><span class="fw-zh">令人信服的；引人注目的；紧迫的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">com-</span>（一起、加强，在 p 前同化为 com-）＋ <span class="k-rt">pel-</span>（推、驱，拉丁 pellere）＋ <span class="k-suf">-ing</span>（形容词后缀）。字面义：把人往一个结论上“推”过去 → 让人不得不信、不得不看。</p><div class="wt"><div class="wt-root"><b>拉丁 pellere · 推、驱赶</b><span>push —— 把你往某个结论上推的力量</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>com- · 一起推</b><span>把阻力压下去，逼着往前走</span></div>
+<div class="wt-card hi"><div class="wt-cw">compelling <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">com-</span>（加强）＋ <span class="k-rt">pel-</span>（推）＋ <span class="k-suf">-ing</span>（……的）</div><div class="wt-m">推着你必须相信的 → 令人信服的；引人入胜的</div></div>
+<div class="wt-card"><div class="wt-cw">compel</div><div class="wt-bd"><span class="k-pre">com-</span>（加强）＋ <span class="k-rt">pel-</span>（推）</div><div class="wt-m">强迫；迫使（compel sb to do sth）</div></div>
+<div class="wt-card"><div class="wt-cw">compulsion</div><div class="wt-bd"><span class="k-rt">compel</span> ＋ <span class="k-suf">-sion</span>（名词）</div><div class="wt-m">强迫；难以抗拒的冲动</div></div>
+<div class="wt-card"><div class="wt-cw">compulsory</div><div class="wt-bd"><span class="k-rt">compuls-</span> ＋ <span class="k-suf">-ory</span>（……的）</div><div class="wt-m">强制性的；必修的（compulsory course）</div></div>
+<div class="wt-note"><b>搭配</b><span>compelling evidence / reason 有力证据 / 令人信服的理由</span><span>a compelling read 引人入胜的读物</span><span>That holiday peak was compelling. 那个节日高峰很能说明问题（原文）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>方向全看前缀</b><span>同一个 pel-：往外推、往回推、往里推、往前推</span></div>
+<div class="wt-card"><div class="wt-cw">expel</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">pel-</span>（推）</div><div class="wt-m">推出去 → 开除；排出；驱逐</div></div>
+<div class="wt-card"><div class="wt-cw">repel</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">pel-</span>（推）</div><div class="wt-m">推回去 → 击退；使反感（repellent 驱虫剂）</div></div>
+<div class="wt-card"><div class="wt-cw">impel</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">pel-</span>（推）</div><div class="wt-m">从内心往前推 → 驱使；促使</div></div>
+<div class="wt-card"><div class="wt-cw">propel</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">pel-</span>（推）</div><div class="wt-m">往前推 → 推进；驱动（propeller 螺旋桨）</div></div>
+<div class="wt-note"><b>词根画面</b><span>ex- 出去（expel）· re- 回来（repel）· im- 向内（impel）· pro- 向前（propel）</span><span>compel 是“一起压着推”，所以语气最重：不得不</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>推出来的“物理词”</b><span>pel- 变形为 -pulse / -pulsion，还是“推”</span></div>
+<div class="wt-card"><div class="wt-cw">pulse</div><div class="wt-bd"><span class="k-rt">puls-</span>（推、冲）＋ <span class="k-suf">-e</span></div><div class="wt-m">血液被推着走 → 脉搏；脉冲</div></div>
+<div class="wt-card"><div class="wt-cw">impulse</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">pulse</span>（推）</div><div class="wt-m">心里一推 → 冲动；脉冲</div></div>
+<div class="wt-card"><div class="wt-cw">propulsion</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">puls-</span>（推）＋ <span class="k-suf">-ion</span></div><div class="wt-m">推进；推进力</div></div>
+<div class="wt-card"><div class="wt-cw">expulsion</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">puls-</span>（推）＋ <span class="k-suf">-ion</span></div><div class="wt-m">推出去 → 驱逐；开除</div></div>
+<div class="wt-note"><b>防混</b><span>compelling“令人信服”，impulsive“冲动的”，compulsory“强制的”——拼写像，词义全不同</span><span>compel 偏外部压力“强迫”，impel 偏内心力量“驱使”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · propel（推进）与 pulse（脉搏）。</b>它们和 compelling 共享拉丁 pellere“推、驱赶”。pulse 是血液一下一下被“推”出去；propel 是往前推，飞机的 propeller（螺旋桨）就是“往前推的东西”。</p><p><b>历史演变。</b>拉丁 compellere“一起赶、强迫” → 现在分词 compellens → 14 世纪英语 compel“强迫” → 16 世纪出现 compelling，最初多指“强迫的、不可抗拒的”，如 compelling necessity（迫不得已）；后来重心转向“把人的注意力/信念推过去”——“令人信服、引人入胜”，如 compelling evidence、a compelling story。原文 <b>That holiday peak was compelling</b>：假日就诊高峰“很能说明问题”——它说服了 Hemmers 团队去查圣诞树。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>so interesting or convincing that you have to pay attention or agree; very urgent or important (a compelling need / reason).</p><p><b>基本义 → 衍生义。</b>基本义：推着你信或看 → ① 论证：令人信服的（compelling evidence / argument）；② 内容：引人入胜的（a compelling read / performance）；③ 必要性：紧迫的、必须处理的（a compelling reason to act）；④ 动词 compel：强迫，compulsion：强迫/冲动；compulsory：强制的。</p><ul class="fw-ex"><li>That holiday peak was compelling, because outdoor mold levels generally decline by winter, Hemmers says.<span>原文：Hemmers 说，节日的这个高峰很能说明问题，因为户外的霉菌水平到冬天通常会下降。</span></li><li>The researchers had a compelling reason to look closer: no other season produced such a clear rise in allergy visits.<span>研究者有充分的理由继续深查：没有哪个季节像这样让过敏就诊量明显上升。</span></li><li>It is a compelling story, but a story is not the same as proof.<span>这是一个引人入胜的故事，但故事不等于证据。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>convincing（有说服力的，偏证据）；persuasive（善于说服的，偏人/话术）；gripping（扣人心弦的，偏故事）；urgent（紧迫的，偏必要）。</p><p><b>反义 · </b>unconvincing（不能令人信服的）；weak（论证无力的）；boring / dull（乏味的，指内容）；unpersuasive（缺乏说服力的）。</p><p><b>形近 · </b>compelling（令人信服的）vs. compellingly（副词）vs. compulsory（强制的，必修的）vs. impulsive（冲动的）vs. propel（推进）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-specimen">
+    <h3 class="fw-h"><span class="fw-w">4. specimen</span><span class="fw-ph">/ˈspesɪmən/</span><span class="fw-pos">n.</span><span class="fw-zh">标本；样本；检验样本</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">spec-</span>（看，拉丁 specere）＋ <span class="k-suf">-i-</span>（连接元音）＋ <span class="k-rt">-men</span>（名词词尾，表示“物、结果”）。字面义：拿给人看的东西 → 供观察或检验的标本。</p><div class="wt"><div class="wt-root"><b>拉丁 specere · 看</b><span>look —— 一切“看”的词，在这里汇成 spec- / spect- 大家族</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>spec- · 看</b><span>看见、观察、看出来的样子</span></div>
+<div class="wt-card hi"><div class="wt-cw">specimen <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">spec-</span>（看）＋ <span class="k-suf">-i-</span> ＋ <span class="k-rt">-men</span>（物）</div><div class="wt-m">拿来看的东西 → 标本；样本（原文 Twenty-six specimens）</div></div>
+<div class="wt-card"><div class="wt-cw">species</div><div class="wt-bd"><span class="k-rt">spec-</span>（看）＋ <span class="k-suf">-ies</span>（外观）</div><div class="wt-m">（看起来一样的）一类 → 物种（单复数同形）</div></div>
+<div class="wt-card"><div class="wt-cw">spectrum</div><div class="wt-bd"><span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-trum</span>（结果）</div><div class="wt-m">看到的影像 → 光谱；范围</div></div>
+<div class="wt-card"><div class="wt-cw">speculate</div><div class="wt-bd"><span class="k-rt">spec-</span>（看）＋ <span class="k-suf">-ulate</span>（反复做）</div><div class="wt-m">反复四处看 → 推测；投机</div></div>
+<div class="wt-note"><b>搭配</b><span>a blood / urine specimen 血液 / 尿液样本</span><span>a specimen of handwriting 笔迹样本</span><span>Twenty-six specimens were obtained. 共收来 26 份标本（原文）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>往里看、看穿、往前看</b><span>in- 往里 · per- 穿过 · pro- 向前 · re- 再看</span></div>
+<div class="wt-card"><div class="wt-cw">inspect</div><div class="wt-bd"><span class="k-pre">in-</span>（往里）＋ <span class="k-rt">spect-</span>（看）</div><div class="wt-m">往里面看 → 检查；视察</div></div>
+<div class="wt-card"><div class="wt-cw">perspective</div><div class="wt-bd"><span class="k-pre">per-</span>（穿过）＋ <span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-ive</span></div><div class="wt-m">看透 → 视角；透视法</div></div>
+<div class="wt-card"><div class="wt-cw">prospect</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">spect-</span>（看）</div><div class="wt-m">向前看 → 前景；展望</div></div>
+<div class="wt-card"><div class="wt-cw">respect</div><div class="wt-bd"><span class="k-pre">re-</span>（再、反复）＋ <span class="k-rt">spect-</span>（看）</div><div class="wt-m">反复看 → 尊重；方面</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>respect 字面是“反复看”：值得你多看几眼的人，才会被尊重</span><span>prospect 向前看是“前景”，spectator 看的人就是“观众”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>看的人与看的景</b><span>同一双眼睛，看出来的不同名词</span></div>
+<div class="wt-card"><div class="wt-cw">spectator</div><div class="wt-bd"><span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-ator</span>（人）</div><div class="wt-m">看的人 → 观众（sporting spectator 体育观众）</div></div>
+<div class="wt-card"><div class="wt-cw">spectacle</div><div class="wt-bd"><span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-acle</span>（物）</div><div class="wt-m">让人看的东西 → 奇观；壮观场面</div></div>
+<div class="wt-card"><div class="wt-cw">spectacular</div><div class="wt-bd"><span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-acular</span>（……的）</div><div class="wt-m">壮观的；惊人的；精彩的</div></div>
+<div class="wt-card"><div class="wt-cw">spectacles</div><div class="wt-bd"><span class="k-rt">spect-</span>（看）＋ <span class="k-suf">-acles</span>（复数）</div><div class="wt-m">用来看的两片 → 眼镜（英式）</div></div>
+<div class="wt-note"><b>防混</b><span>specimen 指一份具体的“样本 / 标本”；species 是物种（单复数同形）；sample 泛指样品，更口语、更商业</span><span>specimen 更强调“供研究、检验、展示”；说“血样 / 尿样”优先 specimen</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · inspect（检查）与 respect（尊重）。</b>它们和 specimen 都来自拉丁 specere“看”。inspect 是“往里看”，respect 是“反复看”，spectator 是“看的人”。</p><p><b>历史演变。</b>拉丁 specere“看” → 名词 specimen“供查看的东西、样本”（拉丁语里已有“标本、证据”之意）→ 17 世纪进入英语，先是“样品、样张”（如 a specimen of handwriting），后来成为科学实验室的常用词：生物标本、地质标本、医学检验样本。原文里 Kurlandsky 请同事剪一小段圣诞树枝装进干净的自封袋，共收来 <b>26 份标本（Twenty-six specimens）</b>——正是“拿来看、拿来鉴定”的东西。注意：specimen 是可数名词，复数是 specimens。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a small amount of something that is examined or tested; an example of something, especially for showing what it is like; a sample of a person’s blood or urine for medical testing.</p><p><b>基本义 → 衍生义。</b>基本义：供查看的样本 → ① 实验/检验：标本、样本（blood specimen、tissue specimen）；② 取样：a specimen of handwriting / a rock specimen；③ 展示：样张、示例（specimen page 样页；specimen signature 预留签名样本）；④ 幽默用法：a fine specimen of… “一个十足的……家伙”（a fine specimen of laziness）；⑤ 派生：specify 明确说明、specific 具体的（同属 spec- 家族，但路径不同）。</p><ul class="fw-ex"><li>“Twenty-six specimens were obtained.”<span>原文：共收来了 26 份标本。</span></li><li>The nurse took a blood specimen and sent it to the lab before lunch.<span>护士在午饭前取了血样，送到实验室。</span></li><li>Each specimen was placed in an unused, resealable plastic bag.<span>每份标本都放进了一个没用过的可密封塑料袋里。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>sample（样品，最宽泛，商业/统计都能用）；specimen（标本/检验样本，偏科研和医学）；example（例子，最日常）；swab（拭子样本，偏检测用）。</p><p><b>反义 · </b>whole（整体）；population（总体，统计上与样本相对）。</p><p><b>形近 · </b>specimen（样本）vs. species（物种）vs. specimen 的复数是 specimens；别把 species 当“样本的复数”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-humidity">
+    <h3 class="fw-h"><span class="fw-w">5. humidity</span><span class="fw-ph">/hjuːˈmɪdəti/</span><span class="fw-pos">n.</span><span class="fw-zh">湿度；潮湿</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">humid-</span>（潮湿的，拉丁 humidus）＋ <span class="k-suf">-ity</span>（名词后缀，表示状态）。字面义：潮湿的状态 → 湿度。</p><div class="wt"><div class="wt-root"><b>拉丁 humidus / umere · 湿</b><span>moist —— 湿气一多，霉菌就开足马力</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>humid- · 潮湿</b><span>主干形态 humid- ｜ 加后缀，变出“湿度、加湿、除湿”</span></div>
+<div class="wt-card hi"><div class="wt-cw">humidity <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">humid-</span>（湿）＋ <span class="k-suf">-ity</span>（状态）</div><div class="wt-m">湿度；潮湿（原文 keeping that humidity under 50 percent）</div></div>
+<div class="wt-card"><div class="wt-cw">humid</div><div class="wt-bd"><span class="k-rt">humid-</span>（湿的）</div><div class="wt-m">潮湿的；湿热的（warm, humid conditions）</div></div>
+<div class="wt-card"><div class="wt-cw">humidify</div><div class="wt-bd"><span class="k-rt">humid-</span> ＋ <span class="k-suf">-ify</span>（使……）</div><div class="wt-m">使湿润 → 加湿（动词）</div></div>
+<div class="wt-card"><div class="wt-cw">dehumidifier</div><div class="wt-bd"><span class="k-pre">de-</span>（去除）＋ <span class="k-rt">humid-</span> ＋ <span class="k-suf">-ifier</span>（器）</div><div class="wt-m">除湿机（原文 You may want to have a dehumidifier going）</div></div>
+<div class="wt-note"><b>搭配</b><span>relative humidity 相对湿度</span><span>high / low humidity 高 / 低湿度</span><span>keep the humidity under 50 percent 把湿度控制在 50% 以下（原文）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一个 umor · 体液 → 脾气 → 幽默</b><span>h 开头是拼写后加的；“湿”这个本义藏得最深</span></div>
+<div class="wt-card"><div class="wt-cw">humor</div><div class="wt-bd"><span class="k-rt">hum-</span>（湿）＋ <span class="k-suf">-or</span>（名词）</div><div class="wt-m">中世纪医学“体液” → 由体液决定的脾气 → 幽默</div></div>
+<div class="wt-card"><div class="wt-cw">humorous</div><div class="wt-bd"><span class="k-rt">humor</span> ＋ <span class="k-suf">-ous</span>（……的）</div><div class="wt-m">幽默的；滑稽的</div></div>
+<div class="wt-card"><div class="wt-cw">good-humored</div><div class="wt-bd"><span class="k-rt">good</span> ＋ <span class="k-rt">humored</span>（脾气的）</div><div class="wt-m">好脾气的；随和的</div></div>
+<div class="wt-card"><div class="wt-cw">humoral</div><div class="wt-bd"><span class="k-rt">humor</span> ＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">体液的（humoral immunity 体液免疫）</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>古西医认为人有四种“体液”（血液、黏液、黄胆汁、黑胆汁），比例决定性格</span><span>脾气温和的人被叫 good-humored，后来 humor 才专门指“幽默”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>生活里的湿气</b><span>加湿、除湿、保湿——都围着一个 humid 转</span></div>
+<div class="wt-card"><div class="wt-cw">dehumidify</div><div class="wt-bd"><span class="k-pre">de-</span>（去除）＋ <span class="k-rt">humidify</span>（加湿）</div><div class="wt-m">除湿（动词）</div></div>
+<div class="wt-card"><div class="wt-cw">humidification</div><div class="wt-bd"><span class="k-rt">humidify</span> ＋ <span class="k-suf">-ication</span>（名词）</div><div class="wt-m">加湿；湿润化</div></div>
+<div class="wt-card"><div class="wt-cw">humidor</div><div class="wt-bd"><span class="k-rt">humid-</span>（湿）＋ <span class="k-suf">-or</span>（器物）</div><div class="wt-m">保湿盒（雪茄、烟草保湿用）</div></div>
+<div class="wt-note"><b>防混</b><span>humidity 是“空气里的湿度”；humor 是“幽默/脾气”；humid 是形容词</span><span>dehumidifier 是机器（除湿机），dehumidify 是动作（除湿）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · humid（潮湿的）与 humor（幽默；体液）。</b>它们都来自拉丁语 umere“湿”。humid 直接来自 humidus“潮湿的”；humor 来自 umor“湿气、液体”——中世纪的欧洲医学认为人体由四种“体液”组成，比例不同决定人的气质和脾气。</p><p><b>历史演变。</b>拉丁 humidus“潮湿的” → 14 世纪英语 humid“湿的” → 16 世纪 humid 加 -ity 变成 humidity（湿度）。而 humor 从“体液”到“脾气”再到“幽默”：莎士比亚把“性格中的古怪倾向”叫 humor，18 世纪以后 humor 才越来越多指“逗人发笑的东西”。原文 <b>keep that humidity under 50 percent</b>：Hemmers 建议用除湿机把室内湿度压到 50% 以下——因为霉菌最爱温暖潮湿，湿度一降，孢子爆发就慢下来。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the amount of water in the air; the state of being wet and damp; the condition of being humid.</p><p><b>基本义 → 衍生义。</b>基本义：潮湿的状态 → ① 气象：空气湿度（relative humidity 相对湿度；humidity 60%）；② 体感：闷热潮湿（the humidity in summer）；③ 室内/储藏：湿度控制（keep the humidity low）；④ 派生：humid 形容词、humidify 加湿、dehumidifier 除湿机。</p><ul class="fw-ex"><li>“You may want to have a dehumidifier going, with a goal of keeping that humidity under 50 percent,” he says.<span>原文：“你可以开着除湿机，目标是把湿度控制在 50% 以下，”他说。</span></li><li>Mold grows quickly in warm, humid conditions, so keeping the humidity low is half the battle.<span>霉菌在温暖潮湿的环境里长得很快，所以把湿度压低就等于赢了一半。</span></li><li>The report says indoor humidity above 60 percent can make the air feel much hotter than it really is.<span>报告说，室内相对湿度超过 60% 时，人会觉得空气比实际热得多。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>moisture（水分、湿气，偏具体的水汽）；dampness（潮湿，偏阴湿、发潮，多带贬义）；wetness（湿，最中性）；mugginess（闷热潮湿）。</p><p><b>反义 · </b>dryness（干燥）；aridity（干旱）；drought（干旱，偏气候）。</p><p><b>形近 · </b>humidity（湿度）vs. humid（潮湿的）vs. humble（谦逊的；卑微的，别混）vs. humor（幽默）vs. humility（谦逊）。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Christmas tree ______ is the name for a group of symptoms some people get after bringing a live tree indoors.</li>
+<li>Outside, in cold dry air, mold is less likely to ______ on a cut tree; in a warm living room it goes into overdrive.</li>
+<li>That holiday peak was ______ because outdoor mold levels generally decline by winter.</li>
+<li>Kurlandsky asked colleagues to bring him a snippet of their tree in a zipper bag; twenty-six ______ were obtained.</li>
+<li>Keeping the room cool and dry helps: Hemmers suggests running a dehumidifier to keep the ______ under 50 percent.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>syndrome</b> — Christmas tree syndrome 圣诞树综合征。</li>
+<li><b>flourish</b> — 霉菌在干冷户外“长不起来”，进暖屋子就爆发。</li>
+<li><b>compelling</b> — 那个节日高峰“很能说明问题”。</li>
+<li><b>specimens</b> — 26 份标本（specimen 的复数）。</li>
+<li><b>humidity</b> — 把室内湿度控制在 50% 以下。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Christmas tree syndrome is the name for a collection of symptoms</span>—sneezing, runny nose, itchy eyes, cough, bronchitis, and even asthma attacks—<span class="hl">some people experience right around the time</span> they’ve adorned their home with a live Christmas tree.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>Christmas tree syndrome is the name for a collection of symptoms…</b>（圣诞树综合征是一组症状的总称）。② 两个破折号之间是<b>插入语</b>，列举症状（sneezing、runny nose、itchy eyes、cough、bronchitis、asthma attacks），去掉后主干依然完整：a collection of symptoms some people experience。③ <b>some people experience</b> 是省略了关系代词 that / which 的<b>定语从句</b>，修饰 symptoms：有些人会经历这些症状。④ <b>right around the time</b> 是时间状语；<b>they’ve adorned their home with a live Christmas tree</b> 是修饰 time 的定语从句（省略 when）；adorn A with B 用 B 装饰 A。⑤ 读法：先抓“综合征 = 一组症状的总称”，再补“哪些症状”，最后看“谁、在什么时候”出现症状。</p>
+      <p class="tr"><b>译文：</b>圣诞树综合征是一组症状的总称——打喷嚏、流鼻涕、眼睛发痒、咳嗽、支气管炎，甚至哮喘发作；有些人在把一棵真的圣诞树搬回家装饰起来的前后，就会出现这些症状。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">With a timeline as fleeting as the stress-inducing holiday shopping season</span>, Kurlandsky <span class="hl">got right to work</span>, <span class="hl">collaborating with the hospital’s microbiology department</span> to identify mold samples from Christmas trees, both through traditional culture methods and also by new DNA sequence analysis.</p>
+      <p class="break"><b>结构：</b>① 句首 <b>With a timeline as fleeting as the stress-inducing holiday shopping season</b> 是 with 复合结构作<b>伴随/原因状语</b>：时间表像令人压力山大的假日购物季一样短暂；<b>as + 形容词 + as</b> 表示“像……一样”。② 主干很短：<b>Kurlandsky got right to work</b>（Kurlandsky 立刻投入工作）；get right to work 立刻着手。③ <b>collaborating with the hospital’s microbiology department</b> 是现在分词短语作<b>伴随状语</b>，逻辑主语是 Kurlandsky；<b>to identify mold samples…</b> 是不定式表<b>目的</b>。④ <b>both through traditional culture methods and also by new DNA sequence analysis</b> 是两个并列的方式状语：既通过传统培养法，也通过新的 DNA 测序分析（both … and also … 有点口语化的强调）。⑤ 读法：时间紧 → 立刻开工 → 跟谁合作 → 用什么方法、鉴定什么。</p>
+      <p class="tr"><b>译文：</b>带着一张像令人压力山大的假日购物季一样短暂的时间表，Kurlandsky 立刻投入工作：他与医院的微生物科合作，通过传统的培养方法以及新的 DNA 测序分析，来鉴定圣诞树上的霉菌样本。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">“<span class="hl">If people get sick every December</span>, especially around Christmas, and they are <span class="hl">not found by testing to have an infectious viral disease</span>, then yes, allergy testing may be helpful,” Kurlandsky says, <span class="hl">adding that</span> holiday allergy testing might also include tests for “pet dander from gathering relatives and foods <span class="hl">they might not ordinarily be exposed to</span>.”</p>
+      <p class="break"><b>结构：</b>① 引号内是 <b>if … then …</b> 条件句：if 后面有两个并列条件——<b>people get sick every December, especially around Christmas</b> 和 <b>they are not found by testing to have an infectious viral disease</b>；主句 <b>then yes, allergy testing may be helpful</b> 是“主系表”结构（may be helpful）。② <b>be found to do</b> 被发现……；<b>by testing</b> 通过检查；<b>to have an infectious viral disease</b> 是补足语，说明检查没有发现的东西。③ 引语之后 <b>Kurlandsky says</b> 是主句；<b>adding that…</b> 是现在分词短语作伴随状语，补充说明；that 引导宾语从句。④ 从句末尾 <b>“pet dander from gathering relatives and foods (that) they might not ordinarily be exposed to”</b>：from 后面接两个来源（团聚的亲戚带来的宠物皮屑 / 平时接触不到的食物）；<b>they might not ordinarily be exposed to</b> 是省略 that 的定语从句，修饰 foods，介词 to 不能丢（be exposed to 接触）。⑤ 读法：条件（每年 12 月都病 + 查不出病毒）→ 结论（过敏检测可能有帮助）→ 补充（还可以查宠物皮屑和食物）。</p>
+      <p class="tr"><b>译文：</b>“如果人们每年 12 月都生病，尤其是圣诞节前后，而且检查没有发现传染性病毒性疾病，那么，是的，过敏检测可能会有所帮助，”Kurlandsky 说。他补充说，节日期间的过敏检测还可能包括对“团聚的亲戚带来的宠物皮屑，以及他们平时可能接触不到的食物”的检测。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The experts <span class="hl">stop short of going full Grinch in their recommendations</span>, though: Instead, they offer some basic tips <span class="hl">for ensuring your tree is a source of comfort and joy rather than of sniffles and sneezes</span>.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>The experts stop short of going full Grinch in their recommendations</b>。<b>stop short of doing sth</b> 意为“差一点就做、不至于做、没有走到那一步”；<b>go full Grinch</b> 借格林奇这个角色，表示“彻底变成那个扫兴的格林奇”，也就是劝大家干脆别摆圣诞树。② <b>though</b> 放在句末，是副词“不过、然而”，不是连词。③ 冒号后 <b>Instead</b> 引出正面做法；<b>they offer some basic tips</b> 是主句。④ <b>for ensuring…</b> 是介词短语，说明这些提示的用途；ensure 后面接宾语从句 <b>your tree is a source of…</b>。⑤ <b>a source of comfort and joy rather than of sniffles and sneezes</b> 用 rather than 对比两个 of 短语：前者是“慰藉与欢乐的来源”，后者是“抽鼻子和打喷嚏的来源”；sniffle 与 sneeze 押头韵，读起来有点俏皮。⑥ 读法：专家没有“一刀切”劝退，而是给出折中建议。</p>
+      <p class="tr"><b>译文：</b>不过，专家们在提建议时并没有真的变成“格林奇”那样扫兴：相反，他们给出了一些基本提示，确保你的圣诞树带来的是慰藉与欢乐，而不是抽鼻子和打喷嚏。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>现象：</b>有些人把真的圣诞树搬回家装饰前后，会打喷嚏、流鼻涕、眼睛发痒、咳嗽，甚至哮喘发作——俗称<b>圣诞树综合征</b>（Christmas tree syndrome）。它不是正式病名，也不是人人都会中招；作者用《绿毛怪格林奇》偷树的典故轻松开场。</li>
+        <li><b>头号元凶：</b>霉菌（mold）。在干冷户外，霉菌不太会在新砍的树上旺盛生长；搬进温暖潮湿的客厅后，枝条上的霉菌“开足马力”，<b>孢子产量爆炸式增长</b>（their spore production explodes）。</li>
+        <li><b>证据链：</b>1970 年《加拿大医学会杂志》的调查把原因主要归给花粉和树液（约 7% 过敏患者对针叶树有反应）；但 Kurlandsky 指出冬天针叶树不产花粉。Hemmers 团队在一位员工家树旁采样两周，发现孢子数从每立方米 <b>800</b> 飙到 <b>5,000</b>；不过每个人的<b>阈值</b>（threshold）不同，有人 1,500 就反应，有人要到 4,000。</li>
+        <li><b>补上拼图：</b>Kurlandsky 通过 26 份“自封袋树枝标本”，用传统培养法 + DNA 测序鉴定出曲霉、青霉、枝孢霉、链格孢霉等常见致敏霉菌——回答了“孢子计数里到底有什么、意味着什么”。但样本量小、只测了一户人家，结论要留有余地。</li>
+        <li><b>怎么防、怎么想：</b>已知霉菌过敏的人可咨询医生提前用药；挑新砍的树，进屋前摇一摇、最好冲水晾干；树在屋内不超过<b>两周</b>；保持阴凉、干燥，用除湿机把<b>湿度控制在 50% 以下</b>、远离热源；孩子别在树下久留；装饰品擦灰；人造树不是自动更好。结尾态度很平衡：别像格林奇那样扫兴，喜欢就摆树，<b>只要采取一些预防措施</b>（just take some precautions）。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Christmas tree <input type="text" data-ans="syndrome" data-alt="syndrome|sickness|illness|allergy|reaction|condition|problem|disorder|disease" data-hint="综合征"> is the name for a collection of symptoms some people experience after bringing a live tree indoors.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Outside, in cold dry air, mold is less likely to <input type="text" data-ans="flourish" data-alt="flourish|grow|spread|thrive|develop|proliferate|multiply|expand|flourished" data-hint="旺盛生长；大量繁殖"> on a cut tree; in a warm living room it goes into overdrive.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The 1970 study pointed mostly to pollen and sap as the <input type="text" data-ans="culprits" data-alt="culprits|culprit|causes|cause|source|sources|reasons|reason|triggers|trigger|villains|villain" data-hint="元凶（复数）"> behind holiday allergies.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Only some of us might want to take <input type="text" data-ans="precautions" data-alt="precautions|precaution|steps|measures|action|actions|care|protections" data-hint="预防措施（复数）">, most notably those with known mold allergies.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Kurlandsky agrees that, if it is dusted off before use, an artificial tree might suffice in <input type="text" data-ans="mitigating" data-alt="mitigating|mitigate|reducing|reduce|easing|ease|relieving|relieve|lessening|lessen|alleviating|alleviate|controlling|control|preventing|prevent" data-hint="缓解（-ing 形式）"> allergic symptoms.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>什么是“圣诞树综合征”？它有哪些症状？文章为什么用《绿毛怪格林奇》开头？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>定义：</b>Christmas tree syndrome（圣诞树综合征）不是一种正式的医学病名，而是对<b>一组症状</b>（a collection of symptoms）的俗称：有些人在把一棵真的圣诞树搬回家、装饰起来的前后，会出现打喷嚏（sneezing）、流鼻涕（runny nose）、眼睛发痒（itchy eyes）、咳嗽（cough）、支气管炎（bronchitis），甚至哮喘发作（asthma attacks）。原文还带了一句调侃：症状重到鼻塞，反倒闻不到新鲜松香了（too stuffed up to smell the fresh pine）。<br><br><b>为什么用格林奇开头：</b>苏斯博士的《How the Grinch Stole Christmas》里，格林奇偷走了一户人家的圣诞树。作者假设：如果格林奇懂点科学，他本可以不用编“灯泡坏了”的借口，而说“这棵树会引发圣诞树综合征”——对患者来说，把树偷走反倒像一份礼物（the tree theft would almost qualify as a gift）。这是用流行文化钩子引出健康话题，也埋下结尾“别变成格林奇”的伏笔。<br><br><b>重要限定：</b>原文说的是“some people”（一部分人），主要是有已知霉菌过敏的人；不是所有人摆圣诞树都会生病。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>为什么室内的圣诞树会让霉菌“爆发”？Hemmers 团队怎样证明这一点，数据是什么？Kurlandsky 又补上了哪块拼图？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>机制：</b>在户外的干冷空气里，霉菌不太会在新砍的树上旺盛生长；但把树搬进温暖、潮湿的客厅，原本就住在枝条上的霉菌便“开足马力”（goes into overdrive），“孢子产量爆炸式增长”（their spore production explodes）。<br><br><b>Hemmers 团队的证据：</b>康涅狄格州的过敏科医生注意到，患者本应在春秋季加重，却在假日期间出现“发作或症状加重”（a flare or an increase in their symptoms）。他们在一位员工家的圣诞树旁放了一台空气采样器（air sampler），用真空把空气吸到载玻片上，染色后在显微镜下数孢子。收集两周样本后发现：家中的霉菌孢子计数从每立方米 <b>800 个</b>飙升到 <b>5,000 个</b>（soared from 800 to 5,000 per cubic meter）。Hemmers 说这是“非常显著的跃升”，足以触发过敏性鼻炎、流涕、打喷嚏、眼痒流泪，甚至哮喘、咳嗽、喘鸣、气短；但每个人阈值不同（Patients have different thresholds），有人 1,500 就反应，有人要到 4,000。<br><br><b>Kurlandsky 补的拼图：</b>他拿到一笔年底前要花完的经费，和医院微生物科合作，让儿科同事把自家圣诞树的一小截装进干净的自封袋送来，共 <b>26 份标本</b>；同时用传统培养法和新的 DNA 测序分析（traditional culture methods and new DNA sequence analysis）。结果鉴定出曲霉、青霉、枝孢霉、链格孢霉等常见致敏霉菌，就像一张“通缉名单”（a most-wanted list）。此前只知道“孢子数很高”，他的报告回答了“这些孢子里到底有什么、意味着什么”。<br><br><b>阅读提醒：</b>空气采样只测了一户人家、两周时间；Kurlandsky 的样本来自 26 棵树，属于小规模调查，不能证明每棵树都会让每个人过敏。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>哪些人需要当心？文章给出的应对建议有哪些？结尾传达了什么态度？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>需要当心的人：</b>主要是已知有霉菌过敏的人（those with known mold allergies）。Hemmers 说，如果每年 12 月都发病、检查又没查出传染性病毒，就可能是过敏，过敏检测会有帮助；Kurlandsky 还提醒，节日过敏测试也可能要查亲戚带来的宠物皮屑和平时不常接触的食物。<br><br><b>建议（文章后半部分）：</b><br>① 有已知霉菌过敏的人，有时提前用抗组胺药（a prophylactic antihistamine）可能就够；正在用的药要继续按医嘱用。<br>② 挑尽量新砍的树（as freshly cut as possible）；搬进家前使劲摇一摇，最好用水管冲一冲、在车库里彻底晾干（原文也承认未必做得到）。<br>③ 限制树在室内的时间：Hemmers 的采样里前几天霉菌还没长起来，所以<b>树在屋里最多两周</b>（two weeks or less）。<br>④ 放在相对阴凉、干燥、低湿的地方；用除湿机把湿度控制在 <b>50% 以下</b>，远离很热的暖气/热源。<br>⑤ 有霉菌过敏的孩子不要在树下逗留太久（limiting the time they spend under the tree）。<br>⑥ 把储藏了一年的装饰品擦掉灰尘；人造树不一定自动更好：如果存放在阁楼/地下室，拿出来要擦、要吸尘，但存放得当的话可能是更好的选择；Kurlandsky 同意除尘后“人造树或许就足够”缓解过敏症状。<br><br><b>结尾态度：</b>专家没有“一刀切”劝大家别摆树（stop short of going full Grinch）。最重要的，是让圣诞树带来快乐（guided by the joy they bring）；Hemmers 原话：如果你是霉菌过敏患者又爱这棵树，那就摆吧——只要采取一些预防措施（just take some precautions）。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>Often, people notice … around the time they …. The likely culprit is …, because …. To find out, researchers …. The results showed that …. Experts therefore suggest that … rather than ….</b>”的骨架，写 3–5 句，解释一个你熟悉的生活小现象（比如梅雨季衣柜有味道、冬天开暖气后嗓子干、下午开会容易犯困、车间某台机器下午异响变多）：按“<b>现象 → 嫌疑元凶 → 原因 → 怎么验证 → 建议</b>”的顺序写。</p>
+      <textarea placeholder="在这里写你的句子（3–5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Often, people notice mold spots on the bedroom wall around the time the rainy season starts. The likely culprit is indoor humidity, because warm, damp air lets mold flourish on cool surfaces. To find out, we placed a cheap humidity meter in three rooms and wrote down the readings every morning for a week. The results showed that the bathroom stayed above 80 percent while the bedroom stayed under 60 percent. Experts therefore suggest that we run a dehumidifier and open the window after showering rather than painting over the spots.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写车间：）Often, people notice a dry cough among the morning shift around the time the air conditioner is turned up. The likely culprit is dry indoor air, because low humidity makes dust linger in the air. To find out, the team compared humidity readings and complaint records for two weeks. The results showed that complaints rose on the days when humidity dropped below 30 percent. Experts therefore suggest that we keep the humidity between 40 and 60 percent rather than simply turning the cooling higher.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Popular Science（2026-12-22，作者 Jennifer Byrne，栏目 Ask Us Anything）：<br><a href="https://www.popsci.com/science/can-christmas-trees-make-you-sick/" target="_blank" rel="noopener">Can Christmas trees make you sick?</a><br>
+      美国科普杂志的<b>科普专栏文章</b>，属<b>媒体稿</b>（与上一期 MIT News 机构研究报道交替）。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>① <a href="https://doi.org/10.1016/j.anai.2011.03.003" target="_blank" rel="noopener">Identification of mold on seasonal indoor coniferous trees</a>（Kurlandsky, L. E. 等，<i>Annals of Allergy, Asthma &amp; Immunology</i>，2011；DOI: 10.1016/j.anai.2011.03.003）：从 <b>26 份</b>活圣诞树标本中培养出 <b>53 株</b>霉菌（23 株用表型方法鉴定，24 株需 ITS 测序），其中 <b>34 株</b>为潜在过敏原，最常见的是曲霉、青霉、枝孢霉、链格孢霉——与原文一致。<br>
+      ② Wyse, D. M. &amp; Malloch, D.《Christmas tree allergy: mould and pollen studies》（<i>Canadian Medical Association Journal</i>，1970；PMC1930673）：前瞻调查 1,657 名过敏患者，约 <b>7%</b> 报告过与针叶树有关的呼吸道或皮肤症状，与原文“seven percent”一致。<br>
+      ③ Hemmers 团队的 800→5,000 孢子计数：原文由 Hemmers 本人回忆口述；公开资料显示该工作曾于 2007 年在美国过敏哮喘与免疫学会（ACAAI）年会报告，目前未见以期刊论文发表，本文按原文口径转述。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机 curl 直连 popsci.com 文章页返回 <b>200</b>；页面 <code>article:published_time</code> 为 <b>2026-12-22T08:49:00-05:00</b>，meta author 为 <b>Jennifer Byrne</b>。正文去掉小标题、相关阅读、作者简介与栏目尾注后共 <b>43 段 1464 词</b>，作逐段断言基准。本期五段取原段落 <b>1–2、5–6、13–15、21–24、40–43</b>（只删不改，合并处以空行分隔），合计 <b>541 词 / 全文 1464 词 = 37.0%</b>。<br>
+      未选入的段落：第 3–4 段（症状收尾与悬念）、第 7–12 段（1970 研究细节、Kurlandsky 的疑问、Hemmers 的观察与采样器）、第 16–20 段（阈值、Kurlandsky 的经费与实验设计）、第 25–39 段（谁要当心、抗组胺药、冲洗晾干、两周、除湿机等建议）——只在中文导读、问答与总结里转述。<br>
+      <b>核对说明：</b>DOI 10.1016/j.anai.2011.03.003 解析至 Elsevier ScienceDirect 页面（200）；1970 年论文 PDF 摘要表 II 显示 1,657 名过敏患者中约 7% 有圣诞树相关症状；原文提到的“26 份标本”“四种常见霉菌”与 2011 年论文一致。原文为口语化科普，个别地方用了夸张与押韵（如 sniffles and sneezes），不等于医学诊断标准。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练讲故事的节奏：It’s one of the most memorable—and most devastating—scenes… 两个破折号之间稍停、语气压低；Had the Grinch been up on his science, though, … 读转折的俏皮；<b>Christmas tree syndrome</b> 放慢，在 syndrome 上落稳。<b>再读 PARA 03</b> 的数字：<b>800</b> 与 <b>5,000</b> 对比重读，soared 拉高；Hemmers 的引语像在给患者解释，allergic rhinitis、runny nose、sneezing、itchy, watery eyes 一口气读出节奏。<b>最后读 PARA 05</b> 的结尾引语：go ahead, put it up 轻快、带笑；just take some precautions 放慢收住。难词先拆开念：syndrome（syn-drome）、flourish（flour-ish）、Kurlandsky（Kur-land-sky）、Hemmers（Hem-mers）、rhinitis（rhi-ni-tis）、Aspergillus（As-per-gil-lus）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“为什么圣诞树会让人过敏、证据是什么、该怎么做”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Christmas tree syndrome（圣诞树综合征）</b>：并非正式病名，而是对“摆树前后出现的一组过敏症状”的俗称，主要影响有霉菌过敏的人。<b>Mold &amp; spore（霉菌与孢子）</b>：霉菌在温暖潮湿的环境里繁殖，会向空气释放微小孢子；吸入后可引起打喷嚏、流涕、眼痒，甚至哮喘。<b>Air sampler（空气采样器）</b>：靠真空把空气吸到载玻片上，染色后在显微镜下数孢子；原文还提到一种叫 Allergenco 的设备。<b>Threshold（阈值）</b>：每个人出现症状所需的“刺激量”不同，所以同一棵树有人没事、有人很难受。<b>Skin testing（皮肤测试）</b>：过敏科常用的检测方法，用来判断对哪些过敏原有反应。<b>人造树 vs 真树</b>：人造树可能避开霉菌，但存放不当会积灰、住霉菌，所以原文说“could be better, but not automatically better”。<b>媒体稿 vs 机构稿</b>：本篇由科普杂志编辑采访医生写成，属媒体稿；上一期 MIT News 由大学新闻室撰稿，属机构稿。</span></div>
+      <div class="tags">
+        <span class="tag">syndrome 综合征</span>
+        <span class="tag">mold 霉菌</span>
+        <span class="tag">spore 孢子</span>
+        <span class="tag">culprit 元凶</span>
+        <span class="tag">precaution 预防措施</span>
+        <span class="tag">mitigate 缓解</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Popular Science 2026-12-22 刊出的文章（作者 Jennifer Byrne），按原文顺序摘录原段落 1–2、5–6、13–15、21–24、40–43，合并处用空行分隔，未改动任何词；未选入其他段落。中文导读、注释、长难句、总结、四步法为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Popular Science 与作者所有；文中医学建议不能替代医生诊断。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-22-大脑知道自己何时听偏.html">← 上一期 · 第 37 期《大脑知道自己何时“听偏”》</a>
+    <a class="pg" href="2026-12-24-小鱼救援队.html">下一期 · 第 39 期《小鱼救援队：山火之后，它们该搬去哪儿？》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.popsci.com/science/can-christmas-trees-make-you-sick/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 38 期 · 2026-12-23 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Popular Science 与作者所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

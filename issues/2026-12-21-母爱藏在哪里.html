@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第36期 · 母爱，藏在脑干最深处 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 身心健康</span>
+          <span class="badge no">第 36 期</span>
+          <span class="badge type" title="科学媒体刊出的图书摘录（书摘），与机构新闻稿、记者采写稿相对">媒体稿 · Live Science（书摘节选）</span>
+          <span class="badge">2026-12-21 周一</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          ‘Embedded deep within the brainstem’: How maternal love reveals the power and dynamism of the brain’s most primitive region
+          <span class="zh">母爱，藏在脑干最深处</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Live Science</b>（美国科学新闻网站，作者 Dr. Tarvez Tucker，俄勒冈健康与科学大学 OHSU 神经病学与神经重症教授）<br>
+          发表日期：<b>2026 年 12 月 20 日</b> · 体裁：<b>书摘</b>（摘自《The Brain at Twilight》，Columbia University Press, 2026）<br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://www.livescience.com/health/neuroscience/embedded-deep-within-the-brainstem-how-maternal-love-reveals-the-power-and-dynamism-of-the-brains-most-primitive-region" target="_blank" rel="noopener">
+          阅读英文原文（Live Science）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：海面之上，一棵高大的松树与一棵小松树并肩而立，树下是一盏暖橙色的灯，灯旁浮着一枚发光的低多边形爱心，天空有几颗星">
+        <circle cx="170" cy="78" r="66" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="78" r="38" fill="#f7c99a" opacity="0.08"/>
+        <path d="M32 52l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M306 64l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M300 112l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="40,236 106,206 170,198 240,208 300,238 244,282 96,282" fill="#8a6845"/>
+        <polygon points="40,236 106,206 170,198 170,282 96,282" fill="#9d7a52"/>
+        <polygon points="170,198 240,208 300,238 244,282 170,282" fill="#73543a"/>
+        <polygon points="40,236 106,206 170,198 240,208 300,238 170,248" fill="#dfe9e6"/>
+        <polygon points="40,236 106,206 170,198 170,248" fill="#f0f5f2"/>
+        <polygon points="170,198 240,208 300,238 170,248" fill="#c6d7d4"/>
+        <path d="M40 236 106 206 170 198 240 208 300 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M40 236 106 206 170 198 240 208 300 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <polygon points="64,244 88,168 112,244" fill="#2f6a5a"/>
+          <polygon points="64,244 88,152 112,244" fill="#3c7e6c"/>
+          <polygon points="76,244 88,162 100,244" fill="#568f7c" opacity="0.55"/>
+          <rect x="85" y="244" width="6" height="16" fill="#6b4d33"/>
+          <polygon points="112,248 126,196 140,248" fill="#2f6a5a"/>
+          <polygon points="112,248 126,184 140,248" fill="#3c7e6c"/>
+          <polygon points="120,248 126,192 132,248" fill="#568f7c" opacity="0.55"/>
+          <rect x="124" y="248" width="4" height="12" fill="#6b4d33"/>
+        </g>
+        <g transform="translate(166,132)">
+          <polygon points="34,56 6,30 4,16 14,5 26,7 34,19 42,7 54,5 64,16 62,30" fill="#e0804c"/>
+          <polygon points="34,56 6,30 4,16 14,5 26,7 34,19" fill="#ee9a6b"/>
+          <polygon points="34,44 16,27 18,15 27,17 34,26 41,17 50,15 52,27" fill="#f7c99a" opacity="0.82"/>
+        </g>
+        <g>
+          <rect x="214" y="226" width="46" height="34" fill="#9d7a52"/>
+          <rect x="242" y="226" width="18" height="34" fill="#73543a"/>
+          <polygon points="206,228 237,196 268,228" fill="#73543a"/>
+          <polygon points="206,228 237,196 268,228 252,226 237,212 222,226" fill="#f6f2e9" opacity="0.5"/>
+          <rect x="224" y="236" width="12" height="12" fill="#f7c99a"/>
+          <rect x="224" y="236" width="12" height="12" fill="none" stroke="#73543a" stroke-width="1.2"/>
+          <rect x="246" y="242" width="9" height="18" fill="#5a3f2b"/>
+          <circle cx="237" cy="222" r="5" fill="#f7c99a" opacity="0.9"/>
+        </g>
+        <g>
+          <path d="M52 270 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.6"/>
+          <path d="M250 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>每年 12 月的后半段，总会有一类文章在网上被反复转发：它讲的是一个具体的人、一场突如其来的灾难，然后把镜头慢慢拉远，拉到一个脑区、一种激素。12 月 20 日，美国科学新闻网站 <b>Live Science</b> 刊出了一篇这样的文章——它是神经重症医生 <b>Tarvez Tucker</b> 的新书《The Brain at Twilight: The Neuroscience of Our Last Words and Moments》（哥伦比亚大学出版社，2026）的<b>书摘</b>。</p>
+    <p>Tucker 在俄勒冈健康与科学大学（OHSU）任神经病学与神经重症教授，在 ICU 床边陪过成千上万名濒死或“抗命”活下来的病人。这篇文章里，她讲的是其中一个：一位叫 <b>Aya</b> 的年轻母亲。文章标题里那个短语 <i>‘Embedded deep within the brainstem’</i>（深嵌在脑干之中），指的是母爱的“落脚点”。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一个人的意外。</b>Aya 一家等红灯时被后车追尾，她六岁的双胞胎女儿当场身亡，丈夫多处骨折，Aya 深度昏迷住进 ICU，八天后才慢慢醒来。</p>
+    <p><b>第二层：一间 ICU 里的沉默。</b>她从不问、几乎不说话。医疗团队怕一提“双胞胎”就会切断她求生的意志，于是 <b>tiptoed around the truth</b>——绕着真相走。几周后，有护士告诉作者：Aya 去世了。</p>
+    <p><b>第三层：三年后的一封信。</b>作者收到一封从日本转寄来的蓝色航空信，照片上是扶着支具站在轮椅旁的 Aya 和一个小男孩。原来她活了下来：回日本做康复，在预备学校教英语，又有了一个儿子。信里说，夫妻俩常对儿子讲起他的两个姐姐——喜欢什么冰淇淋、怎样吵架、想养狗没养成。</p>
+    <p><b>第四层：母爱落在哪里。</b>作者由此转入神经科学：常规核磁（MRI）是解剖的“静态照片”，功能性核磁（fMRI）能看实时的代谢与血流；fMRI 显示 <b>母爱激活最强的脑区不同于性爱或浪漫之爱</b>——母爱的“家”在 <b>periaqueductal gray（中脑导水管周围灰质，PAG）</b>，深嵌在<b>脑干</b>里，属于我们最原始的脑。两种爱都经 <b>dopamine（多巴胺）</b>与 <b>oxytocin（催产素）</b>，都激活 <b>amygdala（杏仁核）</b>的抑制功能，从而压住负面念头、放大正面感受。</p>
+    <p><b>第五层：结尾的翻盘。</b>作者重新理解 Aya 当年的沉默：我们以为那是“否认”和“抑郁”，其实是她<b>强烈的决心</b>——活下去，再一次体验做母亲的快乐，同时纪念失去的女儿。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，它把“叙事”和“科普”缝在了一起。</b>前一半像短篇小说（细节、对话、转折、反转），后一半像一篇神经科学小课。六级、考研阅读里，这种“故事 + 解释 + 反思”的结构出现频率很高，读它既能练叙述类词汇（coma、rehabilitation、paralyzed），也能练科学类词汇（metabolic、brainstem、oxytocin）。</p>
+    <p><b>二，它是一篇“会读证据边界”的样本。</b>“母爱住在 PAG”是作者对研究结果的文学化表达——fMRI 测的是血氧信号的活动水平，不等于“一个区域独立负责一种感情”；“爱的荷尔蒙”也是媒体昵称。学会分辨“研究说了什么”和“作者怎么讲它”，是科技类阅读的高阶能力。</p>
+    <p><b>三，它教一种写人的方法：</b>先让你看一个细节（把脸转开、从不问），再在结尾给这个细节一个新的解释。写作文写“理解一个人”，这样写比“我明白了”高级得多。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一个病人从不问“我的孩子怎么样了”，你觉得这一定是“不知道自己失去孩子”，还是可能有别的解释？</li>
+        <li>“所有的爱都是一样的”和“不同的爱激活不同的脑区”——这两种说法，你更愿意相信哪一种？为什么？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Their pickup truck was stopped at a red light and struck from behind by a distracted driver going much too fast. Aya's six-year old twin girls, strapped in booster seats in the back, were killed instantly. Her husband's pelvis and ribs were fractured, and her head was thrown into the windshield, knocking her unconscious. She arrived in our ICU in a deep coma. Eight days later, she slowly awoke.</p>
+      <div class="zh-trans" id="zh-p1" hidden>他们的皮卡<b>停着等红灯</b>，被一名<b>分心</b>、车速过快的司机从后面撞上。Aya 六岁的<b>双胞胎女儿</b>坐在后排的<b>儿童增高座椅</b>里，<b>当场身亡</b>。她的丈夫骨盆和肋骨骨折，头被甩向<b>挡风玻璃</b>，<b>当场失去意识</b>。她被送进我们的<b>重症监护室</b>时处于<b>深度昏迷</b>。八天后，她慢慢醒了过来。</div>
+      <div class="notes"><span class="note"><b>struck from behind by a distracted driver going much too fast</b> 被一名分心、车速过快的司机从后面撞上（struck 是 strike 的过去分词；distracted 分心的；going much too fast 现在分词短语修饰 driver）</span><span class="note"><b>strapped in booster seats in the back</b> 被安全带固定在后排的儿童增高座椅上（strap in 用带子系牢；booster seat 儿童增高座椅）</span><span class="note"><b>arrived in our ICU in a deep coma</b> 被送进我们的重症监护室时处于深度昏迷（ICU = intensive care unit 重症监护室；coma 昏迷）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">We tiptoed around the truth, unsure whether speaking of her lost twins might sever the thin hold she had on life, diminishing her fight to survive. But she never asked, so we never said. Aya mostly turned her head away from me and never spoke when I sat beside her to talk.</p>
+      <div class="zh-trans" id="zh-p2" hidden>我们<b>绕着真相蹑手蹑脚</b>，<b>拿不准</b>该不该提她失去的那对双胞胎——怕一提，就<b>切断</b>了她对生命那根<b>细细的牵挂</b>，<b>削弱</b>她求生的斗志。但她从不问，我们也就不说。我坐在她床边想说话时，Aya 多半把脸转开，一声不吭。</div>
+      <div class="notes"><span class="note"><b>tiptoed around the truth</b> 绕着真相蹑手蹑脚，不敢去碰（tiptoe 踮着脚走；tiptoe around sth 对……避而不谈、小心翼翼）</span><span class="note"><b>sever the thin hold she had on life</b> 切断她对生命那点微弱的抓握（sever 切断，别和 severe“严重的”混；hold on life 对生命的抓握）</span><span class="note"><b>diminishing her fight to survive</b> 削弱她求生的斗志（diminish 减少、削弱；现在分词短语作结果状语：一提就“会导致”削弱）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">I immediately recognized the woman's face and the features of her face reflected in the little boy. The nurse who had told me Aya died had been wrong! Aya's father wrote that he had flown Aya back to Japan for further rehabilitation and that she was now teaching English in a Japanese prep school. Aya and her husband now had a son. They often spoke to him of his sisters. The words Aya never had with me were part of their everyday life now — which sister liked which flavor of ice cream. How their fierce bond as sisters sometimes broke into rivalry and fights. How they had begged their parents for a dog, to no avail. Aya's twin girls lived on. And so had Aya.</p>
+      <div class="zh-trans" id="zh-p3" hidden>我一眼认出了那张脸，也认出小男孩脸上映着的她的<b>眉眼</b>。那个告诉我 Aya 已经去世的护士，<b>说错了</b>！Aya 的父亲在信里写道：他把 Aya 接回了日本做进一步<b>康复</b>，她现在在一所日本的<b>预备学校</b>教英语。Aya 和丈夫现在有了一个儿子。他们常常对他讲起他的姐姐们。那些 Aya 从没对我说过的话，如今成了他们<b>日常生活的一部分</b>——哪个姐姐爱哪一种口味的冰淇淋；姐妹俩很深的<b>感情纽带</b>，有时也会<b>变成较劲和吵架</b>；她们曾<b>求</b>父母养一只狗，<b>没成功</b>。Aya 的双胞胎女儿<b>以另一种方式活着</b>。而 Aya 也活了下来。</div>
+      <div class="notes"><span class="note"><b>a Japanese prep school</b> 日本的一所预备学校（prep school = preparatory school，为升学做准备的学校；美式也常指私立寄宿中学）</span><span class="note"><b>their fierce bond as sisters sometimes broke into rivalry and fights</b> 姐妹俩那种很深的感情纽带，有时也会变成较劲和吵架（bond 纽带、联结；break into 突然爆发成；rivalry 竞争、较劲）</span><span class="note"><b>they had begged their parents for a dog, to no avail</b> 她们曾求父母养一只狗，没能如愿（beg sb for sth 向某人讨要；to no avail 毫无结果、徒劳）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Routine MRI scans are simply still photos of the brain's anatomy. They have been a wonderful diagnostic tool since the 1980s, but the more recent, functional MRI scans can now be used to measure the brain's real-time metabolic activity and blood flow. This can then be mapped to active thoughts and emotions. Functional MRI has shown us that the sites most strongly activated by maternal love are different from those activated by sexual or romantic pleasure. Maternal love resides in the periaqueductal gray, embedded deep within the brainstem — part of our primitive brain that somehow governs all the essential functions of life. These are the neurons that light up when mothers think of their children.</p>
+      <div class="zh-trans" id="zh-p4" hidden>常规核磁共振只是大脑<b>解剖结构的静态照片</b>。自 20 世纪 80 年代以来，它一直是很好的<b>诊断工具</b>；但更晚出现的<b>功能性核磁共振</b>，如今能用来测量大脑<b>实时的代谢活动</b>和血流，再把这些<b>对应到</b>活跃的思维与情绪上。功能性核磁共振让我们看到：被<b>母爱</b>最强烈<b>激活</b>的脑区，与<b>被性爱或浪漫之爱激活</b>的脑区并不相同。<br><br>母爱<b>安身于</b><b>中脑导水管周围灰质</b>（PAG），它<b>深嵌</b>在<b>脑干</b>之中——那是我们<b>最原始</b>的脑的一部分，却不知怎地<b>掌管着</b>生命所有基本功能。当母亲想起自己的孩子时，<b>亮起来的</b>正是这些<b>神经元</b>。</div>
+      <div class="notes"><span class="note"><b>still photos of the brain’s anatomy</b> 大脑解剖结构的静态照片（still photo 静态照片，与“实时”相对；anatomy 解剖结构；对比下文 real-time metabolic activity 实时代谢活动）</span><span class="note"><b>periaqueductal gray, embedded deep within the brainstem</b> 中脑导水管周围灰质（PAG），深嵌在脑干之中（peri- 周围 ＋ aqueduct 导水管 ＋ -al；embedded 嵌入的；brainstem 脑干）</span><span class="note"><b>These are the neurons that light up</b> 亮起来的正是这些神经元（light up 原义“亮灯”，在 fMRI 语境里指脑区“被激活”；neuron 神经元）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">Both involve cortical neurons rich in the reward neurotransmitter dopamine and the love hormone oxytocin. Both fire up the amygdala's inhibitory functions, the powerful nucleus that harbors our experience of aversion and fear. The result is that both types of love suppress negative thoughts and augment positive feelings for those we love.</p>
+      <div class="zh-trans" id="zh-p5" hidden>两者都会动用<b>皮层神经元</b>，它们<b>富含</b>作为“奖励”的<b>神经递质</b>——<b>多巴胺</b>，以及被称为“爱的荷尔蒙”的<b>催产素</b>。两者都会<b>点燃</b><b>杏仁核</b>的<b>抑制功能</b>——那是一个强有力的核团，<b>藏着</b>我们的<b>厌恶与恐惧</b>。结果是：两种爱都会<b>压住</b>负面念头，<b>放大</b>我们对所爱之人的正面感受。</div>
+      <div class="notes"><span class="note"><b>cortical neurons rich in the reward neurotransmitter dopamine</b> 富含“奖励性”神经递质多巴胺的皮层神经元（cortical 皮层的，cortex 大脑皮层；rich in 富含；dopamine 多巴胺）</span><span class="note"><b>fire up the amygdala’s inhibitory functions</b> 点燃杏仁核的抑制功能（fire up 原义“点火、发动”，引申“激活”；amygdala 杏仁核，大脑处理恐惧与情绪的核心核团；inhibitory 抑制性的）</span><span class="note"><b>suppress negative thoughts and augment positive feelings</b> 压住负面念头、放大正面感受（suppress 压制、抑制；augment 增强、放大——一对正反动词）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">coma</td><td class="ph">/ˈkəʊmə/</td><td class="pos">n.</td><td>昏迷（状态）</td><td class="ex">She arrived in our ICU in a deep coma.</td></tr>
+        <tr><td class="vw">rehabilitation</td><td class="ph">/ˌriːəˌbɪlɪˈteɪʃn/</td><td class="pos">n.</td><td>康复；康复治疗；恢复名誉</td><td class="ex">She cooperated with our examinations and listened to our plans for her rehabilitation</td></tr>
+        <tr><td class="vw">quadriplegic</td><td class="ph">/ˌkwɒdrɪˈpliːdʒɪk/</td><td class="pos">n./adj.</td><td>四肢瘫痪者；四肢瘫痪的</td><td class="ex">We spoke about how a woman, quadriplegic, may still be able to have children.</td></tr>
+        <tr><td class="vw">paralyzed</td><td class="ph">/ˈpærəlaɪzd/</td><td class="pos">adj.</td><td>瘫痪的；麻痹的（英拼 paralysed）</td><td class="ex">even in arms and legs that were paralyzed and numb from a cervical spine fracture</td></tr>
+        <tr><td class="vw">tiptoe</td><td class="ph">/ˈtɪptəʊ/</td><td class="pos">v.</td><td>踮着脚走；小心翼翼（tiptoe around sth 对……避而不谈）</td><td class="ex">We tiptoed around the truth, unsure whether speaking of her lost twins</td></tr>
+        <tr><td class="vw">sever</td><td class="ph">/ˈsevə(r)/</td><td class="pos">v.</td><td>切断，割断；断绝（关系）</td><td class="ex">whether speaking of her lost twins might sever the thin hold she had on life</td></tr>
+        <tr><td class="vw">unshakable</td><td class="ph">/ʌnˈʃeɪkəbl/</td><td class="pos">adj.</td><td>不可动摇的，坚定的</td><td class="ex">He had unshakable hopes for his daughter’s future.</td></tr>
+        <tr><td class="vw">mischievous</td><td class="ph">/ˈmɪstʃɪvəs/</td><td class="pos">adj.</td><td>淘气的，调皮捣蛋的</td><td class="ex">a small boy with a backwards baseball hat and a mischievous grin</td></tr>
+        <tr><td class="vw">rivalry</td><td class="ph">/ˈraɪvlri/</td><td class="pos">n.</td><td>竞争，较劲，对抗</td><td class="ex">How their fierce bond as sisters sometimes broke into rivalry and fights.</td></tr>
+        <tr><td class="vw">bond</td><td class="ph">/bɒnd/</td><td class="pos">n.</td><td>纽带，联结；债券（v. 建立感情纽带）</td><td class="ex">How their fierce bond as sisters sometimes broke into rivalry and fights.</td></tr>
+        <tr><td class="vw">avail</td><td class="ph">/əˈveɪl/</td><td class="pos">n.</td><td>用处，效用（to no avail 毫无结果；v. 有助于）</td><td class="ex">How they had begged their parents for a dog, to no avail.</td></tr>
+        <tr><td class="vw">maternal</td><td class="ph">/məˈtɜːnl/</td><td class="pos">adj.</td><td>母亲的；母性的；母系的</td><td class="ex">the sites most strongly activated by maternal love are different from those activated by sexual or romantic pleasure</td></tr>
+        <tr><td class="vw">metabolic</td><td class="ph">/ˌmetəˈbɒlɪk/</td><td class="pos">adj.</td><td>新陈代谢的</td><td class="ex">the brain’s real-time metabolic activity and blood flow</td></tr>
+        <tr><td class="vw">brainstem</td><td class="ph">/ˈbreɪnstem/</td><td class="pos">n.</td><td>脑干（连接大脑与脊髓的“生命中枢”）</td><td class="ex">Maternal love resides in the periaqueductal gray, embedded deep within the brainstem</td></tr>
+        <tr><td class="vw">oxytocin</td><td class="ph">/ˌɒksɪˈtəʊsɪn/</td><td class="pos">n.</td><td>催产素（俗称“爱的荷尔蒙”）</td><td class="ex">the reward neurotransmitter dopamine and the love hormone oxytocin</td></tr>
+        <tr><td class="vw">transcend</td><td class="ph">/trænˈsend/</td><td class="pos">v.</td><td>超越，超出（界限、分歧、经验）</td><td class="ex">A parent’s love for their infant transcends the sacrifices they might need to make</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-maternal">
+    <h3 class="fw-h"><span class="fw-w">1. maternal</span><span class="fw-ph">/məˈtɜːnl/</span><span class="fw-pos">adj.</span><span class="fw-zh">母亲的；母性的；母系的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>【无前缀】＋ <span class="k-rt">mater-</span>（母亲，拉丁 mater）＋ <span class="k-suf">-n-</span> ＋ <span class="k-suf">-al</span>（形容词后缀，……的）。字面义：母亲的。</p><div class="wt"><div class="wt-root"><b>拉丁 mater · 母亲</b><span>mother —— 一切跟“母”有关的词，总根就在这里</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 maternus · 母亲的</b><span>主干形态 matern- ｜ 血缘、身份、制度里的“母”</span></div>
+<div class="wt-card hi"><div class="wt-cw">maternal <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">matern-</span>（母）＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">母亲的；母性的；母系的</div></div>
+<div class="wt-card"><div class="wt-cw">maternity</div><div class="wt-bd"><span class="k-rt">matern-</span>（母）＋ <span class="k-suf">-ity</span>（状态/性质）</div><div class="wt-m">母亲身份；产假（maternity leave）</div></div>
+<div class="wt-card"><div class="wt-cw">matron</div><div class="wt-bd"><span class="k-rt">matr-</span>（母）＋ <span class="k-suf">-on</span>（人）</div><div class="wt-m">年长已婚妇女；女舍监；护士长</div></div>
+<div class="wt-card"><div class="wt-cw">matriarch</div><div class="wt-bd"><span class="k-rt">matr-</span>（母）＋ <span class="k-suf">-i-</span> ＋ <span class="k-rt">arch</span>（首领）</div><div class="wt-m">女家长；女族长</div></div>
+<div class="wt-note"><b>搭配</b><span>maternal love 母爱（原文）</span><span>maternal grandmother 外婆 / 姥姥</span><span>maternal instinct 母性本能</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>matrix / matriculate · 从“母体”到“名册”</b><span>母体 → 基质；登记入册 → 被录取</span></div>
+<div class="wt-card"><div class="wt-cw">matrix</div><div class="wt-bd"><span class="k-rt">matr-</span>（母）＋ <span class="k-suf">-ix</span></div><div class="wt-m">母体 → 基质；矩阵</div></div>
+<div class="wt-card"><div class="wt-cw">matriculate</div><div class="wt-bd"><span class="k-rt">matric-</span>（名册）＋ <span class="k-suf">-ulate</span></div><div class="wt-m">把名字写上“母册” → 被大学录取</div></div>
+<div class="wt-card"><div class="wt-cw">matriculation</div><div class="wt-bd"><span class="k-rt">matric-</span> ＋ <span class="k-suf">-ulation</span></div><div class="wt-m">（大学的）录取注册</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>古罗马的“母册”是登记的公共名册（mater 母＋ -ix）</span><span>学校录取名单＝“母亲名册”，后来才引申出“注册入学”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>从“母”到“城”与“母权”</b><span>mater 在希腊语里变成 meter：母城＝大都市</span></div>
+<div class="wt-card"><div class="wt-cw">metropolis</div><div class="wt-bd"><span class="k-rt">metro-</span>（母）＋ <span class="k-rt">polis</span>（城邦）</div><div class="wt-m">母城 → 大都市；首府</div></div>
+<div class="wt-card"><div class="wt-cw">metropolitan</div><div class="wt-bd"><span class="k-rt">metro-</span>（母）＋ <span class="k-rt">polit</span>（城）＋ <span class="k-suf">-an</span></div><div class="wt-m">大都市的</div></div>
+<div class="wt-card"><div class="wt-cw">matriarchy</div><div class="wt-bd"><span class="k-rt">matr-</span>（母）＋ <span class="k-rt">archy</span>（统治）</div><div class="wt-m">母权制，母系社会</div></div>
+<div class="wt-note"><b>防混</b><span>mater / matr- = 母；motor = 动（别把 maternal 看成 motor）</span><span>matrix 的“矩阵”义来自“万物由之产生的母体”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · mother（母亲）。</b>mother 来自古英语 mōdor，与拉丁 mater 同出一源；英语里凡是带 matr- / matern- 的正规词，都从拉丁这条线走来。</p><p><b>历史演变。</b>拉丁 mater“母亲”→ 形容词 maternus“母亲的”→ 16 世纪英语 maternal，先指“母亲的、母方的”（区别于 paternal“父亲的”），后加“母性的、由母亲而来的”。医学习语：maternal mortality 孕产妇死亡率，maternal care 孕期与产后照护。原文 <b>maternal love</b>（母爱）是它的日常用法；同段还有 maternal grandmother（外婆）这类亲属称谓。<br>彩蛋：metropolis 里的 metro- 也是“母”——“母城”，即殖民地或大区所由来的那座城。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>of or like a mother; relating to a mother; also (of a relative) on the mother’s side of the family.</p><p><b>基本义 → 衍生义。</b>基本义：母亲的 → ① 形容情感或天性：母性的（maternal love / maternal instinct）；② 亲属称谓：母系的（maternal grandparents 外祖父母）；③ 医学：孕产的（maternal health 孕产妇健康）；④ 名词 maternity：母亲身份、产假（maternity leave）。</p><ul class="fw-ex"><li>Functional MRI has shown us that the sites most strongly activated by maternal love are different from those activated by sexual or romantic pleasure.<span>原文：功能性核磁共振显示，母爱激活最强的脑区，与性爱或浪漫之爱激活的脑区不同。</span></li><li>My maternal grandmother kept every letter she ever received; my paternal grandfather kept none.<span>我外婆把她收到的每封信都留着；我爷爷一封也没留。</span></li><li>Maternity leave is now longer than it was ten years ago, but many mothers still return early out of fear.<span>产假比十年前长了，但很多母亲仍因为害怕而提前回去上班。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>motherly（慈母般的，偏情感与性格，口语）；maternal（母亲的，偏生物学、医学、亲属关系）；mommish<br>（口语，带点唠叨味）。</p><p><b>反义 · </b>paternal（父亲的；父系的）；fraternal（兄弟的）；filial（子女的，filial piety 孝道）。</p><p><b>形近 · </b>maternal（母亲的）vs. maternity（产假；母亲身份）vs. matron（女舍监）vs. matter（物质、事情）——matter 与 mother 同源于拉丁 materia“材料”，但已不走“母”义；别把 maternal 写成 maturnal。</p></div>
+  </article>
+
+  <article class="fw" id="fw-paralyze">
+    <h3 class="fw-h"><span class="fw-w">2. paralyze</span><span class="fw-ph">/ˈpærəlaɪz/</span><span class="fw-pos">v.</span><span class="fw-zh">使瘫痪；使麻痹；使动弹不得</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">para-</span>（在旁边；引申为“偏离正常、到一边去”）＋ <span class="k-rt">lys-</span>（松开、解开，希腊 lyein）＋ <span class="k-suf">-e</span>。字面义：身体“松到一边”，动不了。</p><div class="wt"><div class="wt-root"><b>希腊 lyein · 松开、解开</b><span>loosen —— 神经信号一“松手”，肌肉就动不了</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 paralysis · 松弛到一边</b><span>主干形态 lys- ｜ 瘫：神经的“线”松开了</span></div>
+<div class="wt-card hi"><div class="wt-cw">paralyze <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">para-</span>（在旁边）＋ <span class="k-rt">lyz-</span>（松开）＋ <span class="k-suf">-e</span></div><div class="wt-m">使瘫痪；使麻痹（英拼 paralyse）</div></div>
+<div class="wt-card"><div class="wt-cw">paralysis</div><div class="wt-bd"><span class="k-pre">para-</span> ＋ <span class="k-rt">lys-</span>（松开）＋ <span class="k-suf">-is</span>（名词）</div><div class="wt-m">瘫痪；麻痹；（喻）停顿</div></div>
+<div class="wt-card"><div class="wt-cw">paralytic</div><div class="wt-bd"><span class="k-pre">para-</span> ＋ <span class="k-rt">lyt-</span> ＋ <span class="k-suf">-ic</span></div><div class="wt-m">瘫痪的；瘫痪病人</div></div>
+<div class="wt-note"><b>搭配</b><span>be paralyzed from the neck down 从颈部以下瘫痪</span><span>paralyzed with fear 吓得动弹不得</span><span>paralyze the city / traffic 让城市、交通瘫痪（引申义）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>lys-（松开）的另外两支</b><span>拆开来看 = 分析；拆开别人 = 催化</span></div>
+<div class="wt-card"><div class="wt-cw">analyze</div><div class="wt-bd"><span class="k-pre">ana-</span>（彻底）＋ <span class="k-rt">lyz-</span>（松开）＋ <span class="k-suf">-e</span></div><div class="wt-m">把东西拆开 → 分析（英拼 analyse；名词 analysis）</div></div>
+<div class="wt-card"><div class="wt-cw">catalyst</div><div class="wt-bd"><span class="k-pre">cata-</span>（向下）＋ <span class="k-rt">lyst-</span>（松开者）</div><div class="wt-m">把反应“解开”的东西 → 催化剂</div></div>
+<div class="wt-card"><div class="wt-cw">dialysis</div><div class="wt-bd"><span class="k-pre">dia-</span>（穿过）＋ <span class="k-rt">lys-</span>（松开）＋ <span class="k-suf">-is</span></div><div class="wt-m">让血液穿过膜“滤开” → 透析</div></div>
+<div class="wt-note"><b>化学里的 -lysis</b><span>hydrolysis 水解；electrolysis 电解</span><span>分析、催化、透析，全是“把东西松开”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>医学术语与拼写</b><span>cerebral palsy 脑瘫 · paraplegia 截瘫 · quadriplegia 四肢瘫</span></div>
+<div class="wt-card"><div class="wt-cw">palsy</div><div class="wt-bd"><span class="k-rt">palsy</span>（← paralysis 缩略）</div><div class="wt-m">瘫痪；麻痹（cerebral palsy 脑瘫）</div></div>
+<div class="wt-card"><div class="wt-cw">paraplegia</div><div class="wt-bd"><span class="k-pre">para-</span>（旁边）＋ <span class="k-rt">plegia</span>（打击→瘫痪）</div><div class="wt-m">截瘫（下半身）</div></div>
+<div class="wt-card"><div class="wt-cw">quadriplegia</div><div class="wt-bd"><span class="k-rt">quadri</span>（四）＋ <span class="k-rt">plegia</span></div><div class="wt-m">四肢瘫痪（与本期 quadriplegic 同根）</div></div>
+<div class="wt-note"><b>拼写提醒</b><span>美式：paralyze / paralyzed；英式：paralyse / paralysed</span><span>名词一律是 paralysis（-sis），不是 paralyzation</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · analysis（分析）与 catalyst（催化剂）。</b>它们都藏着希腊 lyein“松开、解开”：analysis 是“把一团东西彻底解开”，catalyst 是“把反应解开”的东西。paralyze 也是同一只手：身体“松开了、散到一边”，不听使唤。</p><p><b>历史演变。</b>希腊 para-（在旁）＋ lysis（松开）→ paralysis，原本是医学术语，指“身体一侧的松弛、失去力量”→ 19 世纪英语动词 paralyze（英式 paralyse）→ 20 世纪引申为“使（系统、交通、组织）瘫痪”（paralyze the economy / transport）→ 又引申为“使惊呆、使动弹不得”（paralyzed with fear）。原文 <b>arms and legs that were paralyzed and numb</b> 用的是医学本义：颈椎骨折导致四肢瘫痪且没有知觉。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to cause a person or animal to lose the ability to move part or all of the body; (figurative) to make something unable to operate normally; to make somebody unable to act from fear or shock.</p><p><b>基本义 → 衍生义。</b>基本义：使瘫痪 → ① 医学：四肢瘫痪、面瘫（The stroke paralyzed his left side.）；② 系统层面：使停顿、使瘫痪（The strike paralyzed the port.）；③ 心理层面：使呆住（paralyzed with fear / indecision）；④ 名词 paralysis：瘫痪；瘫痪状态（analysis paralysis 分析瘫痪——想太多做不了）。</p><ul class="fw-ex"><li>She answered yes to pain, even in arms and legs that were paralyzed and numb from a cervical spine fracture.<span>原文：问她痛不痛，她说痛——尽管颈椎骨折让她的手臂和腿瘫痪且没有知觉。</span></li><li>One missing part can paralyze the whole assembly line: the others just stand there and wait.<span>缺一个零件就能让整条装配线瘫掉：其他人只能站着等。</span></li><li>He was so afraid of giving the wrong answer that he sat paralyzed until the teacher moved on.<span>他太怕答错，僵坐着动弹不得，直到老师跳到下一个人。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>disable（使残疾、使失去能力）；immobilize（使不能移动）；cripple（使跛、严重削弱，语气重，慎用）；numb（使麻木，偏感觉）。</p><p><b>反义 · </b>energize（使有活力）；mobilize（动员、使活动起来）；activate（激活）。</p><p><b>形近 · </b>paralyze（使瘫痪）vs. paralysis（瘫痪，名词）vs. analyze（分析）vs. patronize（光顾；居高临下地对待）——四个 para-/ana- 开头，看清前缀与词根。</p></div>
+  </article>
+
+  <article class="fw" id="fw-suppress">
+    <h3 class="fw-h"><span class="fw-w">3. suppress</span><span class="fw-ph">/səˈpres/</span><span class="fw-pos">v.</span><span class="fw-zh">压制，抑制；镇压；隐瞒</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">sup-</span>（← sub- 在下面，被 p 同化）＋ <span class="k-rt">press-</span>（压，拉丁 premere）。字面义：从下面往下压 → 压住。</p><div class="wt"><div class="wt-root"><b>拉丁 premere · 压、按</b><span>press —— 往下、往里、往一起，都是往身上加力</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>sub-（在下）＋ press</b><span>主干形态 press- ｜ 从底下压住，不让它出来</span></div>
+<div class="wt-card hi"><div class="wt-cw">suppress <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">sup-</span>（在下）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">压制；抑制（情绪、反应、基因表达）</div></div>
+<div class="wt-card"><div class="wt-cw">suppression</div><div class="wt-bd"><span class="k-pre">sup-</span> ＋ <span class="k-rt">press-</span> ＋ <span class="k-suf">-ion</span></div><div class="wt-m">压制；抑制；抑制状态</div></div>
+<div class="wt-card"><div class="wt-cw">suppressor</div><div class="wt-bd"><span class="k-pre">sup-</span> ＋ <span class="k-rt">press-</span> ＋ <span class="k-suf">-or</span></div><div class="wt-m">抑制物；抑制基因（tumor suppressor 抑癌基因）</div></div>
+<div class="wt-note"><b>搭配</b><span>suppress negative thoughts 压住负面念头（原文）</span><span>suppress a smile / cough / yawn 憋住笑、咳嗽、哈欠</span><span>suppress the immune system 抑制免疫系统（免疫抑制剂）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一词根 press 的全家</b><span>换个前缀，换一个方向</span></div>
+<div class="wt-card"><div class="wt-cw">compress</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">往一起压 → 压缩；敷布</div></div>
+<div class="wt-card"><div class="wt-cw">depress</div><div class="wt-bd"><span class="k-pre">de-</span>（向下）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">往下压 → 压低；使沮丧；使萧条</div></div>
+<div class="wt-card"><div class="wt-cw">express</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">把心里的压出来 → 表达；快运</div></div>
+<div class="wt-card"><div class="wt-cw">oppress</div><div class="wt-bd"><span class="k-pre">op-</span>（← ob 对着）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">对着压 → 压迫，欺压</div></div>
+<div class="wt-note"><b>一词一景</b><span>compress 压缩 · depress 下压 · express 挤出来 · oppress 压着别人</span><span>impress = 压进去 → 留下印象；repress = 压回去 → 压抑</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>同族名词与辨析</b><span>suppression / repression / oppression</span></div>
+<div class="wt-card"><div class="wt-cw">repress</div><div class="wt-bd"><span class="k-pre">re-</span>（往回）＋ <span class="k-rt">press-</span>（压）</div><div class="wt-m">把（情绪、记忆）压回潜意识；镇压</div></div>
+<div class="wt-card"><div class="wt-cw">impression</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">press-</span>（压）＋ <span class="k-suf">-ion</span></div><div class="wt-m">压进心里的痕迹 → 印象</div></div>
+<div class="wt-card"><div class="wt-cw">pressure</div><div class="wt-bd"><span class="k-rt">press-</span>（压）＋ <span class="k-suf">-ure</span>（名词）</div><div class="wt-m">压力；压强</div></div>
+<div class="wt-note"><b>辨析口诀</b><span>suppress 是“当下用力压住”（笑、咳嗽、念头）</span><span>repress 是“往潜意识里压回去”（心理学用词）</span><span>oppress 是“压在别人头上”（政治/社会用语）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · press（按、压）。</b>press 来自拉丁 premere“压”→ 法语 presser → 英语 press。同一个“压”字，换一个前缀就变出一个新方向：compress 合着压，depress 往下压，express 挤出来，sup-press 从下面压住。</p><p><b>历史演变。</b>拉丁 supprimere“从下面压住、沉下去”→ supprimere 进入英语成 suppress，14 世纪指“镇压、平定（叛乱）”→ 17 世纪起指“抑制情绪、咳嗽、笑声”→ 现代医学：suppress the immune system（抑制免疫功能）、suppress a gene（沉默基因表达）；心理学：suppressed anger（被压住的愤怒）。原文 <b>both types of love suppress negative thoughts</b> 是心理学用法：爱会把负面念头“压下去”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to put an end to something by force; to prevent something from growing, developing or being expressed; to stop yourself from showing a feeling or reaction.</p><p><b>基本义 → 衍生义。</b>基本义：从下面压住 → ① 政治/军事：镇压（suppress a rebellion）；② 情绪/生理：抑制、憋住（suppress a smile / tears / cough）；③ 信息：压制、隐瞒（suppress evidence / news）；④ 医学/生物学：抑制（suppress the immune system；suppress cell growth）；⑤ 名词 suppression：压制、抑制。</p><ul class="fw-ex"><li>The result is that both types of love suppress negative thoughts and augment positive feelings for those we love.<span>原文：结果是，两种爱都会压住负面念头，放大我们对所爱之人的正面感受。</span></li><li>She suppressed a laugh when the machine beeped at exactly the wrong moment.<span>机器偏偏在最不该响的时候响了，她憋住了笑。</span></li><li>Suppressing a cough is not always wise; suppression can push infection deeper.<span>硬憋咳嗽并不总是明智：压制有时会把感染往里推。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>restrain（克制、阻止，偏行为）；curb（抑制、遏制，常用于增长与开支）；quell（平息、镇压，偏骚乱与恐惧）；stifle（使窒息；压制，常用于创意、笑声）；inhibit（抑制，偏生理与心理过程）。</p><p><b>反义 · </b>release（释放）；unleash（释放、发泄）；express（表达）；provoke（激起）。</p><p><b>形近 · </b>suppress（压制）vs. repress（压回潜意识）vs. oppress（压迫别人）vs. surprise（惊讶，别混）；名词 suppression 双 s，动词 suppress 也是双 s 双 p 中的 ac 不——拼写：s-u-p-p-r-e-s-s。</p></div>
+  </article>
+
+  <article class="fw" id="fw-transcend">
+    <h3 class="fw-h"><span class="fw-w">4. transcend</span><span class="fw-ph">/trænˈsend/</span><span class="fw-pos">v.</span><span class="fw-zh">超越，超出（界限、分歧、经验）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">trans-</span>（越过、穿过）＋ <span class="k-rt">scand-</span>（爬、登，拉丁 scandere）＋ <span class="k-suf">-</span>。字面义：爬过一道坎 → 超越。</p><div class="wt"><div class="wt-root"><b>拉丁 scandere · 攀登</b><span>climb —— 翻过那道坎，就是“超越”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 transcendere · 爬过去</b><span>主干形态 scend- ｜ 越过边界，走到另一边</span></div>
+<div class="wt-card hi"><div class="wt-cw">transcend <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">trans-</span>（越过）＋ <span class="k-rt">scend-</span>（攀登）</div><div class="wt-m">超越；超出（界限、分歧、经验）</div></div>
+<div class="wt-card"><div class="wt-cw">transcendent</div><div class="wt-bd"><span class="k-pre">trans-</span> ＋ <span class="k-rt">scend-</span> ＋ <span class="k-suf">-ent</span></div><div class="wt-m">卓越的；超越一切的；超验的</div></div>
+<div class="wt-card"><div class="wt-cw">transcendence</div><div class="wt-bd"><span class="k-pre">trans-</span> ＋ <span class="k-rt">scend-</span> ＋ <span class="k-suf">-ence</span></div><div class="wt-m">超越（性）；超验</div></div>
+<div class="wt-note"><b>搭配</b><span>transcend boundaries / differences 超越界限、分歧</span><span>a love that transcends sacrifice 超越牺牲的爱（原文）</span><span>self-transcendence 超越自我</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一词根的“上与下”</b><span>ad- 向上 = 上升；de- 向下 = 下降；con- 一起降 = 屈尊</span></div>
+<div class="wt-card"><div class="wt-cw">ascend</div><div class="wt-bd"><span class="k-pre">a-</span>（← ad 向上）＋ <span class="k-rt">scend-</span>（攀登）＋ <span class="k-suf">-e</span></div><div class="wt-m">上升，攀登（名词 ascent）</div></div>
+<div class="wt-card"><div class="wt-cw">descend</div><div class="wt-bd"><span class="k-pre">de-</span>（向下）＋ <span class="k-rt">scend-</span>（攀登）</div><div class="wt-m">下降；下到；传下来（名词 descent 血统）</div></div>
+<div class="wt-card"><div class="wt-cw">condescend</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-pre">de-</span>（向下）＋ <span class="k-rt">scend-</span>（登）</div><div class="wt-m">把自己降到对方高度 → 屈尊，摆架子</div></div>
+<div class="wt-note"><b>一上一下</b><span>ascend ↑ 上升 ↔ descend ↓ 下降</span><span>condescending = 居高临下的（语气里带着“我降尊纡贵”）</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>trans- “跨过去”家族</b><span>穿过、越过、越过之后改变</span></div>
+<div class="wt-card"><div class="wt-cw">transport</div><div class="wt-bd"><span class="k-pre">trans-</span>（越过）＋ <span class="k-rt">port</span>（运）</div><div class="wt-m">运过去 → 运输</div></div>
+<div class="wt-card"><div class="wt-cw">transform</div><div class="wt-bd"><span class="k-pre">trans-</span>（改变）＋ <span class="k-rt">form</span>（形状）</div><div class="wt-m">改变形状 → 转变</div></div>
+<div class="wt-card"><div class="wt-cw">translate</div><div class="wt-bd"><span class="k-pre">trans-</span>（穿过）＋ <span class="k-rt">lat</span>（拿）</div><div class="wt-m">从一种语言拿到另一种 → 翻译</div></div>
+<div class="wt-card"><div class="wt-cw">transgress</div><div class="wt-bd"><span class="k-pre">trans-</span>（越过）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">越过界线 → 违反</div></div>
+<div class="wt-note"><b>彩蛋</b><span>transparent = trans 穿过 + par 看得见 → 透明的</span><span>trans- 的核心画面永远是“跨过一道线”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · ascend（上升）与 descend（下降）。</b>两个词里的 -scend 都是“攀登”：a- 向上去，de- 向下去；trans- 是“越过”——越过一座山、越过一条线，就到“超越”这一步。</p><p><b>历史演变。</b>拉丁 transcendere“爬过、越过”→ 14 世纪英语 transcend “超过、越过（界限）”→ 17 世纪起用于哲学与神学：超出经验世界、超验 → 20 世纪心理学家马斯洛（Abraham Maslow）在“Z 理论”里提出 <b>self-transcendence</b>（超越自我）作为人的最高需要 → 今天常见于日常表达：love transcends culture / age / boundaries。原文 <b>A parent’s love for their infant transcends the sacrifices they might need to make</b>——父母对婴儿的爱，超越了他们可能需要做出的牺牲。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to be or go beyond the range or limits of something; to overcome a boundary or difference; (philosophy) to exist beyond the limits of ordinary experience.</p><p><b>基本义 → 衍生义。</b>基本义：越过、超过 → ① 超越界限、分歧、年龄（transcend boundaries / nationalities / generations）；② 超出（某种能力、理解）（The problem transcends our understanding.）；③ 哲学/宗教：超验的、超越经验世界（transcendent 超验的；transcendence 超越性）；④ 中文常见对译：超越、逾越、超出。</p><ul class="fw-ex"><li>A parent’s love for their infant transcends the sacrifices they might need to make.<span>原文：父母对婴儿的爱，超越了他们可能需要做出的牺牲。</span></li><li>Good design transcends language: a well-marked exit tells you where to go even if you cannot read the sign.<span>好的设计能超越语言：标得清楚的出口，就算你不识字也知道该往哪走。</span></li><li>The team’s performance transcended the small size of the plant: it was noticed across the whole group.<span>这个小厂的成绩超越了它的体量：全集团都注意到了。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>surpass（超过，常带比较对象）；exceed（超过数量、限度）；go beyond（最直白）；overcome（克服，偏障碍）。</p><p><b>反义 · </b>be confined to（局限于）；be limited to（限于）；fall within（落在……之内）；succumb to（屈服于）。</p><p><b>形近 · </b>transcend（超越）vs. descend（下降）vs. condescend（屈尊）vs. ascertain（查明，别混）；形容词 transcendent（卓越的）vs. transcendental（超验的，哲学的）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-oxytocin">
+    <h3 class="fw-h"><span class="fw-w">5. oxytocin</span><span class="fw-ph">/ˌɒksɪˈtəʊsɪn/</span><span class="fw-pos">n.</span><span class="fw-zh">催产素（俗称“爱的荷尔蒙”）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">oxy-</span>（尖锐的、快的，希腊 oxys）＋ <span class="k-rt">toc-</span>（分娩，希腊 tokos ← tiktein“生”）＋ <span class="k-suf">-in</span>（化学名词后缀，……素）。字面义：“快速分娩”之物。</p><div class="wt"><div class="wt-root"><b>希腊 tokos · 分娩（tiktein 生）</b><span>birth —— 催产、催乳的“分娩激素”，也是拥抱时的那一滴</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 oxytokion · 快速分娩</b><span>主干形态 toc- / tok- ｜ 生：产科那套词</span></div>
+<div class="wt-card hi"><div class="wt-cw">oxytocin <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">oxy-</span>（快）＋ <span class="k-rt">toc-</span>（分娩）＋ <span class="k-suf">-in</span>（素）</div><div class="wt-m">催产素：促子宫收缩、促乳汁分泌；俗称“爱的荷尔蒙”</div></div>
+<div class="wt-card"><div class="wt-cw">oxytocic</div><div class="wt-bd"><span class="k-rt">oxy-</span> ＋ <span class="k-rt">toc-</span> ＋ <span class="k-suf">-ic</span></div><div class="wt-m">催产的；催产药</div></div>
+<div class="wt-card"><div class="wt-cw">tocology</div><div class="wt-bd"><span class="k-rt">toc-</span>（分娩）＋ <span class="k-suf">-ology</span>（学科）</div><div class="wt-m">产科学（旧称，今多用 obstetrics）</div></div>
+<div class="wt-card"><div class="wt-cw">tocophobia</div><div class="wt-bd"><span class="k-rt">toc-</span>（分娩）＋ <span class="k-suf">-phobia</span>（恐惧）</div><div class="wt-m">分娩恐惧</div></div>
+<div class="wt-note"><b>搭配</b><span>the “love hormone” oxytocin 俗称“爱的荷尔蒙”（原文）</span><span>oxytocin is released during hugging and breastfeeding 拥抱与哺乳时释放</span><span>oxytocin nasal spray / an oxytocin nasal spray 催产素鼻喷剂</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>oxy- 的两张脸</b><span>一曰“尖锐/快”，一曰“酸”</span></div>
+<div class="wt-card"><div class="wt-cw">oxygen</div><div class="wt-bd"><span class="k-rt">oxy-</span>（酸）＋ <span class="k-rt">gen-</span>（产生）</div><div class="wt-m">拉瓦锡以为它“生酸” → 氧气</div></div>
+<div class="wt-card"><div class="wt-cw">oxymoron</div><div class="wt-bd"><span class="k-rt">oxy-</span>（尖）＋ <span class="k-rt">moron</span>（钝）</div><div class="wt-m">尖钝并置 → 矛盾修辞（jumbo shrimp、deafening silence）</div></div>
+<div class="wt-card"><div class="wt-cw">oxymoron 的例子</div><div class="wt-bd"><span class="k-rt">oxy</span> ＋ <span class="k-rt">moron</span></div><div class="wt-m">“a loud silence”“a living death”“bittersweet”</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>oxymoron 字面义是“尖锐的愚蠢”——本身就是个矛盾</span><span>oxygen 里的 oxy- 却是“酸”（拉瓦锡的误判，名字留下来了）</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>“爱的激素”一家与科学提醒</b><span>情绪化学分子的朋友圈</span></div>
+<div class="wt-card"><div class="wt-cw">dopamine</div><div class="wt-bd"><span class="k-rt">dopa</span>（多巴）＋ <span class="k-suf">-amine</span>（胺）</div><div class="wt-m">多巴胺：奖励、动机（原文 the reward neurotransmitter）</div></div>
+<div class="wt-card"><div class="wt-cw">endorphin</div><div class="wt-bd"><span class="k-rt">endo-</span>（内）＋ <span class="k-rt">orphin</span>（吗啡样物）</div><div class="wt-m">内啡肽：身体自产的“止痛剂”</div></div>
+<div class="wt-card"><div class="wt-cw">cortisol</div><div class="wt-bd"><span class="k-rt">cort</span>（皮层）＋ <span class="k-suf">-isol</span></div><div class="wt-m">皮质醇：应激激素，与催产素常被对照</div></div>
+<div class="wt-card"><div class="wt-cw">vasopressin</div><div class="wt-bd"><span class="k-rt">vaso-</span>（血管）＋ <span class="k-rt">press</span>（压）＋ <span class="k-suf">-in</span></div><div class="wt-m">加压素：与 oxytocin 是“孪生肽”，也参与社会联结</div></div>
+<div class="wt-note"><b>读科普要留神</b><span>“爱的荷尔蒙”是媒体昵称，不是严格科学结论</span><span>催产素参与分娩、哺乳、信任、社交等多种过程，作用依赖情境</span><span>鼻喷催产素的研究结论并不一致——别把昵称当定论</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · oxygen（氧气）与 oxymoron（矛盾修辞）。</b>它们共享希腊 oxys“尖锐、快、酸”：oxygen 是“生酸的元素”（拉瓦锡的命名），oxymoron 是“尖 + 钝”的并置。oxytocin 里的 oxy- 取的是“快”——分娩时的“加速器”。</p><p><b>历史演变。</b>1906 年，英国药理学家 Henry Dale 发现垂体提取物能让子宫收缩、促进泌乳 → 1928 年这类物质被命名为 oxytocin（oxy- 快 ＋ toc- 分娩 ＋ -in）→ 1953 年 Vincent du Vigneaud 测出它 9 个氨基酸的结构并人工合成，1955 年获诺贝尔化学奖 → 1990 年代后，动物实验显示它参与哺乳动物的配对、信任与亲子联结，“love hormone / cuddle hormone”的昵称在媒体上流行开来 → 2010 年代起，fMRI 研究（如哺乳母亲看婴儿照片）发现 <b>PAG（中脑导水管周围灰质）</b>等区域被激活，并把 <b>oxytocin</b>、dopamine 列为解释母爱与浪漫之爱共享的“奖励 + 依恋”化学基础。原文 <b>the love hormone oxytocin</b> 用的就是这个大众化名字；读的时候要知道：它是 <b>昵称</b>，严格说 oxytocin 参与的功能还包括分娩、泌乳、社交记忆、信任与压力调节，且研究结论有争议。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a hormone released by the pituitary gland that causes contractions of the uterus during childbirth and the release of milk from the breasts; also involved in social bonding and trust (often informally called the “love hormone”).</p><p><b>基本义 → 衍生义。</b>基本义：催产素（医学）→ ① 产科：缩宫、引产、催乳（oxytocin 针剂）；② 科普/媒体：the “love hormone”，指拥抱、亲子互动、亲密关系时释放、与依恋相关的激素；③ 常见语境：a surge of oxytocin 一阵催产素上升；④ 派生：oxytocic 催产药。</p><ul class="fw-ex"><li>Both involve cortical neurons rich in the reward neurotransmitter dopamine and the love hormone oxytocin.<span>原文：两者都动用了富含“奖励性”神经递质多巴胺和“爱的荷尔蒙”催产素的皮层神经元。</span></li><li>A hot shower, a hug, and a good laugh all feel good partly because of a small release of oxytocin.<span>热水澡、拥抱、大笑让人觉得舒服，部分是因为体内释放了一点催产素。</span></li><li>News headlines call oxytocin the “love hormone”, but its effects depend on the situation—and on the dose.<span>新闻标题把催产素叫作“爱的荷尔蒙”，可它的效果取决于情境——也和剂量有关。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 / 俗名 · </b>the “love hormone”（媒体昵称）；the “cuddle hormone”（“拥抱荷尔蒙”）。</p><p><b>相关 · </b>dopamine（多巴胺，奖励与动机）；serotonin（血清素，情绪与睡眠）；endorphin（内啡肽，镇痛与欣快）；vasopressin（加压素，与 oxytocin 是“孪生肽”，也参与依恋与社交）；cortisol（皮质醇，应激激素，常与 oxytocin 相对照）。</p><p><b>形近 · </b>oxytocin（催产素）vs. oxycodone（羟考酮，止痛药）vs. oxygen（氧气）——都有一个 oxy-，意思各奔东西；拼写别漏掉中间的 -toc-（分娩）。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Functional MRI shows that the brain areas most strongly activated by ______ love differ from those activated by romantic pleasure.</li>
+<li>The police report said the driver’s arms were ______ and numb after the crash, yet he did not feel afraid.</li>
+<li>Both kinds of love ______ negative thoughts and augment positive feelings for the people we care about.</li>
+<li>A parent’s love for an infant often ______ the sacrifices the parent has to make.</li>
+<li>Often called the “love hormone”, ______ is also released during childbirth and breastfeeding.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>maternal</b> — maternal love 母爱，与 romantic pleasure 对照。</li>
+<li><b>paralyzed</b> — were paralyzed and numb 瘫痪且麻木。</li>
+<li><b>suppress</b> — suppress negative thoughts 压住负面念头，与 augment 对举。</li>
+<li><b>transcends</b> — 第三人称单数 transcends，超越牺牲。</li>
+<li><b>oxytocin</b> — 催产素，the “love hormone”。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">We <span class="hl">tiptoed around</span> the truth, <span class="hl">unsure whether</span> speaking of her lost twins <span class="hl">might sever</span> the thin hold she had on life, <span class="hl">diminishing</span> her fight to survive.</p>
+      <p class="break"><b>结构：</b>① 主干极短：<b>We tiptoed around the truth</b>（我们绕着真相走——不敢说）。② <b>unsure whether …</b> 是形容词短语作<b>伴随状语</b>，说明“我们”当时的心态：拿不准……；unsure 后接 whether 从句。③ <b>whether speaking of her lost twins might sever the thin hold she had on life</b> 是宾语从句：主语是动名词短语 <b>speaking of her lost twins</b>，谓语 <b>might sever</b>，宾语 <b>the thin hold</b>；<b>she had on life</b> 是定语从句修饰 hold（她“对生命”的那点抓握）。④ <b>diminishing her fight to survive</b> 是现在分词短语作<b>结果状语</b>：这么做会“削弱她求生的斗志”。⑤ 读法：主干 → 伴随心态 → 具体担心什么 → 后果。整句把“医生的犹豫”写成了一个因果链。</p>
+      <p class="tr"><b>译文：</b>我们绕着真相蹑手蹑脚，拿不准该不该提她失去的那对双胞胎——怕一提，就切断了她对生命那点微弱的抓握，削弱她求生的斗志。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Aya’s father <span class="hl">wrote that</span> he had flown Aya back to Japan for further rehabilitation <span class="hl">and that</span> she was now teaching English in a Japanese prep school.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>Aya’s father wrote …</b>，后面跟了<b>两个并列的宾语从句</b>，由 and that 连接：wrote <b>that</b> … and <b>that</b> …。② 第一个从句：<b>he had flown Aya back to Japan for further rehabilitation</b>——had flown 是过去完成时（“在写信之前已经把 Aya 接回去了”）；fly sb back to + 地点，“把某人接/送回某地”；for 表目的。③ 第二个从句：<b>she was now teaching English in a Japanese prep school</b>——过去进行时表“写信时她正在做的事”。④ 两个 that 都<b>不能省</b>（并列宾语从句里的第二个 that 通常保留，避免歧义）。⑤ 提示：这里的 that 是连词，不是指代；翻译时把两个“说”的层次分开：“父亲写道：他已经……；她现在……”。</p>
+      <p class="tr"><b>译文：</b>Aya 的父亲在信里写道，他已经把 Aya 接回日本做进一步康复，她现在在一所日本预备学校教英语。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Maternal love <span class="hl">resides in</span> the periaqueductal gray, <span class="hl">embedded</span> deep within the brainstem — part of our primitive brain <span class="hl">that</span> somehow governs all the essential functions of life.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>Maternal love resides in the periaqueductal gray</b>（母爱“安身于”中脑导水管周围灰质）——reside in 本义“居住于”，这里把一种情感拟人化地“安家”在脑区里。② <b>embedded deep within the brainstem</b> 是过去分词短语作后置定语，修饰 periaqueductal gray：它“深嵌在脑干之中”；be embedded in / within = 嵌入……。③ 破折号后面 <b>part of our primitive brain</b> 是同位语，进一步解释 periaqueductal gray（我们最原始的那部分脑）。④ <b>that somehow governs all the essential functions of life</b> 是定语从句，修饰 part of our primitive brain；<b>somehow</b>“不知怎地”带出作者的惊讶，<b>governs</b>“掌管、支配”，<b>essential functions of life</b> 生命的基本功能（呼吸、心跳、血压等）。⑤ 注意：这整句是作者对 fMRI 结果的文学化解读，学术写法会说“associated with”，读科普时留意这类“拟人 + 同位语 + 定从”的句式。</p>
+      <p class="tr"><b>译文：</b>母爱安身于中脑导水管周围灰质，它深嵌在脑干之中——那是我们最原始的那部分脑，却不知怎地掌管着生命所有基本功能。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Both <span class="hl">fire up</span> the amygdala’s inhibitory functions, the powerful nucleus <span class="hl">that harbors</span> our experience of aversion and fear.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>Both fire up the amygdala’s inhibitory functions</b>——Both 指代上文的两种爱（romantic love 与 maternal love）；fire up 原义“点火、发动”，这里是“激活”。② 逗号后面的 <b>the powerful nucleus that harbors our experience of aversion and fear</b> 是<b>同位语</b>，解释前面的 the amygdala（杏仁核）；<b>nucleus</b> 此处不是“原子核”，而是神经解剖里的“核团”。③ <b>that harbors our experience of aversion and fear</b> 是定语从句，修饰 nucleus；harbor 原义“港口、藏身之处”，作动词“藏有、容纳”；aversion 厌恶、反感。④ 整句逻辑：两种爱都会激活杏仁核中“踩刹车”的那部分功能（抑制恐惧与厌恶），所以下文说 love <b>suppress negative thoughts and augment positive feelings</b>。⑤ 写作提示：同位语是科普文常见的“补解释”手段，翻译时可以先译为“……，也就是……”。</p>
+      <p class="tr"><b>译文：</b>两者都会点燃杏仁核的抑制功能——那是一个强有力的核团，藏着我们的厌恶与恐惧。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>故事：</b>年轻母亲 Aya 一家等红灯时被追尾，六岁双胞胎女儿当场死亡，她深度昏迷 8 天后醒来，入住 ICU；她从不问起孩子，团队怕真相 <b>sever the thin hold she had on life</b>，便 <b>tiptoed around the truth</b>。数周后有人传话说她去世了；三年后一封蓝色航空信和一张照片证明她活着——回日本康复、在预备学校教英语、又有了一个儿子，家人常对小男孩讲起两个姐姐。</li>
+        <li><b>神经科学的一课：</b>常规 MRI 是解剖结构的“静态照片”，fMRI 能测实时代谢与血流，并把它对应到活跃的思维与情绪；fMRI 显示 <b>maternal love 激活最强的脑区不同于性爱或浪漫之爱</b>——母爱的位置在 <b>periaqueductal gray（PAG，中脑导水管周围灰质）</b>，深嵌在 <b>brainstem（脑干）</b>，属于最原始的脑，却掌管着生命的基本功能。</li>
+        <li><b>两种爱的共同化学：</b>都动用富含 <b>dopamine（多巴胺，奖励）</b>与 <b>oxytocin（催产素，“爱的荷尔蒙”）</b>的皮层神经元，都会激活 <b>amygdala（杏仁核）</b>的抑制功能——压住负面念头、放大正面感受；但母爱有 <b>depth and persistence</b>（深度与持久），并体现脑的 <b>plasticity</b>（可塑性）。</li>
+        <li><b>结尾的翻转：</b>作者最终认为，Aya 当年的沉默“也许我们以为的 <b>denial and depression</b>（否认与抑郁），其实是强烈的<b>决心</b>”——活下去，再次体验做母亲的快乐，同时珍视失去的女儿。</li>
+        <li><b>读法与边界：</b>这是 Live Science 刊出的<b>书摘</b>（媒体稿），作者是神经重症医生，文笔文学化：“resides in the periaqueductal gray”“somehow governs”是科普化表达；fMRI 测的是脑区活动水平，“爱的荷尔蒙”是昵称——文中关于多巴胺、催产素的细节来自既有研究，但本文没有给出具体论文出处，适合当“科普与人文写作范本”读，不宜当作临床结论引用。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>We <input type="text" data-ans="tiptoed" data-alt="tiptoed|stepped|danced|skirted|circled|tiptoe" data-hint="绕着真相蹑手蹑脚，不敢碰"> around the truth, unsure whether speaking of her lost twins might sever the thin hold she had on life.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>He had <input type="text" data-ans="unshakable" data-alt="unshakeable|firm|strong|steady|unyielding|undaunted|unfaltering|unwavering" data-hint="不可动摇的"> hopes for his daughter’s future.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>How they had begged their parents for a dog, to no <input type="text" data-ans="avail" data-alt="avail|effect|end|purpose|use" data-hint="徒劳，没有用">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Maternal love <input type="text" data-ans="resides" data-alt="resides|reside|lives|lies|dwells|sits|is located" data-hint="存在于，位于"> in the periaqueductal gray, embedded deep within the brainstem.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The result is that both types of love <input type="text" data-ans="suppress" data-alt="suppress|quiet|check|dampen|restrain|inhibit|block|repress" data-hint="压制"> negative thoughts and augment positive feelings for those we love.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>车祸之后，Aya 在重症监护室里是什么状态？“我们”为什么绕着真相走？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>伤势与状态：</b>皮卡等红灯时被一名分心、超速的司机从后面撞上；她六岁的双胞胎女儿坐在后排的儿童增高座椅里，<b>were killed instantly</b>；丈夫骨盆和肋骨骨折、头部撞上挡风玻璃失去意识；Aya 被送进 ICU 时 <b>in a deep coma</b>（深度昏迷），<b>Eight days later, she slowly awoke</b>。<br><br><b>表现：</b>她从不问（<b>She never asked</b>）。起初大家以为是因为她说日语，后来发现她英语很好。她配合检查、听康复计划，除了回答疼痛问题，几乎不说 yes/no；我们问她脚趾能不能动、怕不怕，她答“痛”，但脚趾动不了，也“不怕”。颈椎骨折让她的手臂和腿 <b>paralyzed and numb</b>（瘫痪且没有知觉）。<br><br><b>团队为什么不敢说：</b>原文 <b>We tiptoed around the truth</b>——怕一提失去的双胞胎，就会 <b>sever the thin hold she had on life</b>，<b>diminish her fight to survive</b>。也就是说，医疗团队把“不告知”当成一种保护，担心真相会压垮她本已微弱的求生意志。结果就是 <b>she never asked, so we never said</b>。<br><br><b>后来怎么理解这段沉默：</b>文章结尾（第 17 段）作者反思：<b>what we presumed was denial and depression was actually a strong, heart-felt determination</b>——我们以为的“否认与抑郁”，其实是她强烈的、发自内心的决心：活下去，再一次体验做母亲的快乐，同时纪念她失去的女儿。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>三年后的那封蓝色航空信，为什么让叙述者说“护士说错了”？信里说了什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>信本身：</b>三年后，作者已离开当年照顾 Aya 的机构、去了新医院，收到一封从日本转寄来的 <b>thin blue airletter</b>（薄薄的蓝色航空邮笺）；里面是 Aya 父亲的便条，但第一眼看到的是一张黑白小照片：一位年轻女子<b>扶着腿上的支具（leg braces）站在轮椅旁</b>，身边是一个戴着反戴棒球帽、咧嘴<b>淘气地笑</b>（a mischievous grin）的小男孩——男孩一手牵着她，一手牵着狗绳，旁边还有一条小狗。<br><br><b>为什么“说错了”：</b>当年一位康复医院的护士告诉作者 <b>Aya had died</b>，护士也不知道具体怎么去世的。可信里写的是：<b>Aya’s father wrote that he had flown Aya back to Japan for further rehabilitation</b>，她现在在日本的 <b>prep school</b> 教英语；Aya 和丈夫有了一个儿子（<b>the little boy</b>）。也就是说，Aya 并没有死——是那位护士传错了消息（<b>had been wrong</b>）。<br><br><b>信里最动人的部分：</b><b>They often spoke to him of his sisters</b>——夫妻俩常对儿子讲起他的姐姐们：哪个姐姐喜欢什么口味的冰淇淋；姐妹俩很深的 <b>bond</b> 有时也会变成 <b>rivalry and fights</b>；她们曾求父母养一只狗，<b>to no avail</b>（没成功）。作者写：<b>Aya’s twin girls lived on. And so had Aya.</b>——双胞胎女儿以讲述的方式活在家人心里，而 Aya 也活了下来。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>作者怎样从常规 MRI、功能性 MRI，一步步把“母爱”落到脑干里的一个区域？这种解释的可信边界在哪里？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>第一步 · 区分两种 MRI：</b><b>Routine MRI scans are simply still photos of the brain’s anatomy</b>——常规 MRI 是大脑解剖结构的“静态照片”，自 1980 年代以来是极好的诊断工具；<b>functional MRI（fMRI）</b> 更新，能测 <b>the brain’s real-time metabolic activity and blood flow</b>（实时代谢活动与血流），再把它 <b>mapped to active thoughts and emotions</b>（对应到正在进行的思维和情绪）。<br><br><b>第二步 · 一个关键发现：</b>fMRI 显示，<b>the sites most strongly activated by maternal love</b> 与 <b>those activated by sexual or romantic pleasure</b> 不同——母爱激活的脑区有自己的“地盘”。<br><br><b>第三步 · 定位：</b>母爱居住在 <b>periaqueductal gray（中脑导水管周围灰质，PAG）</b>，它 <b>embedded deep within the brainstem</b>（深嵌在脑干），属于 <b>our primitive brain</b>（最原始的脑），却 <b>governs all the essential functions of life</b>（掌管生命基本功能）。<b>These are the neurons that light up when mothers think of their children.</b><br><br><b>第四步 · 机制延伸（第 16 段）：</b>两种爱都动用 <b>cortical neurons rich in dopamine（奖励递质）和 oxytocin（爱的荷尔蒙）</b>；都激活 <b>amygdala（杏仁核）的 inhibitory functions</b>，从而 <b>suppress negative thoughts and augment positive feelings</b>。作者还强调母爱的独特之处：<b>depth and persistence</b>，并体现脑的 <b>plasticity</b>（可塑性）。<br><br><b>可信边界（阅读提醒）：</b>① 这是 <b>therapeutic/科普性书摘</b>，不是同行评审论文——没有给研究样本、作者或期刊；“resides in”“somehow governs”是文学化表达；② “爱住在某个核团”是简化的说法：fMRI 测的是<b>血氧信号的活动水平</b>，不等于“这种情感由这一个区域独立产生”；③ 杏仁核、多巴胺、催产素的作用被科普写作压缩过：它们各自参与大量其他功能（恐惧、奖赏、分娩、哺乳等）；④ PAG 位于脑干，是疼痛、恐惧、防御等原始反应的枢纽——这也说明作者想说的：最原始的部分，恰恰参与了最“人性”的爱。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>We …, unsure whether …, …ing …</b>”（我们……，拿不准是否……，结果……）的骨架，配上 “<b>The result is that …</b>” 的因果收束，写 2–3 句，写一件你“怕说错话、干脆没说，结果反而想错了”的小事（家里、车间、朋友之间都可以）：<br>
+      <b>We ______, unsure whether ______ might ______, ______ing ______. The result is that ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>We tiptoed around the mistake in last week’s report, unsure whether pointing it out might embarrass the new engineer, so nobody spoke. The result is that the same error showed up again in this morning’s batch, and now it costs twice as much time to fix.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写生活：）We stepped carefully around the question of why my father had stopped answering calls, unsure whether asking might open something he wanted closed. The result is that we assumed the worst for three weeks — and it turned out he had simply lost his phone on a bus.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Live Science（2026-12-20，作者 Dr. Tarvez Tucker，栏目 health / neuroscience）：<br><a href="https://www.livescience.com/health/neuroscience/embedded-deep-within-the-brainstem-how-maternal-love-reveals-the-power-and-dynamism-of-the-brains-most-primitive-region" target="_blank" rel="noopener">‘Embedded deep within the brainstem’: How maternal love reveals the power and dynamism of the brain’s most primitive region</a><br>
+      科学媒体刊出的<b>书摘节选</b>，属<b>媒体稿</b>（与上一期 MIT News 机构稿交替）。文末注明：adapted from <i>The Brain at Twilight: The Neuroscience of Our Last Words and Moments</i> by Tarvez Tucker, © 2026, Columbia University Press。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机直连 livescience.com 返回 <b>200</b>，全文 HTML 已缓存；页面正文块共 26 个 &lt;p&gt;，剔除编者导语（第 1 段）、作者简介框、版权声明与商品/评论块后，余 <b>17 段 1063 词</b> 作逐段断言基准。本期五段取原段落 <b>3、6、10、14+15、17</b>（对应正文块第 3、6、10、14–15、17 段），只删不改，合计 <b>415 词 / 全文 1063 词 = 39.0%</b>。<br>
+      未选入的段落：作者简介框、第 2 段（Aya 从不问、英语却很好）、第 4–5 段（问她脚趾能否动、是否害怕）、第 7–9 段（她父亲从日本飞来、作者与他长谈、父亲回国后护士说 Aya 去世）、第 10 段（三年后的蓝色航空信与照片）、第 11 段（认出照片中的脸）、第 12 段（fMRI 引言句）、第 13–14 段（男女临终话语的差别；深度思考者与神经心理学研究）、第 16 段（母爱与浪漫之爱的相似通路、可塑性）、第 18 段（“也许我们以为的否认与抑郁其实是决心”）、第 19 段（版权声明）——只在中文导读、问答、总结里转述。<br>
+      <b>来源性质说明：</b>本文是<b>出版方/媒体合作的书摘</b>，文体兼有叙事与科普，不等同于同行评审的论文；文中提到的 fMRI 研究、多巴胺/催产素的作用属既有研究综述，但文章未标注具体论文，本页亦未逐一核对原始文献。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“叙事句的重音落点”：Their pickup truck was stopped at a red light 平稳读，struck from behind by a distracted driver 在 <b>distracted</b> 上加重，killed instantly 压低、放慢；最后 she slowly awoke 稍作停顿再念，像镜头亮起来。<b>再读 PARA 02</b>，读“不敢说”的迟疑：tiptoed around the truth 轻读、unsure whether 略停；最后一句 Aya mostly turned her head away… 用平缓、低沉的声音收住，别读得太响。<b>最后读 PARA 04</b> 的科学部分，注意节奏切换：still photos 短促、带点对照感；embedded deep within the brainstem 放慢，deep 与 within 连读流畅（within 的 th 轻咬）；periaqueductal gray 逐音节念清（pe-ri-a-que-duc-tal）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“Aya 的故事、母爱的脑区、作者最后的翻盘”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>PAG（periaqueductal gray，中脑导水管周围灰质）</b>：位于中脑—脑干交界、环绕中脑导水管的灰质区，是疼痛调节、防御行为（僵住、逃避）、自主神经反应的关键枢纽；在神经影像的“母爱/婴儿照片”研究中常被报告为激活区。<b>Brainstem（脑干）</b>：连接大脑与脊髓的部分，含延髓、脑桥、中脑，掌管呼吸、心跳、血压、觉醒等基本生命功能。<b>fMRI</b>：功能性磁共振，靠血氧水平依赖（BOLD）信号推断脑区活动，时间与空间分辨率有限，是“相关”而非“因果”。<b>Dopamine / Oxytocin</b>：多巴胺是奖赏与动机的核心递质；催产素是垂体后叶激素，参与分娩、泌乳，也被研究与信任、依恋相关（“爱的荷尔蒙”是通俗叫法）。<b>Amygdala（杏仁核）</b>：颞叶深处负责情绪（特别是恐惧、厌恶）加工与威胁识别的核团。<b>Book excerpt（书摘）</b>：出版方与媒体合作摘录新书片段，常是叙事性、非同行评审内容。</span></div>
+      <div class="tags">
+        <span class="tag">maternal love 母爱</span>
+        <span class="tag">brainstem 脑干</span>
+        <span class="tag">periaqueductal gray 中脑导水管周围灰质</span>
+        <span class="tag">oxytocin 催产素</span>
+        <span class="tag">suppress 压制</span>
+        <span class="tag">transcend 超越</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Live Science 2026-12-20 刊出的书摘（作者 Dr. Tarvez Tucker，摘自《The Brain at Twilight》，Columbia University Press, 2026），按原文顺序摘录原段落 3、6、10、14+15、17，未改动任何词；未选入其他段落。中文导读、注释、长难句、总结、四步法为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Live Science 与作者/出版方所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-20-基因疗法改写罕见脑病.html">← 上一期 · 第 35 期《基因疗法，为难治的罕见脑发育病带来希望》</a>
+    <a class="pg" href="2026-12-22-大脑知道自己何时听偏.html">下一期 · 第 37 期《大脑知道自己何时“听偏”》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.livescience.com/health/neuroscience/embedded-deep-within-the-brainstem-how-maternal-love-reveals-the-power-and-dynamism-of-the-brains-most-primitive-region" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 36 期 · 2026-12-21 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Live Science 与作者所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

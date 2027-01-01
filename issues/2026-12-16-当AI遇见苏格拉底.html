@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第31期 · 当 AI 遇见苏格拉底 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · AI与人文</span>
+          <span class="badge no">第 31 期</span>
+          <span class="badge type" title="大学、科研机构自己发布的新闻稿，由机构新闻室撰写">机构稿 · Harvard Gazette（哈佛大学官方新闻室）</span>
+          <span class="badge">2026-12-16 周三</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Claude, meet Socrates
+          <span class="zh">当 AI 遇见苏格拉底</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Harvard Gazette</b>（哈佛大学官方新闻室，作者 Max Larkin）<br>
+          发表日期：<b>2026 年 12 月 14 日</b><br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：岛左侧是一座希腊神庙（柱廊与三角山墙），右侧站着一个小机器人，旁边一棵小树；神庙上方飘着一个问号气泡，机器人上方是一个省略号气泡，表示苏格拉底与 AI 的对话">
+        <circle cx="170" cy="62" r="60" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="62" r="32" fill="#f7c99a" opacity="0.08"/>
+        <path d="M34 58l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M306 74l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M30 132l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 244,282 96,282" fill="#8a6845"/>
+        <polygon points="38,236 104,205 170,196 170,282 96,282" fill="#9d7a52"/>
+        <polygon points="170,196 240,207 300,238 244,282 170,282" fill="#73543a"/>
+        <path d="M56 248 156 240 284 250M64 260 158 252 274 262M76 272 160 264 262 274" stroke="#6b4d33" stroke-width="1.3" opacity="0.5"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 170,247" fill="#5f8f6a"/>
+        <polygon points="38,236 104,205 170,196 170,247" fill="#6f9f78"/>
+        <polygon points="170,196 240,207 300,238 170,247" fill="#517f5e"/>
+        <polygon points="104,205 170,196 240,207 170,220" fill="#4e8263" opacity="0.55"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <ellipse cx="128" cy="212" rx="46" ry="6" fill="#123038" opacity="0.22"/>
+          <rect x="88" y="203" width="80" height="7" rx="1.2" fill="#e9e1d2"/>
+          <rect x="94" y="197" width="68" height="6" rx="1" fill="#d6cbb8"/>
+          <rect x="100" y="163" width="7" height="34" fill="#f4efe4"/>
+          <rect x="116" y="163" width="7" height="34" fill="#e7dfcf"/>
+          <rect x="132" y="163" width="7" height="34" fill="#f4efe4"/>
+          <rect x="148" y="163" width="7" height="34" fill="#e7dfcf"/>
+          <rect x="98" y="159" width="60" height="5" fill="#e9e1d2"/>
+          <polygon points="92,160 128,136 164,160" fill="#e0804c"/>
+          <polygon points="106,157 128,143 150,157" fill="#f7c99a" opacity="0.55"/>
+          <circle cx="128" cy="153" r="3" fill="#123038" opacity="0.55"/>
+        </g>
+        <g>
+          <rect x="86" y="76" width="56" height="32" rx="10" fill="#f6f2e9"/>
+          <polygon points="106,107 120,107 114,124" fill="#f6f2e9"/>
+          <text x="114" y="100" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" fill="#123038">?</text>
+        </g>
+        <g>
+          <ellipse cx="240" cy="212" rx="15" ry="3.4" fill="#123038" opacity="0.3"/>
+          <rect x="232" y="203" width="4" height="9" rx="1.5" fill="#c9bfae"/>
+          <rect x="244" y="203" width="4" height="9" rx="1.5" fill="#c9bfae"/>
+          <rect x="226" y="176" width="28" height="29" rx="7" fill="#f4efe4" stroke="#c9bfae" stroke-width="1"/>
+          <circle cx="240" cy="190" r="3.4" fill="#e0804c"/>
+          <line x1="226" y1="184" x2="218" y2="191" stroke="#c9bfae" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="254" y1="184" x2="262" y2="191" stroke="#c9bfae" stroke-width="3.2" stroke-linecap="round"/>
+          <rect x="229" y="161" width="22" height="15" rx="4.5" fill="#cfe3e2" stroke="#8fb3b8" stroke-width="1"/>
+          <circle cx="235.5" cy="168.5" r="2.3" fill="#123038"/>
+          <circle cx="244.5" cy="168.5" r="2.3" fill="#123038"/>
+          <line x1="240" y1="161" x2="240" y2="153" stroke="#c9bfae" stroke-width="2"/>
+          <circle cx="240" cy="151" r="2.6" fill="#e0804c"/>
+        </g>
+        <g>
+          <rect x="248" y="102" width="52" height="30" rx="10" fill="#f7c99a" opacity="0.95"/>
+          <polygon points="258,131 272,131 254,146" fill="#f7c99a" opacity="0.95"/>
+          <circle cx="262" cy="117" r="2.6" fill="#123038"/>
+          <circle cx="274" cy="117" r="2.6" fill="#123038"/>
+          <circle cx="286" cy="117" r="2.6" fill="#123038"/>
+        </g>
+        <g>
+          <path d="M286 230q-3-14 2-20" stroke="#5c4030" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <polygon points="288,194 276,212 300,212" fill="#6f9f78"/>
+          <polygon points="288,188 280,202 296,202" fill="#7fae86" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>2022 年秋天 ChatGPT 上线；四年过去，它已经能设计课程网站、起草论文提纲、转录讲座，甚至帮着把费马大定理“形式化”（formalize）。于是那个老问题又冒了出来：<b>人还剩什么？</b></p>
+    <p>哈佛给出的回应有点出人意料：不是多开几门编程课，而是把<b>最古老的学科</b>——哲学——请回舞台中央。查尔斯河两岸的课堂上，学生们用伦理学、逻辑和两千多年前的经典，去追问一个 2026 年的问题：<b>当机器能说会写，它到底懂不懂？我们又该让它做什么、不让它做什么？</b></p>
+    <p>这也是本期标题的来处：<b>Claude, meet Socrates</b>——让今天最火的 AI 模型，去见一见两千四百年前那位只提问、不给答案的雅典老人。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一门挤不进去的课。</b>哈佛教授迈克尔·桑德尔（Michael Sandel）开了门通识课《AI 时代的伦理》（“Ethics in the Age of AI”）。第一年就有约 <b>1,200 人</b>报名，靠抽签才把人数压到能坐进约 170 个座位的 <b>Sever 113</b> 教室。他的教法没变，还是成名的<b>苏格拉底式教学法</b>（Socratic method）：经典自己读，课堂自己说。</p>
+    <p><b>第二层：机器人“懂你”，算不算懂你？</b>一次课先放了陪伴机器人 <b>ElliQ</b> 的宣传片，片里一位老太太夸它“有同理心”。有学生按<b>功利主义</b>（utilitarianism）算账：它能缓解孤独、帮老人保住独立，挺好。大二学生安东娜·马丁斯（Antara Martins）则搬出<b>康德</b>的一条硬规矩：<b>不许说谎</b>——骗一个人相信自己得到的是“真实的人际联结”，而它根本不是什么联结，损害的是这个人的<b>自主</b>（autonomy）。随后的讨论还牵出本雅明近百年前说的“<b>灵光</b>”（aura）：原作独有的原真与用心。</p>
+    <p><b>第三层：另一位主角是计算机科学家。</b>博阿兹·巴拉克（Boaz Barak）是哈佛工程与应用科学学院的教授，同时在 OpenAI 的技术团队做<b>模型对齐</b>（model alignment）。十年前这一代大模型刚成形时，他的第一反应是怀疑：“这些东西会不了了之（fizzle out）”；到 2023 年他改口了，说自己被“安全”彻底说服（“safety-pilled”）。他给的“对齐”定义很朴素：规则写得明白时，做到稳固、合理地服从；规则管不到的<b>边界情形</b>，服从规则的精神。</p>
+    <p><b>第四层：人文学科到底有什么用。</b>文理学院院长、哲学教授凯利（Sean Dorrance Kelly）的回答是“<b>解释性理解</b>”（interpretive understanding）：给世界、给我们自己一个说得通的解释，想清楚“身处其中，我们可以成为什么样的人”。他说，刷三个小时短视频，留下的是空落落，“像被抢了”；而和朋友争论《麦克白》里的野心，可能熬到凌晨三点，睡着时却不觉得被抢。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是它像一场现场辩论。</b>陪伴机器人、AI 画画、AI 代笔，每个话题都有人赞成、有人反对，而且两边都拿得出理由。这正是考研写作里最缺的那种“<b>有理有据的反对</b>”：不是喊口号，而是说得出“你损害了什么”。<b>二是词汇高频。</b>obsolete、pose、intractable、proliferation、ubiquitous、winnow、utilitarian、alleviate、deceive、undermine、autonomy、prudent、skepticism、alignment——几乎每一个都是六级、考研阅读里的常客。<b>三是句式典型。</b>四个名词短语并列 + 冒号 + No wonder；引语在前、说话人在后；主语和谓语之间插入 like ChatGPT——这些正是读长句时最容易卡住的地方。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一门课从头到尾大多是学生在争，老师只在关键处追问一句，你觉得这堂课能“学到”什么？换成你带新人，你敢不敢用同样的办法？</li>
+        <li>陪伴机器人说“我懂你”：这是共情，还是模拟？如果它确实让孤独的人好受了一些，功利主义者会说“这不挺好”；按康德那条“不许说谎”，它又错在哪？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">ChatGPT launched just a little over four years ago. And like the best human students, it and other frontier AI models including Gemini and Claude have been learning ever since. But so far, it hasn’t made our human minds obsolete — rather, the reverse. On both sides of the Charles, hundreds of University students, teachers, and researchers have leapt to confront the novel questions AI poses, using the techniques and texts of perhaps the oldest academic discipline. Intractable questions, clashes of value, a proliferation of gray areas, and the rise of the first ubiquitous nonhuman intelligence: No wonder philosophy’s having a moment.</p>
+      <div class="zh-trans" id="zh-p1" hidden>ChatGPT 问世才四年多一点。<b>和最优秀的人类学生一样</b>，它和 Gemini、Claude 等其他前沿 AI 模型从那时起就一直在学。可到目前为止，它并没有让我们的大脑<b>过时</b>——<b>恰恰相反</b>。在查尔斯河两岸，成百上千的大学生、教师和研究者<b>纷纷站出来</b>，用也许是<b>最古老的那门学科</b>的方法和文本，去直面 AI 抛出的新问题。棘手的问题、价值观的冲突、<b>灰色地带</b>越来越多，再加上第一个<b>无处不在</b>的非人类智能的出现：难怪哲学“<b>正当时</b>”。</div>
+      <div class="notes"><span class="note"><b>it hasn't made our human minds obsolete — rather, the reverse</b> 它并没有让我们的大脑过时——恰恰相反（obsolete 过时的、被淘汰的；rather, the reverse 是省略说法：the reverse is true，“情况正相反”）</span><span class="note"><b>have leapt to confront the novel questions AI poses</b> 纷纷站出来直面 AI 抛出的新问题（leap to do sth 一跃而起去做某事；confront 直面；pose a question 提出问题；novel 这里不是“小说”，是“新的”）</span><span class="note"><b>the first ubiquitous nonhuman intelligence</b> 第一个无处不在的非人类智能（ubiquitous 无处不在的；nonhuman 非人类的，non- 是否定前缀；这里指的就是上一句的 Gemini、Claude 这类大模型）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Every Tuesday morning this fall, students packed Sever 113 to debate the many ways in which AI and related technologies are changing our world — and whether they should. The class is “Ethics in the Age of AI,” taught by Michael Sandel, the Anne T. and Robert M. Bass Professor of Government. But with this more focused GenEd course in its first year, Sandel decided to winnow down some 1,200 applicants, by lottery, to fit the smaller hall. What has not changed is Sandel’s Socratic method. In assigned readings, students learn from the classics of moral philosophy. But in class, they do most of the talking themselves.</p>
+      <div class="zh-trans" id="zh-p2" hidden>今年秋天的每个周二早晨，学生把 <b>Sever 113 教室</b>挤得满满当当，争论 AI 及相关技术正在以哪些方式改变我们的世界——以及它们<b>该不该</b>改。这门课叫《AI 时代的伦理》，由<b>迈克尔·桑德尔</b>（Michael Sandel）讲授，他是哈佛“安妮·T. 与罗伯特·M. 巴斯讲席政治学教授”。但作为一门更聚焦的<b>通识课</b>（GenEd），头一年就得从约 <b>1,200 名申请者</b>里抽签<b>筛掉</b>一批，才装得进这间小教室。没变的是桑德尔的<b>苏格拉底式教学法</b>：在<b>指定的阅读</b>里，学生学的是道德哲学的<b>经典</b>；可到了课堂上，说话最多的却是他们自己。</div>
+      <div class="notes"><span class="note"><b>students packed Sever 113 to debate the many ways in which AI and related technologies are changing our world — and whether they should</b> 学生把 Sever 113 挤满，争论 AI 正在以哪些方式改变世界——以及“该不该改”（Sever 113 是哈佛塞弗楼的一间教室；in which 引导定语从句修饰 ways；破折号后的 whether they should 是省略：whether they should change our world）</span><span class="note"><b>Sandel decided to winnow down some 1,200 applicants, by lottery, to fit the smaller hall</b> 桑德尔决定从约 1,200 名申请者里抽签筛掉一批，好装进这间小教室（winnow 本义“扬谷去糠”，winnow down 即筛减；by lottery 靠抽签；to fit 表目的）</span><span class="note"><b>In assigned readings, students learn from the classics of moral philosophy</b> 在指定阅读里，学生从道德哲学的经典中学（assigned readings 老师指定的阅读材料；classics 经典著作）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">One course meeting began with a promotional video for ElliQ, a companion robot, which featured an elderly woman praising the device for its “empathy” and friendship. Asked to respond to the pitch, some students gave the robot a thumbs-up on utilitarian calculus: harmlessly alleviating loneliness and supporting independence. In response, sophomore Antara Martins drew on a hard Kantian rule against lying. “To deceive someone into believing that they have an authentic human connection — when it’s anything but — undermines the autonomy of that particular person, [their ability] to make a well-informed decision,” Martins said.</p>
+      <div class="zh-trans" id="zh-p3" hidden>有一次课以一段<b>宣传片</b>开场，主角是<b>陪伴机器人 ElliQ</b>：片里一位老太太夸它有“<b>同理心</b>”、能和她做朋友。被要求回应这番<b>推销</b>时，一些学生从<b>功利主义</b>的算账出发给机器人点了赞：它无害地<b>缓解</b>了孤独，还帮人保住独立。大二学生安东娜·马丁斯（Antara Martins）则搬出<b>康德</b>一条不许说谎的硬规矩：“<b>骗</b>一个人，让他相信自己得到的是<b>真实的人际联结</b>——而这根本算不上什么联结——<b>损害</b>的是这个人自身的<b>自主</b>，是他作出知情决定的能力。”</div>
+      <div class="notes"><span class="note"><b>a promotional video for ElliQ, a companion robot, which featured an elderly woman praising the device for its “empathy” and friendship</b> 一段 ElliQ 陪伴机器人的宣传片，片中一位老太太称赞它有“同理心”、能和她做朋友（promotional 宣传推广用的；companion 伴侣、同伴；feature 以……为主角；device 设备）</span><span class="note"><b>Asked to respond to the pitch, some students gave the robot a thumbs-up on utilitarian calculus</b> 被要求回应这番推销时，一些学生从功利主义的角度给机器人点了赞（Asked… 是过去分词作状语，等于 When they were asked…；pitch 推销话术；a thumbs-up 竖大拇指，表示赞成；utilitarian calculus 功利主义计算：只算“总的好结果减掉坏结果”）</span><span class="note"><b>drew on a hard Kantian rule against lying</b> 搬出一条严格的康德式禁令：不许说谎（draw on 借助、动用；Kantian 康德的；rule against lying 反对说谎的规则）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">When the current generation of large language models, like ChatGPT was first taking shape a decade ago, computer scientist Boaz Barak didn’t expect a revolution. “When you do science, your first instinct is to doubt,” he said. The prudent, conservative assumption is, typically, that “things will fizzle out.” And by 2023, when models had shown consistent improvement, he decided that skepticism was no longer the safest option: “I got ‘safety-pilled’ … convinced that this was the most important thing for me to be working on.” Barak spends part of his time at Harvard and part on the technical staff at OpenAI, working on model alignment — in short, preventing those models (or other humans using them) from doing harm. On his personal blog, Barak defines alignment as models’ “robust reasonable compliance” with strict rules when straightforward and with the spirit of those rules in edge cases.</p>
+      <div class="zh-trans" id="zh-p4" hidden>十年前，像 ChatGPT 这样的大语言模型刚<b>成形</b>时，计算机科学家博阿兹·巴拉克（Boaz Barak）并没指望会有一场革命。“做科学的人，<b>第一反应</b>就是怀疑，”他说；<b>谨慎</b>、保守的假定通常是：这些东西会<b>不了了之</b>。可到 2023 年，模型的表现一次比一次好，他认定<b>怀疑</b>不再是“最安全”的选项：“我被‘安全’这件事<b>彻底说服</b>了……确信这才是我最该做的事。”如今巴拉克一半时间在哈佛，一半时间在 OpenAI 的技术团队，研究<b>模型对齐</b>——<b>简言之</b>，就是阻止这些模型（以及使用它们的人）做出有害的事。在自己的博客里，他把“对齐”定义为：规则<b>简明</b>时做到“稳固、合理的<b>服从</b>”，在<b>边界情形</b>下服从规则的精神。</div>
+      <div class="notes"><span class="note"><b>When the current generation of large language models, like ChatGPT was first taking shape a decade ago, computer scientist Boaz Barak didn't expect a revolution</b> 十年前这一代大语言模型刚成形时，计算机科学家 Boaz Barak 并没指望会有革命（the current generation of… 这一代……；take shape 成形；like ChatGPT 是插入语，主语仍是 the current generation…，所以谓语用单数 was）</span><span class="note"><b>skepticism was no longer the safest option: “I got ‘safety-pilled’ … convinced that this was the most important thing for me to be working on.”</b> 怀疑不再是“最安全”的选项……（skepticism 怀疑态度；safety-pilled 是仿 red-pilled 造的动词：被“安全”这条思路彻底说服；be convinced that… 深信……）</span><span class="note"><b>working on model alignment — in short, preventing those models (or other humans using them) from doing harm</b> 研究模型对齐——简言之，防止这些模型（或使用它们的人）做坏事（model alignment 模型对齐：让模型的目标与行为跟人的意图一致；in short 简言之；prevent A from doing B 阻止 A 做 B）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">That’s one surprising way AI could serve the humanities — as a kind of wake-up call. “We all know the feeling of having ‘doom-scrolled’ for three hours, without ever having decided to do it: the kind of emptiness you’re left with, the feeling that you’ve been robbed,” Kelly said. Kelly, for his part, hopes that universities can steer them in a more rewarding direction. Compared to TikTok, he said, “it takes some energy and preparation to see that, say, ‘Macbeth’ is actually deep and fascinating. Discussing vaulting ambition with your friends might rightly keep you up until 3 in the morning, but when you go to sleep, you might not feel robbed.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>这算是 AI 为人文学科服务的一种出人意料的方式——像一个<b>把人叫醒的闹钟</b>。“我们都熟悉那种感觉：<b>不知不觉刷了三个小时</b>，根本没打算要刷：最后落得一阵<b>空落落</b>，像被谁<b>抢了</b>，”凯利（Sean Dorrance Kelly）说。他本人的希望是，大学能把学生引向<b>更有收获</b>的方向。比起 TikTok，他说，“要看出《麦克白》其实<b>深刻又迷人</b>，是需要花点力气、做点准备的。和朋友争论<b>高而又高的野心</b>，可能让你熬到凌晨三点——这觉熬得值；可等你睡着时，大概不会觉得自己<b>被抢了</b>。”</div>
+      <div class="notes"><span class="note"><b>the feeling of having ‘doom-scrolled’ for three hours, without ever having decided to do it: the kind of emptiness you're left with, the feeling that you've been robbed</b> 那种“停不下来地刷了三个小时、却从没决定要刷”的感觉：剩下的是空落落，是“我被抢了”的感觉（doom-scroll 刷个不停地看坏消息、负面内容；be left with 剩下；rob 抢劫）</span><span class="note"><b>hopes that universities can steer them in a more rewarding direction</b> 希望大学能把学生引向更有收获的方向（steer 掌舵、引导；rewarding 有回报的、值得的；them 指上文的学生们）</span><span class="note"><b>Discussing vaulting ambition with your friends might rightly keep you up until 3 in the morning</b> 和朋友聊“高而又高的野心”，可能让你熬到凌晨三点，而且熬得有理（vaulting ambition 膨胀的、越过顶的野心，语出《麦克白》；keep sb up 让某人熬夜；rightly 有理由地、理直气壮地）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">frontier</td><td class="ph">/ˈfrʌntɪə(r)/</td><td class="pos">adj.</td><td>前沿的；边界的（最靠前、还没被摸透的那一圈）</td><td class="ex">other frontier AI models including Gemini and Claude</td></tr>
+        <tr><td class="vw">obsolete</td><td class="ph">/ˈɒbsəliːt/</td><td class="pos">adj.</td><td>过时的，被淘汰的</td><td class="ex">it hasn’t made our human minds obsolete</td></tr>
+        <tr><td class="vw">pose</td><td class="ph">/pəʊz/</td><td class="pos">v.</td><td>提出（问题）；造成（威胁、难题）</td><td class="ex">the novel questions AI poses</td></tr>
+        <tr><td class="vw">intractable</td><td class="ph">/ɪnˈtræktəbl/</td><td class="pos">adj.</td><td>棘手的，难处理的（像钉子一样拔不动）</td><td class="ex">Intractable questions, clashes of value</td></tr>
+        <tr><td class="vw">proliferation</td><td class="ph">/prəˌlɪfəˈreɪʃn/</td><td class="pos">n.</td><td>激增，扩散（一个变很多个）</td><td class="ex">a proliferation of gray areas</td></tr>
+        <tr><td class="vw">ubiquitous</td><td class="ph">/juːˈbɪkwɪtəs/</td><td class="pos">adj.</td><td>无处不在的</td><td class="ex">the first ubiquitous nonhuman intelligence</td></tr>
+        <tr><td class="vw">winnow</td><td class="ph">/ˈwɪnəʊ/</td><td class="pos">v.</td><td>筛选，筛掉（本义：扬谷去糠）</td><td class="ex">winnow down some 1,200 applicants</td></tr>
+        <tr><td class="vw">utilitarian</td><td class="ph">/ˌjuːtɪlɪˈteəriən/</td><td class="pos">adj.</td><td>功利主义的（看结果、算总账的）</td><td class="ex">on utilitarian calculus</td></tr>
+        <tr><td class="vw">alleviate</td><td class="ph">/əˈliːvieɪt/</td><td class="pos">v.</td><td>缓解，减轻</td><td class="ex">harmlessly alleviating loneliness</td></tr>
+        <tr><td class="vw">deceive</td><td class="ph">/dɪˈsiːv/</td><td class="pos">v.</td><td>欺骗，蒙骗</td><td class="ex">To deceive someone into believing</td></tr>
+        <tr><td class="vw">undermine</td><td class="ph">/ˌʌndəˈmaɪn/</td><td class="pos">v.</td><td>削弱，损害（在底下挖空）</td><td class="ex">undermines the autonomy of that particular person</td></tr>
+        <tr><td class="vw">autonomy</td><td class="ph">/ɔːˈtɒnəmi/</td><td class="pos">n.</td><td>自主，自主权（自己给自己立法）</td><td class="ex">the autonomy of that particular person</td></tr>
+        <tr><td class="vw">prudent</td><td class="ph">/ˈpruːdnt/</td><td class="pos">adj.</td><td>谨慎的，审慎的</td><td class="ex">The prudent, conservative assumption</td></tr>
+        <tr><td class="vw">skepticism</td><td class="ph">/ˈskeptɪsɪzəm/</td><td class="pos">n.</td><td>怀疑态度，怀疑论</td><td class="ex">skepticism was no longer the safest option</td></tr>
+        <tr><td class="vw">alignment</td><td class="ph">/əˈlaɪnmənt/</td><td class="pos">n.</td><td>对齐（AI 语境：让模型的目标与人的意图一致）</td><td class="ex">working on model alignment</td></tr>
+        <tr><td class="vw">doom-scroll</td><td class="ph">/ˈduːm skrəʊl/</td><td class="pos">v.</td><td>停不下来地刷负面内容（doom 末日 + scroll 滚屏）</td><td class="ex">having ‘doom-scrolled’ for three hours</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">On both sides of the Charles</span>, hundreds of University students, teachers, and researchers <span class="hl">have leapt</span> to confront the novel questions <span class="hl">AI poses</span>, <span class="hl">using</span> the techniques and texts of perhaps the oldest academic discipline.</p>
+      <p class="break"><b>结构：</b>先看骨架，再看尾巴。① 开头 <b>On both sides of the Charles</b> 是地点状语前置——查尔斯河两岸：一边是哈佛所在的剑桥，另一边是波士顿；② 主语很长：<b>hundreds of University students, teachers, and researchers</b>（成百上千的大学师生与研究者）；③ 谓语是 <b>have leapt to confront</b>：现在完成时 + leap to do sth（一跃而起去做某事），说明这股风潮已经起来了；④ <b>the novel questions AI poses</b> 里藏着一条<b>省略了关系代词</b>的定语从句：the questions (that) AI poses——poses 的主语是后面的 AI，不是前面的 questions；⑤ 句末 <b>using…</b> 是现在分词作伴随状语，交代“用什么去直面”：最古老学科的方法与文本。<b>读法</b>：长主语之后先找谓语动词（have leapt），再把 to confront 后面的一串当作“去干什么”。</p>
+      <p class="tr"><b>译文：</b>在查尔斯河两岸，成百上千的大学生、教师和研究者已经行动起来，用也许是最古老那门学科的方法与文本，去直面 AI 抛出的新问题。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Intractable questions, clashes of value, a proliferation of gray areas, and the rise of the first ubiquitous nonhuman intelligence</span>: <span class="hl">No wonder</span> philosophy's <span class="hl">having a moment</span>.</p>
+      <p class="break"><b>结构：</b>这句要<b>从冒号往回读</b>。① 冒号<b>前面不是句子</b>，是四个名词短语的并列：Intractable questions（棘手的问题）、clashes of value（价值观的冲突）、a proliferation of gray areas（灰色地带激增）、and the rise of the first ubiquitous nonhuman intelligence（第一个无处不在的非人类智能的崛起）——它们全是“原因”，只是没有用 because 说出来；② 冒号的作用就是“下面给结论”；③ <b>No wonder…</b> 是口语里的省略句，完整说法是 It is no wonder (that)…（难怪……）；④ <b>philosophy's</b> = philosophy is；<b>have a moment</b> 是习语“正当红、正当时”。<b>写法借鉴</b>：想强调原因多、说不完，可以先把名词短语排成一串，冒号一顿，再甩出结论——比连写四个 because 从句利落得多。</p>
+      <p class="tr"><b>译文：</b>棘手的问题、价值观的冲突、急剧增多的灰色地带，再加上第一个无处不在的非人类智能的崛起：难怪哲学正当时。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">“To deceive someone into believing that</span> they have an authentic human connection — <span class="hl">when it's anything but</span> — <span class="hl">undermines</span> the autonomy of that particular person, [their ability] to make a well-informed decision,” <span class="hl">Martins said</span>.</p>
+      <p class="break"><b>结构：</b>先去掉插入语，主干就露出来了：<b>To deceive someone into believing that… undermines the autonomy…</b>（骗人相信……，损害的是自主）。① 主语是<b>不定式短语</b> To deceive someone into…，所以谓语用<b>单数 undermines</b>；② <b>deceive sb into doing sth</b>：骗某人去做某事——介词是 into，不是 to；③ 两个破折号之间 <b>when it's anything but</b> 是插入的转折：anything but = 绝不是（it's anything but a connection = 这绝不是什么联结），读的时候可以整块跳过，但意思不能丢；④ <b>[their ability]</b> 是记者加的方括号，用来解释前面的“自主”具体指什么；⑤ 引语在前，<b>Martins said</b> 在后，是新闻英语常见的倒装。</p>
+      <p class="tr"><b>译文：</b>“骗一个人，让他相信自己得到的是真实的人际联结——而这根本算不上什么联结——损害的是这个人自身的自主，是他作出知情决定的能力，”马丁斯说。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">When</span> the current generation of large language models, <span class="hl">like ChatGPT</span> was first taking shape a decade ago, computer scientist Boaz Barak <span class="hl">didn't expect</span> a revolution.</p>
+      <p class="break"><b>结构：</b>这句的考点是<b>主谓一致</b>。① When 引导时间状语从句，从句的主语是 <b>the current generation</b>（这一代……），是单数；② <b>like ChatGPT</b> 是插入语，举例用的，不是主语——所以谓语是 <b>was</b>，不是 were。考场上遇到“主语 + 逗号 + 举例 + 谓语”，先把举例划掉；③ <b>take shape</b> 成形（不是“拿形状”）；④ 主句里 <b>computer scientist Boaz Barak</b> 的 computer scientist 是身份同位语，核心是 Boaz Barak；⑤ 原文说 a decade ago，而 ChatGPT 四年前才发布：这里的“大语言模型”指整个技术世代，不是说 ChatGPT 十年前就存在。</p>
+      <p class="tr"><b>译文：</b>十年前，这一代大语言模型（比如 ChatGPT）刚刚成形的时候，计算机科学家博阿兹·巴拉克并没有指望会有一场革命。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>现象：</b>ChatGPT 问世四年，并没有让人的大脑过时——反而是哲学这门最古老的学科“正当时”（having a moment）；查尔斯河两岸的高校生正用经典与伦理学追问 AI。</li>
+        <li><b>课堂：</b>桑德尔的《AI 时代的伦理》第一年约 1,200 人申请，抽签进能坐约 170 人的 Sever 113；教法仍是苏格拉底式——经典自己读，课堂自己说。</li>
+        <li><b>争论：</b>陪伴机器人 ElliQ 的“同理心”让课堂分成两派：功利主义算结果（缓解孤独、支持独立），康德式伦理看手段（欺骗损害自主）；AI 艺术则牵出本雅明说的“灵光”。</li>
+        <li><b>另一侧：</b>计算机科学家 Barak 从怀疑到“被安全说服”，在 OpenAI 做模型对齐；他的定义是“规则明确时守规则，边界情形守规则的精神”——AI 公司未必需要哲学家，但需要懂人的学科参与。</li>
+        <li><b>结语与边界：</b>凯利“刷三小时短视频像被抢 / 熬到三点聊《麦克白》不觉得被抢”讲的是人文学科的价值；但这是课堂观察与人物观点，不是数据研究，1,200 人、170 个座位等数字只有 Gazette 一处来源——作者结论（“哲学正当时”）要与事实分开看。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>But so far, it hasn’t made our human minds <input type="text" data-ans="obsolete" data-alt="outdated|dated|useless|superfluous|old-fashioned" data-hint="过时的"> — rather, the reverse.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>…and the rise of the first <input type="text" data-ans="ubiquitous" data-alt="omnipresent|pervasive|universal|everywhere" data-hint="无处不在的"> nonhuman intelligence: No wonder philosophy’s having a moment.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Asked to respond to the pitch, some students gave the robot a thumbs-up on utilitarian calculus: harmlessly <input type="text" data-ans="alleviating" data-alt="easing|reducing|relieving|lessening" data-hint="缓解"> loneliness and supporting independence.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>“To deceive someone into believing that they have an authentic human connection — when it’s anything but — <input type="text" data-ans="undermines" data-alt="weakens|damages|hurts|erodes|threatens" data-hint="削弱"> the autonomy of that particular person…”
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The <input type="text" data-ans="prudent" data-alt="careful|cautious|sensible|wise|judicious" data-hint="谨慎的">, conservative assumption is, typically, that “things will fizzle out.”
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>桑德尔的课为什么要用“苏格拉底式”教法？它和“老师讲、学生记”差在哪？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">苏格拉底式（Socratic method）的核心是<b>追问，而不是给答案</b>：老师先抛一个真实情境，让学生表态，再一路问“你为什么这么想”“你的理由站得住吗”。原文写得很直白：<b>In assigned readings, students learn from the classics of moral philosophy. But in class, they do most of the talking themselves.</b>（经典自己读，课堂自己说。）<br>这堂课就是一条完整的追问链。① 先放陪伴机器人 ElliQ 的宣传片——老太太夸它“有同理心”。② 有学生按<b>功利主义</b>（utilitarian calculus）算总账：它能缓解孤独、帮老人保住独立，挺好。③ 大二学生 Martins 马上从<b>康德</b>出发反驳：骗一个人以为自己得到了“真实的人际联结”，哪怕结果再暖，也损害了这个人的<b>自主</b>（autonomy）。④ 接着是 AI 艺术、“灵光”（aura）。原文里 Sandel 说：<b>Whatever a student’s initial moral reaction to a technological innovation, they’re “challenged to try to articulate why it might be.”</b>——不管你的第一反应是什么，都得说清“为什么”。<br>效果原文也交代了：学生 Wong 本来对 AI“创造力”心存怀疑，这套流程逼着她把不安 <b>formalize, or articulate</b>（讲清楚、说明白）。对备考的启示很直接：写作文、答阅读，不能只表态，要能回答“凭什么”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>为什么一位在 OpenAI 做“对齐”的计算机科学家，会和哲学系站在一边？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为“对齐”说到底<b>不是纯技术题</b>。Barak 自己的经历就是一个故事：早年他觉得模型会 <b>fizzle out</b>（不了了之）；到 2023 年他改口，说自己被“<b>safety-pilled</b>”了——被“安全”这条思路彻底说服。<br>他给 alignment 下的定义是：models’ “robust reasonable compliance” with strict rules when straightforward and with the spirit of those rules in edge cases——<b>规则写得明白时，做到稳固、合理地遵守；规则管不到的“边界情形”，还要领会规则的精神</b>。可“哪条规则更重要”“什么叫做了坏事”“什么叫把决定权交出去”，正是伦理学讨论了几千年的题。<br>原文也说：AI 公司也许不必雇哲学家，但语言学家、行为科学家、伦理学者都能参与——前提是别被 “dynamic quantization” 这类术语吓退。Barak 还讲过一句半开玩笑的实话：模型不听话，有时是因为 GPU 里把实数取整出了毛病，有时是因为“你没告诉它你在乎它的感受”——在这个领域，<b>技术问题和人的问题是缠在一起的</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>文章里的人对 AI 的担心，具体是什么？文章没有把话说满的地方在哪？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>担心有三层，原文都有：</b><br>① <b>假联结</b>（fake connection）：陪伴机器人能说“我懂你”，但它不是人。Martins 反对的用词很重——deceive someone into believing that they have an authentic human connection 会 undermine autonomy。另一位老师 Kopec 说得更直白：孩子不能从“你想听什么就说什么”的工具那里学友谊；“别人不同意你”，本就该是我们要学会忍受的事。<br>② <b>认知萎缩</b>（cognitive decay）：AI 用过头，会把“思考这件苦差事”外包出去。Kopec 的课甚至让学生自己开发一个 AI 工具，来审批或否决同学“想用 AI 干的活”。<br>③ <b>民主跟不上</b>（mismatch of pace）：Sandel 说，课堂上那种 <b>fitful creep of deliberative democracy</b>（慢吞吞、时断时续的协商），和 venture capital、算力、训练跑的速度完全对不上；“我们作为民主公民正在拼命跟上”。<br><b>没把话说满的地方：</b>① 这是<b>校园观察</b>，不是数据研究——“hundreds of students”是记者看到的人数，受访者主要是两三位教授和两位学生；② “1,200 名申请者”“170 个座位”只有 Harvard Gazette 一处来源，没有第二家独立报道可比对；③ Kelly 明说自己不是 <b>Luddite</b>（卢德分子，盲目反对技术的人），也承认 AI 在教学上有用；④ 标题 “Claude, meet Socrates” 是个比喻，“哲学正当时”是作者的判断，正文提供的是课堂故事与受访者观点——读的时候要把“判断”和“事实”分开。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>大家以为新东西会让旧东西过时 → 可它非但没让旧东西消失，反倒让旧东西更吃香 → 列举难处 → No wonder…</b>”的骨架，写 3–4 句，讲一件你工作里“机器来了，人反而更忙 / 更值钱”的事：<br>
+      <b>Everyone said ______ would make ______ obsolete. But so far, it hasn't ______ — rather, the reverse: ______. Intractable questions, ______, and ______: No wonder ______ is having a moment.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Everyone said automatic optical inspection would make the repair bench obsolete. But so far, it hasn't made human eyes obsolete — rather, the reverse: the machine flags more suspects, and someone still has to decide which one is real. Intractable questions, clashes of judgement, and a proliferation of gray areas: No wonder the repair bench is having a moment.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Harvard Gazette（2026-12-14，作者 Max Larkin）：<br><a href="https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/" target="_blank" rel="noopener">news.harvard.edu · Claude, meet Socrates</a><br>
+      Harvard Gazette 是哈佛大学的官方新闻室，由校方记者采写，属<b>机构稿</b>。</span></div>
+      <div class="frow"><span class="fi">背景源</span><span>哈佛政府系 Sandel 个人页（核对头衔 Anne T. and Robert M. Bass Professor of Government）：<a href="https://www.gov.harvard.edu/directory/michael-sandel/" target="_blank" rel="noopener">gov.harvard.edu · Michael Sandel</a><br>
+      Sandel 学者主页（提到他的在线课 “Tech Ethics”）：<a href="https://scholar.harvard.edu/sandel/bio" target="_blank" rel="noopener">scholar.harvard.edu/sandel/bio</a><br>
+      Barak 的个人博客（原文 “On his personal blog” 所指）：<a href="https://windowsontheory.org/" target="_blank" rel="noopener">windowsontheory.org</a><br>
+      对照：本期五段均为 Gazette 原文节选（562 词 / 全文 1987 词 = 28.3%），按原文顺序合并相邻段落，只删不改；省略了课堂其他环节、Kopec 的研讨课 “Artificial Agency and Society” 与 Kelly 论 Searle、Dreyfus 的段落。<b>“1,200 名申请者”“170 个座位”等数字只有 Gazette 一处来源</b>，未找到第二家独立报道可比对；Sandel 的头衔与 “Tech Ethics” 在线课另有哈佛政府系主页、学者主页佐证；Barak 的 OpenAI 身份为报道原文所述。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>“冒号列举 + No wonder”</b>：前面四串名词越读越快，到冒号停半拍，再轻轻落下 No wonder…。<b>再读 PARA 03</b>，Martins 那句的两个破折号既是停顿也是“翻案”，authentic 重读，anything but 读出“绝对不是什么”的味道。<b>最后读 PARA 05</b>，doom-scroll 那句读出一泻千里的无奈；《麦克白》那句在 “3 in the morning” 和 “not feel robbed” 之间留一个停顿。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“为什么说哲学正当时”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>迈克尔·桑德尔</b>（Michael Sandel）：哈佛政治哲学教授、Anne T. and Robert M. Bass 讲席教授；他的公开课《公正》（“Justice”）曾在能容纳约 900 人的 Sanders Theatre 开讲，是最早被搬上网络与电视的哈佛课程之一；近年开设在线课 “Tech Ethics”。<b>苏格拉底式教学法</b>（Socratic method）：不直接给答案，靠一连串追问让人自己发现矛盾、说出理由。<b>功利主义 vs 康德</b>：前者算“总结果好不好”（utilitarian calculus），后者看“手段正不正当”——康德认为说谎永远错，因为骗人就是把对方当成工具，剥夺了他自己作决定的能力（autonomy）。<b>灵光</b>（aura）：本雅明（Walter Benjamin）近百年前提出的概念，指原作独有的“原真、魔力与用心”。<b>模型对齐</b>（alignment）：让模型的目标与行为跟人的意图一致；“safety-pilled” 是仿 “red-pilled” 的造词。<b>GenEd</b>：哈佛的通识教育课程；Sever 113 是塞弗楼的一间教室。</span></div>
+      <div class="tags">
+        <span class="tag">Socratic method 苏格拉底式教学法</span>
+        <span class="tag">utilitarianism 功利主义</span>
+        <span class="tag">Kant 康德·不许说谎</span>
+        <span class="tag">alignment 模型对齐</span>
+        <span class="tag">humanities 人文学科</span>
+        <span class="tag">doom-scroll 停不下来地刷</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Harvard Gazette 2026-12-14 的报道，按原文顺序合并相邻段落，未改动任何词；省略了课堂其他环节、Kopec 的研讨课与 Kelly 论 Searle、Dreyfus 的段落。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Harvard Gazette 与作者所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-15-宇宙射线替土地称水.html">← 上一期 · 第 30 期《宇宙射线，替土地称水》</a>
+    <a class="pg" href="2026-12-17-苹果也救不了健康年龄.html">下一期 · 第 32 期《苹果也救不了“健康年龄”》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 31 期 · 2026-12-16 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Harvard Gazette 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

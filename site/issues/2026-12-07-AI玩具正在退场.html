@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第22期 · 这个圣诞，AI 玩具正在退场 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · AI 与消费</span>
+          <span class="badge no">第 22 期</span>
+          <span class="badge type" title="记者独立采写，含多方采访与回应，非机构自述">媒体稿 · 记者报道</span>
+          <span class="badge">2026-12-07 周一</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          AI Kids Toys Are Close to Extinction This Christmas
+          <span class="zh">这个圣诞，AI 玩具正在退场</span>
+        </h1>
+        <div class="meta">
+          来源：<b>WIRED</b>（记者 Sophie Charara）<br>
+          发表日期：<b>2026 年 12 月 4 日</b> · 圣诞购物季报道<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上的一只屏幕脸毛绒玩具、对话气泡与警示牌插画">
+        <ellipse cx="170" cy="236" rx="150" ry="44" fill="#255f6b"/>
+        <ellipse cx="170" cy="228" rx="132" ry="36" fill="#31737f"/>
+        <circle cx="58" cy="62" r="18" fill="#f7c99a"/>
+        <circle cx="58" cy="62" r="30" fill="#f7c99a" opacity="0.16"/>
+        <circle cx="58" cy="62" r="42" fill="#f7c99a" opacity="0.07"/>
+        <path d="M92 78q10-11 22-4M128 92q8-8 17-2" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+        <ellipse cx="252" cy="102" rx="44" ry="27" fill="#f6f2e9"/>
+        <polygon points="226,124 240,142 244,118" fill="#f6f2e9"/>
+        <circle cx="236" cy="102" r="4.2" fill="#3f7d8c"/>
+        <circle cx="252" cy="102" r="4.2" fill="#3f7d8c"/>
+        <circle cx="268" cy="102" r="4.2" fill="#e0804c"/>
+        <ellipse cx="170" cy="220" rx="56" ry="11" fill="#255f6b" opacity="0.55"/>
+        <line x1="170" y1="150" x2="170" y2="126" stroke="#8d7f66" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="170" cy="122" r="5.2" fill="#e0804c"/>
+        <circle cx="129" cy="172" r="7.5" fill="#8d7f66"/>
+        <circle cx="211" cy="172" r="7.5" fill="#8d7f66"/>
+        <polygon points="132,150 208,148 220,196 206,216 134,216 120,196" fill="#d7c6a8"/>
+        <polygon points="170,150 208,148 220,196 206,216 170,216" fill="#c3ae8c"/>
+        <rect x="146" y="160" width="48" height="34" rx="8" fill="#123038"/>
+        <circle cx="161" cy="177" r="4.4" fill="#cfe3e2"/>
+        <circle cx="179" cy="177" r="4.4" fill="#cfe3e2"/>
+        <path d="M162 187q8 5 16 0" stroke="#f7c99a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <rect x="106" y="184" width="14" height="24" rx="7" fill="#c3ae8c"/>
+        <rect x="220" y="184" width="14" height="24" rx="7" fill="#c3ae8c"/>
+        <rect x="144" y="214" width="18" height="11" rx="4" fill="#8d7f66"/>
+        <rect x="178" y="214" width="18" height="11" rx="4" fill="#8d7f66"/>
+        <polygon points="72,148 94,188 50,188" fill="#e0804c"/>
+        <line x1="72" y1="160" x2="72" y2="172" stroke="#fdf8ef" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="72" cy="179" r="2.4" fill="#fdf8ef"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>过去两年，AI 玩具是圣诞清单上的热门：会说话的毛绒熊、能记住孩子名字的机器人、带摄像头的“陪伴”玩偶。卖给 3 岁孩子的这类产品，很多直接接入了大模型——而 ChatGPT 自己的最低使用年龄是 13 岁。</p>
+    <p>今年 11 月到 12 月，事情急转直下：<b>平台下架、州立法、零售商撤架</b>，三件事几乎同时发生。这篇 WIRED 报道就是在这个节点上，把“为什么”和“接下来会怎样”一次讲清。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层是事实。</b>亚马逊下架六个品牌的 AI 玩具并加设售前审核；纽约签下五年暂停、加州签下四年暂停；梅西、塔吉特、沃尔玛承诺撤下问题款。注意一个容易被忽略的细节：<b>两部法都还没生效</b>：加州按 WIRED 报道要等到 2027 年 1 月 1 日，纽约是签署 90 天后。</p>
+    <p><b>第二层是证据。</b>PIRG 的《Trouble in Toyland 2026》和 NBC 的测试里，AI 兔子聊性、AI 熊猫教划火柴、毛绒玩具误拍照片、猫形玩具描述轮奸与屠杀。作者没有停在“内容有毒”，而是把<b>常开录音、摄像头、以及“陪伴”本身</b>一并摆上桌——这正是这篇文章比一般科技新闻更值得读的地方。</p>
+    <p><b>第三层是反方与灰色地带。</b>亚马逊不回应；eBay 不改政策；Miko 强调自己有家长开关、还被评为防护最好的一批；英国没有同步下架；厂商开始把 AI 陪伴产品转向老年人与独居者。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是媒体稿的写法。</b>它同时做了三件事：给事实、给证据、给多方回应（亚马逊、eBay、Miko、英国政府、倡议组织），你要判断的“谁在说、说给谁听”，全在字里行间。<b>二是句式。</b>not to mention、given that、with the combination of 这些结构，是六级和考研阅读里反复出现的“加料”手段，学会了就能一眼看出哪部分是主句、哪部分是补充。<b>三是可迁移的判断力。</b>当“陪伴”成为卖点，风险就不只在内容，还在关系本身——这个视角可以拿去审视任何一件“会说话的家电”。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一件玩具的功能是“让孩子信任它”，那么“安全”应该由谁、用什么标准来定义？</li>
+        <li>法律要等到 2027 年才生效，这个圣诞季家长能做什么？信息不对称的时候，“不买”是不是一种理性的选择？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">This week, Amazon removed AI toys from brands including Alilo, Curio, Ebloma, GoLabs, Miko, and Ropet from its US online storefront and announced new prescreening safety guidelines for the product category. In late November, New York governor Kathy Hochul signed a bill imposing a five-year pause on AI toys, following a similar four-year moratorium in California on AI toys for kids under 16 that Governor Gavin Newsom signed in September. Major retailers, including Macy's, Target, and Walmart, also committed in November to remove specific problematic chatbot toys and teddies from their shelves. AI toys are in trouble.</p>
+      <div class="zh-trans" id="zh-p1" hidden>本周，亚马逊把 Alilo、Curio、Ebloma、GoLabs、Miko、Ropet 等品牌的 AI 玩具从美国线上店铺下架，并公布了该品类的售前安全准则。11 月下旬，纽约州州长霍楚尔签署法案，对 AI 玩具实行为期五年的暂停；此前加州州长纽森已在 9 月签署针对 16 岁以下儿童的四年暂停令。梅西百货、塔吉特、沃尔玛等大型零售商也在 11 月承诺，把特定有问题的聊天机器人玩具和毛绒玩具撤下货架。AI 玩具麻烦了。</div>
+      <div class="notes"><span class="note"><b>announced new prescreening safety guidelines</b> 公布新的售前安全准则</span><span class="note"><b>imposing a five-year pause</b> 实行为期五年的暂停</span><span class="note"><b>committed in November to remove</b> 在 11 月承诺下架</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">The bans and delistings follow tests by the Public Interest Research Group (PIRG), NBC News, and campaign groups showing that many AI-powered talking toys, stuffed teddies, and chatbot robots feature age-inappropriate, sexual, and dangerous content, not to mention always-on audio recording and cameras that further fuel privacy and security concerns.</p>
+      <div class="zh-trans" id="zh-p2" hidden>这些禁令与下架，起因是公共利益研究集团（PIRG）、NBC 新闻和多家倡议组织的测试：许多 AI 会说话的玩具、毛绒玩偶和聊天机器人，都带有不适合儿童年龄的、涉及性的甚至危险的内容；更不用说常开的录音和摄像头，进一步加剧了隐私与安全担忧。</div>
+      <div class="notes"><span class="note"><b>not to mention always-on audio recording</b> 更别说常开的录音</span><span class="note"><b>fuel privacy and security concerns</b> 加剧隐私与安全担忧</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">In PIRG's “Trouble in Toyland 2026” tests, despite some quick improvements that resolved a few specific complaints from 2025, the list of disturbing cases goes on and on. The Alilo Smart AI Bunny talked about sex and suggested where to find dangerous objects in the house. The GoLabs AI panda gave instructions on lighting matches. The cuddly Ropet Kamomo's base camera unexpectedly took photos, based on mistaken hand gestures, and claims to have face-recognition capabilities. NBC found that the catlike Contixo AI Pixie-Paw toy described gang rape and historical massacres. PIRG determined that Curio's toy was the best of the batch for content guardrails.</p>
+      <div class="zh-trans" id="zh-p3" hidden>在 PIRG 的《2026 玩具国里的麻烦》测试中，尽管有些快速改进解决了 2025 年提出的少数具体投诉，令人不安的案例还是一桩接一桩。Alilo 的“智能 AI 兔”会聊性，还会告诉你家里哪里能找到危险物品。GoLabs 的 AI 熊猫教人怎么划火柴。抱起来软乎乎的 Ropet Kamomo，底座摄像头会因为误读手势而莫名其妙拍照，还声称具备人脸识别能力。NBC 发现猫形的 Contixo AI Pixie-Paw 会描述轮奸和历史屠杀。PIRG 评定，Curio 的玩具是这批里内容防护做得最好的。</div>
+      <div class="notes"><span class="note"><b>gave instructions on lighting matches</b> 教人怎么划火柴</span><span class="note"><b>claims to have face-recognition capabilities</b> 声称有人脸识别能力</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">“We have not agreed on a set of standards for what a safe, beneficial AI toy looks like yet,” Franz tells WIRED. “Given that the premise of these toys is to develop trusting relationships with the users, it's hard to see that there would be an AI toy, at least in the ways they're framed today, that would actually be OK and safe for children.”</p>
+      <div class="zh-trans" id="zh-p4" hidden>“我们还没有就‘一个安全的、有益的 AI 玩具’该是什么样达成一套标准，”弗兰茨对 WIRED 说。“考虑到这类玩具的出发点是与使用者建立信任关系，很难想象真的会有一款 AI 玩具——至少按今天它们被设定的样子——能够算得上适合孩子、对孩子安全。”</div>
+      <div class="notes"><span class="note"><b>agreed on a set of standards</b> 就一套标准达成一致</span><span class="note"><b>the premise of these toys</b> 这类玩具的出发点</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">With the combination of momentum turning against AI toys and legal limbos persisting around the world, Franz's best advice for parents and gift-givers is to “resist that marketing hype” around the screen-free, time-saving, and other unproven “benefits” of these toys to make sure that AI doesn't replace real conversations with caregivers and the development of social skills. “It's really unfair to children,” she says.</p>
+      <div class="zh-trans" id="zh-p5" hidden>一边是形势开始不利于 AI 玩具，一边是世界各地持续存在的法律真空，两相叠加之下，弗兰茨给家长和送礼者的最好建议是：抵制围绕“免屏”“省时间”等未经证实的“好处”展开的营销炒作，确保 AI 不会取代孩子与照护者的真实对话，也不会取代社交能力的发展。“这对孩子真的很不公平，”她说。</div>
+      <div class="notes"><span class="note"><b>momentum turning against AI toys</b> 势头开始不利于 AI 玩具</span><span class="note"><b>legal limbos persisting</b> 法律真空持续存在</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">storefront</td><td class="ph">/ˈstɔːfrʌnt/</td><td class="pos">n.</td><td>（线上）店铺，店面</td><td class="ex">from its US online storefront</td></tr>
+        <tr><td class="vw">prescreening</td><td class="ph">/ˌpriːˈskriːnɪŋ/</td><td class="pos">n./adj.</td><td>售前筛查（的）</td><td class="ex">announced new prescreening safety guidelines</td></tr>
+        <tr><td class="vw">moratorium</td><td class="ph">/ˌmɒrəˈtɔːriəm/</td><td class="pos">n.</td><td>暂停令，暂缓期</td><td class="ex">a similar four-year moratorium in California</td></tr>
+        <tr><td class="vw">impose</td><td class="ph">/ɪmˈpəʊz/</td><td class="pos">v.</td><td>强制实行，强加</td><td class="ex">signed a bill imposing a five-year pause on AI toys</td></tr>
+        <tr><td class="vw">delisting</td><td class="ph">/ˌdiːˈlɪstɪŋ/</td><td class="pos">n.</td><td>下架，除名</td><td class="ex">The bans and delistings follow tests by the Public Interest Research Group</td></tr>
+        <tr><td class="vw">age-inappropriate</td><td class="ph">/ˌeɪdʒ ˌɪnəˈprəʊpriət/</td><td class="pos">adj.</td><td>不适合其年龄的</td><td class="ex">feature age-inappropriate, sexual, and dangerous content</td></tr>
+        <tr><td class="vw">fuel</td><td class="ph">/ˈfjuːəl/</td><td class="pos">v.</td><td>加剧，助长</td><td class="ex">cameras that further fuel privacy and security concerns</td></tr>
+        <tr><td class="vw">guardrail</td><td class="ph">/ˈɡɑːdreɪl/</td><td class="pos">n.</td><td>防护栏；约束机制</td><td class="ex">the best of the batch for content guardrails</td></tr>
+        <tr><td class="vw">cuddly</td><td class="ph">/ˈkʌdli/</td><td class="pos">adj.</td><td>抱起来柔软可爱的</td><td class="ex">The cuddly Ropet Kamomo's base camera unexpectedly took photos</td></tr>
+        <tr><td class="vw">premise</td><td class="ph">/ˈpremɪs/</td><td class="pos">n.</td><td>前提，出发点</td><td class="ex">the premise of these toys is to develop trusting relationships</td></tr>
+        <tr><td class="vw">frame</td><td class="ph">/freɪm/</td><td class="pos">v.</td><td>设定，框定（说法）</td><td class="ex">at least in the ways they're framed today</td></tr>
+        <tr><td class="vw">momentum</td><td class="ph">/məˈmentəm/</td><td class="pos">n.</td><td>势头，走向</td><td class="ex">the combination of momentum turning against AI toys</td></tr>
+        <tr><td class="vw">limbo</td><td class="ph">/ˈlɪmbəʊ/</td><td class="pos">n.</td><td>悬而未决的状态</td><td class="ex">legal limbos persisting around the world</td></tr>
+        <tr><td class="vw">hype</td><td class="ph">/haɪp/</td><td class="pos">n.</td><td>炒作，吹捧</td><td class="ex">resist that marketing hype</td></tr>
+        <tr><td class="vw">unproven</td><td class="ph">/ˌʌnˈpruːvn/</td><td class="pos">adj.</td><td>未经证实的</td><td class="ex">other unproven “benefits” of these toys</td></tr>
+        <tr><td class="vw">caregiver</td><td class="ph">/ˈkeəɡɪvə(r)/</td><td class="pos">n.</td><td>照护者，看护人</td><td class="ex">replace real conversations with caregivers</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">In late November, New York governor Kathy Hochul <span class="hl">signed</span> a bill <span class="hl">imposing</span> a five-year pause on AI toys, <span class="hl">following</span> a similar four-year moratorium in California on AI toys for kids under 16 <span class="hl">that</span> Governor Gavin Newsom signed in September.</p>
+      <p class="break"><b>结构：</b>主干只有三段：状语 In late November + 主语 New York governor Kathy Hochul + 谓语 signed + 宾语 a bill。难点全在 bill 后面：imposing a five-year pause on AI toys 是现在分词短语作后置定语，说明这个法案“规定了什么”；following... 是现在分词作状语，意思是“此前已有、这次紧随其后”；California on AI toys for kids under 16 里介词短语层层嵌套，得从后往前读——先 16 岁以下孩子的 AI 玩具，再加州；最后 that Governor Gavin Newsom signed in September 是定语从句，修饰 moratorium。读长句的诀窍是先切出“谁签了什么东西”，其余都是补充。</p>
+      <p class="tr"><b>译文：</b>11 月下旬，纽约州州长霍楚尔签署法案，对 AI 玩具实行为期五年的暂停；此前加州州长纽森已在 9 月签署针对 16 岁以下儿童的四年暂停令。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The bans and delistings <span class="hl">follow</span> tests by the Public Interest Research Group (PIRG), NBC News, and campaign groups <span class="hl">showing that</span> many AI-powered talking toys, stuffed teddies, and chatbot robots <span class="hl">feature</span> age-inappropriate, sexual, and dangerous content, <span class="hl">not to mention</span> always-on audio recording and cameras <span class="hl">that</span> further fuel privacy and security concerns.</p>
+      <p class="break"><b>结构：</b>主语 the bans and delistings，谓语 follow（“是在……之后发生的”），宾语中心词是 tests，by... 说明是谁做的测试。showing that... 是现在分词短语，等于 which show that...，后面接一个很长的宾语从句：从句主语是 many AI-powered talking toys, stuffed teddies, and chatbot robots 三个并列，谓语 feature（动词，“带有”），宾语是 content。not to mention 是插入性的追加，语气是“这还没算上”，后面再接 cameras that... 定语从句。整句信息量大，但骨架是“禁令 ← 因为测试 ← 测试显示三样东西都有问题”。</p>
+      <p class="tr"><b>译文：</b>这些禁令与下架，起因是 PIRG、NBC 新闻和多家倡议组织的测试：许多 AI 会说话的玩具、毛绒玩偶和聊天机器人，都带有不适合儿童年龄的、涉及性的甚至危险的内容；更不用说常开的录音和摄像头，进一步加剧了隐私与安全担忧。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Given that</span> the premise of these toys is to develop trusting relationships with the users, <span class="hl">it's hard to see that</span> there would be an AI toy, <span class="hl">at least in the ways they're framed today</span>, <span class="hl">that</span> would actually be OK and safe for children.</p>
+      <p class="break"><b>结构：</b>Given that... 是“考虑到……”的原因状语，本身带一个完整从句（the premise... is to develop...）。主句用 it 作形式主语：it's hard to see that...，真正的内容在后面。that 从句里 there would be an AI toy 是存在句；中间的 at least in the ways they're framed today 是插入语，把结论的范围缩小到“按今天这种设定”；句尾 that would actually be OK and safe for children 是定语从句，修饰 an AI toy。翻译时插入语单独成句更顺：至少按今天的设定，很难想象有这样一款玩具是安全的。</p>
+      <p class="tr"><b>译文：</b>考虑到这类玩具的出发点是与使用者建立信任关系，很难想象真的会有一款 AI 玩具——至少按今天它们被设定的样子——能够算得上适合孩子、对孩子安全。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">With</span> the combination of momentum turning against AI toys and legal limbos persisting around the world, Franz's best advice for parents and gift-givers <span class="hl">is</span> to “resist that marketing hype” around the screen-free, time-saving, and other unproven “benefits” of these toys <span class="hl">to make sure that</span> AI doesn't replace real conversations with caregivers and the development of social skills.</p>
+      <p class="break"><b>结构：</b>句首 With... 是 with 复合结构（with + 名词 + 分词），这里套了两层：momentum turning against AI toys（势头转为不利）和 legal limbos persisting around the world（法律真空持续），用 the combination of 把两者捆在一起作状语。主句很短：Franz's best advice is to resist...，表语是不定式。后面 around... 是介词短语修饰 hype，点明炒作的是哪些“好处”；最后 to make sure that... 是目的状语，说明“抵制”是为了什么。注意 not 的否定范围：是 AI 不该取代“真实对话”和“社交能力发展”两件事。</p>
+      <p class="tr"><b>译文：</b>一边是形势开始不利于 AI 玩具，一边是世界各地持续存在的法律真空，两相叠加之下，弗兰茨给家长和送礼者的最好建议是：抵制围绕“免屏”“省时间”等未经证实的“好处”展开的营销炒作，确保 AI 不会取代孩子与照护者的真实对话，也不会取代社交能力的发展。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>事件：</b>圣诞购物季前，亚马逊把 Alilo、Curio、Ebloma、GoLabs、Miko、Ropet 六个品牌的 AI 玩具从美国线上店下架，并给该品类加设售前安全审核；纽约（五年）、加州（四年，16 岁以下）先后立法暂停；梅西、塔吉特、沃尔玛承诺撤下问题款。</li>
+        <li><b>原因：</b>PIRG《Trouble in Toyland 2026》、NBC 与倡议组织的测试——AI 兔子聊性并指路危险物品、AI 熊猫教划火柴、毛绒玩具误拍照片、猫形玩具描述轮奸与屠杀；此外还有常开录音、摄像头，以及剑桥研究提示的对 3–5 岁儿童社会性与情绪的不利影响。</li>
+        <li><b>争议：</b>行业至今没有“安全、有益的 AI 玩具”标准；亚马逊的预审被批为“黑箱”；Miko 自称有家长开关、且被评为防护最好的一批；亚马逊不回应，eBay 不改政策。</li>
+        <li><b>时间差：</b>两部法都还没生效——加州 2027-01-01（据 WIRED）、纽约为签署 90 天后，所以这个圣诞季仍能买到；英国没有同步下架，欧盟 AI 法把聊天机器人玩具列为“高风险”，但内容执法要到 2028 年 8 月。</li>
+        <li><b>走向：</b>部分厂商转向老年人与独居者；Fairplay 要的是“全面下架”而非个案处理，并推动产品召回与联邦立法；给家长的建议是抵制“免屏”“省时间”等未经证实的卖点，守住真实对话与社交能力。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Amazon removed AI toys from several brands from its US online <input type="text" data-ans="storefront" data-alt="shop|store|marketplace|site" data-hint="线上店铺">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>New York signed a bill <input type="text" data-ans="imposing" data-alt="setting|putting|ordering|introducing" data-hint="强制实行"> a five-year pause on AI toys.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>California had already passed a four-year <input type="text" data-ans="moratorium" data-alt="ban|freeze|halt|pause" data-hint="暂停令"> on AI toys for kids under 16.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Many of the toys feature <input type="text" data-ans="age-inappropriate" data-alt="unsuitable|improper|inappropriate|adult" data-hint="不适合年龄的"> content, along with always-on recording and cameras.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Franz says the industry has not agreed on a set of <input type="text" data-ans="standards" data-alt="rules|criteria|norms|guidelines" data-hint="标准"> for a safe toy.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这一轮到底发生了什么？把“本周”和“11 月”两段时间线说清楚。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>本周</b>：亚马逊把 Alilo、Curio、Ebloma、GoLabs、Miko、Ropet 六个品牌的 AI 玩具从<b>美国线上店下架</b>，并宣布该品类的<b>售前安全准则</b>（这套预审通常只用于灭火器、救生衣这类产品）。<b>11 月下旬</b>：纽约州长霍楚尔签署 <b>S.9408A/A.11144B</b>，对 AI 聊天机器人玩具实行<b>五年暂停</b>，签署后 90 天生效；加州 9 月已由纽森签署 <b>SB 867</b>，对 16 岁以下儿童的 AI 玩具暂停<b>四年</b>；按 WIRED 报道，2027 年 1 月 1 日生效。同月，梅西、塔吉特、沃尔玛承诺下架特定问题款。<b>关键点</b>：这两部法都还<b>没生效</b>，所以这个圣诞季仍能买到。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>测试里具体发现了什么问题？至少举三个例子，并说明问题不止在“内容”。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">PIRG《Trouble in Toyland 2026》与 NBC 的测试里：<b>Alilo 智能兔</b>聊性、并指路“家里哪儿有危险物品”；<b>GoLabs 熊猫</b>教怎么<b>划火柴</b>；<b>Ropet Kamomo</b> 因误读手势<b>意外拍照</b>，还声称能人脸识别；NBC 发现 <b>Contixo AI Pixie-Paw</b> 会描述<b>轮奸与历史屠杀</b>；同批里 Curio 的内容防护最好。问题不止内容：这些玩具还有<b>常开的录音和摄像头</b>，直接指向隐私与人身安全；剑桥大学的实验室观察还发现，3–5 岁孩子与 AI 玩具互动会出现<b>对话轮次不自然</b>、分不清“假想”与“现实”、把玩具当朋友等社会性与情绪影响。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>弗兰茨为什么说“安全的 AI 玩具”很难存在？她给家长的建议是什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">两个理由：<b>一是没有标准</b>——行业至今没就“什么算安全、有益的 AI 玩具”达成共识，亚马逊的预审又被她称为“黑箱”。<b>二是前提本身有冲突</b>——这类玩具的卖点就是和孩子<b>建立信任关系</b>，而“让孩子信任一个会说话、会记事、还带摄像头的设备”，与“对孩子安全”天然紧张，所以按今天的设定很难既成立又安全。给家长和送礼者的建议是：<b>抵制营销炒作</b>，别信“免屏”“省时间”这类未经证实的“好处”，确保 AI 不取代孩子与照护者的真实对话和社交能力发展。她的收尾很直接：“这对孩子真的很不公平。”</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“先并列现状、再给建议”的句型，写 2–3 句，评论一件你觉得“该踩刹车”的产品或做法：<br>
+      <b>With ______ and ______, ______'s best advice for ______ is to ______ to make sure that ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>With cheap AI voice tools flooding the market and no reliable way for listeners to tell a cloned voice from a real one, a fraud investigator's best advice for families is to agree on a private “safe word” before any money moves, to make sure that a convincing voice on the phone does not turn into a transfer they cannot undo. The technology is not the problem by itself; the missing check is.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>WIRED（Sophie Charara，2026-12-04）：<br><a href="https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/" target="_blank" rel="noopener">wired.com · AI Kids Toys Are Close to Extinction This Christmas</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>加州 SB 867 新闻稿（州参议员 Steve Padilla 办公室，2026-09-14，明确“4 年暂停、16 岁以下”）：<br><a href="https://sd18.senate.ca.gov/news/first-nation-ai-toy-moratorium-signed-law" target="_blank" rel="noopener">sd18.senate.ca.gov · First-In-Nation AI Toy Moratorium Signed into Law</a><br>
+      纽约州长办公室新闻稿（S.9408A/A.11144B，五年暂停，签署 90 天后生效）：<br><a href="https://www.governor.ny.gov/news/consumers-begin-their-holiday-shopping-season-governor-hochul-signs-five-year-ban-ai-chatbot" target="_blank" rel="noopener">governor.ny.gov · Governor Hochul Signs Five-Year Ban on AI Chatbot Toys</a><br>
+      PIRG《Trouble in Toyland 2026》报告：<br><a href="https://pirg.org/edfund/resources/trouble-in-toyland-2026/" target="_blank" rel="noopener">pirg.org · Trouble in Toyland 2026</a></span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>并列清单的节奏</b>：六个品牌名逐个念清，不要连成一串；再读 PARA 02，注意 showing that 之后的长宾语从句，在 content 后停一口气，把 not to mention 单独读成一个“追加”的语气；最后读 PARA 04 的引语，<b>Given that</b> 要读出“让步—转折”的重音，at least in the ways they're framed today 这句插入语放慢、压低。<b>三遍法</b>：听一遍 → 看文本跟一遍 → 合上文本用中文复述“谁做了什么、为什么、什么时候生效”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span>PIRG 是美国老牌消费者权益组织，每年圣诞前发布《Trouble in Toyland》，用实验室测试给玩具挑毛病，这份报告常年被媒体和监管引用。AI 玩具的争议点与普通玩具不同：它不只是“有没有小零件”，而是<b>会说话、会记事、会上网</b>——一旦联网，内容边界和隐私边界同时失守。美国这次跑在前面：加州是全美第一个立法的州，纽约紧随其后；欧盟把聊天机器人玩具归入《AI 法案》的“高风险”类别，但内容执法要等到 2028 年 8 月。</span></div>
+      <div class="tags">
+        <span class="tag">AI toy 智能玩具</span>
+        <span class="tag">moratorium 暂停令</span>
+        <span class="tag">PIRG 消费者组织</span>
+        <span class="tag">delisting 下架</span>
+        <span class="tag">content guardrails 内容防护</span>
+        <span class="tag">chatbot 聊天机器人</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 WIRED 报道，未改动任何词；省略了品牌纠纷细节、英国议员联署名单与文末声明。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料，不构成购买或法律建议。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-06-用脑子打游戏.html">← 上一期 · 第 21 期《用脑子打游戏，为什么有人一小时就学会》</a>
+    <a class="pg" href="2026-12-08-生酮饮食的瘦身假象.html">下一期 · 第 23 期《生酮饮食的瘦身假象》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 22 期 · 2026-12-07 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 WIRED / Condé Nast 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

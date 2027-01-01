@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第39期 · 小鱼救援队：山火之后，它们该搬去哪儿？ | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 生命科学</span>
+          <span class="badge no">第 39 期</span>
+          <span class="badge type" title="大学新闻室发布的研究报道（机构稿），与媒体杂志编辑采写的文章相对">机构稿 · UCLA Newsroom（加州大学洛杉矶分校新闻室）</span>
+          <span class="badge">2026-12-24 周四</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Fish responders: How UCLA biologists saved a tiny endangered species after the Palisades fire
+          <span class="zh">小鱼救援队：山火之后，它们该搬去哪儿？</span>
+        </h1>
+        <div class="meta">
+          来源：<b>UCLA Newsroom</b>（加州大学洛杉矶分校新闻室，作者 Holly Ober）<br>
+          发表日期：<b>2026 年 12 月 22 日</b> · 体裁：大学新闻室研究报道（机构稿，含研究者直接引语）<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://newsroom.ucla.edu/releases/how-genomics-helped-save-a-small-endangered-fish-from-the-palisades-fire" target="_blank" rel="noopener">
+          阅读英文原文（UCLA Newsroom）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：夜色下的海岸泻湖，岛上有被山火烧过的山坡与新长出的草，泻湖里游着两条橙色小鱼，水面一艘插着青色小旗的采样小船，天空有一道淡淡的 DNA 双螺旋，远处星星闪烁">
+        <circle cx="170" cy="118" r="78" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="118" r="46" fill="#f7c99a" opacity="0.07"/>
+        <path d="M34 56l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M304 46l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.30"/>
+        <path d="M58 112l1.1-2.6 1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M96 36l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M246 36l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.2"/>
+        <g stroke="#cfe3e2" stroke-width="2" fill="none" opacity="0.32">
+          <path d="M246 92 C254 78 266 78 274 92 C282 106 294 106 302 92"/>
+          <path d="M246 92 C254 106 266 106 274 92 C282 78 294 78 302 92"/>
+          <path d="M256 83v18M266 82v20M278 82v20M290 84v16"/>
+        </g>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="36,238 100,206 170,196 240,208 304,238 246,282 92,282" fill="#8a6845"/>
+        <polygon points="36,238 100,206 170,196 170,282 92,282" fill="#9d7a52"/>
+        <polygon points="170,196 240,208 304,238 246,282 170,282" fill="#73543a"/>
+        <polygon points="36,238 100,206 170,196 240,208 304,238 170,250" fill="#5f9a84"/>
+        <polygon points="36,238 100,206 170,196 170,250" fill="#79b199"/>
+        <polygon points="170,196 240,208 304,238 170,250" fill="#4f8672"/>
+        <path d="M36 238 100 206 170 196 240 208 304 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.5"/>
+        <g>
+          <polygon points="104,214 128,180 150,196 142,214" fill="#8a6845"/>
+          <polygon points="128,180 150,196 150,214 128,214" fill="#73543a"/>
+          <polygon points="108,214 128,186 140,198 132,214" fill="#b08a63" opacity="0.55"/>
+          <polygon points="114,212 118,192 122,212" fill="#4f8672"/>
+          <polygon points="126,210 130,188 134,210" fill="#5f9a84"/>
+          <rect x="154" y="194" width="3" height="18" fill="#5a3f2b"/>
+          <polygon points="155.5,188 149,198 162,198" fill="#3b7f6c"/>
+          <polygon points="155.5,180 151,189 160,189" fill="#4a927c"/>
+        </g>
+        <g>
+          <polygon points="110,254 176,228 242,238 268,266 214,278 146,274" fill="#e3d4b4"/>
+          <polygon points="122,252 176,232 234,242 254,264 210,273 150,269" fill="#2b6774"/>
+          <polygon points="140,254 178,242 222,248 238,262 208,267 160,265" fill="#3f7d8c" opacity="0.85"/>
+          <path d="M130 258 q14-6 28 0 t28 0 t28 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.42"/>
+          <g>
+            <polygon points="176,252 188,246 204,249 214,252 204,256 188,258" fill="#e0804c"/>
+            <polygon points="176,252 165,245 167,259" fill="#f7c99a"/>
+            <polygon points="190,248 197,242 199,249" fill="#c96a3a" opacity="0.85"/>
+            <circle cx="205" cy="251" r="1.4" fill="#123038"/>
+          </g>
+          <g>
+            <polygon points="146,263 154,259 164,261 169,263 162,266 152,266" fill="#f7c99a"/>
+            <polygon points="146,263 139,257 140,268" fill="#e0804c"/>
+            <circle cx="163" cy="262" r="1.1" fill="#123038"/>
+          </g>
+          <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9">
+            <path d="M122 270 C120 262 118 256 116 246"/>
+            <path d="M128 270 C129 260 130 254 132 244"/>
+            <path d="M134 271 C136 264 138 258 141 250"/>
+          </g>
+          <circle cx="115" cy="243" r="2.4" fill="#e0804c"/>
+          <circle cx="133" cy="241" r="2.2" fill="#f7c99a"/>
+          <g>
+            <rect x="214" y="246" width="3" height="14" rx="1" fill="#f6f2e9"/>
+            <rect x="214" y="250" width="3" height="4" fill="#e0804c"/>
+          </g>
+        </g>
+        <g>
+          <polygon points="232,268 282,268 272,278 244,278" fill="#e0804c"/>
+          <polygon points="232,268 282,268 278,272 238,272" fill="#f7c99a"/>
+          <rect x="256" y="242" width="3" height="27" fill="#5a3f2b"/>
+          <polygon points="259,244 259,266 280,266" fill="#f6f2e9"/>
+          <polygon points="256,241 271,244.5 256,248" fill="#3f7d8c"/>
+          <path d="M242 281 q10-3 20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.5"/>
+        </g>
+        <g>
+          <path d="M44 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.6"/>
+          <path d="M274 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M86 290 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+        <g>
+          <circle cx="62" cy="252" r="2.4" fill="#f7c99a" opacity="0.8"/>
+          <circle cx="82" cy="240" r="2" fill="#f7c99a" opacity="0.55"/>
+          <circle cx="290" cy="250" r="2.2" fill="#e0804c" opacity="0.65"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>2025 年 1 月，美国加州洛杉矶的 <b>Palisades 山火</b>（Palisades Fire）烧到海岸；马里布附近的 <b>Topanga Lagoon</b>（托潘加泻湖）是濒危鱼类 <b>northern tidewater goby</b>（北方潮汐虾虎鱼，学名 <i>Eucyclogobius newberryi</i>）的重要家园。山火过后，新烧光的山坡拦不住雨水，冬季风暴会把泥浆和碎屑冲进泻湖——对体长只有约两英寸（5 厘米）的小鱼来说，这可能是灭顶之灾。</p>
+    <p>12 月 22 日，<b>UCLA Newsroom</b>（加州大学洛杉矶分校新闻室）刊出科学写作者 <b>Holly Ober</b> 的报道，讲述 UCLA 生物学家如何救出 <b>760 条</b>虾虎鱼，又如何用基因组学破解“搬到哪儿”的难题。研究由博士生 <b>Mira Abrecht</b> 领衔，<b>David Jacobs</b> 与 <b>Brenton Spies</b> 共同通讯，论文 11 月 20 日在线发表在《<b>Conservation Genetics</b>》（保护遗传学）。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：山火之后还有“第二场灾难”。</b>Topanga Lagoon 的虾虎鱼家园被 Palisades 山火烧坏；更糟的是，暴雨会把泥浆和碎屑冲进泻湖，把出口堵死。UCLA 团队组织“exfil team”（撤离小队），救出 760 条鱼，送到两家水族馆暂住。</p>
+    <p><b>第二层：真正的难题是“搬去哪儿”。</b>如果原家园短期回不去，得找一个<b>已经有虾虎鱼种群</b>的新泻湖——不能随便放进空水体，也不能把亲缘太远的种群混在一起，否则会破坏遗传多样性。离得最近的是 15 英里外的 <b>Zuma Lagoon</b>；前一年那里突然冒出一个种群，没人知道来历。</p>
+    <p><b>第三层：用 DNA 做“亲缘鉴定”。</b>团队在五个泻湖采了 25 条鱼的组织，做基因组测序，并和已有的 Topanga 参考基因组比对；还穿着潜水服沿岸找其他泻湖。结果显示：Zuma 的鱼来自 Topanga 的一小群近亲，高度近交——更像“少数几条鱼自然游过去”的后代，而不是有人倒了一桶鱼。因此 Zuma 可以作为备选搬迁地。</p>
+    <p><b>第四层：虚惊一场，但工具留下了。</b>暴雨过后，Topanga Lagoon 恢复得比预想好，鱼被放回老家；Zuma 方案没有启用，却成了一份“应急备案”。研究展示的“快速响应基因组学”（rapid-response genomics），把原本主要用于人类疾病监测的基因技术，搬到了野生动物灾后决策里。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一、故事完整，像一篇科学侦探报道。</b>灾难 → 救援 → 新谜团 → 取样 → 破案 → 回家，五段原文正好串起主线；每段都有具体数字与研究者引语，读起来不闷。</p>
+    <p><b>二、把“基因组学”讲成了具体问题。</b>基因组不是抽象名词，而是回答“这鱼从哪来、能不能搬过去”的工具。六级、考研科普阅读很爱考“研究方法 + 结果 + 意义”，这篇是标准样本。</p>
+    <p><b>三、词汇含金量高，词根成串。</b>loc（地方）、vers（转）、stinct（熄灭/戳）、frag/fract（碎）、plic/ply（折）——五个词根能带出几十个高频词；还有 extirpation 与 extinction 这类“生态学近义辨析”。</p>
+    <p><b>四、顺手练科学思维。</b>小样本（25 条鱼、5 个泻湖）、野外验证、管理时限——读完可以想一想：在信息不全、时间很紧的时候，科学家怎样做出“够用”的决定。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果要把一群动物搬到一个新地方，你会先确认哪些信息？为什么“多放一些过去”不一定是好事？</li>
+        <li>山火或暴雨之后，为什么“水退了、天晴了”不等于“家园恢复了”？你能想出哪些延迟发生的风险？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Renters and homeowners weren’t the only residents seeking resettlement after the 2025 wildfires. The endangered northern tidewater goby’s modest Topanga home was also badly damaged during the Palisades fire, and forthcoming winter storms further threatened to clog their lagoon with mud and debris from the newly barren hills.</p>
+      <div class="zh-trans" id="zh-p1" hidden>2025 年山火之后，寻找重新安家之处的不只是租客和房主。濒危的北潮汐虾虎鱼（northern tidewater goby）在 Topanga 的那座不大起眼的家园，也在 Palisades 山火中严重受损；而即将到来的冬季风暴更有可能把来自刚被烧得光秃秃的山坡的泥浆和碎屑冲进泻湖，将泻湖堵住。</div>
+      <div class="notes"><span class="note"><b>weren’t the only residents seeking resettlement</b> 不只是……这些在寻找重新安家之处（resettle 重新安置；resettlement 安置；把鱼拟人成“居民”）</span><span class="note"><b>modest Topanga home</b> 朴素的 Topanga 家园（modest 此处指“不大、不起眼的”；Topanga 是加州马里布附近的泻湖）</span><span class="note"><b>clog their lagoon with mud and debris</b> 用泥浆和碎屑把泻湖堵住（clog 堵塞；lagoon 泻湖；debris 碎屑、残渣）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">But the tiny fish had insurance: An exfil team led by UCLA biologists rescued 760 of them out of Topanga Lagoon and delivered them to the Aquarium of the Pacific and Heal the Bay Aquarium cared for temporary care. With the immediate crisis addressed, however, a more complex one still loomed: finding a new lagoon with an existing goby population that would preserve genetic diversity.</p>
+      <div class="zh-trans" id="zh-p2" hidden>但这些小鱼有“保险”：一支由 UCLA 生物学家带队的撤离小队（exfil team）从 Topanga Lagoon 救出了 760 条鱼，把它们送到太平洋水族馆（Aquarium of the Pacific）和 Heal the Bay 水族馆接受临时照料。不过，眼前危机解决之后，一个更复杂的问题仍悬在眼前：要找到一个已经有虾虎鱼种群的新泻湖，而且这个种群要能保住遗传多样性。</div>
+      <div class="notes"><span class="note"><b>had insurance</b> 有“保险”、有后路（insurance 本义是保险；这里比喻“保障”）</span><span class="note"><b>exfil team</b> 撤离小队（exfil 是 exfiltration 的缩略，军事/技术用语“撤出”；文中风趣地指救援队）</span><span class="note"><b>preserve genetic diversity</b> 保住遗传多样性（preserve 保护、维持；genetic diversity 遗传多样性）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The nearest potential relocation site housed a goby population that seemed to appear out of nowhere 15 miles away, in Zuma Lagoon, the year prior. No one knew how it got there, or how closely related to the Topanga population it was. So, the scientists picked up their genomic toolkits — and wetsuits — and found the answer, which they published in Conservation Genetics.</p>
+      <div class="zh-trans" id="zh-p3" hidden>离得最近的潜在搬迁地点，是 15 英里外的 Zuma Lagoon；前一年那里似乎“凭空冒出”了一个虾虎鱼种群。没人知道它们是怎么到那里的，也没人知道它们与 Topanga 种群之间的亲缘关系有多近。于是，科学家们拿起基因组工具包——还有潜水服——找到了答案，并把结果发表在《Conservation Genetics》上。</div>
+      <div class="notes"><span class="note"><b>seemed to appear out of nowhere</b> 好像凭空出现（out of nowhere 不知从哪儿冒出来）</span><span class="note"><b>how closely related to the Topanga population it was</b> 它与 Topanga 种群的亲缘关系有多近（closely related 亲缘关系近；how + 形容词位于宾语从句句首，后面仍用陈述语序 it was）</span><span class="note"><b>genomic toolkits — and wetsuits</b> 基因组工具包——还有潜水服（genomic 基因组的；toolkit 工具包；破折号制造幽默：既要实验室，也要下水）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Habitat fragmentation has isolated many of the remaining populations. Without new gobies entering from elsewhere, each of these populations is vulnerable to local extinction, known as extirpation, through events that damage their habitats, like flooding and fire. The Topanga Lagoon gobies were among these isolated groups.</p>
+      <div class="zh-trans" id="zh-p4" hidden>栖息地破碎化已经把许多残存种群隔离开来。如果没有新的虾虎鱼从别处迁入，这些种群每一个都容易因破坏其栖息地的事件（例如洪水和火灾）而走向局部灭绝——这被称为 extirpation（局部灭绝）。Topanga Lagoon 的虾虎鱼，就是这些被隔离的种群之一。</div>
+      <div class="notes"><span class="note"><b>Habitat fragmentation has isolated</b> 栖息地破碎化把……隔离开（habitat 栖息地；fragmentation 破碎化；isolate 使隔离）</span><span class="note"><b>vulnerable to local extinction, known as extirpation</b> 容易走向局部灭绝，这被称为 extirpation（be vulnerable to 易受……；local extinction 局部灭绝；extirpation 局部灭绝、从某地彻底消失）</span><span class="note"><b>through events that damage their habitats</b> 通过破坏它们栖息地的事件（through 表途径/原因；that 引导定语从句修饰 events；habitat 栖息地）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The project showed how genomic data can be deployed quickly to make sound management decisions for an endangered species after a natural disaster. “Rapid response genomics” has largely focused on human health, such as monitoring the spread of zoonotic diseases like Covid. The new research shows how effectively genomic data can be applied to urgent wildlife management decisions after a disturbance.</p>
+      <div class="zh-trans" id="zh-p5" hidden>这个项目展示了，如何把基因组数据迅速投入使用，在自然灾害之后为濒危物种作出合理可靠的管理决策。“快速响应基因组学”（Rapid response genomics）此前主要应用于人类健康，例如监测新冠这类人畜共患病的传播。这项新研究表明，基因组数据可以多么有效地用于灾害扰动之后的紧急野生动物管理决策。</div>
+      <div class="notes"><span class="note"><b>can be deployed quickly</b> 能被迅速部署/投入使用（deploy 部署、调动、有效利用；情态动词 can + 被动语态 be deployed）</span><span class="note"><b>sound management decisions</b> 合理可靠的管理决策（sound 此处是形容词“合理的、可靠的、健全的”，不是“声音”）</span><span class="note"><b>zoonotic diseases</b> 人畜共患病（zoonotic 人畜共患的；zoonosis 人畜共患病；Covid 就是例子）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">debris</td><td class="ph">/ˈdebriː/</td><td class="pos">n.</td><td>碎片；残渣；瓦砾</td><td class="ex">clog their lagoon with mud and debris from the newly barren hills.</td></tr>
+        <tr><td class="vw">lagoon</td><td class="ph">/ləˈɡuːn/</td><td class="pos">n.</td><td>泻湖；环礁湖</td><td class="ex">forthcoming winter storms further threatened to clog their lagoon with mud and debris</td></tr>
+        <tr><td class="vw">barren</td><td class="ph">/ˈbærən/</td><td class="pos">adj.</td><td>贫瘠的；光秃秃的；不结果实的</td><td class="ex">mud and debris from the newly barren hills.</td></tr>
+        <tr><td class="vw">loom</td><td class="ph">/luːm/</td><td class="pos">v.</td><td>逼近；隐约出现；显得突出</td><td class="ex">a more complex one still loomed: finding a new lagoon with an existing goby population</td></tr>
+        <tr><td class="vw">preserve</td><td class="ph">/prɪˈzɜːv/</td><td class="pos">v.</td><td>保护；保存；维持</td><td class="ex">finding a new lagoon with an existing goby population that would preserve genetic diversity.</td></tr>
+        <tr><td class="vw">diversity</td><td class="ph">/daɪˈvɜːsəti/</td><td class="pos">n.</td><td>多样性；差异</td><td class="ex">that would preserve genetic diversity.</td></tr>
+        <tr><td class="vw">relocation</td><td class="ph">/ˌriːləʊˈkeɪʃn/</td><td class="pos">n.</td><td>搬迁；重新安置</td><td class="ex">The nearest potential relocation site housed a goby population that seemed to appear out of nowhere</td></tr>
+        <tr><td class="vw">genomic</td><td class="ph">/dʒiˈnəʊmɪk/</td><td class="pos">adj.</td><td>基因组的</td><td class="ex">the scientists picked up their genomic toolkits — and wetsuits — and found the answer</td></tr>
+        <tr><td class="vw">habitat</td><td class="ph">/ˈhæbɪtæt/</td><td class="pos">n.</td><td>栖息地；生长环境</td><td class="ex">Habitat fragmentation has isolated many of the remaining populations.</td></tr>
+        <tr><td class="vw">fragmentation</td><td class="ph">/ˌfræɡmenˈteɪʃn/</td><td class="pos">n.</td><td>碎片化；分裂；破碎</td><td class="ex">Habitat fragmentation has isolated many of the remaining populations.</td></tr>
+        <tr><td class="vw">vulnerable</td><td class="ph">/ˈvʌlnərəbl/</td><td class="pos">adj.</td><td>脆弱的；易受伤害的</td><td class="ex">each of these populations is vulnerable to local extinction, known as extirpation</td></tr>
+        <tr><td class="vw">extinction</td><td class="ph">/ɪkˈstɪŋkʃn/</td><td class="pos">n.</td><td>灭绝；消失</td><td class="ex">vulnerable to local extinction, known as extirpation, through events that damage their habitats</td></tr>
+        <tr><td class="vw">extirpation</td><td class="ph">/ˌekstɜːˈpeɪʃn/</td><td class="pos">n.</td><td>局部灭绝；连根拔除</td><td class="ex">local extinction, known as extirpation, through events that damage their habitats, like flooding and fire.</td></tr>
+        <tr><td class="vw">deploy</td><td class="ph">/dɪˈplɔɪ/</td><td class="pos">v.</td><td>部署；调动；有效利用</td><td class="ex">how genomic data can be deployed quickly to make sound management decisions for an endangered species after a natural disaster.</td></tr>
+        <tr><td class="vw">sound</td><td class="ph">/saʊnd/</td><td class="pos">adj.</td><td>合理的；可靠的；健全的</td><td class="ex">to make sound management decisions for an endangered species after a natural disaster.</td></tr>
+        <tr><td class="vw">zoonotic</td><td class="ph">/ˌzəʊəˈnɒtɪk/</td><td class="pos">adj.</td><td>人畜共患的</td><td class="ex">such as monitoring the spread of zoonotic diseases like Covid.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-relocation">
+    <h3 class="fw-h"><span class="fw-w">1. relocation</span><span class="fw-ph">/ˌriːləʊˈkeɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">搬迁；重新安置</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">re-</span>（再、重新）＋ <span class="k-rt">loc</span>（地方，拉丁 locus）＋ <span class="k-suf">-ation</span>（名词后缀）。relocate = re- + locate（放置），relocation 就是“重新找个地方放” → 搬迁、重新安置。</p><div class="wt"><div class="wt-root"><b>拉丁 locus · 地方 ｜ re- · 再、重新</b><span>place again —— 给人和鱼“重新找个地方”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 locus · 地方</b><span>主干形态 loc- ｜ 从“地点”到“放置”</span></div>
+<div class="wt-card hi"><div class="wt-cw">relocation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">loc</span>（地方）＋ <span class="k-suf">-ate</span>（动词）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">搬迁；重新安置（原文 potential relocation site）</div></div>
+<div class="wt-card"><div class="wt-cw">relocate</div><div class="wt-bd"><span class="k-pre">re-</span>（重新）＋ <span class="k-rt">loc</span>（地方）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">搬迁；把……重新安置（relocate the fish）</div></div>
+<div class="wt-card"><div class="wt-cw">location</div><div class="wt-bd"><span class="k-rt">loc</span>（地方）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">位置；地点；外景拍摄地</div></div>
+<div class="wt-card"><div class="wt-cw">local</div><div class="wt-bd"><span class="k-rt">loc</span>（地方）＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">当地的；本地的；本地人</div></div>
+<div class="wt-note"><b>搭配</b><span>a relocation site 搬迁地点</span><span>the relocation of 760 fish 760 条鱼的转移安置</span><span>relocate to a safer lagoon 迁到更安全的泻湖</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>前缀决定放在哪</b><span>ad- 向 · dis- 分开 · col- 一起 —— 都围着 loc“放”转</span></div>
+<div class="wt-card"><div class="wt-cw">allocate</div><div class="wt-bd"><span class="k-pre">ad-</span>（到、向，同化为 al-）＋ <span class="k-rt">loc</span>（放）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">分放到各处 → 拨出；分配</div></div>
+<div class="wt-card"><div class="wt-cw">dislocate</div><div class="wt-bd"><span class="k-pre">dis-</span>（分开、离开）＋ <span class="k-rt">loc</span>（放）＋ <span class="k-suf">-ate</span></div><div class="wt-m">离开原位 → 使脱臼；打乱</div></div>
+<div class="wt-card"><div class="wt-cw">collocate</div><div class="wt-bd"><span class="k-pre">col-</span>（一起）＋ <span class="k-rt">loc</span>（放）＋ <span class="k-suf">-ate</span></div><div class="wt-m">放到一起 → 并列；搭配（语言学）</div></div>
+<div class="wt-card"><div class="wt-cw">lieu</div><div class="wt-bd">拉丁 <span class="k-rt">locus</span> → 古法语 <span class="k-rt">lieu</span>（地方）</div><div class="wt-m">in lieu of 代替（拿一个“在场”换另一个）</div></div>
+<div class="wt-note"><b>词根画面</b><span>ad- 朝向 · dis- 离开 · col- 一起 → 同一词根，方向不同</span><span>lieu 是 locus 经法语传来的“后代”，in lieu of = 代替</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>地方 → 位置 / 移动</b><span>科学和交通里的 loc-</span></div>
+<div class="wt-card"><div class="wt-cw">locus</div><div class="wt-bd">拉丁 <span class="k-rt">locus</span>（地方）</div><div class="wt-m">位置；（遗传学）基因座，复数 loci</div></div>
+<div class="wt-card"><div class="wt-cw">locomotive</div><div class="wt-bd"><span class="k-rt">loco-</span>（从某地）＋ <span class="k-rt">motivus</span>（移动的）</div><div class="wt-m">从一处移到另一处的 → 机车；火车头</div></div>
+<div class="wt-card"><div class="wt-cw">locomotion</div><div class="wt-bd"><span class="k-rt">loco-</span>（地方）＋ <span class="k-rt">motion</span>（运动）</div><div class="wt-m">移动能力；运动</div></div>
+<div class="wt-card"><div class="wt-cw">locality</div><div class="wt-bd"><span class="k-rt">loc</span>（地方）＋ <span class="k-suf">-ality</span>（性质/地方）</div><div class="wt-m">地点；地区；所在地</div></div>
+<div class="wt-note"><b>科学彩蛋</b><span>遗传学里 locus（复数 loci）是基因在染色体上的“座位”</span><span>locomotive 字面不是“火车”，而是“从一处移动到另一处的东西”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · local（本地的）与 location（位置）。</b>它们和 relocation 共享拉丁语 locus“地方”。locus 先变成动词 locare“放置”，再加后缀 -ate 得到 locate“定位、放置”；前面加 re-“再”，就是 relocate“重新安置”。</p><p><b>历史演变。</b>19 世纪 re- ＋ locate 组合成 relocate，随后有了名词 relocation，最初多指“把机构、居民迁到新地点”。今天它常出现在灾害、城市更新和动物保护里。原文 <b>a potential relocation site</b> 指“潜在的搬迁地点”——如果 Topanga Lagoon 不能住了，760 条虾虎鱼要搬去哪。顺带一个法语彩蛋：介词短语 <b>in lieu of</b>（代替）里的 lieu，也是拉丁 locus 经法语传下来的“地方”。而在遗传学里，<b>locus</b>（复数 loci）就是基因在染色体上的“座位”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the act of moving to a new place or starting to live or work somewhere new; the movement of people, animals, or an organization to a new location.</p><p><b>基本义 → 衍生义。</b>基本义：重新找个地方放 → ① 个人/家庭：搬家、迁居（family relocation）；② 机构/企业：迁址、异地安置（the relocation of the lab）；③ 生态/动物保护：转移安置（the relocation of rescued fish）；④ 职场：工作调动、异地派遣（job relocation / relocation expenses）；⑤ 动词 relocate，形容词 relocated。</p><ul class="fw-ex"><li>The nearest potential relocation site housed a goby population that seemed to appear out of nowhere 15 miles away, in Zuma Lagoon, the year prior.<span>原文：离得最近的潜在搬迁地点，是 15 英里外的 Zuma Lagoon；前一年那里似乎凭空冒出了一个虾虎鱼种群。</span></li><li>Relocation is not simply a matter of moving animals; the new site must be able to support them.<span>搬迁不只是把动物运过去；新地点必须真的能养活它们。</span></li><li>After the fire, the family faced a long relocation to a temporary apartment.<span>火灾过后，这家人面临着搬进临时公寓的漫长安置过程。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>move（最普通，搬家、挪位置都行）；resettle（重新定居，常指灾民、难民在新地方安顿下来）；relocate（较正式，把人员、机构或动物迁到新地点）；transplant（移栽、移植；也可指机构整体搬迁）。</p><p><b>反义 · </b>stay put（留在原地）；remain in place（原地不动）；return（回迁、返回原处，方向相反）。</p><p><b>形近 · </b>relocate（重新安置，re- 再）vs. allocate（分配，ad- 向）vs. dislocate（使脱臼、打乱，dis- 离开原位）；名词 relocation vs. <b>translocation</b>（trans- 越过：把物种整体迁到另一地，论文标题用的正是这个词）。记住 <b>loc = place</b>，看前缀猜方向。</p></div>
+  </article>
+
+  <article class="fw" id="fw-diversity">
+    <h3 class="fw-h"><span class="fw-w">2. diversity</span><span class="fw-ph">/daɪˈvɜːsəti/</span><span class="fw-pos">n.</span><span class="fw-zh">多样性；差异</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">di-</span>（分开，dis- 在 v 前的变体）＋ <span class="k-rt">vers</span>（转，拉丁 vertere）＋ <span class="k-suf">-ity</span>（名词后缀）。字面义：朝不同方向转开 → 各不相同 → 多样性。</p><div class="wt"><div class="wt-root"><b>拉丁 vertere · 转 ｜ dis- 分开</b><span>turn apart —— 各转各的方向，就有了“多样”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>vers- · 转出来的不同</b><span>主干形态 vers- / vert- ｜ 转开 → 不同 → 多样</span></div>
+<div class="wt-card hi"><div class="wt-cw">diversity <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">di-</span>（分开）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-ity</span>（性质）</div><div class="wt-m">多样性；差异（原文 genetic diversity）</div></div>
+<div class="wt-card"><div class="wt-cw">diverse</div><div class="wt-bd"><span class="k-pre">di-</span>（分开）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">多种多样的；不同的</div></div>
+<div class="wt-card"><div class="wt-cw">diversify</div><div class="wt-bd"><span class="k-rt">diverse</span> ＋ <span class="k-suf">-ify</span>（使……）</div><div class="wt-m">使多样化；分散经营</div></div>
+<div class="wt-card"><div class="wt-cw">diversification</div><div class="wt-bd"><span class="k-rt">diversify</span> ＋ <span class="k-suf">-ication</span>（名词）</div><div class="wt-m">多样化；多元化</div></div>
+<div class="wt-note"><b>搭配</b><span>genetic diversity 遗传多样性</span><span>biodiversity 生物多样性</span><span>a diversity of views 多种不同观点</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>往哪个方向转？</b><span>re- 往回 · con- 转到一起 · ab- 转开 · di- 转开</span></div>
+<div class="wt-card"><div class="wt-cw">divert</div><div class="wt-bd"><span class="k-pre">di-</span>（离开）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">转向；使分心；改道</div></div>
+<div class="wt-card"><div class="wt-cw">reverse</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">倒转；逆转；相反的</div></div>
+<div class="wt-card"><div class="wt-cw">convert</div><div class="wt-bd"><span class="k-pre">con-</span>（完全、一起）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">转变；改变信仰；换算</div></div>
+<div class="wt-card"><div class="wt-cw">versus</div><div class="wt-bd"><span class="k-rt">vers</span>（转）＋ <span class="k-suf">-us</span></div><div class="wt-m">转过来面对 → 对；对阵（A vs. B）</div></div>
+<div class="wt-card"><div class="wt-cw">avert</div><div class="wt-bd"><span class="k-pre">ab-</span>（离开）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">把目光/危险转开 → 避免；防止</div></div>
+<div class="wt-note"><b>方向感</b><span>re- 往回 → reverse 逆转；con- 转过来 → convert 转换</span><span>di- 转开 → divert 分心/改道；ab- 转开 → avert 避开</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>转成一个整体 / 转过性子的词</b><span>uni- 一个 · vers 转 · -ile 容易</span></div>
+<div class="wt-card"><div class="wt-cw">versatile</div><div class="wt-bd"><span class="k-rt">vers</span>（转）＋ <span class="k-suf">-atile</span>（易于……的）</div><div class="wt-m">能随时转的 → 多才多艺的；多用途的</div></div>
+<div class="wt-card"><div class="wt-cw">universe</div><div class="wt-bd"><span class="k-pre">uni-</span>（一个）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">转成一个整体 → 宇宙</div></div>
+<div class="wt-card"><div class="wt-cw">introvert</div><div class="wt-bd"><span class="k-pre">intro-</span>（向内）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">向内转 → 内向的人</div></div>
+<div class="wt-card"><div class="wt-cw">extrovert</div><div class="wt-bd"><span class="k-pre">extro-</span>（向外）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">向外转 → 外向的人</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>universe 字面是“转向一个整体”：古人把万物看成一个旋转的整体</span><span>versus 原义“转过来面对”，两方相对，后来变成“对阵”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · reverse（逆转）与 universe（宇宙）。</b>它们和 diversity 共享拉丁语 vertere“转”。reverse 是“往回转”，universe 是“转成一个整体”。diversity 则是“分开来、各转各的”：dis-（分开）＋ vertere（转）。</p><p><b>历史演变。</b>拉丁 divertere“转开、离开”的过去分词是 diversus，意思是“朝不同方向转开的、不一样的”；经古法语 diversité 进入英语，变成 diversity，14 世纪时主要指“不同、差异”，后来发展出“多种多样、多样性”的含义。原文 <b>preserve genetic diversity</b> 是保护生物学的核心词：一个种群如果只有少数近亲，遗传多样性就低，面对疾病和环境变化更脆弱。20 世纪后期，bio-（生命）＋ diversity 组成了 <b>biodiversity</b>（生物多样性）。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the condition of having or being composed of differing elements; variety; the state of being different from one another.</p><p><b>基本义 → 衍生义。</b>基本义：各不相同 → ① 抽象：多样性、差异（a diversity of opinions）；② 生物学：物种/遗传多样性（biodiversity, genetic diversity）；③ 社会/组织：多元化、包容性（workplace diversity）；④ 形容词 diverse“多种多样的”，动词 diversify“使多样化”；⑤ 常见搭配 a diversity of = 各种各样的。</p><ul class="fw-ex"><li>The immediate crisis addressed, a more complex one still loomed: finding a new lagoon with an existing goby population that would preserve genetic diversity.<span>原文（节选）：眼前危机解决后，更复杂的问题仍悬在眼前：找一个已有虾虎鱼种群、能保住遗传多样性的新泻湖。</span></li><li>The city offers a diversity of restaurants, languages, and ways of life.<span>这座城市拥有多种多样的餐馆、语言和生活方式。</span></li><li>Workplace diversity is about more than numbers; it is about different ways of thinking.<span>职场多元化不只是人数比例，更在于不同的思维方式。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>variety（种类多，常接 a variety of）；range（范围、跨度，强调从一端到另一端）；heterogeneity（异质性，学术/统计用语）；difference（具体差异、不同点）。</p><p><b>反义 · </b>uniformity（千篇一律、一致）；homogeneity（同质性）；sameness（相同）；monotony（单调）。</p><p><b>形近 · </b>diversity（多样性，名词）vs. diversify（使多样化，动词）vs. diversion（转向；消遣，-ion 指行为/结果，也是 di-“转开”）；diverse（形容词）别和 divers（古语“几个”；也指“潜水员”）混。</p></div>
+  </article>
+
+  <article class="fw" id="fw-extinction">
+    <h3 class="fw-h"><span class="fw-w">3. extinction</span><span class="fw-ph">/ɪkˈstɪŋkʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">灭绝；消失</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">ex-</span>（出去、完全）＋ <span class="k-rt">stinct</span>（熄灭、戳，拉丁 stinguere 的完成分词词干）＋ <span class="k-suf">-ion</span>（名词后缀）。字面义：把火完全“弄灭” → 熄灭 → 物种整体消失 → 灭绝。</p><div class="wt"><div class="wt-root"><b>拉丁 stinguere · 熄灭 / 刺、戳</b><span>quench —— 把最后一点火苗也掐灭，就是“灭绝”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>ex- 熄灭（quench）</b><span>主干形态 -stinct / -stingu- ｜ 火苗、物种、家族血脉的“熄灭”</span></div>
+<div class="wt-card hi"><div class="wt-cw">extinction <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">ex-</span>（出去）＋ <span class="k-rt">stinct</span>（熄灭）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">灭绝；消失（原文 local extinction）</div></div>
+<div class="wt-card"><div class="wt-cw">extinct</div><div class="wt-bd"><span class="k-pre">ex-</span>（出去）＋ <span class="k-rt">stinct</span>（熄灭的）</div><div class="wt-m">灭绝的；不再活跃的（an extinct volcano 死火山）</div></div>
+<div class="wt-card"><div class="wt-cw">extinguish</div><div class="wt-bd"><span class="k-pre">ex-</span>（出去）＋ <span class="k-rt">stingu</span>（熄灭）＋ <span class="k-suf">-ish</span>（动词）</div><div class="wt-m">熄灭；扑灭；使破灭</div></div>
+<div class="wt-card"><div class="wt-cw">extinguisher</div><div class="wt-bd"><span class="k-rt">extinguish</span> ＋ <span class="k-suf">-er</span>（器物）</div><div class="wt-m">灭火器（fire extinguisher）</div></div>
+<div class="wt-note"><b>搭配</b><span>go extinct 灭绝</span><span>mass extinction 大灭绝</span><span>on the brink of extinction 濒临灭绝</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>dis- 分开、分辨（prick apart）</b><span>同一簇拉丁词：把东西“戳开”、分开来 → 区分</span></div>
+<div class="wt-card"><div class="wt-cw">distinguish</div><div class="wt-bd"><span class="k-pre">dis-</span>（分开）＋ <span class="k-rt">stingu</span>（戳）＋ <span class="k-suf">-ish</span>（动词）</div><div class="wt-m">戳开、分开 → 区分；辨别</div></div>
+<div class="wt-card"><div class="wt-cw">distinct</div><div class="wt-bd"><span class="k-pre">dis-</span>（分开）＋ <span class="k-rt">stinct</span>（戳开的）</div><div class="wt-m">分开的 → 截然不同的；明显的</div></div>
+<div class="wt-card"><div class="wt-cw">distinction</div><div class="wt-bd"><span class="k-rt">distinct</span> ＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">区别；差别；荣誉</div></div>
+<div class="wt-card"><div class="wt-cw">distinctive</div><div class="wt-bd"><span class="k-rt">distinct</span> ＋ <span class="k-suf">-ive</span>（……的）</div><div class="wt-m">有特色的；独特的</div></div>
+<div class="wt-note"><b>词源提示</b><span>stinguere 在拉丁语里有两个近亲义项：“熄灭”和“刺、戳”</span><span>extinct 走“熄灭”这条路；distinguish / instinct 走“戳”这条路——拼写同族，意思分家</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>in- 往里面“戳”一下</b><span>in- 向内 + stinguere → 内心被戳动 → 本能</span></div>
+<div class="wt-card"><div class="wt-cw">instinct</div><div class="wt-bd"><span class="k-pre">in-</span>（向内）＋ <span class="k-rt">stinct</span>（戳、刺激）</div><div class="wt-m">内在的冲动 → 本能；直觉</div></div>
+<div class="wt-card"><div class="wt-cw">instinctive</div><div class="wt-bd"><span class="k-rt">instinct</span> ＋ <span class="k-suf">-ive</span>（……的）</div><div class="wt-m">本能的；直觉的</div></div>
+<div class="wt-card"><div class="wt-cw">instinctively</div><div class="wt-bd"><span class="k-rt">instinctive</span> ＋ <span class="k-suf">-ly</span>（副词）</div><div class="wt-m">本能地；凭直觉地</div></div>
+<div class="wt-card"><div class="wt-cw">instinctual</div><div class="wt-bd"><span class="k-rt">instinct</span> ＋ <span class="k-suf">-ual</span>（……的）</div><div class="wt-m">本能的；直觉的（偏心理/哲学）</div></div>
+<div class="wt-note"><b>科学彩蛋</b><span>恐龙在约 6600 万年前的白垩纪末大灭绝中消失，给哺乳动物腾出了舞台</span><span>extinct 也用于“死火山”（an extinct volcano）和“消失的语言”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · distinguish（区分）与 instinct（本能）。</b>它们和 extinction 都藏着拉丁动词 stinguere。这个词在拉丁语里有两条路：一条是“熄灭”（exstinguere 把火弄灭），一条是“刺、戳”（distinguere 把东西戳开、分开，instinguere 往心里戳一下 → 本能）。</p><p><b>历史演变。</b>ex-（出去）＋ stinguere（熄灭）→ 过去分词 extinctus“被熄灭的”→ 英语 extinct（15 世纪，最初用于火、光、家族血脉“断绝”）→ 名词 extinction（16 世纪，“熄灭”）。19 世纪现代生物学兴起后，extinction 固定为“物种灭绝”：一个物种的最后个体死亡，整个物种从地球上消失。原文的 <b>local extinction</b>（局部灭绝）更窄：只在某个泻湖里消失，还可能在别处活着——论文里用 <b>extirpation</b> 这个词与“全球灭绝”区分。科学彩蛋：约 6600 万年前恐龙消失的“白垩纪末大灭绝”，英文就是 the K-Pg mass extinction。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the fact or process of a species, family, or other group becoming extinct; the state of having died out; the act of extinguishing a fire or light.</p><p><b>基本义 → 衍生义。</b>基本义：熄灭 → ① 生物：物种灭绝（go extinct; mass extinction）；② 生态管理：local extinction 局部灭绝（= extirpation）；③ 广义：语言、传统、文化的消失（the extinction of a language）；④ 火/光的熄灭（文学用法）；⑤ 派生：extinct 形容词“灭绝的”，extinguish 动词“扑灭”，extinction event 灭绝事件。</p><ul class="fw-ex"><li>Without new gobies entering from elsewhere, each of these populations is vulnerable to local extinction, known as extirpation.<span>原文：如果没有新的虾虎鱼从别处迁入，这些残存种群每一个都容易走向局部灭绝，也就是所谓的 extirpation。</span></li><li>Scientists warn that the loss of habitat could drive the species to extinction within a few decades.<span>科学家警告，栖息地的丧失可能在几十年内把这一物种推向灭绝。</span></li><li>Many people worry about the extinction of local languages as younger generations move to cities.<span>随着年轻一代迁往城市，许多人担心地方语言会消失。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>extirpation（局部灭绝：只从某个地区消失，物种在别处仍存——原文正是用它与 extinction 区分）；disappearance（消失，泛称）；eradication（根除、消灭，常指人为消灭疾病或害虫）；death（个体死亡；也可比喻终结）。</p><p><b>反义 · </b>survival（存活）；persistence（延续）；recovery（恢复）；existence（存在）。</p><p><b>形近 · </b>extinct（形容词“灭绝的”）vs. extinction（名词）vs. extinguish（动词“扑灭”）vs. distinguish（动词“区分”）vs. instinct（名词“本能”）；还有 <b>extant</b>（现存的）——长得像 extinct，意思却正相反。tip：ex- 出去 → 火灭；dis- 分开 → 区分；in- 向内 → 本能。</p></div>
+  </article>
+
+  <article class="fw" id="fw-fragmentation">
+    <h3 class="fw-h"><span class="fw-w">4. fragmentation</span><span class="fw-ph">/ˌfræɡmenˈteɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">碎片化；分裂；破碎</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">frag</span>（打碎，拉丁 frangere）＋ <span class="k-suf">-ment</span>（结果、物）＋ <span class="k-suf">-ation</span>（过程、状态）。字面义：被打碎的过程或状态 → 破碎化；分裂。</p><div class="wt"><div class="wt-root"><b>拉丁 frangere · 打碎（词干 frag- / fract-）</b><span>break —— 一整块被掰成许多小块</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>frag- / fract- 破碎</b><span>主干形态 frag-（碎）｜ fract-（断的结果）</span></div>
+<div class="wt-card hi"><div class="wt-cw">fragmentation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">frag</span>（碎）＋ <span class="k-suf">-ment</span>（结果）＋ <span class="k-suf">-ation</span>（过程）</div><div class="wt-m">破碎化；分裂（原文 habitat fragmentation）</div></div>
+<div class="wt-card"><div class="wt-cw">fragment</div><div class="wt-bd"><span class="k-rt">frag</span>（碎）＋ <span class="k-suf">-ment</span>（结果、物）</div><div class="wt-m">碎片；片段；v. 碎裂</div></div>
+<div class="wt-card"><div class="wt-cw">fragmented</div><div class="wt-bd"><span class="k-rt">fragment</span> ＋ <span class="k-suf">-ed</span>（……的）</div><div class="wt-m">碎片化的；支离破碎的</div></div>
+<div class="wt-card"><div class="wt-cw">fragmentary</div><div class="wt-bd"><span class="k-rt">fragment</span> ＋ <span class="k-suf">-ary</span>（……的）</div><div class="wt-m">零碎的；不完整的</div></div>
+<div class="wt-note"><b>搭配</b><span>habitat fragmentation 栖息地破碎化</span><span>the fragmentation of society 社会撕裂 / 碎片化</span><span>file fragmentation（计算机）磁盘碎片化</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>容易碎 / 断</b><span>frag- / fract- 加不同后缀，表示“易断”或“断的结果”</span></div>
+<div class="wt-card"><div class="wt-cw">fragile</div><div class="wt-bd"><span class="k-rt">frag</span>（碎）＋ <span class="k-suf">-ile</span>（容易……的）</div><div class="wt-m">易碎的；脆弱的</div></div>
+<div class="wt-card"><div class="wt-cw">fragility</div><div class="wt-bd"><span class="k-rt">fragile</span> ＋ <span class="k-suf">-ity</span>（性质）</div><div class="wt-m">脆弱性；易碎性</div></div>
+<div class="wt-card"><div class="wt-cw">fracture</div><div class="wt-bd"><span class="k-rt">fract</span>（断）＋ <span class="k-suf">-ure</span>（结果）</div><div class="wt-m">骨折；断裂；v. 使断裂</div></div>
+<div class="wt-card"><div class="wt-cw">frail</div><div class="wt-bd">古法语 <span class="k-rt">fraile</span> ＜ 拉丁 <span class="k-rt">fragilis</span></div><div class="wt-m">脆弱的；虚弱的（frail elderly 虚弱的老人）</div></div>
+<div class="wt-note"><b>词根画面</b><span>-ile 容易……的：fragile = 容易碎的</span><span>-ure 结果：fracture = 断裂的结果 → 骨折 / 裂缝</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>前缀决定“怎么破”</b><span>re- 往回 · dis- 分开 · in- 进入 · fract 断下来的一部分</span></div>
+<div class="wt-card"><div class="wt-cw">refract</div><div class="wt-bd"><span class="k-pre">re-</span>（往回）＋ <span class="k-rt">fract</span>（折）</div><div class="wt-m">使（光）折回去 → 折射</div></div>
+<div class="wt-card"><div class="wt-cw">diffract</div><div class="wt-bd"><span class="k-pre">dis-</span>（分开）＋ <span class="k-rt">fract</span>（折）</div><div class="wt-m">把光分开 → 衍射</div></div>
+<div class="wt-card"><div class="wt-cw">infringe</div><div class="wt-bd"><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">frang</span>（打破）</div><div class="wt-m">打破边界 → 侵犯；违反</div></div>
+<div class="wt-card"><div class="wt-cw">fraction</div><div class="wt-bd"><span class="k-rt">fract</span>（断）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">断开的一部分 → 分数；一小部分</div></div>
+<div class="wt-note"><b>科学彩蛋</b><span>物理里 refraction 折射、diffraction 衍射，都是光“拐弯 / 分开”</span><span>计算机里的 disk fragmentation 指文件被拆散存放，读取变慢</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · fragment（碎片）与 fracture（骨折）。</b>它们和 fragmentation 共享拉丁语 frangere“打碎”（过去分词词干 fract-）。fragment 是“碎下来的块”，fracture 是“断裂的结果”，fragile 是“容易碎的”。</p><p><b>历史演变。</b>拉丁 fragmentum“碎片”进入英语成为 fragment；19 世纪由 fragment ＋ -ation 构成 fragmentation，最初指“破碎的状态或过程”。20 世纪生态学把它变成高频词：<b>habitat fragmentation</b>（栖息地破碎化）指一大片连续栖息地被道路、农田、城镇切成互不相连的小块。原文里，Topanga Lagoon 的虾虎鱼正被困在这样的“孤岛”里：彼此不通，一场山火或一次洪水就可能让某个种群从地图上消失。计算机领域的“磁盘碎片化”（file fragmentation）也是同一画面：一个文件被拆成很多小块。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the process or state of breaking or being broken into small or separate parts; the separation of something into many parts.</p><p><b>基本义 → 衍生义。</b>基本义：碎成小块 → ① 物理：破碎（the fragmentation of rock）；② 生态：栖息地破碎化（habitat fragmentation）；③ 社会/媒体/市场：分裂、碎片化（social fragmentation; the fragmentation of public attention）；④ 计算机：存储碎片化（disk fragmentation）；⑤ 动词 fragment（碎裂），形容词 fragmented（支离破碎的）。</p><ul class="fw-ex"><li>Habitat fragmentation has isolated many of the remaining populations.<span>原文：栖息地破碎化已经把许多残存种群隔离开来。</span></li><li>Roads and housing developments caused severe fragmentation of the forest, leaving small groups of animals cut off from one another.<span>道路和住宅开发把森林切割得十分破碎，让一个个小动物种群彼此隔绝。</span></li><li>Critics say the fragmentation of the media market makes it harder for any single story to reach the whole public.<span>批评者说，媒体市场的碎片化让任何一条新闻都更难触达全体公众。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>division（划分、分割）；separation（分离）；segmentation（切成段）；disintegration（瓦解、解体）；shattering（粉碎，语气更强）。</p><p><b>反义 · </b>integration（整合）；cohesion（凝聚、结合）；connection（连接）；unification（统一）。</p><p><b>形近 · </b>fragmentation（过程/状态）vs. fragment（碎片）vs. fraction（小部分；分数）vs. fracture（骨折；断裂）vs. fragility（脆弱性）。tip：frag- 碎，fract- 断；-ment 多指结果或事物，-ation 多指过程或状态。</p></div>
+  </article>
+
+  <article class="fw" id="fw-deploy">
+    <h3 class="fw-h"><span class="fw-w">5. deploy</span><span class="fw-ph">/dɪˈplɔɪ/</span><span class="fw-pos">v.</span><span class="fw-zh">部署；调动；有效利用</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">de-</span>（反向、打开，拉丁 dis- 的变体）＋ <span class="k-rt">ploy</span>（折，拉丁 plicare → 法语 plier）。字面义：把折起来的东西“展开” → 铺开 → 部署、调动。</p><div class="wt"><div class="wt-root"><b>拉丁 plicare · 折（词干 plic- / ply-）</b><span>fold —— 折起来是“复杂”，展开来是“部署”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>de- + ploy = 展开</b><span>deploy 原义“把折起的旗帜 / 队伍展开”</span></div>
+<div class="wt-card hi"><div class="wt-cw">deploy <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">de-</span>（反、打开）＋ <span class="k-rt">ploy</span>（折）</div><div class="wt-m">展开 → 部署；调动（原文 can be deployed quickly）</div></div>
+<div class="wt-card"><div class="wt-cw">deployment</div><div class="wt-bd"><span class="k-rt">deploy</span> ＋ <span class="k-suf">-ment</span>（名词）</div><div class="wt-m">部署；配置</div></div>
+<div class="wt-card"><div class="wt-cw">redeploy</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">deploy</span>（部署）</div><div class="wt-m">重新部署；重新调动</div></div>
+<div class="wt-card"><div class="wt-cw">deployed</div><div class="wt-bd"><span class="k-rt">deploy</span> ＋ <span class="k-suf">-ed</span>（过去分词）</div><div class="wt-m">已部署的；已调动的（can be deployed）</div></div>
+<div class="wt-note"><b>搭配</b><span>deploy troops / resources 部署部队 / 资源</span><span>deploy genomic data 把基因组数据用起来</span><span>the deployment of rescue teams 救援队的部署</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>折回来 / 折进去 / 翻出来</b><span>给 ply 换前缀，动作方向就变了</span></div>
+<div class="wt-card"><div class="wt-cw">apply</div><div class="wt-bd"><span class="k-pre">ad-</span>（向、贴，同化为 ap-）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">贴上去 → 应用；申请</div></div>
+<div class="wt-card"><div class="wt-cw">reply</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折回去 → 回答；回信</div></div>
+<div class="wt-card"><div class="wt-cw">imply</div><div class="wt-bd"><span class="k-pre">in-</span>（向内，同化为 im-）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折在里面 → 暗含；意味着</div></div>
+<div class="wt-card"><div class="wt-cw">explicit</div><div class="wt-bd"><span class="k-pre">ex-</span>（向外）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-it</span></div><div class="wt-m">全翻出来 → 明确的；清楚的</div></div>
+<div class="wt-note"><b>方向感</b><span>ap- 贴向 → apply；re- 折回 → reply；im- 折进里面 → imply</span><span>ex- 翻出来 → explicit：把话摊开说，不含糊</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>折几下？</b><span>两折、多折、叠在一起——都是“折”的数量</span></div>
+<div class="wt-card"><div class="wt-cw">complicate</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span></div><div class="wt-m">叠在一起 → 使复杂</div></div>
+<div class="wt-card"><div class="wt-cw">duplicate</div><div class="wt-bd"><span class="k-pre">duo-</span>（二）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span></div><div class="wt-m">折成两份 → 复制；副本</div></div>
+<div class="wt-card"><div class="wt-cw">multiply</div><div class="wt-bd"><span class="k-pre">multi-</span>（多）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折很多下 → 乘；繁殖</div></div>
+<div class="wt-card"><div class="wt-cw">implicate</div><div class="wt-bd"><span class="k-pre">in-</span>（向内，同化为 im-）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span></div><div class="wt-m">卷进去 → 牵连；暗示……有罪</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>simple（简单）来自拉丁 simplex：sim“一”＋ plic“折”→ 只折一下 → 不复杂</span><span>reply 字面是“折回去”：把话折回给对方 → 回答</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · apply（申请、应用）与 reply（回答）。</b>它们和 deploy 共享印欧词根 *plek-“折”（拉丁 plicare）。apply 是“贴上去”，reply 是“折回去”。把折好的东西反过来“展开”，就是法语 déployer，也就是英语 deploy。</p><p><b>历史演变。</b>古法语 desployer“展开（旗帜、军队）”来自 de-（相反）＋ ployer（折），源头是拉丁 plicare“折”。deploy 17 世纪进入英语，最初是军事词：“把折叠的队伍展开、铺开成战斗队形”，后来指“部署部队、武器”。20 世纪科技时代，deploy 延伸到“部署软件、调动资源、投入资金”；原文 <b>genomic data can be deployed quickly</b> 就是“基因组数据能迅速投入使用”。同一个“折”字旁还长出一个大家族：complicate 是“叠在一起 → 复杂”，explicit 是“全摊开 → 明确”，simple 是“只折一层 → 简单”，multiply 是“折很多次 → 越变越多”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to move into position for action; to spread out or arrange for use; to use resources or data effectively.</p><p><b>基本义 → 衍生义。</b>基本义：展开、铺开 → ① 军事：部署（deploy troops along the border）；② 人员/物资：调动、派出（deploy volunteers to help）；③ 技术/数据/资源：投入使用、有效利用（deploy genomic data / resources / software）；④ 名词 deployment：部署、配置（the deployment of rescue teams）；⑤ 反义动作 redeploy“重新部署”。</p><ul class="fw-ex"><li>The project showed how genomic data can be deployed quickly to make sound management decisions for an endangered species after a natural disaster.<span>原文：这个项目展示了，如何把基因组数据迅速投入使用，在自然灾害之后为濒危物种作出合理可靠的管理决策。</span></li><li>After the flood, the city deployed hundreds of volunteers to clear the streets.<span>洪水过后，市政府调动了数百名志愿者清理街道。</span></li><li>You do not need a huge team to deploy the tool; two trained staff members are enough.<span>使用这套工具不需要庞大的团队；两名受过培训的员工就够了。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>use（最泛，使用）；utilize（正式，把……有效利用起来）；position（把……摆到位置，偏军事/布局）；roll out（正式推出、铺开，偏产品或政策）。</p><p><b>反义 · </b>withdraw（撤回）；recall（召回）；dismantle（拆除）；fold up（收起，字面对应“折回去”）。</p><p><b>形近 · </b>deploy（部署，de- 展开）vs. employ（雇用；使用，多一个 m）vs. apply（申请；应用）vs. reply（回答）vs. display（展示）。tip：de- 打开 → 部署；em- 进到里面 → 雇用；ap- 贴上去 → 应用。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>After the fire, the team had to find a suitable ______ site in case the fish could not go home.</li>
+<li>The lagoons are isolated by habitat ______, so each population lives on its own.</li>
+<li>Scientists wanted to know whether Zuma’s fish could help preserve genetic ______.</li>
+<li>Without fish moving in from elsewhere, a local population may face ______ — it can disappear from that lagoon forever.</li>
+<li>The study showed that genomic data can be ______ quickly after a natural disaster.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>relocation</b> — a relocation site 搬迁地点。</li>
+<li><b>fragmentation</b> — habitat fragmentation 栖息地破碎化。</li>
+<li><b>diversity</b> — genetic diversity 遗传多样性。</li>
+<li><b>extinction</b> — local extinction 局部灭绝。</li>
+<li><b>deployed</b> — can be deployed quickly 能被迅速投入使用（deploy 的过去分词）。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">The endangered northern tidewater goby’s modest Topanga home</span> was also badly damaged during the Palisades fire, and <span class="hl">forthcoming winter storms further threatened to clog their lagoon</span> with mud and debris from the newly barren hills.</p>
+      <p class="break"><b>结构：</b>① 句子由 <b>and</b> 连接两个并列分句：前半说“家被烧坏”，后半说“暴雨还要来堵门口”。② 第一个分句的主语很长：<b>The endangered northern tidewater goby’s modest Topanga home</b>，中心词是最后的 <b>home</b>；endangered、northern tidewater 修饰 goby，goby’s 是名词所有格，modest、Topanga 修饰 home。谓语是被动语态 <b>was badly damaged</b>，during the Palisades fire 是时间状语。③ 第二个分句主语是 <b>forthcoming winter storms</b>，谓语 <b>threatened</b>，后面接不定式 <b>to clog their lagoon</b>（威胁要堵住它们的泻湖）；with mud and debris 表示“用泥浆和碎屑”，from the newly barren hills 修饰泥浆和碎屑的来源，newly 修饰形容词 barren。④ 读法：先抓两个分句的“主语中心词 + 谓语”——home was damaged / storms threatened，再往前后挂修饰成分。</p>
+      <p class="tr"><b>译文：</b>濒危的北潮汐虾虎鱼在 Topanga 的那座不大起眼的家园，也在 Palisades 山火中严重受损；而即将到来的冬季风暴更有可能把泥浆和碎屑冲进它们的泻湖并将之堵住——这些泥浆、碎屑来自刚被烧得光秃秃的山坡。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">With the immediate crisis addressed</span>, however, <span class="hl">a more complex one still loomed</span>: finding a new lagoon with an existing goby population <span class="hl">that would preserve genetic diversity</span>.</p>
+      <p class="break"><b>结构：</b>① 句首 <b>With the immediate crisis addressed</b> 是 <b>with 复合结构</b>（with + 宾语 + 过去分词）作时间/原因状语：随着眼前危机得到处理。crisis 与 address 是被动关系，所以用过去分词 addressed。② <b>however</b> 是插入的副词“然而”；主干是 <b>a more complex one still loomed</b>：主语中心词是代词 <b>one</b>，指代前面的 crisis（a more complex [crisis]）；still loomed 意为“仍悬在眼前”。③ 冒号后面 <b>finding a new lagoon…</b> 是动名词短语，作同位语解释“更复杂的问题是什么”：找一个新泻湖。④ with an existing goby population 修饰 lagoon；<b>that would preserve genetic diversity</b> 是定语从句，修饰先行词 population，would 在这里表“能够、可以”。⑤ 读法：先括起 With 结构 → 抓主句“更复杂的问题逼近” → 冒号后看具体问题 → that 从句看它修饰 population 而不是 lagoon。</p>
+      <p class="tr"><b>译文：</b>不过，随着眼前危机得到处理，一个更复杂的问题仍悬在眼前：要找到一个已经有虾虎鱼种群的新泻湖，而且这个种群得能保住遗传多样性。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Without new gobies entering from elsewhere</span>, each of these populations is <span class="hl">vulnerable to local extinction, known as extirpation</span>, through events <span class="hl">that damage their habitats</span>, like flooding and fire.</p>
+      <p class="break"><b>结构：</b>① <b>Without + 名词 + 现在分词</b>：new gobies 是 entering 的逻辑主语，整个结构作条件状语——“如果没有新的虾虎鱼从别处迁入”。② 主干是 <b>each of these populations is vulnerable to local extinction</b>：each of… 作主语时谓语用单数 is；be vulnerable to 是固定搭配“易受……伤害”，to 是介词，后面接名词 local extinction。③ <b>known as extirpation</b> 是过去分词短语作后置定语（也可看成同位插说），解释 local extinction：也就是 extirpation（局部灭绝）。④ <b>through events</b> 是介词短语表原因/途径“通过……事件”；<b>that damage their habitats</b> 是定语从句修饰 events；<b>like flooding and fire</b> 中的 like 是介词“比如”。⑤ 读法：条件（没有新鱼来）→ 结果（每个种群易局部灭绝）→ 术语（extirpation）→ 哪些事件（破坏栖息地的事，如洪水、火灾）。</p>
+      <p class="tr"><b>译文：</b>如果没有新的虾虎鱼从别处迁入，这些残存种群每一个都容易因破坏其栖息地的事件（例如洪水和火灾）而走向局部灭绝，也就是所谓的 extirpation（局部灭绝）。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">No one knew <span class="hl">how it got there, or how closely related to the Topanga population it was</span>.</p>
+      <p class="break"><b>结构：</b>① 主干很短：<b>No one knew</b>，后面接两个由 <b>or</b> 并列的 <b>how</b> 引导的宾语从句：how it got there 和 how closely related to the Topanga population it was。② 第一个从句 <b>how it got there</b>：how 作方式状语“怎么”，it 指 Zuma 的鱼群，got there 是“到那里”。③ 第二个从句是难点：<b>how closely related to the Topanga population it was</b>。把它还原成陈述句是 <b>it was how closely related to the Topanga population</b>；how 修饰副词 closely“多么近”，closely 修饰形容词短语 related to…“与……有亲缘关系”，整体作表语。不要按中文语序读成 how closely it was related… 也成立，但原文把 closely related to the Topanga population 整块提前，it was 放到最后。④ 两个从句都用<b>陈述语序</b>（it got / it was），不能用疑问语序，因为它们是宾语从句。⑤ 读法：先找“没人知道的两件事”，再在第二件事里找 how 修饰谁——closely。</p>
+      <p class="tr"><b>译文：</b>没人知道它们是怎么到那里的，也没人知道它们与 Topanga 种群之间的亲缘关系有多近。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>灾难：</b>2025 年 1 月 Palisades 山火烧到加州海岸，Topanga Lagoon 的栖息地受损；冬季风暴可能把新烧光山坡上的泥浆和碎屑冲进泻湖，把出口堵住——对濒危的北方潮汐虾虎鱼（northern tidewater goby）来说，家园可能保不住。</li>
+        <li><b>救援与难题：</b>UCLA 团队组织“exfil team”，从 Topanga Lagoon 救出 <b>760 条</b>鱼，送到太平洋水族馆和 Heal the Bay 水族馆接受临时照料。但眼前危机解决后，更复杂的问题出现了：若回不去，要找一个<b>已有虾虎鱼种群</b>、又能保住遗传多样性的新泻湖。</li>
+        <li><b>基因“破案”：</b>最近的候选地是 15 英里外的 <b>Zuma Lagoon</b>，前一年刚出现一个来历不明的种群。团队在五个泻湖采了 <b>25 条</b>鱼做基因组测序，并与 Topanga 参考基因组比对；结果发现 Zuma 的鱼来自 Topanga 的一小群<b>近亲</b>、高度近交，更像自然拓殖而非人为放生，因此 Zuma 可以作为备选搬迁地。</li>
+        <li><b>结局：</b>暴雨过后，Topanga 的栖息地恢复得足够好，鱼被放回老家；Zuma 方案虽未启用，却成了一份有科学依据的应急备案。</li>
+        <li><b>意义：</b>“快速响应基因组学”（rapid-response genomics）原本主要服务于人类健康（如监测新冠等 zoonotic diseases），如今被证明可用于灾后野生动物管理：在数周内把基因组数据“部署”起来，回答“往哪儿搬”这种紧迫的管理问题。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>After the Palisades fire, winter storms threatened to <input type="text" data-ans="clog" data-alt="clog|block|blocked|fill|choke|silt|obstruct|jam|plug|clogged" data-hint="堵塞"> the goby’s lagoon with mud and debris.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Researchers wanted a new lagoon that would <input type="text" data-ans="preserve" data-alt="preserve|maintain|protect|keep|conserve|retain|safeguard|save|sustain|preserved|reserve" data-hint="保护；维持"> genetic diversity.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Habitat <input type="text" data-ans="fragmentation" data-alt="fragmentation|division|splitting|breakup|separation|segmentation|disruption|fracture|fragmented" data-hint="破碎化"> has isolated many of the remaining goby populations along the coast.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Without new fish entering from elsewhere, each population is <input type="text" data-ans="vulnerable" data-alt="vulnerable|susceptible|prone|exposed|sensitive|subject|at risk|open" data-hint="脆弱的；易受……的"> to local extinction.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The project showed that genomic data can be <input type="text" data-ans="deployed" data-alt="deployed|deploy|used|use|applied|apply|utilized|utilised|utilize|utilise|leveraged|leverage|employed|employ|mobilized|mobilised|mobilize|mobilise" data-hint="部署；投入使用（过去分词）"> quickly after a natural disaster.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>山火之后，虾虎鱼遭遇了什么？为什么不能立刻把它们放回 Topanga Lagoon？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>时间线：</b>2025 年 1 月，Palisades 山火（Palisades Fire）烧到洛杉矶海岸，Topanga Lagoon 的栖息地严重受损；紧接着的冬季风暴可能把新烧光山坡上的泥浆和碎屑冲进泻湖，把水道堵住。<br><br><b>紧急救援：</b>UCLA 生物学家带队的撤离小队（exfil team）从 Topanga Lagoon 救出 <b>760 条</b>北方潮汐虾虎鱼（northern tidewater goby），送到太平洋水族馆（Aquarium of the Pacific）和 Heal the Bay 水族馆接受临时照料。<br><br><b>为什么不能直接放回：</b>暴风雨还没过去，原泻湖可能被泥浆和碎屑堵塞，栖息条件不安全；团队必须准备一个“B 计划”——找一个<b>已经有虾虎鱼种群</b>的新泻湖，既能让鱼活下来，又能保住遗传多样性（不能随便放进一个空水体，也不能把亲缘太远的种群混在一起）。这就是他们评估 Zuma Lagoon 的原因。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>科学家为什么需要基因组数据？他们采了哪些样本，DNA 又告诉了他们什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>问题：</b>离 Topanga 最近的候选地是 15 英里外的 Zuma Lagoon；前一年那里突然出现了一个虾虎鱼种群，但没人知道它是被人放进去的，还是自然迁过去的，也不知道它与 Topanga 种群有多近。<br><br><b>采样：</b>团队在五个泻湖——Topanga、Zuma、Rincon、Ventura、Ormond——采集了 <b>25 条</b>鱼的组织样本做基因组重测序，并与已经发表的 Topanga 参考基因组比对（加州保护基因组计划 CCGP 的成果）。<br><br><b>结果：</b>Zuma 种群来自 Topanga 的一小群<b>近亲</b>，近交程度很高（highly inbred）——这正是“少数几条鱼自然拓殖”留下的痕迹；如果是人端一桶鱼过去，不会只有这么少的家族来源。因此 Zuma 被证明是一个合适的备选搬迁地。另外，两位研究者还穿潜水服沿岸游了约两英里找其他泻湖；那次没找到，但沿岸其他地点的分布支持“鱼可能绕过 Point Dume 自然到达 Zuma”的判断。<br><br><b>阅读提醒：</b>研究只测了 25 条鱼、5 个地点，结论是“支持 Zuma 可作为备选”，不是“所有鱼都必须搬走”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>什么是“快速响应基因组学”（rapid-response genomics）？它和传统做法有什么不同，最后结局如何？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>传统做法：</b>濒危物种管理通常先做长期的地理种群结构研究，再决定保护或搬迁方案；但灾害不等人。<br><br><b>快速响应：</b>美国鱼类及野生动物管理局（US Fish and Wildlife Service）需要在一两个月内决定“鱼往哪儿搬”；UCLA 团队用现成的参考基因组和现场采样，在很短时间内回答了这个管理问题。作者把它称为“快速响应基因组学”（rapid-response genomics）：此前这一思路主要用于人类健康，例如监测新冠这类人畜共患病的传播；现在被用到野生动物的灾后应急管理（after a disturbance）。<br><br><b>结局：</b>暴雨过后，Topanga Lagoon 的栖息地恢复得足够好，被救的鱼最终回到老家；Zuma 的方案没有真的启用，但作为应急预案留了下来。研究的意义在于：下次再遇到山火、洪水等突发干扰，基因组学可以成为“快速决策工具”的一部分。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>After ____, ____ faced a bigger question: ____. To answer it, the team ____. The results showed that ____. The work suggests that ____ can be used to ____.</b>”的骨架，写 3–5 句，讲一次“突发情况把你逼到必须快速做决定”的经历（比如台风后阳台进水、截止日前关键设备突然停机、给鱼缸紧急换水、或车间一次电压暂降后不确定哪些板子要重测）：按“<b>事件 → 更大的问题 → 用什么数据/办法回答 → 结果 → 意义</b>”的顺序写。</p>
+      <textarea placeholder="在这里写你的句子（3–5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>After a typhoon flooded our balcony, my family faced a bigger question: could the potted plants be saved? To answer it, we checked the roots, felt how waterlogged the soil was, and moved the pots to a dry corner by the window. The results showed that three plants with healthy roots recovered within a week, while two with rotten roots did not. The experience suggests that quick action plus a little data can be used to save more than guesswork alone.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写车间：）After a brief power dip stopped the test line, our team faced a bigger question: which boards needed to be retested? To answer it, we compared the machine logs with the boards’ serial numbers and sorted the affected batch by the time each board entered the tester. The results showed that only the 18 boards on the line during the dip had incomplete records. The work suggests that clear logs can be used to narrow a problem quickly instead of rechecking the whole lot.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>UCLA Newsroom（2026-12-22，作者 Holly Ober）：<br><a href="https://newsroom.ucla.edu/releases/how-genomics-helped-save-a-small-endangered-fish-from-the-palisades-fire" target="_blank" rel="noopener">Fish responders: How UCLA biologists saved a tiny endangered species after the Palisades fire</a><br>
+      加州大学洛杉矶分校新闻室的<b>研究报道</b>，属<b>机构稿</b>（与上一期 Popular Science 媒体稿交替）。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>① <a href="https://doi.org/10.1007/s10592-026-01853-z" target="_blank" rel="noopener">Rapid-response genomics informs translocation of endangered northern tidewater goby rescued from the 2025 Palisades Fire</a>（Abrecht, M., Spies, B. T., Dagit, R., Dellith, C., Morrissette, E. &amp; Jacobs, D. K.，<i>Conservation Genetics</i>，2026-11-20 在线，DOI: 10.1007/s10592-026-01853-z）：为评估 760 条获救虾虎鱼的易地搬迁地点，对五个地点（Topanga、Zuma、Rincon、Ormond、Ventura River）的 <b>25 条</b>个体做重测序；Zuma+Topanga、Ormond+Ventura 分别成对；Zuma 出现近亲交配（mating between close relatives），与“近期由少数个体建群”一致；结果支持 Zuma 作为可行的搬迁地，但栖息地快速恢复让鱼得以回到 Topanga。<br>
+      ② 参考基因组：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11879183/" target="_blank" rel="noopener">Reference genome for the endangered, genetically subdivided, northern tidewater goby, Eucyclogobius newberryi</a>（PMC11879183，加州保护基因组计划 CCGP）：原文提到 Topanga 种群的参考基因组此前已发表，本研究直接拿它当比对基准。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机 curl 直连 newsroom.ucla.edu 文章页返回 <b>200</b>；页面 JSON-LD 的 <code>datePublished</code> 为 <b>2026-12-22 19:37</b>，<code>author</code> 为 <b>Holly Ober</b>。正文去掉订阅提示后共 <b>20 段 1052 词</b>，作逐段断言基准。本期五段取原段落 <b>1、2、3、6、18</b>（1 起算），合计 <b>284 词 / 全文 1052 词 = 27.0%</b>。<br>
+      未选入的段落：第 4–5 段（Jacobs 的怀疑与物种背景）、第 7–16 段（Topanga 种群历史、采样过程、测序结果与回迁）、第 19–20 段（研究者的意义引语与资助信息）——只在中文导读、问答与总结里转述。<br>
+      <b>核对说明：</b>Springer 页面返回 200，<code>citation_online_date</code> 为 <b>2026-11-20</b>、<code>citation_publication_date</code> 为 2027/02、<code>citation_doi</code> 为 10.1007/s10592-026-01853-z，摘要中的 760 条鱼、25 个样本、五个地点、“Zuma as a viable translocation site”与报道一致。原文第 2 段有一处编辑笔误（“…and Heal the Bay Aquarium cared for temporary care”），本页按原文逐字引用，译文按语义处理。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练叙事的沉重感：Renters and homeowners weren’t the only residents… 在 only 上稍作停顿；badly damaged、further threatened、newly barren hills 一组比一组重，读出“祸不单行”。<b>再读 PARA 03</b>，前半是悬念（out of nowhere、No one knew），声调略扬；破折号 — and wetsuits — 读得轻快、带一点笑意；Conservation Genetics 放慢、读清楚。<b>最后读 PARA 05</b>，三个句子层层递进：The project showed… 稳；has largely focused… 平；The new research shows… 稍加重，落在 urgent wildlife management decisions 和 after a disturbance。难词先拆开念：goby（/ˈɡəʊbi/）、Topanga（tə-PANG-gə）、Palisades（PAL-ih-saydz）、Zuma（/ˈzuːmə/）、Ventura（ven-TOOR-uh）、Abrecht（AH-brekt）、extirpation（ex-ter-PAY-shun）、zoonotic（zoh-uh-NOT-ik）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“出了什么事、科学家怎么找答案、结果怎样”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Palisades Fire（帕利塞兹山火）</b>：2025 年 1 月发生在洛杉矶西区的重大山火，烧及 Pacific Palisades 与马里布一带。<b>Northern tidewater goby（北方潮汐虾虎鱼）</b>：加州特有的小型鱼类，体长约两英寸，生活在沿海泻湖；1994 年被列为濒危物种。<b>Habitat fragmentation（栖息地破碎化）</b>：原本连成片的栖息地被道路、城镇、农田切成互不相连的小块，种群彼此隔离。<b>Extirpation（局部灭绝）vs extinction（灭绝）</b>：前者只从某一地区消失，后者指整个物种从地球消失。<b>Translocation（易地搬迁）</b>：把濒危动物整体迁到新地点，是保护生物学的常规手段之一；paper 标题用的就是这个术语。<b>Rapid-response genomics（快速响应基因组学）</b>：灾后或疫情等突发情况下，用现成的参考基因组与快速测序，在数周内回答管理决策问题。<b>Zoonotic disease（人畜共患病）</b>：可从动物传给人类的疾病，如新冠、禽流感。</span></div>
+      <div class="tags">
+        <span class="tag">relocation 重新安置</span>
+        <span class="tag">genetic diversity 遗传多样性</span>
+        <span class="tag">extinction 灭绝</span>
+        <span class="tag">extirpation 局部灭绝</span>
+        <span class="tag">fragmentation 破碎化</span>
+        <span class="tag">deploy 部署</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 UCLA Newsroom 2026-12-22 刊出的文章（作者 Holly Ober），按原文顺序摘录原段落 1、2、3、6、18，未改动任何词；原文第 2 段一处编辑笔误（“…cared for temporary care”）除按原样引用外未改动其他文字。中文导读、注释、长难句、总结、四步法为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 UCLA Newsroom 与作者 Holly Ober 所有；文中保护决策与科研结论请以论文原文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-23-圣诞树也会让人生病吗.html">← 上一期 · 第 38 期《圣诞树，也会让人生病吗？》</a>
+    <a class="pg" href="2026-12-25-祖母越来越晚.html">下一期 · 第 40 期《当上祖母，越来越晚：一个家庭的新时差》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://newsroom.ucla.edu/releases/how-genomics-helped-save-a-small-endangered-fish-from-the-palisades-fire" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 39 期 · 2026-12-24 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 UCLA Newsroom 与作者 Holly Ober 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

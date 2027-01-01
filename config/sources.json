@@ -6,6 +6,20 @@
   },
   "institutional": [
     {
+      "name": "ScienceDaily (Top Science)",
+      "rss_url": "https://www.sciencedaily.com/rss/top/science.xml",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 1
+    },
+    {
+      "name": "ScienceDaily (Health & Medicine)",
+      "rss_url": "https://www.sciencedaily.com/rss/health_medicine.xml",
+      "source_type": "institutional",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
       "name": "MIT News (Science, Tech & Society)",
       "rss_url": "https://news.mit.edu/rss/topic/science-technology-and-society",
       "source_type": "institutional",
@@ -20,8 +34,22 @@
       "priority": 2
     },
     {
+      "name": "Yale News",
+      "rss_url": "https://news.yale.edu/rss",
+      "source_type": "institutional",
+      "category_hint": "科技",
+      "priority": 1
+    },
+    {
       "name": "NIH Research Matters",
       "rss_url": "https://www.nih.gov/news-events/nih-research-matters/feed",
+      "source_type": "institutional",
+      "category_hint": "生活",
+      "priority": 1
+    },
+    {
+      "name": "Harvard Gazette",
+      "rss_url": "https://news.harvard.edu/gazette/feed/",
       "source_type": "institutional",
       "category_hint": "生活",
       "priority": 1
@@ -32,13 +60,6 @@
       "source_type": "institutional",
       "category_hint": "科技",
       "priority": 2
-    },
-    {
-      "name": "Harvard Gazette",
-      "rss_url": "https://news.harvard.edu/gazette/feed/",
-      "source_type": "institutional",
-      "category_hint": "生活",
-      "priority": 1
     },
     {
       "name": "UCLA Newsroom",
@@ -85,18 +106,18 @@
       "priority": 1
     },
     {
-      "name": "BBC Science & Environment",
-      "rss_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "name": "The Guardian Science",
+      "rss_url": "https://www.theguardian.com/science/rss",
       "source_type": "media",
       "category_hint": "科技",
-      "priority": 2
+      "priority": 1
     },
     {
-      "name": "BBC Technology",
-      "rss_url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "name": "TechCrunch",
+      "rss_url": "https://techcrunch.com/feed/",
       "source_type": "media",
       "category_hint": "科技",
-      "priority": 2
+      "priority": 1
     },
     {
       "name": "Live Science",
@@ -120,8 +141,15 @@
       "priority": 2
     },
     {
-      "name": "The Guardian Science",
-      "rss_url": "https://www.theguardian.com/science/rss",
+      "name": "BBC Science & Environment",
+      "rss_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "source_type": "media",
+      "category_hint": "科技",
+      "priority": 2
+    },
+    {
+      "name": "BBC Technology",
+      "rss_url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
       "source_type": "media",
       "category_hint": "科技",
       "priority": 2

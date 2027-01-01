@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第27期 · 月亮的引力在拨你的生物钟 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 睡眠与身心</span>
+          <span class="badge no">第 27 期</span>
+          <span class="badge type" title="高校新闻室发布的机构稿，非媒体独立采写">机构稿 · 耶鲁大学新闻</span>
+          <span class="badge">2026-12-12 周六</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Goodnight moon: Lunar gravity may be affecting your sleep
+          <span class="zh">月亮的引力在拨你的生物钟</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Yale News</b>（耶鲁大学新闻室；研究发表于 PNAS）<br>
+          发表日期：<b>2026 年 12 月 9 日</b><br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://news.yale.edu/2026/12/09/goodnight-moon-lunar-gravity-may-be-affecting-your-sleep" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛上有一张吊床和睡着的人，一轮满月牵出虚线连到岛上的吊床">
+        <circle cx="54" cy="54" r="48" fill="#f7c99a" opacity="0.07"/>
+        <circle cx="54" cy="54" r="32" fill="#f7c99a" opacity="0.14"/>
+        <circle cx="54" cy="54" r="20" fill="#f7c99a"/>
+        <circle cx="47" cy="49" r="4" fill="#e8b98a" opacity="0.55"/>
+        <circle cx="60" cy="62" r="2.8" fill="#e8b98a" opacity="0.5"/>
+        <circle cx="59" cy="45" r="2.2" fill="#e8b98a" opacity="0.5"/>
+        <circle cx="108" cy="40" r="9" fill="none" stroke="#cfe3e2" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.4"/>
+        <path d="M74 78q34 46 66 118" stroke="#cfe3e2" stroke-width="1.8" stroke-dasharray="2 6" fill="none" opacity="0.45"/>
+        <path d="M90 66q62 48 92 132" stroke="#cfe3e2" stroke-width="1.5" stroke-dasharray="2 7" fill="none" opacity="0.22"/>
+        <ellipse cx="170" cy="266" rx="168" ry="34" fill="#255f6b"/>
+        <ellipse cx="170" cy="258" rx="146" ry="25" fill="#31737f"/>
+        <polygon points="70,260 120,206 170,194 226,212 268,260" fill="#2b6774"/>
+        <polygon points="70,260 120,206 170,194 170,260" fill="#357a88" opacity="0.9"/>
+        <polygon points="170,194 226,212 268,260 170,260" fill="#255f6b"/>
+        <polygon points="92,260 152,242 206,246 250,260" fill="#c9b48f" opacity="0.34"/>
+        <path d="M124 250v-44M224 250v-44" stroke="#b08a5c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M124 206q50 44 100 0" stroke="#e0804c" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M124 206q50 44 100 0q-50 14 -100 0" fill="#e0804c" opacity="0.26"/>
+        <ellipse cx="150" cy="212" rx="9" ry="5.4" fill="#e9e1d2" opacity="0.92"/>
+        <path d="M158 214q20 13 44 5" stroke="#3f7d8c" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <path d="M158 214q20 13 44 5" stroke="#4f8f9b" stroke-width="4.6" stroke-linecap="round" fill="none" opacity="0.9"/>
+        <circle cx="146" cy="207" r="7" fill="#f7c99a"/>
+        <circle cx="144" cy="205" r="2.2" fill="#fdf8ef" opacity="0.35"/>
+        <g stroke="#cfe3e2" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.65">
+          <path d="M232 186h8l-8 8h8"/>
+          <path d="M244 170h9l-9 9h9"/>
+          <path d="M258 152h11l-11 11h11"/>
+        </g>
+        <path d="M94 252q-4-10 0-16M100 252q-1-9 3-14M88 252q-5-7 -3-12" stroke="#3f7d8c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M96 272q16 5 30 0M222 274q14 4 26 0" stroke="#cfdfe2" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.28"/>
+        <path d="M250 60l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#f7c99a" opacity="0.55"/>
+        <path d="M160 108l2.4-5.6 2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4z" fill="#cfe3e2" opacity="0.4"/>
+        <path d="M292 100l2.4-5.6 2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4z" fill="#cfe3e2" opacity="0.45"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>“满月睡不着”是流传最久的睡眠迷信之一，可它在科学上一直半信半疑：有的研究真发现了满月前后入睡变晚、睡得变短，有的什么都没发现。麻烦在于——<b>没有人说得清机制</b>。既然月亮本身不发光，只反射阳光，那么人感受到的，到底是“光”，还是别的什么？</p>
+    <p>2026 年 12 月，一项发表在 <i>PNAS</i> 的研究给出了一个反常识的答案：把月相与睡眠同步起来的，可能不是月光，而是<b>月亮和太阳共同造成的引力变化</b>。耶鲁大学人类学家 Eduardo Fernandez-Duque 是共同作者，第一作者是华盛顿大学的 Guadalupe Rodríguez Ferrante。耶鲁新闻室在 12 月 9 日发了这篇机构稿。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：提出反常识。</b>开篇就把常识摆出来——长期以来的假定是“月光是主要信号”，紧接着一句“月球的引力才是更重要的因素”。注意它的措辞：indicate（表明），不是 prove（证明）。</p>
+    <p><b>第二层：堵漏洞。</b>为什么月光这个解释站不住？因为城市里光污染重，月光常常根本看不见，效应却还在。而满月、新月恰好是日、月、地排成一线、<b>引力偏离达到峰值</b>的两个时点——于是研究者把假设换成了引力。</p>
+    <p><b>第三层：三组对照。</b>西雅图 100 人（城市）、阿根廷 Qom/Toba 原住民 101 人（乡村）、戴维斯实验室里 20 只蒂蒂猴（<b>完全屏蔽月光、明暗固定</b>）。累计 12,597 个夜晚。结果：83%–92% 的受试者，其入睡时间、醒来时间、睡眠时长最能用“30 天朔望月 + 15 天半月”的模型解释；城市组的关联强于乡村组；<b>连照不到月光的猴子，活动节律也跟着走</b>。</p>
+    <p><b>第四层：承认不知道。</b>最后一段是最诚实的地方：作者说，睡眠被引力直接调节“没有明显的适应优势”——换句话说，我们看见了现象，还没找到意义。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是学“怎么推翻一个常识解释”。</b>全文的动作只有一个：找出一个“如果常识成立，就不该出现”的现象（城市里看不见月光，效应却更强），再用一组极端对照（实验室里的猴子）把它钉死。这套思路，写作文时的“让步—反驳”段落可以直接借。<b>二是学“科学报道的分寸”。</b>associated with、is sensitive to、may be、suggest——满篇都是留余地的动词，没有一个“导致”。六级、考研阅读里最容易被坑的，正是把 suggest 读成 prove。<b>三是学实用表达。</b>Given that…、neither…nor…、suggest that A, and that B——三个句式撑起一整段论证，本期的长难句拆解正是它们。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果月亮影响睡眠，你第一时间会想到“光”，还是别的？研究者要怎样才能把“光”这个解释排除掉？</li>
+        <li>一项研究说“有关联”，另一项说“有因果”，对普通人来说差别在哪里？这篇报道自己站在哪一边？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Subtle gravitational forces exerted by the moon and sun affect people’s sleep patterns, according to a new study coauthored by Yale anthropologist Eduardo Fernandez-Duque. Scientists have long debated lunar influence on human sleep cycles; a common assumption was that the primary environmental cue synchronizing lunar cycles with sleep timing in humans and non-human primates was moonlight. The new findings indicate that lunar gravity is the more important factor.</p>
+      <div class="zh-trans" id="zh-p1" hidden>一项由耶鲁大学人类学家爱德华多·费尔南德斯-杜克（Eduardo Fernandez-Duque）参与撰写的新研究显示，月亮和太阳施加的<b>微弱引力</b>会影响人的睡眠节律。科学界长期争论月亮对人睡眠周期的影响；一种常见的假定是：把月相周期与人类及非人灵长类的入睡时间同步起来的<b>主要环境信号</b>是月光。新发现表明，<b>月球的引力才是更重要的那个因素</b>。</div>
+      <div class="notes"><span class="note"><b>Subtle gravitational forces exerted by the moon and sun</b> 月亮和太阳施加的微弱引力（exerted by… 是过去分词短语作后置定语，等于 which are exerted by…）</span><span class="note"><b>a common assumption was that</b> 一种常见的假定是（that 引导表语从句，说明 assumption 的内容）</span><span class="note"><b>is the more important factor</b> 是更重要的那个因素（定冠词 + 比较级，特指“两者之中更……”）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">While sleeping, animals temporarily suspend behaviors that are essential for survival and reproduction. Consequently, animals have evolved to optimize the timing of sleep by synchronizing it with predictable environmental cycles, such as the phases of the moon. Moonlight has long been considered a leading candidate as the primary synchronizing cue. However, it is not always reliably visible in light-polluted urban environments. And prior research has shown that humans experience delayed and shorter sleep cycles around both the full and new moons, when moonlight levels are at their highest and lowest, respectively, the researchers noted. For the new study, the researchers first hypothesized that sleep patterns are actually influenced by gravitational effects that occur when the moon, sun, and Earth are aligned — a phenomenon that happens during the new and full moons.</p>
+      <div class="zh-trans" id="zh-p2" hidden>睡觉时，动物会暂时中止那些对生存和繁殖至关重要的行为。因此，动物演化出了这样的做法：把睡眠时机与可预测的环境周期（例如月相）<b>同步</b>起来，从而优化睡眠安排。月光长期被视为最主要的同步信号的头号候选。然而，在光污染严重的城市环境里，月光并不总是可靠可见。研究者还指出，此前的研究显示，人在满月和新月前后都会出现入睡推迟、睡眠时间缩短的情况——而这两个时点正是月光最强和最弱的时候。为开展这项新研究，研究者首先提出假设：睡眠模式其实受<b>引力效应</b>影响，这种效应出现在太阳、月亮与地球排成一线的时候——也就是新月和满月期间。</div>
+      <div class="notes"><span class="note"><b>has long been considered a leading candidate as</b> 长期以来被视为……的头号候选（consider A as B 的被动式）</span><span class="note"><b>it is not always reliably visible in light-polluted urban environments</b> 在光污染的城市环境里并不总能可靠地看见（这句是全文的转折点：信号可能根本看不到）</span><span class="note"><b>are actually influenced by gravitational effects</b> 其实受到引力效应的影响（actually 在此表“并非如常识所想”）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">To test the theory, they tracked sleep-related data over a total of 12,597 nights among 100 individuals living in the urbanized, light-polluted environment of Seattle and 101 members of the Qom/Toba indigenous community in rural Argentina. They also studied sleep patterns in a colony of 20 captive titi monkeys housed at a research facility in Davis, California; the monkeys live under a fixed light-dark schedule in a habitat that receives little sunlight and no moonlight. The human participants wore wrist-mounted monitors for approximately four to 10 weeks, allowing researchers to estimate when they fell asleep, woke up, and how long they slept. Researchers similarly monitored the monkeys’ activity and sleep patterns. They compared the data with mathematical estimates of daily gravitational variations based on the relative positions of the Earth, moon, and sun.</p>
+      <div class="zh-trans" id="zh-p3" hidden>为检验这一理论，他们累计追踪了 <b>12,597 个夜晚</b>的睡眠数据：西雅图光污染严重的城市化环境中 100 位个体，以及阿根廷乡村地区 Qom/Toba 原住民社区的 101 位成员。他们还研究了一群被圈养的 20 只蒂蒂猴（titi monkey）的睡眠模式——这群猴子被安置在加州戴维斯的一处研究设施里，生活在固定的<b>明暗时间表</b>下，栖息地既几乎没有阳光，也<b>完全没有月光</b>。人类受试者佩戴腕式监测器约 4 至 10 周，研究者据此估算他们何时入睡、何时醒来、睡了多久。研究者也用同样方式监测了猴子的活动与睡眠模式。随后，他们把数据与根据地球、月球、太阳相对位置推算出的每日引力变化作比较。</div>
+      <div class="notes"><span class="note"><b>tracked sleep-related data over a total of 12,597 nights</b> 累计追踪了 12,597 个夜晚的睡眠数据（over 在此表“跨越、遍及”）</span><span class="note"><b>housed at a research facility</b> 被安置在一处研究设施里（house 作动词：容纳、安置，比 keep 正式）</span><span class="note"><b>live under a fixed light-dark schedule</b> 生活在固定的明暗时间表下（light-dark schedule 是实验室术语：定时开灯关灯）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">For 83% to 92% of participants in the two human populations, the researchers found that a statistical model incorporating both 30-day lunar and 15-day semilunar cycles best explained variations in when they fell asleep, when they awoke, and how long they slept. This suggests that sleep patterns fluctuate in relation to gravitational peaks around the full and new moons. The association between gravitational changes and sleep patterns was stronger among the urban participants from Seattle than those from the Qom/Toba community, who live in a part of the world where light pollution is much lower and moonlight is still associated with shorter sleep cycles, according to the study. The titi monkeys also exhibited rhythmic changes in their activity patterns corresponding to gravitational changes around both new and full moons. Given that the monkeys live in a light-controlled environment fully shielded from lunar illumination, these findings suggest that neither moonlight nor human social and cultural behaviors can fully explain the sleep patterns observed in the three populations, according to the study.</p>
+      <div class="zh-trans" id="zh-p4" hidden>在两组人类受试者中，有 <b>83% 到 92%</b> 的人，其入睡时间、醒来时间和睡眠时长的变化，最能由同时纳入 30 天朔望月周期与 15 天半月周期的统计模型来解释。这说明睡眠模式会随满月与新月前后的<b>引力峰值</b>而波动。引力变化与睡眠模式之间的关联，在西雅图的城市受试者身上<b>强于</b> Qom/Toba 社区居民——后者生活的地区光污染低得多，月光仍与更短的睡眠周期相关。蒂蒂猴的活动模式同样出现了与新月、满月前后引力变化相对应的<b>节律性变化</b>。鉴于这些猴子生活在完全屏蔽月光的光控环境中，研究者认为：无论月光，还是人类的社会文化行为，都<b>不足以完全解释</b>这三组对象身上观察到的睡眠模式。</div>
+      <div class="notes"><span class="note"><b>a statistical model incorporating both 30-day lunar and 15-day semilunar cycles</b> 一个同时纳入 30 天朔望月周期和 15 天半月周期的统计模型（incorporating 现在分词作后置定语）</span><span class="note"><b>was stronger among the urban participants from Seattle than those from the Qom/Toba community</b> 在西雅图的城市受试者中比在 Qom/Toba 社区居民中更强（比较结构 + among 表示“在……之中”）</span><span class="note"><b>best explained variations in when they fell asleep, when they awoke, and how long they slept</b> 最能解释他们何时入睡、何时醒来、睡了多久的差异（三个宾语从句并列，作 in 的宾语）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">“Humans have likely benefited from being active during moonlit nights since ancestral times either to avoid predators or exploit extended foraging or social opportunities,” said Rodríguez Ferrante. “By contrast, there is no obvious adaptive advantage for sleep to be directly modulated by gravitational deviations. Overall, our findings suggest that human biological timing is sensitive to subtle non-visual geophysical cues, and that the moon’s influence on behavior may be broader and more evolutionarily important than previously recognized.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>“自祖先时代起，人类很可能就受益于在有月光的夜晚保持活动——或是为了回避捕食者，或是为了利用延长的觅食、社交机会，”罗德里格斯·费兰特说。“相比之下，睡眠被引力偏差直接调节，并没有明显的<b>适应优势</b>。”“总体而言，我们的发现表明：人类的生物计时对微弱的、非视觉的地球物理信号很敏感；而月亮对行为的影响，可能比此前认为的<b>更广泛、在演化上也更重要</b>。”</div>
+      <div class="notes"><span class="note"><b>since ancestral times</b> 自祖先时代以来（时间状语后置，句子重心因此落在“为什么活动”上）</span><span class="note"><b>either to avoid predators or exploit extended foraging or social opportunities</b> 或是为了躲避捕食者，或是为了利用延长的觅食或社交机会（either…or… 引出两个不定式目的）</span><span class="note"><b>there is no obvious adaptive advantage for sleep to be directly modulated by gravitational deviations</b> 睡眠被引力偏差直接调节并没有明显的适应优势（there be + for sb/sth to do 结构，作者在这儿埋了“机制不明”的伏笔）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">subtle</td><td class="ph">/ˈsʌtl/</td><td class="pos">adj.</td><td>微弱的；不易察觉的（常形容影响、差别）</td><td class="ex">Subtle gravitational forces exerted by the moon and sun</td></tr>
+        <tr><td class="vw">gravitational</td><td class="ph">/ˌɡrævɪˈteɪʃənl/</td><td class="pos">adj.</td><td>引力的，重力的</td><td class="ex">synchronized with the gravitational forces exerted by the Moon and Sun</td></tr>
+        <tr><td class="vw">deviation</td><td class="ph">/ˌdiːviˈeɪʃn/</td><td class="pos">n.</td><td>偏离，偏差（偏离常态的程度）</td><td class="ex">around periods of peak gravitational deviation during the lunar cycle</td></tr>
+        <tr><td class="vw">synchronize</td><td class="ph">/ˈsɪŋkrənaɪz/</td><td class="pos">v.</td><td>使同步；与……同步（sync 的全称）</td><td class="ex">is instead synchronized with the gravitational forces</td></tr>
+        <tr><td class="vw">cue</td><td class="ph">/kjuː/</td><td class="pos">n.</td><td>提示，信号（引发某种反应的外部线索）</td><td class="ex">the primary environmental cue synchronizing lunar cycles with sleep timing</td></tr>
+        <tr><td class="vw">circadian</td><td class="ph">/sɜːˈkeɪdiən/</td><td class="pos">adj.</td><td>昼夜节律的（生物钟的）</td><td class="ex">This has potential implications for our circadian rhythms, sleep health</td></tr>
+        <tr><td class="vw">suspend</td><td class="ph">/səˈspend/</td><td class="pos">v.</td><td>暂停，中止（正式用语）</td><td class="ex">animals temporarily suspend behaviors that are essential for survival</td></tr>
+        <tr><td class="vw">captive</td><td class="ph">/ˈkæptɪv/</td><td class="pos">adj.</td><td>圈养的；被关起来的</td><td class="ex">a colony of 20 captive titi monkeys</td></tr>
+        <tr><td class="vw">colony</td><td class="ph">/ˈkɒləni/</td><td class="pos">n.</td><td>（同处一地的）群体；聚居群</td><td class="ex">a colony of 20 captive titi monkeys</td></tr>
+        <tr><td class="vw">habitat</td><td class="ph">/ˈhæbɪtæt/</td><td class="pos">n.</td><td>栖息地，生活环境</td><td class="ex">in a habitat that receives little sunlight and no moonlight</td></tr>
+        <tr><td class="vw">fluctuate</td><td class="ph">/ˈflʌktʃueɪt/</td><td class="pos">v.</td><td>波动，起伏不定</td><td class="ex">sleep patterns fluctuate in relation to gravitational peaks</td></tr>
+        <tr><td class="vw">illumination</td><td class="ph">/ɪˌluːmɪˈneɪʃn/</td><td class="pos">n.</td><td>照明，光照</td><td class="ex">fully shielded from lunar illumination</td></tr>
+        <tr><td class="vw">predator</td><td class="ph">/ˈpredətə(r)/</td><td class="pos">n.</td><td>捕食者，天敌</td><td class="ex">either to avoid predators or exploit extended foraging</td></tr>
+        <tr><td class="vw">adaptive</td><td class="ph">/əˈdæptɪv/</td><td class="pos">adj.</td><td>适应性的（有利于生存繁衍的）</td><td class="ex">there is no obvious adaptive advantage for sleep to be directly modulated</td></tr>
+        <tr><td class="vw">modulate</td><td class="ph">/ˈmɒdjuleɪt/</td><td class="pos">v.</td><td>调节，调控（使发生变化）</td><td class="ex">directly modulated by gravitational deviations</td></tr>
+        <tr><td class="vw">geophysical</td><td class="ph">/ˌdʒiːəʊˈfɪzɪkl/</td><td class="pos">adj.</td><td>地球物理的（地球及其物理过程）</td><td class="ex">sensitive to subtle non-visual geophysical cues</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">While sleeping</span>, animals temporarily suspend behaviors <span class="hl">that</span> are essential for survival and reproduction. <span class="hl">Consequently</span>, animals have evolved to optimize the timing of sleep <span class="hl">by synchronizing it with</span> predictable environmental cycles, such as the phases of the moon.</p>
+      <p class="break"><b>结构：</b>两句一组的<b>因果链</b>。第一句 While sleeping 是<b>现在分词短语作时间状语</b>，省略了 they are；主句 behaviors 后面跟 <b>that 引导的定语从句</b>（that 在从句里作主语，不能省）。第二句 Consequently 把结论顶出来，主句是 animals have evolved to optimize the timing of sleep；后面 <b>by + 动名词</b> 表方式，synchronizing 的逻辑主语仍是 animals，<b>it</b> 回指 the timing of sleep。读这类句子先抓 <b>by</b>：by 后面就是“用什么办法”，前面就是“达到了什么”。写作时可套：<b>X has evolved to do A by doing B</b>——一句话交代“目的 + 手段”，是科普文最经济的写法。</p>
+      <p class="tr"><b>译文：</b>睡觉时，动物会暂时中止那些对生存和繁殖至关重要的行为。因此，动物演化出了这样的做法：把睡眠时机与可预测的环境周期（如月相）同步起来，从而优化睡眠安排。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">And prior research has shown <span class="hl">that</span> humans experience delayed and shorter sleep cycles around both the full and new moons, <span class="hl">when</span> moonlight levels are at their highest and lowest, <span class="hl">respectively</span>, <span class="hl">the researchers noted</span>.</p>
+      <p class="break"><b>结构：</b>主干 only 三个词：prior research has shown that…（此前研究已经表明……），后面整个 that 从句才是内容。从句里 humans experience delayed and shorter sleep cycles 是<b>动宾结构</b>，delayed / shorter 两个形容词并列修饰 cycles。<b>when</b> 引导非限定性定语从句，修饰 the full and new moons；<b>respectively</b>（分别地）是<b>配对信号</b>——满月对 highest、新月对 lowest，顺序不能颠倒，这是六级阅读的高频陷阱。句末 <b>the researchers noted</b> 是<b>插入性转述</b>，等于“研究者指出”，把信息来源后置，语气更客观。整句可还原为：The researchers noted that prior research has shown that…——<b>先读句尾，再读句中</b>，长句就散了。</p>
+      <p class="tr"><b>译文：</b>研究者还指出，此前的研究显示，人在满月和新月前后都会出现入睡推迟、睡眠时间缩短的情况——而这两个时点正是月光最强和最弱的时候。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Given that</span> the monkeys live in a light-controlled environment fully shielded from lunar illumination, these findings suggest <span class="hl">that neither</span> moonlight <span class="hl">nor</span> human social and cultural behaviors <span class="hl">can fully explain</span> the sleep patterns <span class="hl">observed</span> in the three populations, according to the study.</p>
+      <p class="break"><b>结构：</b>全篇论证的<b>收口句</b>，一个句式套了三层。① <b>Given that…</b>： “鉴于……”，引导<b>前提状语从句</b>，相当于 Because it is true that…；中间 fully shielded from lunar illumination 是<b>过去分词短语</b>作后置定语，修饰 environment。② 主句 these findings suggest that…：suggest 后接<b>宾语从句</b>。③ 从句内部用 <b>neither A nor B</b> 把两个“嫌疑人”一起否掉，谓语用 can fully explain；sleep patterns 后面 observed in the three populations 又是<b>过去分词后置定语</b>（= which were observed）。句末 according to the study 表明这是研究的结论，而非记者判断。<b>读懂这招</b>：neither…nor… 不是“两者都不重要”，而是“两者都<b>不足以</b>解释”——fully 这个词才是关键。</p>
+      <p class="tr"><b>译文：</b>鉴于这些猴子生活在完全屏蔽月光的光控环境中，研究者认为：无论月光，还是人类的社会文化行为，都不足以完全解释这三组对象身上观察到的睡眠模式。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Overall, our findings suggest <span class="hl">that</span> human biological timing is sensitive to subtle non-visual geophysical cues, <span class="hl">and that</span> the moon's influence on behavior may be broader and more evolutionarily important <span class="hl">than previously recognized</span>.</p>
+      <p class="break"><b>结构：</b>典型的<b>双宾语从句并列</b>：suggest that A, and that B——第二个 that <b>不能省</b>，它是平行的路标（省略后读者会误以为 and 连接的是两个名词短语）。A 句是主系表：biological timing is sensitive to…（对……敏感），non-visual（非视觉的）是全文的关键限定——研究者说的正是“看不见的”那部分影响。B 句是<b>比较结构</b>：broader and more evolutionarily important than previously recognized，两个形容词共用一个 than，recognized 后面省略了 it was。<b>写作提示</b>：表达“比想象中更 X 更 Y”时，用 <b>more X and more Y than previously recognized</b>，比 more and more 之类的堆砌干净得多。</p>
+      <p class="tr"><b>译文：</b>总体而言，我们的发现表明：人类的生物计时对微弱的、非视觉的地球物理信号很敏感；而月亮对行为的影响，可能比此前认为的更广泛、在演化上也更重要。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>反常识：</b>月相与睡眠的同步信号，长期被默认是<b>月光</b>；新研究认为<b>月亮与太阳的引力才是更重要的因素</b>。措辞是 indicate（表明），不是 prove。</li>
+        <li><b>为什么能这么说：</b>城市光污染重，月光常常看不见，效应却依然存在；而满月、新月恰好是日、月、地成一线、<b>引力偏离达峰值</b>的两个时点——两个证据合起来，把“光”这个解释挤掉了。</li>
+        <li><b>怎么做的：</b>12,597 个夜晚，三组对照——西雅图 100 人（城市）、阿根廷 Qom/Toba 原住民 101 人（乡村）、戴维斯实验室 20 只蒂蒂猴（<b>完全屏蔽月光</b>）。83%–92% 的受试者符合“朔望月 + 半月”模型；城市组关联更强。</li>
+        <li><b>最硬的一条证据：</b>照不到月光的猴子，活动节律仍随引力变化而波动——所以 moonlight 和人类作息都<b>不足以</b>解释；这也是 neither…nor… 那句的由来。</li>
+        <li><b>分寸与缺口：</b>作者承认“看不出适应优势”，即<b>机制未明、只有相关</b>；样本百余人与 20 只猴、观察 4–10 周，属于发现现象；报道也没给“入睡推迟多少分钟”，读的时候别自己补数字。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span><input type="text" data-ans="Subtle" data-alt="Weak|Faint|Slight|Tiny|Gentle" data-hint="微弱的"> gravitational forces exerted by the moon and sun affect people's sleep patterns.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>While sleeping, animals temporarily <input type="text" data-ans="suspend" data-alt="pause|halt|stop|interrupt|cease" data-hint="中止"> behaviors that are essential for survival.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The monkeys live in a <input type="text" data-ans="habitat" data-alt="enclosure|environment|space|facility|colony" data-hint="栖息地"> that receives little sunlight and no moonlight.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Sleep patterns <input type="text" data-ans="fluctuate" data-alt="vary|shift|change|swing|oscillate" data-hint="波动"> in relation to gravitational peaks around the full and new moons.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Given that they are fully shielded from lunar <input type="text" data-ans="illumination" data-alt="light|glow|brightness|shine|lighting" data-hint="光照">, the monkeys cannot be responding to moonlight.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这篇报道真正的“反转”在哪里？为什么“不是月光，而是引力”这个结论值得单独写一篇？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">反转在于<b>把常识里的因果换掉了</b>。常识链条是：月亮亮 → 有月光的夜晚看不清、易被捕食 → 睡眠被打断。可这条链条有个漏洞：<b>城市里根本看不见多少月光</b>，效应却依然存在。作者用了两步把它拆开：① 先指出月光“not always reliably visible in light-polluted urban environments”；② 再抛出关键反例——西雅图（光污染重）的关联<b>强于</b>阿根廷乡村（光污染轻），而且是“引力”这一个变量在解释。所以“不是月光”不是一个修辞，而是<b>一个用对照设计排除掉竞争解释的结论</b>：看得见的东西被排除了，看不见的（引力）留了下来。这也解释了为什么标题要用 lunar gravity 而不是 moonlight。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究为什么要在三组对象身上同时做？猴子那一组解决了什么别人解决不了的问题？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">三组对象各堵一个漏洞。<b>西雅图 100 人</b>：城市化、光污染重，代表大多数读者所处的环境；<b>Qom/Toba 101 人</b>：乡村、光污染低、月光仍与短睡眠相关，代表“月光真的有用”的那一端；<b>20 只蒂蒂猴</b>：被关在<b>完全屏蔽月光、明暗时间固定</b>的实验室里，代表“月光这个变量被物理删除”的极端情形。猴子这一组最狠：它们既晒不到月光，也不受人类作息、手机、加班这些社会文化因素影响——如果它们的活动节律<b>仍然</b>跟着新月、满月的引力变化走，那月光和社会行为就都解释不了。这就是那句 neither moonlight nor human social and cultural behaviors can fully explain 的来历。<b>读法提示</b>：看到“we also studied…”就停一下，问一句“这一组排除了什么”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>作者为什么特意说“睡眠被引力直接调节没有明显的适应优势”？这句话在论证里是什么角色，又暴露了什么局限？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">这句话的作用是<b>给结论降温</b>。如果引力真的在调节睡眠，进化上总该有个好处（比如避开天敌、节省能量）；作者却说“看不出明显的好处”——等于承认<b>机制不明</b>：我们观察到的是<b>相关</b>，还没找到“为什么值得这样”。这与报道里反复出现的措辞一致：associated with、is sensitive to、may be broader，全是<b>留有余地</b>的说法，没有一句“引力导致失眠”。<b>局限也很清楚</b>：① 样本是 100 + 101 人 + 20 只猴，且只记录 4–10 周，属于“发现现象”而非“证明机制”；② 引力变化极小（月球引潮力只有重力的约千万分之一），人体如何感知，原文没有回答；③ 效应是统计层面的“入睡时间偏移”，报道<b>没有给出偏移多少分钟</b>，所以不要顺手补一个数字。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先给常识、再给一个它解释不了的现象、最后用极端对照收口</b>”的论证骨架，写 3–4 句，说一件你工作或生活里“大家都这么说，但证据不支持”的事：<br>
+      <b>______ has long been considered ______. However, ______. Given that ______, these findings suggest that neither ______ nor ______ can fully explain ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Operator error has long been considered the main cause of false failures on the four-wire tester. However, the same defect rate shows up on the night shift, when the same operators run a different machine. Given that the fixtures, not the people, are the only variable that changes, these findings suggest that neither training nor attention can fully explain the pattern.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Yale News（2026-12-09，耶鲁大学新闻室）：<br><a href="https://news.yale.edu/2026/12/09/goodnight-moon-lunar-gravity-may-be-affecting-your-sleep" target="_blank" rel="noopener">news.yale.edu · Goodnight moon: Lunar gravity may be affecting your sleep</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>研究论文（<i>PNAS</i>，2026；第一作者 Guadalupe Rodríguez Ferrante，通讯作者含耶鲁 Eduardo Fernandez-Duque）：<br><a href="https://doi.org/10.1073/pnas.2612981123" target="_blank" rel="noopener">doi.org/10.1073/pnas.2612981123</a><br>
+      对照：本期五段均为原文节选，未改动任何词；原文另有约 10 段（研究背景、作者名单、资助信息等）未收录。原文<b>没有给出</b>入睡推迟多少分钟、效应量多大——本页也没有替它补。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，注意 <b>Subtle…forces</b> 那头重脚轻的开头：Subtle 要轻，重音落在 gravitational 上，exerted by 一带而过。再读 PARA 02，三个转折词是节奏骨架——<b>However</b>（降调、拖半拍）、<b>And prior research has shown</b>（提速）、<b>respectively</b>（读得干脆，它是配对信号）。最后读 PARA 05，这是引语，语调要<b>像在解释</b>而不是朗读：either to avoid predators or exploit… 两个不定式之间稍顿，than previously recognized 收得平。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“研究者是怎么把月光排除掉的”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>朔望月与半月周期</b>：月球绕地一周约 29.5 天（朔望月），由此还有一个约 14.8 天的“半月”节律，海洋潮汐的“大潮—小潮”正对应它。<b>为什么峰值在新月和满月</b>：这两个时点日、月、地近似成一线，太阳与月球的引潮力叠加，潮差最大——文中说的 gravitational deviation 指的就是这种偏离。<b>Qom/Toba</b>：阿根廷北部的原住民族群，研究中作为“低光污染、仍受月光影响”的乡村对照。<b>titi monkey（蒂蒂猴）</b>：南美小型灵长类，因配偶关系稳定、昼行性强，常被用于节律研究。<b>光污染</b>：城市夜间人工照明使天空变亮，月光对比度下降——这是“月光解释”在城市里失灵的物质基础。<b>满月与失眠</b>的民间说法（lunar effect / lunacy，词根 luna 即月亮）流传数百年，但科学证据一直混杂，这正是本研究想澄清的地方。</span></div>
+      <div class="tags">
+        <span class="tag">lunar gravity 月球引力</span>
+        <span class="tag">circadian rhythm 昼夜节律</span>
+        <span class="tag">sleep onset 入睡时间</span>
+        <span class="tag">light pollution 光污染</span>
+        <span class="tag">control group 对照组</span>
+        <span class="tag">correlation vs causation 相关与因果</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Yale News 2026-12-09 的报道，按原文顺序合并相邻段落，未改动任何词；省略了其余段落与图片说明。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Yale University 与作者所有，研究数据以 PNAS 论文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-11-今年最好的菜谱书.html">← 上一期 · 第 26 期《今年最好的菜谱书》</a>
+    <a class="pg" href="2026-12-13-把面包埋进土里.html">下一期 · 第 28 期《把面包埋进土里》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.yale.edu/2026/12/09/goodnight-moon-lunar-gravity-may-be-affecting-your-sleep" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 27 期 · 2026-12-12 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Yale University 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

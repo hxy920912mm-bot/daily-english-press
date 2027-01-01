@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第37期 · 大脑知道自己何时“听偏” | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 脑与认知</span>
+          <span class="badge no">第 37 期</span>
+          <span class="badge type" title="大学新闻室发布的研究报道（机构稿），与科学媒体记者采写稿相对">机构稿 · MIT News（麻省理工学院新闻室）</span>
+          <span class="badge">2026-12-22 周二</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Study finds the brain knows when its sensory perceptions may be off
+          <span class="zh">大脑知道自己何时“听偏”</span>
+        </h1>
+        <div class="meta">
+          来源：<b>MIT News</b>（麻省理工学院新闻室，作者 Anne Trafton）<br>
+          发表日期：<b>2026 年 12 月 21 日</b> · 体裁：<b>机构研究报道</b>（论文同日在《Nature Human Behaviour》上线）<br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221" target="_blank" rel="noopener">
+          阅读英文原文（MIT News）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：海面上一座棕色小岛，岛上立着一座白身橙纹的灯塔，塔顶灯室亮着暖橙色的光，向右发出几道弧形声波，右侧海面漂着一艘小帆船，夜空有几颗星">
+        <circle cx="168" cy="96" r="64" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="168" cy="96" r="36" fill="#f7c99a" opacity="0.08"/>
+        <path d="M36 50l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M300 46l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.30"/>
+        <path d="M296 104l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M64 104l1.1-2.6 1.1 2.6 2.6 1.1-2.6 1.1-1.1 2.6-1.1-2.6-2.6-1.1z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="38,238 104,208 170,198 240,210 302,238 246,282 92,282" fill="#8a6845"/>
+        <polygon points="38,238 104,208 170,198 170,282 92,282" fill="#9d7a52"/>
+        <polygon points="170,198 240,210 302,238 246,282 170,282" fill="#73543a"/>
+        <polygon points="38,238 104,208 170,198 240,210 302,238 170,250" fill="#5f9a84"/>
+        <polygon points="38,238 104,208 170,198 170,250" fill="#79b199"/>
+        <polygon points="170,198 240,210 302,238 170,250" fill="#4f8672"/>
+        <path d="M38 238 104 208 170 198 240 210 302 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M38 238 104 208 170 198 240 210 302 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <polygon points="146,246 156,158 180,158 190,246" fill="#f6f2e9"/>
+          <polygon points="168,246 173,158 180,158 190,246" fill="#dfe9e6"/>
+          <polygon points="151,212 155,190 182,190 185,212" fill="#e0804c"/>
+          <polygon points="174,212 177,190 182,190 185,212" fill="#c96a3a"/>
+          <polygon points="148,244 150,232 186,232 189,244" fill="#e0804c"/>
+          <polygon points="175,244 178,232 186,232 189,244" fill="#c96a3a"/>
+          <rect x="160" y="222" width="10" height="20" rx="2" fill="#5a3f2b"/>
+          <rect x="148" y="150" width="40" height="9" rx="2" fill="#123038"/>
+          <rect x="156" y="132" width="24" height="18" fill="#f7c99a"/>
+          <rect x="167" y="132" width="4" height="18" fill="#c96a3a" opacity="0.55"/>
+          <polygon points="150,132 168,114 186,132" fill="#123038"/>
+          <rect x="166" y="108" width="4" height="8" fill="#123038"/>
+          <circle cx="168" cy="107" r="3" fill="#f7c99a"/>
+        </g>
+        <g fill="none" stroke-linecap="round">
+          <path d="M196 128 q16 13 0 26" stroke="#f7c99a" stroke-width="2.8" opacity="0.92"/>
+          <path d="M207 118 q27 22 0 46" stroke="#f7c99a" stroke-width="2.6" opacity="0.64"/>
+          <path d="M218 108 q38 31 0 66" stroke="#f7c99a" stroke-width="2.4" opacity="0.40"/>
+          <path d="M140 128 q-13 13 0 26" stroke="#f7c99a" stroke-width="2.6" opacity="0.78"/>
+          <path d="M130 118 q-22 22 0 46" stroke="#f7c99a" stroke-width="2.4" opacity="0.44"/>
+        </g>
+        <g>
+          <polygon points="236,266 282,266 272,278 246,278" fill="#73543a"/>
+          <polygon points="236,266 282,266 276,271 240,271" fill="#9d7a52"/>
+          <rect x="257" y="234" width="3" height="32" fill="#5a3f2b"/>
+          <polygon points="261,236 261,263 286,263" fill="#f6f2e9"/>
+          <polygon points="255,242 255,263 234,263" fill="#e0804c"/>
+          <polygon points="262,234 272,238 262,242" fill="#f7c99a"/>
+        </g>
+        <g>
+          <path d="M48 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.6"/>
+          <path d="M262 284 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M106 286 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+        <g fill="#3f7d8c">
+          <polygon points="66,232 70,220 74,232"/>
+          <polygon points="78,232 82,224 86,232"/>
+          <polygon points="262,242 266,232 270,242" fill="#4f8672"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>12 月 21 日，麻省理工学院新闻室（<b>MIT News</b>）刊出一篇研究报道，作者 <b>Anne Trafton</b>。报道介绍的是 MIT 团队同日在《<b>Nature Human Behaviour</b>》（《自然·人类行为》）上线的一项研究，论文题名为 <i>Task-optimized models of sensory uncertainty reproduce human confidence judgements</i>（“任务优化的感觉不确定性模型再现了人类的信心判断”）。</p>
+    <p>论文第一作者 <b>Lakshmi Govindarajan</b> 是 K. Lisa Yang ICoN Center 的 Yang Computational Neuroscience Fellow；资深作者 <b>Josh McDermott</b> 是 MIT 脑与认知科学教授、MIT McGovern 脑研究所成员。另一位合作者是 <b>Sagarika Alavilli</b>。研究由美国国立卫生研究院（NIH）和 K. Lisa Yang ICoN Center（属 MIT 的 Yang Tan Collective）资助。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：两个日常难题。</b>家里的烟感报警器响了，如果几台都装着，你很难立刻知道是哪一台——因为它只发<b>单一频率</b>（one frequency）的声音；在灯光昏暗的房间里认出远处的朋友，也不容易。科学家早知道：这类情况下<b>感官知觉并不精确</b>，而且人多少知道自己可能“不准”，但一直<b>没有好办法定量建模</b>这个“知道自己有多不确定”的过程。</p>
+    <p><b>第二层：旧模型的缺口。</b>过去十年，神经网络已经能模拟人做物体识别、声音定位等任务，但它们通常被设计成<b>只输出一个答案</b>，<b>不带任何不确定性估计</b>。它们会告诉你“声音在左边”，却不会说“我只有 60% 的把握”。</p>
+    <p><b>第三层：新办法——输出“一片答案”。</b>MIT 团队采用 20 世纪 90 年代首次提出的思路：训练神经网络输出一个<b>可能答案的分布</b>（a distribution of possible answers），而不是单一最佳估计。答案容易估计时，预测范围<b>很窄</b>；任务难时，范围<b>更宽</b>。Govindarajan 举的例子是<b>隔着雾看东西</b>：反正几乎猜不准，给一个宽分布反而更合理。</p>
+    <p><b>第四层：和人类对答案。</b>研究者用同样的两种听觉任务——<b>声音定位</b>（判断方向，靠两耳听到的时间差与强度差）和<b>音高知觉</b>——去测计算模型和人类志愿者。测人的信心用了一个很妙的办法：<b>让参与者对自己的答案下注</b>，猜对赢钱、猜错输钱。结果：人对能精确判断位置或音高的声音更自信，对更含糊的声音信心更低——和模型高度一致。</p>
+    <p><b>第五层：意义与下一步。</b>McDermott 说，模型判断与人类之间“相当紧密的一致”说明<b>人其实很擅长估计不确定性</b>；以前不知道，是因为没有办法说清“在真实世界里，这个不确定性判断应该是多少”。下一步，团队要研究同时听到多个声音、注意力偏向某一声源时会发生什么，并把方法推广到语音识别单词等任务，以及<b>噪声环境</b>和<b>听力障碍</b>的情形。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，它是标准科报道的“骨架”样本。</b>现象（烟感、暗室认朋友）→ 旧方法缺口（只给一个答案）→ 新方法（输出分布）→ 实验验证（下注测信心）→ 意义与边界。六级、考研阅读里的科普文，十有八九是这个走法，读熟了这个骨架，做主旨题和结构题会快很多。</p>
+    <p><b>二，词汇很好用。</b>uncertainty、precise、ambiguous、distribution、confidence、alignment 都是学术英语高频词，而且这一类“神经网络/心理学实验”的文章在 AI 时代只会越来越多；本期四步法又顺带把 cept-（抓）、cis-（切）、tribut-（给）、ig-/ag-（驱动）、fid-（信）五个词根串了一遍。</p>
+    <p><b>三，它教一种科学的谦逊。</b>“大脑能算出自己有多不确定”听起来很玄，其实说的是：人对“我可能听偏了”是有感觉的，而且这种感觉相当准。读懂“模型和人类高度一致”与“模型就是大脑”之间的区别，是读科学新闻必备的分寸感。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果让你用一个 0–100 的分数表示“我现在有多确定自己答对了”，你会怎样给自己每天的判断打分？这个分数能被实验测出来吗？</li>
+        <li>手机导航、空调外机、烟感报警器同时在响时，为什么大脑会一时分不清声音从哪边来？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Similarly, it may be hard to identify a friend across a dimly lit room. Scientists have long known that sensory perception is often imprecise in cases like these, and that people have some awareness of when their perceptions may not be accurate. However, until recently, they haven’t had a good way to quantitatively model this phenomenon. Now, a study from MIT uses a new model of perceptual uncertainty to show that when conditions make it difficult to perceive sensory inputs, the brain is able to accurately calculate its own uncertainty.</p>
+      <div class="zh-trans" id="zh-p1" hidden>同样地，在一个灯光昏暗的房间里认出朋友，可能也不容易。科学家早就知道，在这类情况下，感官知觉常常并不精确，而且人们多少也意识到自己的知觉可能不准确。然而，直到最近，他们仍没有一种好办法来对这种现象进行定量建模。如今，麻省理工学院（MIT）的一项研究用一个新的知觉不确定性模型表明：当条件使人难以感知感官输入时，大脑能够准确地计算出自己的不确定性。</div>
+      <div class="notes"><span class="note"><b>sensory perception is often imprecise</b> 感官知觉常常并不精确（sensory 感官的；perception 知觉；imprecise 不精确的）</span><span class="note"><b>quantitatively model this phenomenon</b> 对这种现象做定量建模（quantitatively 定量地；model 此处作动词“建模”；phenomenon 现象）</span><span class="note"><b>a new model of perceptual uncertainty</b> 一个新的“知觉不确定性”模型（perceptual 知觉的，来自 perceive；uncertainty 不确定性）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">However, those neural networks are usually designed so that they generate just one answer, without including any estimate of uncertainty. To give models the ability to estimate their own uncertainty, the MIT team used an approach first proposed in the 1990s, which involves training a neural network to produce a distribution of possible answers, rather than a single best estimate.</p>
+      <div class="zh-trans" id="zh-p2" hidden>然而，这些神经网络通常被设计成只给出一个答案，并不包含任何对不确定性的估计。<br><br>为了让模型具备估计自身不确定性的能力，MIT 团队采用了一种最早在 20 世纪 90 年代提出的方法：训练神经网络输出一个可能答案的分布，而不是单一的最佳估计。</div>
+      <div class="notes"><span class="note"><b>without including any estimate of uncertainty</b> 不包括任何对不确定性的估计（estimate 此处作名词“估计”；uncertainty 不确定）</span><span class="note"><b>training a neural network to produce a distribution</b> 训练一个神经网络去输出一个分布（train sb/sth to do 训练……做某事；distribution 分布）</span><span class="note"><b>a single best estimate</b> 单一的最佳估计（single 单一的；estimate 估计值）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">These models have a standard neural network architecture, but they are designed to generate a distribution of answers instead of just one. In situations where the answer is easy to estimate, they produce a very narrow range of predictions. When the task is harder, the range is broader. “If you’re in a situation where the variable can’t be estimated precisely, for example, looking through fog, then the model is going to do better by having a broad distribution, because it’s very unlikely to be able to get the answer exactly correct,” Govindarajan says.</p>
+      <div class="zh-trans" id="zh-p3" hidden>这些模型拥有标准的神经网络架构，但它们被设计成生成一个答案的分布，而不只是一个答案。在答案容易估计的情境中，它们给出的预测范围非常窄；当任务更难时，范围就更宽。<br><br>“如果你处在一个变量无法被精确估计的情境里——比如隔着雾看东西——那么模型给出一个宽的分布反而会表现更好，因为它几乎不可能把答案完全猜对，”Govindarajan 说。</div>
+      <div class="notes"><span class="note"><b>a standard neural network architecture</b> 标准的神经网络架构（architecture 此处指网络的结构设计，不是“建筑”）</span><span class="note"><b>a very narrow range of predictions</b> 一个很窄的预测范围（narrow 窄的；range 范围；prediction 预测）</span><span class="note"><b>the variable can’t be estimated precisely</b> 那个变量无法被精确估计（variable 变量；precisely 精确地）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Like many other perceptual tasks, these tasks are not always easy. When we hear a sound such as a siren, the sound waves reach our right and left ears at slightly different times and intensities, depending on what direction the sound is coming from. These differences can sometimes be ambiguous.</p>
+      <div class="zh-trans" id="zh-p4" hidden>和许多其他知觉任务一样，这些任务并不总是容易的。当我们听到比如警报器这样的声音时，声波到达我们左右耳的时间和强度会略有不同，这取决于声音来自哪个方向。这些差异有时可能是含混不清的。</div>
+      <div class="notes"><span class="note"><b>at slightly different times and intensities</b> 到达两耳的时间略有先后、强度略有差别（slightly 略微；intensity 强度）</span><span class="note"><b>depending on what direction the sound is coming from</b> 取决于声音来自哪个方向（depending on 取决于；what direction 引导宾语从句，用陈述语序）</span><span class="note"><b>These differences can sometimes be ambiguous</b> 这些差异有时可能是含混不清的（ambiguous 模棱两可的、难以判断的）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The researchers tested computational models and human volunteers on the same tasks. To measure the human participants’ confidence, the researchers asked people to place bets on their answers. The participants earned money for correct bets and lost money for incorrect bets. Similar to the models, the human subjects were more confident for sounds whose location or pitch could be estimated precisely, but less confident when there was more ambiguity about the location or pitch of the sound.</p>
+      <div class="zh-trans" id="zh-p5" hidden>研究人员让计算模型和人类志愿者完成同样的任务。为了测量人类参与者的信心，研究人员让受试者对自己的答案下注：猜对了赢钱，猜错了输钱。<br><br>与模型类似，人类受试者对位置或音高能被精确判断的声音更有信心；而当声音的位置或音高更含糊时，他们的信心就更低。</div>
+      <div class="notes"><span class="note"><b>computational models and human volunteers</b> 计算模型与人类志愿者（computational 计算的；volunteer 志愿者）</span><span class="note"><b>place bets on their answers</b> 对自己的答案下注（place a bet on sth 对……下注）</span><span class="note"><b>whose location or pitch could be estimated precisely</b> 其位置或音高能被精确判断的声音（whose 引导定语从句；pitch 音高）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">perception</td><td class="ph">/pəˈsepʃn/</td><td class="pos">n.</td><td>知觉；感知；看法</td><td class="ex">sensory perception is often imprecise in cases like these</td></tr>
+        <tr><td class="vw">sensory</td><td class="ph">/ˈsensəri/</td><td class="pos">adj.</td><td>感官的；感觉的</td><td class="ex">sensory perception is often imprecise in cases like these</td></tr>
+        <tr><td class="vw">imprecise</td><td class="ph">/ˌɪmprɪˈsaɪs/</td><td class="pos">adj.</td><td>不精确的；不准确的</td><td class="ex">sensory perception is often imprecise in cases like these</td></tr>
+        <tr><td class="vw">quantitatively</td><td class="ph">/ˈkwɒntɪtətɪvli/</td><td class="pos">adv.</td><td>定量地；从数量上</td><td class="ex">they haven’t had a good way to quantitatively model this phenomenon</td></tr>
+        <tr><td class="vw">uncertainty</td><td class="ph">/ʌnˈsɜːtnti/</td><td class="pos">n.</td><td>不确定性；拿不准</td><td class="ex">a study from MIT uses a new model of perceptual uncertainty</td></tr>
+        <tr><td class="vw">distribution</td><td class="ph">/ˌdɪstrɪˈbjuːʃn/</td><td class="pos">n.</td><td>分布；分配；分发</td><td class="ex">produce a distribution of possible answers, rather than a single best estimate</td></tr>
+        <tr><td class="vw">estimate</td><td class="ph">/ˈestɪmeɪt/</td><td class="pos">v./n.</td><td>估计；估算；估计值</td><td class="ex">where the answer is easy to estimate</td></tr>
+        <tr><td class="vw">narrow</td><td class="ph">/ˈnærəʊ/</td><td class="pos">adj.</td><td>窄的；（范围）小的；勉强的</td><td class="ex">they produce a very narrow range of predictions</td></tr>
+        <tr><td class="vw">variable</td><td class="ph">/ˈveəriəbl/</td><td class="pos">n./adj.</td><td>变量；可变的</td><td class="ex">the variable can’t be estimated precisely</td></tr>
+        <tr><td class="vw">precisely</td><td class="ph">/prɪˈsaɪsli/</td><td class="pos">adv.</td><td>精确地；确切地；正是</td><td class="ex">the variable can’t be estimated precisely</td></tr>
+        <tr><td class="vw">intensity</td><td class="ph">/ɪnˈtensəti/</td><td class="pos">n.</td><td>强度；烈度；强度值</td><td class="ex">at slightly different times and intensities</td></tr>
+        <tr><td class="vw">ambiguous</td><td class="ph">/æmˈbɪɡjuəs/</td><td class="pos">adj.</td><td>模棱两可的；含混的；有歧义的</td><td class="ex">These differences can sometimes be ambiguous.</td></tr>
+        <tr><td class="vw">localization</td><td class="ph">/ˌləʊkəlaɪˈzeɪʃn/</td><td class="pos">n.</td><td>定位；局部化</td><td class="ex">a neural network that can perform tasks such as sound localization</td></tr>
+        <tr><td class="vw">confidence</td><td class="ph">/ˈkɒnfɪdəns/</td><td class="pos">n.</td><td>信心；把握；信任；置信度</td><td class="ex">rate its own confidence in its predictions</td></tr>
+        <tr><td class="vw">pitch</td><td class="ph">/pɪtʃ/</td><td class="pos">n.</td><td>音高；投掷；推销</td><td class="ex">sounds whose location or pitch could be estimated precisely</td></tr>
+        <tr><td class="vw">alignment</td><td class="ph">/əˈlaɪnmənt/</td><td class="pos">n.</td><td>一致；对齐；结盟</td><td class="ex">there’s this fairly tight alignment between the model judgments and humans</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-perception">
+    <h3 class="fw-h"><span class="fw-w">1. perception</span><span class="fw-ph">/pəˈsepʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">知觉；感知；看法</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">per-</span>（彻底、穿过）＋ <span class="k-rt">cept-</span>（拿、抓，拉丁 capere 的变体）＋ <span class="k-suf">-ion</span>（名词后缀）。字面义：把外界的信息“彻底抓进来”——感官接收并理解 → 知觉。</p><div class="wt"><div class="wt-root"><b>拉丁 capere · 抓、取</b><span>take —— 感官把外面的信息“抓”进来，就成了知觉</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 percipere · 抓透、领会</b><span>主干形态 cept- ｜ 抓住信息 → 形成知觉</span></div>
+<div class="wt-card hi"><div class="wt-cw">perception <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">per-</span>（彻底）＋ <span class="k-rt">cept-</span>（抓）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">知觉；感知；看法</div></div>
+<div class="wt-card"><div class="wt-cw">perceptive</div><div class="wt-bd"><span class="k-pre">per-</span> ＋ <span class="k-rt">cept-</span> ＋ <span class="k-suf">-ive</span>（……的）</div><div class="wt-m">敏锐的；有洞察力的</div></div>
+<div class="wt-card"><div class="wt-cw">perceptual</div><div class="wt-bd"><span class="k-pre">per-</span> ＋ <span class="k-rt">cept-</span> ＋ <span class="k-suf">-ual</span>（……的）</div><div class="wt-m">知觉的；感知的（原文 perceptual uncertainty）</div></div>
+<div class="wt-card"><div class="wt-cw">percept</div><div class="wt-bd"><span class="k-pre">per-</span> ＋ <span class="k-rt">cept-</span></div><div class="wt-m">感知到的对象；知觉印象</div></div>
+<div class="wt-note"><b>搭配</b><span>sensory perception 感官知觉（原文）</span><span>a widespread perception that… 一种普遍的看法……</span><span>visual / auditory perception 视觉 / 听觉知觉</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一个“拿”，换个方向</b><span>ad- 朝这边拿＝接受；ex- 拿出去＝除外；inter- 从中间拿＝拦截</span></div>
+<div class="wt-card"><div class="wt-cw">accept</div><div class="wt-bd"><span class="k-pre">ac-</span>（← ad 朝向）＋ <span class="k-rt">cept-</span>（拿）</div><div class="wt-m">接过来 → 接受；认可</div></div>
+<div class="wt-card"><div class="wt-cw">except</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">cept-</span>（拿）</div><div class="wt-m">拿出去 → 除……之外</div></div>
+<div class="wt-card"><div class="wt-cw">intercept</div><div class="wt-bd"><span class="k-pre">inter-</span>（在中间）＋ <span class="k-rt">cept-</span>（拿）</div><div class="wt-m">在半路拿走 → 拦截；截获</div></div>
+<div class="wt-card"><div class="wt-cw">concept</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-rt">cept-</span>（抓）</div><div class="wt-m">抓到一起、装进脑子 → 概念</div></div>
+<div class="wt-note"><b>一词一景</b><span>accept 接过来 · except 拿出去 · intercept 半路截走 · concept 抓在一起</span><span>词根都是 cept-，前面的前缀决定方向</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>cap- / cip- · 同根的另外两张脸</b><span>capere 的元音一变，又是新的一组词</span></div>
+<div class="wt-card"><div class="wt-cw">capture</div><div class="wt-bd"><span class="k-rt">capt-</span>（抓）＋ <span class="k-suf">-ure</span>（名词 / 动词）</div><div class="wt-m">抓住 → 捕获；夺得；拍摄</div></div>
+<div class="wt-card"><div class="wt-cw">capable</div><div class="wt-bd"><span class="k-rt">cap-</span>（拿得住）＋ <span class="k-suf">-able</span>（能……的）</div><div class="wt-m">能拿得住的 → 有能力的</div></div>
+<div class="wt-card"><div class="wt-cw">participate</div><div class="wt-bd"><span class="k-rt">part-</span>（一份）＋ <span class="k-rt">cip-</span>（拿）＋ <span class="k-suf">-ate</span></div><div class="wt-m">拿一份 → 参与（名词 participation）</div></div>
+<div class="wt-card"><div class="wt-cw">anticipate</div><div class="wt-bd"><span class="k-pre">anti-</span>（← ante 提前）＋ <span class="k-rt">cip-</span>（拿）＋ <span class="k-suf">-ate</span></div><div class="wt-m">提前拿到 → 预料；先行</div></div>
+<div class="wt-note"><b>防混</b><span>perception 是“接住信息”（-cept-）；percent 是“每一百”（per cent）</span><span>动词是 perceive，名词是 perception；别拼成 percive</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · accept（接受）与 concept（概念）。</b>它们都来自拉丁 capere“抓、取”：accept 是把东西朝自己这边“拿过来”，concept 是把零散的特征“抓到一起”。perception 用的是同一个“拿”，只是前缀 per- 表示“彻底、穿过”——感官把信息完整接住，就成了“知觉”。</p><p><b>历史演变。</b>拉丁 percipere“抓住、领会”（per- 彻底 ＋ capere 抓）→ 名词 perceptio → 经古法语进入英语（15 世纪起）→ 最初多指“领会、理解”，后来逐渐固定为“感官知觉”（sensory perception）→ 现代心理学与哲学常用词：perceptual 知觉的，perceptive 人很敏锐。原文 <b>sensory perception is often imprecise</b> 用的是心理学本义：感官告诉我们的东西，并不总是准确。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the way you notice things, especially with your senses; the ability to understand or be aware of something; a belief or opinion held by many people.</p><p><b>基本义 → 衍生义。</b>基本义：感官接受到的“知觉” → ① 感官层面：视觉、听觉、痛觉等知觉（sensory perception）；② 心理/认知层面：感知方式（public perception 公众看法）；③ 看法、印象（a general perception that… 普遍认为……）；④ 派生：perceive 动词“察觉”；perceptive 形容词“敏锐的”；perceptual 形容词“知觉的”。</p><ul class="fw-ex"><li>Scientists have long known that sensory perception is often imprecise in cases like these.<span>原文：科学家早就知道，在这类情况下，感官知觉常常并不精确。</span></li><li>Our perception of a sound’s direction depends partly on the tiny differences between the two ears.<span>我们对声音方向的知觉，部分取决于两耳之间的细微差异。</span></li><li>It is a common perception that people use only 10 percent of their brains—which is not true.<span>一种普遍看法是人只用了大脑的 10%——这不是真的。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>awareness（察觉、意识，偏“知道有”）；sensation（感觉，偏身体感受，如冷热痛）；insight（洞察，偏理解）；view（看法）。</p><p><b>反义 · </b>obliviousness（毫无察觉，名词）；insensitivity（不敏感）；misperception（错误知觉）。</p><p><b>形近 · </b>perception（知觉，名词）vs. perceive（察觉，动词）vs. perceptive（敏锐的）vs. perceptual（知觉的）vs. percentage（百分比，别混）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-precisely">
+    <h3 class="fw-h"><span class="fw-w">2. precisely</span><span class="fw-ph">/prɪˈsaɪsli/</span><span class="fw-pos">adv.</span><span class="fw-zh">精确地；确切地；正是</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">pre-</span>（在前、提前）＋ <span class="k-rt">cis-</span>（切，拉丁 caedere）＋ <span class="k-suf">-e</span>（形容词词尾）＋ <span class="k-suf">-ly</span>（副词后缀）。字面义：提前切干净、切短到刚好 → 精确地。</p><div class="wt"><div class="wt-root"><b>拉丁 caedere · 切、砍</b><span>cut —— 把多余的切掉，剩下的才“精确”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 praecidere · 切短、切干净</b><span>主干形态 cise / cis ｜ 长短刚好，不多不少</span></div>
+<div class="wt-card hi"><div class="wt-cw">precisely <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">pre-</span> ＋ <span class="k-rt">cis-</span> ＋ <span class="k-suf">-e</span> ＋ <span class="k-suf">-ly</span></div><div class="wt-m">精确地；确切地（原文 can’t be estimated precisely）</div></div>
+<div class="wt-card"><div class="wt-cw">precise</div><div class="wt-bd"><span class="k-pre">pre-</span> ＋ <span class="k-rt">cise</span></div><div class="wt-m">精确的；确切的（形容词）</div></div>
+<div class="wt-card"><div class="wt-cw">precision</div><div class="wt-bd"><span class="k-pre">pre-</span> ＋ <span class="k-rt">cis-</span> ＋ <span class="k-suf">-ion</span></div><div class="wt-m">精确；精密（名词）</div></div>
+<div class="wt-card"><div class="wt-cw">imprecise</div><div class="wt-bd"><span class="k-pre">im-</span>（不）＋ <span class="k-rt">precise</span></div><div class="wt-m">不精确的；不准确的（原文）</div></div>
+<div class="wt-note"><b>搭配</b><span>precisely because… 恰恰因为……</span><span>to be precise 确切地说</span><span>estimate / measure sth precisely 精确估计 / 测量</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一把“切刀”的四种用法</b><span>de- 切掉 → 决定；con- 切短 → 简明；in- 切入 → 切口</span></div>
+<div class="wt-card"><div class="wt-cw">decide</div><div class="wt-bd"><span class="k-pre">de-</span>（离开）＋ <span class="k-rt">cid-</span>（切）＋ <span class="k-suf">-e</span></div><div class="wt-m">切掉其他选项 → 决定（名词 decision）</div></div>
+<div class="wt-card"><div class="wt-cw">concise</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-rt">cis-</span>（切）＋ <span class="k-suf">-e</span></div><div class="wt-m">切得简短 → 简明的</div></div>
+<div class="wt-card"><div class="wt-cw">excise</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">cis-</span>（切）＋ <span class="k-suf">-e</span></div><div class="wt-m">切出去 → 切除；消费税</div></div>
+<div class="wt-card"><div class="wt-cw">incision</div><div class="wt-bd"><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">cis-</span>（切）＋ <span class="k-suf">-ion</span></div><div class="wt-m">切进去 → 切口；外科切开</div></div>
+<div class="wt-note"><b>彩蛋</b><span>scissors 剪刀也来自 caedere 的变体</span><span>decide 的字面画面：把别的方案一刀切掉</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>-cide · 砍“人”的那把刀</b><span>同一个 caedere，后面接谁，就“杀”谁</span></div>
+<div class="wt-card"><div class="wt-cw">suicide</div><div class="wt-bd"><span class="k-rt">sui-</span>（自己）＋ <span class="k-rt">cide</span>（杀）</div><div class="wt-m">自杀</div></div>
+<div class="wt-card"><div class="wt-cw">homicide</div><div class="wt-bd"><span class="k-rt">homi-</span>（人）＋ <span class="k-rt">cide</span>（杀）</div><div class="wt-m">他杀；杀人（homicide detective 凶杀组警探）</div></div>
+<div class="wt-card"><div class="wt-cw">pesticide</div><div class="wt-bd"><span class="k-rt">pest-</span>（害虫）＋ <span class="k-rt">cide</span>（杀）</div><div class="wt-m">杀虫剂</div></div>
+<div class="wt-note"><b>防混</b><span>-cise / -cision 是“切”这个动作（precise、decision）</span><span>-cide 是“杀”的结果（suicide、pesticide）</span><span>precisely ≠ precious（珍贵的）——中间少一个 -ou-</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · decide（决定）与 scissors（剪刀）。</b>decide 的字面义是“把别的选项切掉”；scissors 就是“切的工具”。它们和 precisely 共享拉丁 caedere“切、砍”。</p><p><b>历史演变。</b>拉丁 praecidere“切掉、切短”→ 过去分词 praecisus“被切短的”→ 中世纪拉丁语引申为“简明、准确”→ 16 世纪英语 precise，最初还带“拘泥的、刻板的”意味 → 17 世纪起 precisely 作副词“精确地、恰好” → 现代口语里单说 <b>Precisely!</b> 就是“正是如此！”。原文 <b>the variable can’t be estimated precisely</b>：变量没法被“精确地”估计出来。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>in an exact and accurate way; used to emphasize that something is exactly right; (as a reply) used to express agreement.</p><p><b>基本义 → 衍生义。</b>基本义：准确地、精确地 → ① 测量/估计：精确地（measure precisely）；② 表达：确切地、清楚地（to be precise, …）；③ 强调“恰好、正是”（precisely because 恰恰因为；at precisely 8 o’clock 正好八点）；④ 口语应答 Precisely! 正是如此；⑤ 派生 precise / precision / imprecise。</p><ul class="fw-ex"><li>“If you’re in a situation where the variable can’t be estimated precisely, for example, looking through fog, then the model is going to do better by having a broad distribution.”<span>原文：如果你处在一个变量无法被精确估计的情境里——比如隔着雾看东西——模型给出一个宽的分布反而会更好。</span></li><li>To be precise, the meeting starts at 8:05, not 8:00.<span>确切地说，会议是 8:05 开始，不是 8:00。</span></li><li>She chose that job precisely because it let her spend more time with her parents.<span>她选那份工作，恰恰是因为它能让她多陪陪父母。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>exactly（完全准确；也作“正是”）；accurately（准确地，强调符合事实）；correctly（正确地）；right（口语“正好”）。</p><p><b>反义 · </b>roughly（粗略地）；approximately（大约）；imprecisely（不精确地）；vaguely（含糊地）。</p><p><b>形近 · </b>precise（精确的，形容词）vs. precision（精确，名词）vs. precious（珍贵的，别混）vs. concise（简明的）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-distribution">
+    <h3 class="fw-h"><span class="fw-w">3. distribution</span><span class="fw-ph">/ˌdɪstrɪˈbjuːʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">分布；分配；分发；分销</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">dis-</span>（分开、散开）＋ <span class="k-rt">tribut-</span>（给予、分给，拉丁 tribuere）＋ <span class="k-suf">-ion</span>（名词后缀）。字面义：分开来给 → 分发 → 分布。</p><div class="wt"><div class="wt-root"><b>拉丁 tribuere · 分配、给予</b><span>allot —— 原义是“分给各部落（tribus）”，后来泛指“给”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 distribuere · 分开来给</b><span>主干形态 tribut- ｜ 给出去、散开去</span></div>
+<div class="wt-card hi"><div class="wt-cw">distribution <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">dis-</span>（分开）＋ <span class="k-rt">tribut-</span>（给）＋ <span class="k-suf">-ion</span></div><div class="wt-m">分布；分配；分发（原文 broad / narrow distribution）</div></div>
+<div class="wt-card"><div class="wt-cw">distribute</div><div class="wt-bd"><span class="k-pre">dis-</span> ＋ <span class="k-rt">tribut-</span> ＋ <span class="k-suf">-e</span></div><div class="wt-m">分发；分配；散布（动词）</div></div>
+<div class="wt-card"><div class="wt-cw">distributor</div><div class="wt-bd"><span class="k-pre">dis-</span> ＋ <span class="k-rt">tribut-</span> ＋ <span class="k-suf">-or</span></div><div class="wt-m">分销商；经销商；分配器</div></div>
+<div class="wt-card"><div class="wt-cw">distributive</div><div class="wt-bd"><span class="k-pre">dis-</span> ＋ <span class="k-rt">tribut-</span> ＋ <span class="k-suf">-ive</span></div><div class="wt-m">分配的；分发的（形容词）</div></div>
+<div class="wt-note"><b>搭配</b><span>a broad / narrow distribution 宽 / 窄的分布（原文）</span><span>the distribution of wealth / income 财富 / 收入分配</span><span>distribution channel 分销渠道</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一个“给”，换个前缀</b><span>ad- 给过去 → 归因；con- 一起给 → 贡献；re- 给回去 → 报应</span></div>
+<div class="wt-card"><div class="wt-cw">attribute</div><div class="wt-bd"><span class="k-pre">at-</span>（← ad 朝向）＋ <span class="k-rt">tribut-</span>（给）＋ <span class="k-suf">-e</span></div><div class="wt-m">把……归给 → 归因于；属性</div></div>
+<div class="wt-card"><div class="wt-cw">contribute</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-rt">tribut-</span>（给）＋ <span class="k-suf">-e</span></div><div class="wt-m">一起给 → 贡献；投稿；促成</div></div>
+<div class="wt-card"><div class="wt-cw">tribute</div><div class="wt-bd"><span class="k-rt">tribut-</span>（给）＋ <span class="k-suf">-e</span></div><div class="wt-m">献给对方的 → 致敬；贡品</div></div>
+<div class="wt-card"><div class="wt-cw">retribution</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">tribut-</span>（给）＋ <span class="k-suf">-ion</span></div><div class="wt-m">给回去 → 报应；惩罚</div></div>
+<div class="wt-note"><b>一词一景</b><span>attribute 把账归到某个原因 · contribute 往共同池子里给</span><span>tribute 是“献上去的敬意”，retribution 是“还回去的账”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>统计与日常里的 distribution</b><span>从概率分布到人口分布、分销渠道</span></div>
+<div class="wt-card"><div class="wt-cw">normal distribution</div><div class="wt-bd"><span class="k-rt">normal</span>（正态）＋ <span class="k-rt">distribution</span>（分布）</div><div class="wt-m">正态分布（钟形曲线）</div></div>
+<div class="wt-card"><div class="wt-cw">population distribution</div><div class="wt-bd"><span class="k-rt">population</span>（人口）＋ <span class="k-rt">distribution</span>（分布）</div><div class="wt-m">人口分布</div></div>
+<div class="wt-card"><div class="wt-cw">probability distribution</div><div class="wt-bd"><span class="k-rt">probability</span>（概率）＋ <span class="k-rt">distribution</span></div><div class="wt-m">概率分布：每个结果出现的可能性</div></div>
+<div class="wt-note"><b>统计直觉</b><span>分布 = 把所有可能结果和各自出现的可能性摆在一起看</span><span>窄分布 = 很确定；宽分布 = 没把握（原文的用法）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · tribe（部落）与 tribute（致敬）。</b>古罗马把公民按部落（tribus）划分，tribuere 原义就是“分给各部落”，后来泛指“给予、分配”；tribute 原指各部落“交上去”的贡品或敬意。</p><p><b>历史演变。</b>拉丁 distribuere“分开给予”→ distributio“分配”→ 14 世纪进入英语作 distribution，先指“分配、分发”→ 17 世纪后用于地理与生物：the distribution of plants（植物分布）→ 18–19 世纪统计学兴起：frequency distribution（频数分布）、probability distribution（概率分布）→ 现代商业里又指“分销、发行”（film distribution 影片发行）。原文 <b>a broad / narrow distribution of answers</b> 用的是统计义：模型不是只报一个答案，而是给出一整片“可能答案的范围”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the way in which something is shared out among a group or spread over an area; the arrangement of data values showing how often each occurs; the action of delivering goods to shops.</p><p><b>基本义 → 衍生义。</b>基本义：分开来给 → ① 分配：the distribution of food / wealth（物资、财富分配）；② 分布：the geographic distribution of a species（物种的地理分布）、population distribution（人口分布）；③ 统计：probability distribution（概率分布）、normal distribution（正态分布）；④ 商业：分销、发行（distribution channel、film distribution）；⑤ 动词 distribute，名词 distributor。</p><ul class="fw-ex"><li>In situations where the answer is easy to estimate, they produce a very narrow range of predictions; when the task is harder, the distribution is broader.<span>原文改写：答案容易估计时，模型的预测范围很窄；任务更难时，这个分布就更宽。</span></li><li>The map shows the distribution of rainfall across the province: the coast gets twice as much as the inland hills.<span>这张地图显示了全省的降水分布：沿海的雨量是内陆山区的两倍。</span></li><li>A broad distribution means the model is not sure: many different answers are still possible.<span>宽分布意味着模型也没把握：很多不同的答案仍然都有可能。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>allocation（分配、拨款，偏资源）；dispersal / dispersion（散布、分散，偏空间）；delivery（递送）；spread（分布范围，口语）。</p><p><b>反义 · </b>collection（收集）；concentration（集中）；gathering（聚集）。</p><p><b>形近 · </b>distribution（分布）vs. contribute（贡献）vs. attribute（归因于；属性）vs. retribution（报应）——都是 -tribute 家族；distribute 的双 t 别漏。</p></div>
+  </article>
+
+  <article class="fw" id="fw-ambiguous">
+    <h3 class="fw-h"><span class="fw-w">4. ambiguous</span><span class="fw-ph">/æmˈbɪɡjuəs/</span><span class="fw-pos">adj.</span><span class="fw-zh">模棱两可的；含混的；有歧义的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">ambi-</span>（两边、两者，拉丁 ambo）＋ <span class="k-rt">ig-</span>（驱动、走，拉丁 agere 的变体）＋ <span class="k-suf">-ous</span>（形容词后缀）。字面义：往两边都推得通 → 有两种解释 → 含混的。</p><div class="wt"><div class="wt-root"><b>拉丁 agere · 驱动、做</b><span>drive / do —— 词干 ag- / act- / ig-，“推着走”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 ambiguus · 两边摇摆</b><span>主干形态 ig- ｜ 两种解释都站得住</span></div>
+<div class="wt-card hi"><div class="wt-cw">ambiguous <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">ambi-</span>（两边）＋ <span class="k-rt">ig-</span>（驱动）＋ <span class="k-suf">-ous</span>（……的）</div><div class="wt-m">模棱两可的；含混的；有歧义的（原文）</div></div>
+<div class="wt-card"><div class="wt-cw">ambiguity</div><div class="wt-bd"><span class="k-pre">ambi-</span> ＋ <span class="k-rt">ig-</span> ＋ <span class="k-suf">-uity</span>（名词）</div><div class="wt-m">歧义；含混；模棱两可之处</div></div>
+<div class="wt-card"><div class="wt-cw">ambiguously</div><div class="wt-bd"><span class="k-pre">ambi-</span> ＋ <span class="k-rt">ig-</span> ＋ <span class="k-suf">-ously</span></div><div class="wt-m">含糊地；模棱两可地</div></div>
+<div class="wt-card"><div class="wt-cw">unambiguous</div><div class="wt-bd"><span class="k-pre">un-</span>（不）＋ <span class="k-rt">ambiguous</span></div><div class="wt-m">不含糊的；明确的</div></div>
+<div class="wt-note"><b>搭配</b><span>an ambiguous answer / smile 含糊的回答 / 意味深长的笑</span><span>deliberately ambiguous 故意说得模棱两可</span><span>more ambiguity about the location of the sound 声音的位置更含糊（原文）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>agere “做、驱动”的一家</b><span>action 行动、agent 做事的人、agenda 要做的事</span></div>
+<div class="wt-card"><div class="wt-cw">act</div><div class="wt-bd"><span class="k-rt">act-</span>（做、行动）</div><div class="wt-m">行动；表演</div></div>
+<div class="wt-card"><div class="wt-cw">agent</div><div class="wt-bd"><span class="k-rt">ag-</span>（做）＋ <span class="k-suf">-ent</span>（人）</div><div class="wt-m">做事的人 → 代理人；动因</div></div>
+<div class="wt-card"><div class="wt-cw">agenda</div><div class="wt-bd"><span class="k-rt">ag-</span>（做）＋ <span class="k-suf">-enda</span>（该做的事，复数）</div><div class="wt-m">待办事项 → 议程</div></div>
+<div class="wt-card"><div class="wt-cw">navigate</div><div class="wt-bd"><span class="k-rt">nav</span>（船）＋ <span class="k-rt">ig-</span>（驱动）＋ <span class="k-suf">-ate</span></div><div class="wt-m">驾船 → 导航；航行</div></div>
+<div class="wt-note"><b>彩蛋</b><span>agent 的字面义就是“在做的人”</span><span>agenda 是拉丁语“该做的事”的复数，原样搬进英语</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>ambi- “两边”的一家</b><span>两个都想要、两条路都能走</span></div>
+<div class="wt-card"><div class="wt-cw">ambition</div><div class="wt-bd"><span class="k-pre">ambi-</span>（两边）＋ <span class="k-rt">it-</span>（走）＋ <span class="k-suf">-ion</span></div><div class="wt-m">古罗马“四处奔走拉票”→ 野心；抱负</div></div>
+<div class="wt-card"><div class="wt-cw">ambivalent</div><div class="wt-bd"><span class="k-pre">ambi-</span>（两边）＋ <span class="k-rt">val-</span>（价值）＋ <span class="k-suf">-ent</span></div><div class="wt-m">两种感情都有的 → 矛盾的（爱恨交加）</div></div>
+<div class="wt-card"><div class="wt-cw">amphibian</div><div class="wt-bd"><span class="k-pre">amphi-</span>（两边）＋ <span class="k-rt">bio-</span>（生命）＋ <span class="k-suf">-an</span></div><div class="wt-m">水陆两栖的；两栖动物</div></div>
+<div class="wt-note"><b>防混</b><span>ambiguous 是“意思说不清”，ambivalent 是“心情两头拉”</span><span>ambiguous 没有常用动词，直接用 be ambiguous</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · act（行动）与 agent（代理人）。</b>它们都来自拉丁 agere“驱动、做”。ambiguous 也是 agere 家族：ambi- “两边” ＋ agere “驱动”→ 原义“在两边来回走、拿不定主意”→ 引申为“两种解释都说得通”。</p><p><b>历史演变。</b>拉丁 ambigere“在两边摇摆、争执”→ ambiguus“摇摆的、不确定的”→ 16 世纪英语 ambiguous“有歧义的、含糊的”→ 现代语言学与心理学高频词：ambiguous sentence（歧义句）、ambiguous stimulus（模糊刺激）。原文 <b>These differences can sometimes be ambiguous</b>：两耳之间的时间差与强度差有时并不明确，大脑无法一口断定声音来自哪边。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>able to be understood in more than one way; not clearly stated or defined; (of a feeling or expression) difficult to classify.</p><p><b>基本义 → 衍生义。</b>基本义：两种解释都通 → ① 语言：有歧义的（an ambiguous sentence / word）；② 信息/信号：含糊的、难以判断的（ambiguous results；the differences can sometimes be ambiguous）；③ 表情/态度：暧昧的、意味深长的（an ambiguous smile）；④ 名词 ambiguity：歧义、模棱两可。</p><ul class="fw-ex"><li>When we hear a sound such as a siren, the sound waves reach our right and left ears at slightly different times and intensities; these differences can sometimes be ambiguous.<span>原文：当我们听到警报器这样的声音时，声波到达左右耳的时间和强度略有不同；这些差异有时可能含混不清。</span></li><li>“The bank is on the left” is ambiguous if you cannot tell which bank—the riverbank or the money bank—I mean.<span>“bank 在左边”是有歧义的，如果你不知道我说的 bank 是河岸还是银行。</span></li><li>He gave an ambiguous smile: I still do not know whether he agreed or was making fun of me.<span>他笑得意味深长：我至今不知道他是同意了，还是在取笑我。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>vague（模糊、不具体，偏信息少）；unclear（不清楚，最中性）；equivocal（有意含糊、可作两解，书面）；obscure（晦涩难懂）。</p><p><b>反义 · </b>clear（清楚的）；unambiguous（不含糊的）；explicit（明确说出的）；definite（确定的）；precise（精确的）。</p><p><b>形近 · </b>ambiguous（歧义的）vs. ambivalent（感情矛盾的）vs. ambitious（有野心的）——都是 ambi- 开头，看中间词根：ig- 走 / val- 价值 / it- 走。</p></div>
+  </article>
+
+  <article class="fw" id="fw-confidence">
+    <h3 class="fw-h"><span class="fw-w">5. confidence</span><span class="fw-ph">/ˈkɒnfɪdəns/</span><span class="fw-pos">n.</span><span class="fw-zh">信心；把握；信任；置信度</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">con-</span>（完全，com- 的加强形式）＋ <span class="k-rt">fid-</span>（信任，拉丁 fidere）＋ <span class="k-suf">-ence</span>（名词后缀）。字面义：完全相信 → 信心；把握。</p><div class="wt"><div class="wt-root"><b>拉丁 fidere · 信任</b><span>trust —— 把心交托出去的那份“信”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 confidere · 完全相信</b><span>主干形态 fid- / fident- ｜ 对自己有把握，对别人有信任</span></div>
+<div class="wt-card hi"><div class="wt-cw">confidence <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">con-</span>（完全）＋ <span class="k-rt">fid-</span>（信任）＋ <span class="k-suf">-ence</span></div><div class="wt-m">信心；把握；信任（原文 confidence judgements）</div></div>
+<div class="wt-card"><div class="wt-cw">confident</div><div class="wt-bd"><span class="k-pre">con-</span> ＋ <span class="k-rt">fid-</span> ＋ <span class="k-suf">-ent</span>（……的）</div><div class="wt-m">自信的；确信的（形容词）</div></div>
+<div class="wt-card"><div class="wt-cw">confide</div><div class="wt-bd"><span class="k-pre">con-</span> ＋ <span class="k-rt">fid-</span> ＋ <span class="k-suf">-e</span></div><div class="wt-m">把心交给 → 倾诉；托付（confide in sb）</div></div>
+<div class="wt-card"><div class="wt-cw">confidential</div><div class="wt-bd"><span class="k-pre">con-</span> ＋ <span class="k-rt">fid-</span> ＋ <span class="k-suf">-ential</span></div><div class="wt-m">被托付信任的 → 机密的</div></div>
+<div class="wt-note"><b>搭配</b><span>rate one’s confidence in predictions 给自己的预测打信心分（原文）</span><span>have / lack confidence in… 对……有信心 / 没信心</span><span>a confidence interval 置信区间（统计）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>fid- “信任”的另外几支</b><span>忠诚、背叛、受托、真诚——都是“信”的不同方向</span></div>
+<div class="wt-card"><div class="wt-cw">fidelity</div><div class="wt-bd"><span class="k-rt">fid-</span>（信任）＋ <span class="k-suf">-elity</span>（性质）</div><div class="wt-m">忠诚；保真度（high fidelity 高保真）</div></div>
+<div class="wt-card"><div class="wt-cw">infidelity</div><div class="wt-bd"><span class="k-pre">in-</span>（不）＋ <span class="k-rt">fid-</span> ＋ <span class="k-suf">-elity</span></div><div class="wt-m">不忠；背叛</div></div>
+<div class="wt-card"><div class="wt-cw">fiduciary</div><div class="wt-bd"><span class="k-rt">fid-</span>（信任）＋ <span class="k-suf">-uciary</span>（关系的）</div><div class="wt-m">受托的（fiduciary duty 受托责任）</div></div>
+<div class="wt-card"><div class="wt-cw">bona fide</div><div class="wt-bd"><span class="k-rt">bona</span>（好）＋ <span class="k-rt">fide</span>（信任）</div><div class="wt-m">出于真诚的 → 真正的；真诚的</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>faith（信仰）与 fidelity（忠诚）同源，都从“信”出发</span><span>bona fide 是拉丁语原样进入英语的法律用语：真诚的、真正的</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>循证与统计里的 confidence</b><span>从自信到置信区间</span></div>
+<div class="wt-card"><div class="wt-cw">self-confidence</div><div class="wt-bd"><span class="k-rt">self-</span>（自己）＋ <span class="k-rt">confidence</span></div><div class="wt-m">自信心</div></div>
+<div class="wt-card"><div class="wt-cw">overconfidence</div><div class="wt-bd"><span class="k-pre">over-</span>（过度）＋ <span class="k-rt">confidence</span></div><div class="wt-m">过度自信（行为经济学热词）</div></div>
+<div class="wt-card"><div class="wt-cw">confidence interval</div><div class="wt-bd"><span class="k-rt">confidence</span> ＋ <span class="k-rt">interval</span>（区间）</div><div class="wt-m">置信区间：统计估计的“可能范围”</div></div>
+<div class="wt-note"><b>辨析口诀</b><span>confident 是“我有把握”，certain 是“我确定”（更强、无保留）</span><span>confidence 是“信心”；confidant 是“知己”（人）；confidential 是“机密的”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · faith（信仰）与 fidelity（忠诚）。</b>它们和 confidence 共享拉丁词根 fidere“信任”，再往前是 fides“信、忠实”。con- 表示“完全”，所以 confidence 的字面义就是“完全地信任”——先是对自己能力的把握，后来也指“对别人的信任”。</p><p><b>历史演变。</b>拉丁 fides“信任、信义”→ fidere“信任”→ confidere“完全相信、大胆托付”→ 15 世纪英语 confidence，最初主要表示“对别人或对自己的信任”→ 19–20 世纪心理学与统计学赋予它新义：confidence judgement（信心判断）、confidence interval（置信区间）。原文 <b>rate its own confidence in its predictions</b>：让神经网络给自己的每一个预测“打一个信心分”；人类实验里则用下注来间接衡量 confidence。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a feeling of being sure about your own abilities or about something; a feeling of trust in someone; the belief that you can keep information secret (in confidence).</p><p><b>基本义 → 衍生义。</b>基本义：完全相信 → ① 对自己：信心、把握（have confidence in oneself）；② 对别人/事物：信任（win the confidence of…）；③ 心理学：信心判断（confidence judgement，对自己判断正确的主观把握）；④ 统计学：置信（confidence interval、confidence level）；⑤ 保密：in confidence（私下地）；派生：confident 形容词、confidant 知己、confidential 机密的。</p><ul class="fw-ex"><li>After building a neural network that can perform tasks such as sound localization and rate its own confidence in its predictions, the researchers compared its judgments with humans.<span>原文改写：研究者搭建了一个能完成声音定位等任务的神经网络，并让它给自己的预测打信心分，再与人类比较。</span></li><li>To measure the human participants’ confidence, the researchers asked people to place bets on their answers.<span>原文：为了测量人类参与者的信心，研究者让受试者对自己的答案下注。</span></li><li>She spoke slowly, but with confidence: every number came straight from the test report.<span>她说得很慢，但很有把握：每个数字都直接出自检测报告。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>certainty（确定，语气最强）；assurance（把握；保证，偏让人放心）；self-assurance（自信，偏气质）；trust（信任）。</p><p><b>反义 · </b>doubt（怀疑）；uncertainty（不确定）；diffidence（缺乏自信、拘谨）；insecurity（不安全感）；hesitation（犹豫）。</p><p><b>形近 · </b>confidence（信心，名词）vs. confident（自信的，形容词）vs. confidant（知己，人）vs. confidential（机密的）——看词尾：-ence 名词、-ent 形容词、-ant 人、-ential 性质。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Scientists have long known that sensory ______ is often imprecise in cases like these.</li>
+<li>If you are looking through fog, the variable can’t be estimated ______.</li>
+<li>When the task is hard, the model produces a broad ______ of possible answers instead of a single best guess.</li>
+<li>The differences between the two ears can sometimes be ______, so the brain is not sure where the sound comes from.</li>
+<li>To measure the participants’ ______, the researchers asked them to place bets on their answers.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>perception</b> — sensory perception 感官知觉。</li>
+<li><b>precisely</b> — can’t be estimated precisely 无法被精确估计。</li>
+<li><b>distribution</b> — a broad distribution of possible answers 宽的可能答案分布。</li>
+<li><b>ambiguous</b> — 两耳线索有时含混不清，无法判断方向。</li>
+<li><b>confidence</b> — 用下注来测量参与者的信心。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Now, a study from MIT <span class="hl">uses a new model of perceptual uncertainty to show that</span> when conditions make it difficult to perceive sensory inputs, <span class="hl">the brain is able to accurately calculate</span> its own uncertainty.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>a study from MIT uses a new model … to show that …</b>（MIT 的一项研究用了一个新模型来表明……）。② <b>to show that …</b> 是不定式短语，说明这个模型的用途；that 引导宾语从句。③ 从句前半 <b>when conditions make it difficult to perceive sensory inputs</b> 是时间/条件状语从句；这里有个高频结构 <b>make it difficult to do sth</b>：it 是形式宾语，真正的宾语是后面的 to perceive…。④ 从句主干 <b>the brain is able to accurately calculate its own uncertainty</b>：be able to do 能够做；副词 accurately 修饰 calculate。⑤ 读法：先说研究用了什么（新模型）→ 模型表明了什么（条件越难，大脑越能算出自己有多不确定）。这是典型科普报道的“结论前置”句。</p>
+      <p class="tr"><b>译文：</b>如今，麻省理工学院的一项研究用一个关于知觉不确定性的新模型表明：当条件使人难以感知感官输入时，大脑能够准确地计算出自己的不确定性。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">To give</span> models the ability to estimate their own uncertainty, the MIT team <span class="hl">used an approach</span> first proposed in the 1990s, <span class="hl">which involves</span> training a neural network to produce a distribution of possible answers, <span class="hl">rather than</span> a single best estimate.</p>
+      <p class="break"><b>结构：</b>① 句首 <b>To give models the ability to estimate their own uncertainty</b> 是不定式短语作<b>目的状语</b>：为了让模型拥有估计自身不确定性的能力。give sb the ability to do sth（赋予某人做某事的能力）。② 主干很短：<b>the MIT team used an approach</b>（MIT 团队采用了一种方法）。③ <b>first proposed in the 1990s</b> 是过去分词短语作<b>后置定语</b>，修饰 approach：最早于 20 世纪 90 年代提出的。④ <b>which involves training a neural network to produce …</b> 是非限制性定语从句，指代 approach；involve doing sth（包含做某事），train sth to do sth（训练某物做某事）。⑤ <b>rather than</b> 对比两头：输出“可能答案的分布”而不是“单一的最佳估计”。⑥ 读法：目的 → 谁做了什么 → 这个方法是什么来头 → 具体怎么做 → 与旧做法差在哪。</p>
+      <p class="tr"><b>译文：</b>为了让模型具备估计自身不确定性的能力，MIT 团队采用了一种最早在 20 世纪 90 年代提出的方法：训练神经网络输出一个可能答案的分布，而不是单一的最佳估计。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">“If you’re in a situation <span class="hl">where the variable can’t be estimated precisely</span>, for example, looking through fog, then the model <span class="hl">is going to do better by having</span> a broad distribution, because it’s very unlikely <span class="hl">to be able to get</span> the answer exactly correct,” Govindarajan says.</p>
+      <p class="break"><b>结构：</b>① 引号内整体是 <b>if … then … because …</b> 的因果链，句末 <b>Govindarajan says</b> 是报道引语的常规写法（主谓不倒装）。② <b>If you’re in a situation where the variable can’t be estimated precisely</b>：where 引导定语从句修饰 situation（在“变量无法被精确估计”的情境中）；can’t be estimated 是被动语态。③ <b>for example, looking through fog</b> 是插入语，举例说明前面的情境。④ 主句 <b>the model is going to do better by having a broad distribution</b>：by + doing 表方式，“靠给出一个宽的分布，模型反而会表现更好”。⑤ <b>because it’s very unlikely to be able to get the answer exactly correct</b>：it 是形式主语，真正的主语是 to be able to…；be unlikely to do 不大可能做；get sth exactly correct 中 correct 作宾语补足语。⑥ 口语里常把 if 换成 when，意思几乎一样；注意 “going to do better” 是“将来会表现更好”，不是“动作正在进行”。</p>
+      <p class="tr"><b>译文：</b>“如果你处在一个变量无法被精确估计的情境里——比如隔着雾看东西——那么模型给出一个宽的分布反而会表现更好，因为它几乎不可能把答案完全猜对，”Govindarajan 说。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">When we hear a sound such as a siren, the sound waves <span class="hl">reach</span> our right and left ears <span class="hl">at slightly different times and intensities</span>, <span class="hl">depending on</span> what direction the sound is coming from.</p>
+      <p class="break"><b>结构：</b>① <b>When we hear a sound such as a siren</b> 是时间状语从句；such as a siren 举例，修饰 sound。② 主干：<b>the sound waves reach our right and left ears</b>（声波到达我们的左右耳）。③ <b>at slightly different times and intensities</b> 是介词短语作状语：在“略有不同的时间与强度”上到达两耳——slightly 修饰 different，different 同时修饰 times 和 intensities。④ <b>depending on …</b> 是现在分词短语作状语，逻辑主语是前面的声波到达方式，意思是“这取决于……”；后面 <b>what direction the sound is coming from</b> 是宾语从句，注意用<b>陈述语序</b>（what direction + 主语 the sound + 谓语 is coming from），不能写成 what direction is the sound coming from。⑤ 这一句讲的正是“双耳线索”（时间差、强度差），也是后文“差异有时会 ambiguous”的物理基础。</p>
+      <p class="tr"><b>译文：</b>当我们听到比如警报器这样的声音时，声波到达左右耳的时间和强度会略有不同，这取决于声音来自哪个方向。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>从两个场景出发：</b>烟感报警器只发<b>单一频率</b>，家里有好几台时很难立刻听出是哪台在响；昏暗房间里认出朋友也不容易。这类情况说明<b>感官知觉常常并不精确</b>（sensory perception is often imprecise），但人多少知道自己可能“不准”；此前科学界<b>没有办法定量建模</b>这一点。</li>
+        <li><b>旧模型的缺口：</b>过去十年的神经网络能模拟物体识别、声音定位等知觉任务，却通常只输出<b>一个答案</b>，<b>不含任何不确定性估计</b>（without including any estimate of uncertainty）。</li>
+        <li><b>新方法：</b>MIT 团队采用 1990 年代提出的思路，训练网络输出<b>可能答案的分布</b>而不是单一最佳估计；答案容易估计时预测范围<b>很窄</b>，任务更难时<b>更宽</b>。Govindarajan 的比喻是<b>隔着雾看东西</b>：给一个宽分布反而更合理。训练任务为<b>声音定位</b>与<b>音高知觉</b>，靠的是两耳之间微妙的时间差与强度差。</li>
+        <li><b>人类验证：</b>研究者让人类志愿者对答案<b>下注</b>来测量信心：猜对赢钱、猜错输钱。人对位置或音高能被精确判断的声音更自信，对更含糊的声音信心更低——与模型高度一致（fairly tight alignment），说明<b>人对不确定性的表征能准确反映知觉估计的真实不确定性</b>。</li>
+        <li><b>意义与延伸：</b>McDermott 说，以前不知道人这么会估计不确定性，是因为没有标准能说“真实情境下应有多不确定”。后续将研究<b>多声源与注意力</b>、<b>语音识别</b>、<b>噪声环境</b>和<b>听力障碍</b>。阅读提醒：任务限于实验室里的两种听觉任务，“下注”只是衡量信心的间接手段，模型与人类“一致”也不等于模型就等于大脑机制。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Scientists have long known that sensory <input type="text" data-ans="perception" data-alt="perception|sensation|feeling|awareness|sense|observation|judgment|judgement|understanding|impression" data-hint="感官知觉"> is often imprecise in cases like these.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>In situations where the answer is easy to estimate, the model produces a very <input type="text" data-ans="narrow" data-alt="narrow|small|limited|tight|restricted|short|modest|narrower" data-hint="很窄的范围"> range of predictions.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>To measure the human participants’ <input type="text" data-ans="confidence" data-alt="confidence|certainty|trust|belief|assurance|conviction|faith|self-confidence|sureness" data-hint="信心、把握">, the researchers asked people to place bets on their answers.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>The differences between the two ears can sometimes be <input type="text" data-ans="ambiguous" data-alt="ambiguous|unclear|vague|uncertain|confusing|ambivalent|doubtful|obscure" data-hint="含混的、难以判断的">, so the brain is not sure where the sound comes from.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>When the task is hard, the model generates a broad <input type="text" data-ans="distribution" data-alt="distribution|range|spread|spectrum|set|array|collection|band" data-hint="（答案的）分布"> of possible answers instead of a single best guess.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>文章用哪两个日常场景开头？它们共同说明了知觉的什么特点，以往研究又缺了什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>两个场景：</b>① 家里的<b>烟感报警器</b>（smoke detector）在响——它靠电池低电量时发出“嘀”声；难点在于它只有<b>单一频率</b>（just one frequency），如果家里有好几个探头，很难立刻判断是哪一个在响。② 在一个<b>灯光昏暗的房间</b>（a dimly lit room）那头认出朋友，也不容易。<br><br><b>共同说明的特点：</b>在这些情况下，<b>sensory perception is often imprecise</b>（感官知觉常常并不精确）；但人对自己什么时候可能“不准”是<b>有一些意识</b>的——原文：people have some awareness of when their perceptions may not be accurate。<br><br><b>过去缺什么：</b>直到最近，科学家<b>还没有一个好办法来定量地建模（quantitatively model）这种现象</b>——换句话说，没有人说得清“在具体情境下，一个人对自己的判断应该有多确定”。<br><br><b>MIT 的新模型：</b>用一个<b>知觉不确定性模型</b>（a new model of perceptual uncertainty）去检验——结论是：当条件让人难以感知感官输入时，<b>大脑能准确计算自己的不确定性</b>（the brain is able to accurately calculate its own uncertainty）。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>团队怎样让神经网络学会“知道自己有多不确定”？这种设计在实际情境里怎么表现？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>旧做法：</b>过去十年，神经网络已经能模拟物体识别、声音定位等人类知觉任务，但它们通常被设计成<b>只生成一个答案</b>（generate just one answer），<b>不包含任何不确定性估计</b>（without including any estimate of uncertainty）。<br><br><b>新做法：</b>MIT 团队用了 1990 年代首次提出的一种思路——训练神经网络输出一个<b>可能答案的分布</b>（a distribution of possible answers），而不是<b>单一的最佳估计</b>（a single best estimate）。这些模型仍是<b>标准的神经网络架构</b>，区别全在输出：给出“一片答案”而不是“一个答案”。<br><br><b>怎么表现：</b>答案容易估计时，预测范围<b>很窄</b>（a very narrow range of predictions）；任务更难时，范围就<b>更宽</b>（broader）。Govindarajan 举的例子是<b>隔着雾看东西</b>：变量无法被精确估计时，模型给一个宽分布反而更好——因为它几乎不可能把答案完全猜对。<br><br><b>训练任务：</b>两种听觉任务——<b>声音定位（sound localization）</b>和<b>音高知觉（pitch perception）</b>；它们都是日常生活要用的能力，比如判断警笛从哪个方向来、哪个烟感该换电池。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>人类实验如何测量“信心”？结果如何？这项研究的意义和后续方向是什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>怎么测：</b>研究者让<b>计算模型和人类志愿者</b>做同样的任务；为了测量人的信心，让参与者<b>对自己的答案下注（place bets）</b>：猜对赢钱，猜错输钱——用真金白银的赌注把“我有多确定”变成可量化的行为。<br><br><b>结果：</b>与模型类似，人对位置或音高能被<b>精确估计</b>的声音更有信心，对更<b>含糊</b>（more ambiguity）的声音信心更低。Govindarajan：人们估计得越准就越自信，任务精度越低就越不自信，而这两者的变化方式<b>与模型的预测一致</b>。McDermott：模型判断与人类之间“<b>相当紧密的一致</b>”（a fairly tight alignment）提示<b>人类其实很擅长估计不确定性</b>；之所以以前不知道，是因为没有一种办法能说清“在真实世界情境里，不确定性判断应该是多少”。<br><br><b>结论与意义：</b>人类对不确定性的表征，趋向于<b>准确反映知觉估计的真实不确定性</b>。<br><br><b>下一步：</b>研究同时听到多个声音时大脑如何计算不确定性、把注意力多放在某个声音上会怎样改变估计；还把方法推广到语音识别单词等任务，并考察<b>噪声环境</b>和<b>听力障碍</b>（hearing impairments）如何影响这种能力。<br><br><b>阅读提醒：</b>任务是实验室里的两种听觉任务；“下注”只是衡量信心、间接反映不确定性的手段；模型与人类“高度一致”，不等于模型就等于大脑的真实生理机制。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>To find out …, we asked … . When … was easy to …, they tended to …; when it was …, they were less … . The result suggests that …</b>”的骨架，写 3 句，讲一次你（或你们车间/班组）怎样“测一测大家有多确定”的小实验——比如猜一批板子的良率、猜机器异响在哪个位置、猜一条消息是真是假：<br>
+      <b>To find out how ______, we asked ______ to ______. When ______ was easy to ______, they tended to ______; when it was ______, they were less ______. The result suggests that ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>To find out how confident people are about a machine’s fault, we asked three technicians to point to the source of an unusual noise and to score their confidence from 0 to 100. When the noise came from a single bearing, they tended to give the same answer and high scores; when several motors were running at once, they were less sure and their guesses spread out. The result suggests that people do have a rough sense of their own uncertainty—and that a simple confidence score can make it visible.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写生活：）To find out how well my family could judge rain, we asked everyone to bet a small chore on tomorrow’s weather. When the sky was clear at sunset, they tended to agree and bet high; when the clouds looked ambiguous, they bet less and disagreed more. The result suggests that confidence itself carries information—especially when it drops.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>MIT News（2026-12-21，作者 Anne Trafton，栏目 research）：<br><a href="https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221" target="_blank" rel="noopener">Study finds the brain knows when its sensory perceptions may be off</a><br>
+      麻省理工学院新闻室发布的<b>研究报道</b>，属<b>机构稿</b>（与上一期 Live Science 媒体稿·书摘交替）。</span></div>
+      <div class="frow"><span class="fi">论文</span><span><a href="https://www.nature.com/articles/s41562-026-02624-z" target="_blank" rel="noopener">Task-optimized models of sensory uncertainty reproduce human confidence judgements</a>（<i>Nature Human Behaviour</i>，2026-12-21 上线；作者 Govindarajan, L. N.；Alavilli, S.；McDermott, J. H.；DOI: 10.1038/s41562-026-02624-z）。摘要同样指出：在声音定位与音高知觉两项任务中，人类信心随刺激不同而系统变化，并且与模型的信心变化一致。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机直连 news.mit.edu RSS 与文章页均返回 <b>200</b>；文章页正文去掉图片说明与开头 Press Inquiries 框后共 <b>23 段 942 词</b>，作逐段断言基准。本期五段取原段落 <b>3、10–11、12–13、15、18–19</b>（只删不改，合并处以空行分隔），合计 <b>370 词 / 全文 942 词 = 39.3%</b>。<br>
+      未选入的段落：第 1–2 段（烟感与多台报警器）、第 4–6 段（研究结论与 McDermott 引语、第一作者与期刊）、第 7–9 段（小标题 Modeling confidence、神经网络模拟知觉、单一答案缺口）、第 14 段（两种听觉任务）、第 16–17 段（单频声音与侧面声音更难定位；小标题 Accurate estimates）、第 20–22 段（对结果的解释、Govindarajan 引语、结论与未来计划）、第 23 段（资助信息）——只在中文导读、问答与总结里转述。<br>
+      <b>核对说明：</b>论文页 nature.com/articles/s41562-026-02624-z 返回 200，题名、期刊、上线日期 2026-12-21、作者署名与 DOI 与 MIT 报道一致；MIT 原文写作 “Nature Human Behavior”，期刊官方拼写为 <i>Nature Human Behaviour</i>。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“对比句”的节奏：Similarly 轻起，it may be hard to identify a friend 平稳；<b>sensory perception is often imprecise</b> 放慢、在 imprecise 上加重；最后一句 the brain is able to accurately calculate its own uncertainty 逐词读清，在 accurately 与 uncertainty 上各停半拍。<b>再读 PARA 03</b> 的引语，像在解释一个道理：If you’re in a situation where… 稍快，for example, looking through fog 插入时降调；<b>a broad distribution</b> 舒展，because it’s very unlikely… 放慢收住。<b>最后读 PARA 05</b>，注意实验动词：tested、asked、earned、lost 要读出“动作感”；precisely 与 ambiguity 对照重读。难词先拆开念：perceptual（per-cep-tu-al）、uncertainty（un-cer-tain-ty）、intensity（in-ten-si-ty）、ambiguous（am-big-u-ous）、Govindarajan（Go-vin-da-ra-jan）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“旧模型缺什么、新模型怎么做、人和模型有多一致”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Sensory perception（感官知觉）</b>：感官接收外界刺激后在大脑里形成的解释，如视觉、听觉；它常不精确，但人对自己可能出错有一点“自知”。<b>Uncertainty（不确定性）</b>：这里指对“这次判断有多可靠”的估计，不是“不知道答案”，而是“知道自己有多大把握”。<b>Distribution（分布）</b>：把所有可能结果和各自出现的可能性放在一起看；窄＝确定，宽＝没把握。<b>Neural network（神经网络）</b>：受人脑启发的计算模型；常规做法是输入信号、输出一个估计值；本期团队让输出变成“一片分布”。<b>Sound localization（声音定位）</b>：大脑靠两耳收到同一声波的时间差与强度差来判断声源方向；单频声（烟感）和侧面来的声音更难定位。<b>Pitch perception（音高知觉）</b>：判断声音“高不高”的能力，与定位同属日常听觉任务。<b>机构稿 vs 媒体稿</b>：本文来自大学新闻室，属机构稿，事实围绕论文与作者自述；上一期 Live Science 书摘属媒体稿。两者交替出现，读法各有侧重。</span></div>
+      <div class="tags">
+        <span class="tag">perception 知觉</span>
+        <span class="tag">uncertainty 不确定性</span>
+        <span class="tag">ambiguous 含混的</span>
+        <span class="tag">distribution 分布</span>
+        <span class="tag">confidence 信心</span>
+        <span class="tag">sound localization 声音定位</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 MIT News 2026-12-21 刊出的报道（作者 Anne Trafton），按原文顺序摘录原段落 3、10–11、12–13、15、18–19，合并处用空行分隔，未改动任何词；未选入其他段落。中文导读、注释、长难句、总结、四步法为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 MIT News 与作者所有，论文引用信息见上方“论文”一栏。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-21-母爱藏在哪里.html">← 上一期 · 第 36 期《母爱，藏在脑干最深处》</a>
+    <a class="pg" href="2026-12-23-圣诞树也会让人生病吗.html">下一期 · 第 38 期《圣诞树，也会让人生病吗？》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 37 期 · 2026-12-22 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 MIT News 与作者所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

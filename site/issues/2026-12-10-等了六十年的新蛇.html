@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第25期 · 等了六十年的新蛇 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">兴趣 · 自然与物种发现</span>
+          <span class="badge no">第 25 期</span>
+          <span class="badge type" title="大学 / 研究机构新闻稿，非媒体独立采写">机构稿 · 伊利诺伊大学 INHS</span>
+          <span class="badge">2026-12-10 周四</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Mysterious snake collected in 1965 turns out to be an entirely new species
+          <span class="zh">等了六十年的新蛇</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b> 转载 University of Illinois News Bureau / INHS 新闻稿<br>
+          发表日期：<b>2026 年 12 月 9 日</b>（论文 12 月 4 日发表于 ZooKeys 1299: 67–108）<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/12/261207182458.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上一座带雪顶的山、一条背上有纵向条纹的蛇，以及一个装着标本的玻璃罐">
+        <ellipse cx="170" cy="250" rx="152" ry="40" fill="#255f6b"/>
+        <ellipse cx="170" cy="242" rx="132" ry="30" fill="#31737f"/>
+        <polygon points="112,231 232,231 220,217 124,217" fill="#d7c6a8" opacity="0.42"/>
+        <circle cx="56" cy="58" r="15" fill="#f7c99a"/>
+        <circle cx="56" cy="58" r="28" fill="#f7c99a" opacity="0.14"/>
+        <circle cx="56" cy="58" r="42" fill="#f7c99a" opacity="0.06"/>
+        <path d="M96 62q9-10 20-4M124 78q7-7 15-2" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.38"/>
+        <polygon points="70,229 132,108 196,229" fill="#3f7d8c"/>
+        <polygon points="132,108 196,229 160,229" fill="#2b6774" opacity="0.9"/>
+        <polygon points="117,135 132,108 148,135 132,146" fill="#f6f2e9"/>
+        <polygon points="132,146 148,135 141,152" fill="#e2ecec" opacity="0.9"/>
+        <polygon points="196,229 232,168 268,229" fill="#255f6b" opacity="0.85"/>
+        <path d="M100 240c16-26 40-4 52-22s26-18 34-6" stroke="#5c8d9c" stroke-width="2" fill="none" opacity="0.35"/>
+        <ellipse cx="258" cy="234" rx="28" ry="6" fill="#1b4a56" opacity="0.45"/>
+        <rect x="226" y="168" width="52" height="10" rx="3" fill="#5c8d9c"/>
+        <rect x="230" y="178" width="44" height="54" rx="7" fill="#a9d5e2" opacity="0.42" stroke="#cfe3e2" stroke-width="2"/>
+        <path d="M236 218c4-8 10-2 14-8s9 2 12-3" stroke="#e0804c" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>
+        <rect x="238" y="186" width="28" height="16" rx="2" fill="#f6f2e9" opacity="0.85"/>
+        <path d="M241 191h22M241 196h15" stroke="#3f7d8c" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+        <path d="M84 246C100 214 126 250 148 224S182 198 206 214S220 228 214 234" stroke="#e0804c" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <path d="M84 246C100 214 126 250 148 224S182 198 206 214S220 228 214 234" stroke="#f7c99a" stroke-width="4.2" fill="none" stroke-linecap="round" opacity="0.95"/>
+        <ellipse cx="82" cy="248" rx="12" ry="8.6" fill="#e0804c" transform="rotate(-24 82 248)"/>
+        <circle cx="78" cy="245" r="2.6" fill="#123038"/>
+        <path d="M72 253l-9 4M72 253l-9 9" stroke="#f7c99a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M96 210l3-6 3 6 6 3-6 3-3 6-3-6-6-3z" fill="#f7c99a" opacity="0.5"/>
+        <path d="M292 128l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#cfe3e2" opacity="0.45"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>1965 年，有人在墨西哥韦拉克鲁斯（Veracruz）一带的山里抓到一条小蛇，泡进罐子，贴上编号，送进博物馆。此后的几十年里，它被归到“束带蛇”这一类，还被当成<b>两个亚种之间的中间型</b>——也就是“大概是杂交的，不用单独算”。</p>
+    <p>直到一名学生打开这个罐子。他觉得这条蛇不太对：背上的条纹太显眼，雄性的身体又太瘦。故事就从这里开始——一位 12 岁开始收集标本、高中就向博物馆捐赠标本的年轻人，把一条“没人多看一眼”的旧标本，做成了一篇正式的新种描述。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层是“眼力”。</b>库托克（Nathan Kutok）注意到的两点都很朴素：当地束带蛇里，只有三四个物种有<b>这么显眼的纵向背纹</b>；这个物种的雄性又“比例上更纤细”（more gracile）。可他自己也说了，光凭这个还不够。</p>
+    <p><b>第二层是“两条证据链”。</b>一条是<b>形态测量</b>：团队回到原产地又找到六条同样的蛇，花四个月、把新种与五六个近缘种比对，每种看 15–20 个个体，每份量约 50 个性状。另一条是<b>分子证据</b>：测线粒体基因组的两个区段，与数据库比对建树，与最近亲相差约 <b>5%</b>。作者的措辞很克制：这“本身不足以证明”，但“相比其它已确认的束带蛇，算是相当大的距离”。</p>
+    <p><b>第三层是“命名之后”。</b>新种叫 <i>Thamnophis citlaltepetl</i>，名字取自当地原住民对奥里萨巴峰的称呼。追加考察发现它的分布比预想大得多，向西北延伸近 150 公里，还横跨火山带两侧。但它栖身的<b>山地云雾林</b>已经失去超过一半的原始覆盖，现存适宜生境里只有 <b>5%</b> 受政府保护。<b>刚被认识，就已濒危</b>——这是全文最沉的一层。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是“科学怎么下结论”的完整样本。</b>观察 → 怀疑 → 回现场 → 测量 → 测序 → 互证 → 发表，一条线走完，比任何方法论教材都直观。你写实验报告、写调研结论，都可以照这个骨架自查：<b>我有没有第二条独立证据？</b><b>二是学术写作的分寸感。</b>全文反复出现 not...on its own、alone were not sufficient、a further line of evidence to corroborate——<b>把话说满很容易，把话说准很难</b>，这正是六级写作和考研复试最缺的表达。<b>三是可迁移的追问。</b>“分类学有什么用？”戴维斯的回答是：<b>不知道它是什么，就保护不了它</b>。这句话放在任何领域都成立：先描述清楚，才谈得上管理。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果博物馆罐子里躺着一条 1965 年采的蛇，“它是不是新物种”这件事，你能想出几种互相独立的证据来回答？</li>
+        <li>一个物种刚被命名就已经濒危——那么“命名”这件事本身，对保护到底有没有用？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Researchers from the Illinois Natural History Survey (INHS) and several Mexican institutions confirmed the discovery and named the species Thamnophis citlaltepetl. Its name comes from Citlaltepetl, the Indigenous name for Pico de Orizaba, the tallest mountain in the region. The mountain is the source of the Rio Metlac, near which the snake was discovered.</p>
+      <div class="zh-trans" id="zh-p1" hidden>伊利诺伊自然史调查所（INHS）与数家墨西哥机构的研究者确认了这一发现，并把该物种命名为 Thamnophis citlaltepetl。名字来自 Citlaltepetl，那是当地原住民对 Pico de Orizaba（奥里萨巴峰）的称呼——这一地区最高的山。这座山是梅特拉科河（Rio Metlac）的源头，而蛇正是在河附近被发现的。</div>
+      <div class="notes"><span class="note"><b>confirmed the discovery</b> 确认了这一发现</span><span class="note"><b>the Indigenous name for</b> 当地原住民对……的称呼</span><span class="note"><b>near which the snake was discovered</b> 蛇正是在其附近被发现的</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">What initially caught Kutok's attention was that the preserved snake did not closely resemble the other garter snake species known to inhabit that part of Mexico. Of the garter snake species that occur in this part of Mexico, “there are maybe three or four other species that possess this very conspicuous longitudinal stripe down the back. That was something that stood out to me initially,” Kutok said. “Males of this species also appear to be proportionally more gracile, or slender, than other garter snakes found there.”</p>
+      <div class="zh-trans" id="zh-p2" hidden>最初引起库托克（Kutok）注意的，是这条泡在保存液里的蛇，跟已知生活在这一带的其它束带蛇长得并不像。他说：“在墨西哥这一带出现的束带蛇里，大概只有三四个别的物种，背上有一条非常显眼的纵向条纹。这一点一开始就让我觉得不对劲。这个物种的雄性也显得比例上更纤细——就是更瘦长——比当地其它束带蛇都要瘦。”</div>
+      <div class="notes"><span class="note"><b>caught Kutok's attention</b> 引起了库托克的注意</span><span class="note"><b>did not closely resemble</b> 与……并不十分相像</span><span class="note"><b>proportionally more gracile</b> 在比例上更纤细（gracile 为生物学术语）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Physical differences alone were not sufficient to establish that the specimen represented a distinct species, explained INHS conservation biologist Mark Davis, who led the University of Illinois investigation alongside Kutok and Ph.D. student Kaitlin Karl. Modern researchers have access to a range of scientific techniques that can help determine whether an animal's distinctive appearance reflects a previously unrecognized species. Many of these tools were unavailable to the researchers who originally collected the snake in 1965, Davis explained.</p>
+      <div class="zh-trans" id="zh-p3" hidden>INHS 保护生物学家马克·戴维斯（Mark Davis）解释说，光凭外形差异，还不足以认定这份标本代表一个独立物种。他和库托克、博士生凯特琳·卡尔（Kaitlin Karl）一起主持了伊利诺伊大学的这项调查。如今的研究者有一整套科学技术可用，帮助判断一种动物独特的外貌是否意味着一个此前未被识别的物种。戴维斯说，1965 年最初采集这条蛇的研究者，大多没有这些工具。</div>
+      <div class="notes"><span class="note"><b>were not sufficient to establish</b> 不足以确立（认定）</span><span class="note"><b>a distinct species</b> 一个独立的物种</span><span class="note"><b>a previously unrecognized species</b> 一个此前未被识别的物种</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">The results revealed that the newly identified snake “differs from its closest garter snake relatives by about 5% when comparing sequences of the two focal genes,” Karl said. “This is not proof of a new species on its own, but this level of genetic divergence is a relatively wide distance compared with those observed among other recognized garter snake species.”</p>
+      <div class="zh-trans" id="zh-p4" hidden>卡尔说，结果显示出，这条新识别出的蛇“在比对这两个目标基因序列时，与它最近的束带蛇近亲相差约 5%”。她补充：“这本身并不能证明它是一个新物种，但与其他已确认的束带蛇物种之间的差异相比，这个遗传分化水平算是相当大的距离。”</div>
+      <div class="notes"><span class="note"><b>differs from its closest garter snake relatives</b> 与它最近的束带蛇近亲不同</span><span class="note"><b>not proof of a new species on its own</b> 单凭这一点不足以证明是新物种</span><span class="note"><b>compared with those observed among</b> 与在……之中观察到的（差异）相比</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">“Montane cloud forests are among the most speciose yet imperiled ecosystems in Mexico, with over 50% of original land cover having been lost by the turn of the 21st century,” the researchers wrote. “Despite this, it is estimated that only 5% of remaining climatically suitable cloud forests [in Mexico] are afforded protections by the Mexican government.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>研究者写道：“山地云雾林是墨西哥物种最丰富、同时也最受威胁的生态系统之一；到 21 世纪之交，原有植被覆盖已丧失超过 50%。”他们接着说：“尽管如此，据估计，墨西哥现存气候上仍然适宜的云雾林中，只有 5% 得到了墨西哥政府的保护。”</div>
+      <div class="notes"><span class="note"><b>the most speciose yet imperiled ecosystems</b> 物种最丰富却也最受威胁的生态系统</span><span class="note"><b>having been lost by the turn of the 21st century</b> 到 21 世纪之交已经丧失</span><span class="note"><b>are afforded protections by</b> 得到……的保护</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">specimen</td><td class="ph">/ˈspesɪmən/</td><td class="pos">n.</td><td>标本；样本</td><td class="ex">the student who first recognized the unusual specimen</td></tr>
+        <tr><td class="vw">garter snake</td><td class="ph">/ˈɡɑːtə sneɪk/</td><td class="pos">n.</td><td>束带蛇（北美常见的小型游蛇）</td><td class="ex">did not closely resemble the other garter snake species</td></tr>
+        <tr><td class="vw">conspicuous</td><td class="ph">/kənˈspɪkjuəs/</td><td class="pos">adj.</td><td>显眼的，容易注意到的</td><td class="ex">this very conspicuous longitudinal stripe down the back</td></tr>
+        <tr><td class="vw">longitudinal</td><td class="ph">/ˌlɒŋɡɪˈtjuːdɪnl/</td><td class="pos">adj.</td><td>纵向的（沿身体纵轴的）</td><td class="ex">this very conspicuous longitudinal stripe down the back</td></tr>
+        <tr><td class="vw">gracile</td><td class="ph">/ˈɡræsaɪl/</td><td class="pos">adj.</td><td>纤细的，瘦长的（生物学用语）</td><td class="ex">proportionally more gracile, or slender</td></tr>
+        <tr><td class="vw">distinctive</td><td class="ph">/dɪˈstɪŋktɪv/</td><td class="pos">adj.</td><td>独特的，有辨识度的</td><td class="ex">whether an animal's distinctive appearance reflects</td></tr>
+        <tr><td class="vw">distinct</td><td class="ph">/dɪˈstɪŋkt/</td><td class="pos">adj.</td><td>不同的，独立的（物种）</td><td class="ex">the specimen represented a distinct species</td></tr>
+        <tr><td class="vw">unrecognized</td><td class="ph">/ˌʌnˈrekəɡnaɪzd/</td><td class="pos">adj.</td><td>未被识别的，未被承认的</td><td class="ex">reflects a previously unrecognized species</td></tr>
+        <tr><td class="vw">divergence</td><td class="ph">/daɪˈvɜːdʒəns/</td><td class="pos">n.</td><td>分化；差异（遗传学）</td><td class="ex">this level of genetic divergence is a relatively wide distance</td></tr>
+        <tr><td class="vw">corroborate</td><td class="ph">/kəˈrɒbəreɪt/</td><td class="pos">v.</td><td>证实，佐证</td><td class="ex">a further line of evidence to corroborate what Nathan found</td></tr>
+        <tr><td class="vw">cloud forest</td><td class="ph">/ˈklaʊd ˈfɒrɪst/</td><td class="pos">n.</td><td>云雾林（热带、亚热带山地常湿润森林）</td><td class="ex">Montane cloud forests are among the most speciose</td></tr>
+        <tr><td class="vw">imperiled</td><td class="ph">/ɪmˈperəld/</td><td class="pos">adj.</td><td>濒危的，受到严重威胁的</td><td class="ex">the most speciose yet imperiled ecosystems in Mexico</td></tr>
+        <tr><td class="vw">speciose</td><td class="ph">/ˈspiːʃiəʊs/</td><td class="pos">adj.</td><td>物种丰富的（生物学术语）</td><td class="ex">the most speciose yet imperiled ecosystems</td></tr>
+        <tr><td class="vw">biodiversity</td><td class="ph">/ˌbaɪəʊdaɪˈvɜːsəti/</td><td class="pos">n.</td><td>生物多样性</td><td class="ex">improving our understanding of the biodiversity they contain</td></tr>
+        <tr><td class="vw">herpetofauna</td><td class="ph">/ˌhɜːpɪtəʊˈfɔːnə/</td><td class="pos">n.</td><td>（某地区的）爬行与两栖动物群</td><td class="ex">my studies on the Mexican herpetofauna</td></tr>
+        <tr><td class="vw">tipping point</td><td class="ph">/ˈtɪpɪŋ pɔɪnt/</td><td class="pos">n.</td><td>临界点，转折点</td><td class="ex">Mexico, as with many places, is at a sort of tipping point</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Its name comes from Citlaltepetl, <span class="hl">the Indigenous name for</span> Pico de Orizaba, <span class="hl">the tallest mountain</span> in the region.</p>
+      <p class="break"><b>结构：</b>主干只有三个词：Its name comes from Citlaltepetl（名字来自……）。难点在逗号后面<b>两个同位语层层套</b>：第一个 the Indigenous name for Pico de Orizaba 说明 Citlaltepetl 是什么（原住民给这座山的名字）；第二个 the tallest mountain in the region 又回头说明 Pico de Orizaba 是什么。两个同位语都不是新的句子成分，删掉它们，主干照样成立——这正是判断同位语的办法：<b>能整段删掉、句子仍然完整的，多半是同位语</b>。六级阅读里这类“名字—别名—属性”三连，最容易把后一个当成新的主语。</p>
+      <p class="tr"><b>译文：</b>它的名字来自 Citlaltepetl——当地原住民对奥里萨巴峰的称呼，那是这一地区最高的山。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Of</span> the garter snake species <span class="hl">that occur</span> in this part of Mexico, "there are maybe three or four other species <span class="hl">that possess</span> this very conspicuous longitudinal stripe down the back.</p>
+      <p class="break"><b>结构：</b>句首的 Of... 是<b>介词短语前置</b>，正常语序是 there are maybe three or four other species of the garter snake species that occur in this part of Mexico——前置是为了强调“在本地这些束带蛇里”。there are 是<b>存在句</b>，真正的中心词是 three or four other species。后面 that possess... 是<b>定语从句</b>修饰 species；再往前 that occur in this part of Mexico 也是定语从句，修饰 the garter snake species。一句里<b>两层定语从句夹着一个存在句</b>，读的时候先抓 there are + 数量 + 名词，其余都是挂在这名词上的说明。</p>
+      <p class="tr"><b>译文：</b>在墨西哥这一带出现的束带蛇里，大概只有三四个别的物种，背上长着这样一条非常显眼的纵向条纹。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Modern researchers <span class="hl">have access to</span> a range of scientific techniques <span class="hl">that can help determine whether</span> an animal's distinctive appearance reflects a previously unrecognized species.</p>
+      <p class="break"><b>结构：</b>have access to 是固定搭配，意为“<b>可以使用、能够获得</b>”，access 在这里是名词，别读成“访问”。a range of 表示“一系列”。that can help determine... 是<b>定语从句</b>修饰 techniques。determine 后面接的是 <b>whether 引导的宾语从句</b>：whether an animal's distinctive appearance reflects a previously unrecognized species。注意 reflect 这里是<b>及物动词</b>，“反映、意味着”，不是“反射”。整句的逻辑是：<b>工具多 → 能判断 → 判断的是“长得特别”到底是不是“新物种”</b>。</p>
+      <p class="tr"><b>译文：</b>如今的研究者有一整套科学技术可用，帮助判断一种动物独特的外貌是否意味着一个此前未被识别的物种。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Montane cloud forests are <span class="hl">among</span> the most speciose <span class="hl">yet</span> imperiled ecosystems in Mexico, <span class="hl">with</span> over 50% of original land cover <span class="hl">having been lost</span> by the turn of the 21st century,</p>
+      <p class="break"><b>结构：</b>among the most... 表示“<b>属于最……之列</b>”，不是“在……之间”的方位。yet 在这里不是“还没有”，而是<b>转折连词，“却、然而”</b>，连接 speciose 与 imperiled 两个形容词——物种最丰富，却最受威胁，这个反差正是全句的重点。逗号后 with + 名词 + having been lost 是<b>with 复合结构</b>：with 后面跟自己的逻辑主语（over 50% of original land cover），再用<b>现在分词完成被动式</b> having been lost 表示“到某个时间点为止已经被丧失”，比 which has been lost 更紧凑。by the turn of the 21st century 是时间点，“到 21 世纪之交”。</p>
+      <p class="tr"><b>译文：</b>山地云雾林是墨西哥物种最丰富、却也最受威胁的生态系统之一；到 21 世纪之交，原有植被覆盖已丧失超过 50%。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>起点：</b>一条 1965 年在墨西哥采到的蛇，长期被当成两个亚种之间的“中间型”，在标本柜里躺了六十年。一名学生觉得它<b>背纹太显眼、体型太瘦</b>，重新打开了这个罐子。</li>
+        <li><b>方法一：</b>回原产地又找到<b>六条</b>同样的蛇；花<b>四个月</b>，把新种与五六个近缘种比对，每种 15–20 个个体、每份约 <b>50 个性状</b>（尾长/体长、眼径/头长、各部位鳞片数）。</li>
+        <li><b>方法二：</b>测<b>线粒体基因组两个区段</b>，与公共数据库比对建系统树，与最近亲差约 <b>5%</b>——作者强调“not proof on its own”，但相对于其它已确认物种“算宽”。两条证据互相 corroborate，才成立。</li>
+        <li><b>结果：</b>命名为 <i>Thamnophis citlaltepetl</i>，取自原住民语中奥里萨巴峰的名字；分布比预想大，向西北延伸近 <b>150 公里</b>到伊达尔戈州，横跨跨墨西哥火山带两侧。</li>
+        <li><b>隐忧：</b>栖身于<b>山地云雾林</b>——墨西哥最富物种、也最受威胁的生态系统之一，原始覆盖已丧失 <b>逾 50%</b>，现存适宜生境仅 <b>5%</b> 受政府保护。<b>先认识，才谈得上保护</b>，这是全文的落点。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Only three or four other species there have this very <input type="text" data-ans="conspicuous" data-alt="noticeable|visible|obvious|striking|prominent" data-hint="显眼的"> stripe down the back.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Males of this species look proportionally more <input type="text" data-ans="gracile" data-alt="slim|slender|thin|lean|graceful" data-hint="纤细的">, or slender, than their relatives.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The two genes showed about 5% genetic <input type="text" data-ans="divergence" data-alt="difference|distance|separation|gap|variation" data-hint="分化；差异"> from its closest relatives.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>The DNA results <input type="text" data-ans="corroborate" data-alt="confirm|support|verify|back up|reinforce" data-hint="证实，佐证"> what the physical measurements had suggested.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Montane cloud forests are among the most <input type="text" data-ans="imperiled" data-alt="threatened|endangered|vulnerable|at-risk|fragile" data-hint="濒危的，受威胁的"> ecosystems in Mexico.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这条蛇是怎么从“罐子里的标本”变成“一个新物种”的？请按顺序说出关键几步。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">①<b>眼力</b>：库托克发现这条 1965 年保存下来的蛇，与当地已知束带蛇<b>不太像</b>——背上有非常显眼的<b>纵向条纹</b>，雄性体型<b>更纤细</b>。②<b>回到现场</b>：他跑去墨西哥原产地，和当地同行又找到<b>六条</b>特征相同的蛇。③<b>形态测量</b>：团队花<b>四个月</b>，把新标本与五六个近缘种比对，每种看 <b>15–20 个个体</b>，每份标本量<b>约 50 个性状</b>（尾长与体长之比、眼径与头长之比、腹部/尾部/吻部鳞片数等）。④<b>分子证据</b>：卡尔提取 DNA，测<b>线粒体基因组的两个区段</b>，与公共数据库里的近缘种比对，建“家谱树”，差异约 <b>5%</b>。⑤<b>发表</b>：形态 + 遗传两条独立证据互相印证，论文发在 ZooKeys。注意原文的措辞：外形差异“<b>alone</b> were not sufficient”，5% 的差异“<b>not proof on its own</b>”——单条证据都不够，<b>证据之间要能互相 corroborate</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>为什么“长得不一样”不足以认定新物种？研究者用了哪些手段，各自的局限是什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为<b>个体差异、年龄、性别、地域变异</b>都会让同一物种看起来不一样；这条蛇甚至曾被误判为两个亚种的“中间型”（论文摘要：previously misdiagnosed as an intergrade）。所以需要两组证据。<b>形态学</b>：量尾长/体长比、眼径/头长比、各部位鳞片数与排列——优点是<b>标本就能做、可复现</b>；局限是<b>主观性强</b>，不同研究者对“差异够不够大”判断不一，且保存液浸泡会让标本变形。<b>分子系统学</b>：测线粒体 CytB 与 ND4 两段序列、建系统树——优点是<b>有客观数值</b>；局限是<b>只反映母系遗传</b>、单一基因树不完全等于物种树，而且需要新鲜组织做 DNA，1965 年的老标本很难直接测。原文的态度很清楚：5% 的分化“relatively wide”，但仍说“not proof on its own”——<b>这正是好科学写作的分寸</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>一个物种刚被命名就已受威胁，这说明什么？如果你是保护项目负责人，会先做什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">说明<b>“被发现”和“被保护”之间隔着很远</b>。文中数据：山地云雾林到 21 世纪之交<b>已丧失逾 50% 原始覆盖</b>；墨西哥现存气候适宜的云雾林中<b>仅 5% 受到政府保护</b>；这条蛇的分布还<b>横跨跨墨西哥火山带两侧</b>，范围比预想大（向西北延伸近 150 公里到伊达尔戈州），意味着保护要跨行政区协调。戴维斯那句“<b>We can't successfully conserve biodiversity if we don't know what it is and what it does</b>”是全文的题眼：<b>分类学是保护的前置条件</b>。参考思路：先做<b>分布与种群基线调查</b>（没有基线，无法判断下降）；再推<b>关键栖息地纳入保护地</b>（把 5% 往上抬）；同时<b>和当地研究者、社区共建</b>——原文里库托克反复强调“reciprocally support my Mexican colleagues”，这既是科研伦理，也是保护能否落地的现实条件。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先说线索、再承认证据不足、最后补上第二条证据</b>”的科研叙述句型，写 2–3 句，描述一次你自己的发现或判断（可以是观察到的规律、排查出的故障、读过的一篇文章）：<br>
+      <b>What initially caught my attention was that ______. ______ alone was not sufficient to ______, so ______. What finally convinced me was ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>What initially caught my attention was that the same test station failed three Mondays in a row, always in the first hour of the shift. The failure rate alone was not sufficient to blame the fixture, so I compared its calibration log with the two neighbouring stations. What finally convinced me was the drift pattern: our station's probe had been re-zeroed every Friday, while the others were re-zeroed monthly.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily（2026-12-09，源稿：University of Illinois News Bureau）：<br><a href="https://www.sciencedaily.com/releases/2026/12/261207182458.htm" target="_blank" rel="noopener">sciencedaily.com · Mysterious snake collected in 1965 turns out to be an entirely new species</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文（开放获取）：<br><a href="https://doi.org/10.3897/zookeys.1299.200673" target="_blank" rel="noopener">Kutok et al., ZooKeys 1299: 67–108 (2026) · A new montane Thamnophis from Hidalgo and Veracruz, México</a><br>
+      对照：论文摘要写明该标本“previously misdiagnosed as an intergrade”，并列出鳞列 19–19–17、腹鳞 149–155、尾下鳞 75–85 等鉴别性状；本页正文的“约 5% 分化”“150 公里”“50% / 5%”均为新闻稿口径。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 02，练<b>引语里的停顿</b>：there are maybe three or four other species 要稍慢，把“只有三四个”这个限制说清楚；conspicuous 重音在 -spic-。再读 PARA 04，注意 <b>not proof of a new species on its own</b> 的节奏——on its own 轻读，把“单独看”这个限定挂在句尾。最后读 PARA 05，<b>speciose yet imperiled</b> 是全文的情绪拐点，yet 前稍停；having been lost 连读，不要拆成两个词。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用中文说出“凭什么说它是新种、为什么这事值得担心”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>束带蛇（garter snake, <i>Thamnophis</i>）</b>是北美最常见的一类小蛇，多数种类背上有纵向条纹，因此“有条纹”本身并不稀奇——这正是发现者要反复比对的原因。<b>模式标本（type specimen）</b>是物种名的“法律依据”，一旦指定，后续所有鉴定都要回到它身上；老标本因此价值极高，也常因保存变形而误判。<b>云雾林（cloud forest）</b>是山地常年被云雾笼罩的森林，靠雾滴补水，物种特有性极高，但一旦砍伐极难恢复。<b>跨墨西哥火山带（Trans-Mexican Volcanic Belt）</b>横贯墨西哥中南部，是许多山地物种的分布边界，也是天然的“地理隔离带”。<b>ZooKeys</b> 是 Pensoft 出版的开放获取分类学期刊，新种描述常在此发表，全文免费。</span></div>
+      <div class="tags">
+        <span class="tag">garter snake 束带蛇</span>
+        <span class="tag">type specimen 模式标本</span>
+        <span class="tag">cloud forest 云雾林</span>
+        <span class="tag">mitochondrial DNA 线粒体基因</span>
+        <span class="tag">Linnaean taxonomy 林奈分类</span>
+        <span class="tag">habitat loss 栖息地丧失</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 2026-12-09 转载的伊利诺伊大学新闻稿，未改动任何词；省略了研究者履历、合作者名单与采集细节。物种名、产地、两条线粒体基因、原“中间型”误判已与 ZooKeys 论文摘要核对；5% 分化、150 公里、50% / 5% 等数字为新闻稿口径，未逐条回算论文数据。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 University of Illinois / ScienceDaily 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-09-翻盖机治得了手机瘾吗.html">← 上一期 · 第 24 期《翻盖机治得了手机瘾吗》</a>
+    <a class="pg" href="2026-12-11-今年最好的菜谱书.html">下一期 · 第 26 期《今年最好的菜谱书》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/12/261207182458.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 25 期 · 2026-12-10 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 University of Illinois / ScienceDaily 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

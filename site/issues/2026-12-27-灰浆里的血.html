@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第42期 · 灰浆里的血：古建筑为什么更防水？ | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+
+/* 扩展阅读：长链接/DOI/代码在窄屏可换行，避免把布局视口撑宽 */
+.frow > span:last-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.frow code{overflow-wrap:anywhere;word-break:break-word}
+.further a{overflow-wrap:anywhere;word-break:break-word}
+@media (max-width:560px){.frow{flex-direction:column;gap:6px}.fi{align-self:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">兴趣 · 建筑与材料</span>
+          <span class="badge no">第 42 期</span>
+          <span class="badge type" title="记者、编辑采写并改写研究的媒体科普报道（媒体稿），与大学/研究机构新闻室自行发布的机构稿相对">媒体稿 · ScienceAlert（科学新闻网站）</span>
+          <span class="badge">2026-12-27 周日</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Ancient Builders Mixed a Particularly Gruesome Ingredient Into Their Mortar. Now We're Learning Why.
+          <span class="zh">灰浆里的血：古建筑为什么更防水？</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceAlert</b>（科学新闻网站，作者 Michelle Starr；事实核查 Fiona MacDonald）<br>
+          发表日期：<b>2026 年 12 月 26 日</b> · 体裁：媒体科普报道（采访研究团队，改写期刊论文）<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencealert.com/ancient-builders-mixed-blood-into-their-mortar-now-were-learning-why" target="_blank" rel="noopener">
+          阅读英文原文（ScienceAlert）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形古建筑灰浆小岛：一座残存的石拱门，红色灰浆勾缝；左侧小羊站在秋树下，右侧木桶装着暗红血灰浆并插着抹刀；上方紫外灯照着盛干血粉的托盘，右下角荷叶上滚着水珠，太阳、问号与星星点缀其间">
+        <circle cx="170" cy="120" r="78" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="120" r="46" fill="#f7c99a" opacity="0.06"/>
+        <path d="M22 52l1.6-3.8 1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6z" fill="#cfe3e2" opacity="0.36"/>
+        <path d="M198 30l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.26"/>
+        <path d="M312 118l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M44 112l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.2"/>
+        <!-- 太阳（低多边形） -->
+        <polygon points="58,34 76,41 84,58 76,75 58,82 40,75 32,58 40,41" fill="#e0804c" opacity="0.9"/>
+        <polygon points="58,42 70,47 76,58 70,69 58,74 46,69 40,58 46,47" fill="#f0a068" opacity="0.85"/>
+        <polygon points="58,34 76,41 58,51 40,41" fill="#f7c99a" opacity="0.75"/>
+        <!-- 云与飞鸟 -->
+        <polygon points="104,54 120,45 142,47 154,54 140,60 116,60" fill="#cfe3e2" opacity="0.16"/>
+        <g stroke="#cfe3e2" stroke-width="1.6" fill="none" opacity="0.45" stroke-linecap="round">
+          <path d="M172 48 q5-5 10 0 q5-5 10 0"/>
+          <path d="M198 38 q4-4 8 0 q4-4 8 0"/>
+        </g>
+        <!-- 水面 -->
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="278" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <!-- 小岛 -->
+        <polygon points="28,238 92,200 170,190 248,202 312,238 250,284 90,284" fill="#8a6845"/>
+        <polygon points="28,238 92,200 170,190 170,284 90,284" fill="#9d7a52"/>
+        <polygon points="170,190 248,202 312,238 250,284 170,284" fill="#73543a"/>
+        <polygon points="28,238 92,200 170,190 248,202 312,238 170,250" fill="#5f9a84"/>
+        <polygon points="28,238 92,200 170,190 170,250" fill="#79b199"/>
+        <polygon points="170,190 248,202 312,238 170,250" fill="#4f8672"/>
+        <path d="M28 238 92 200 170 190 248 202 312 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.45"/>
+        <!-- 地面 / 小径 -->
+        <polygon points="92,246 186,236 268,240 308,254 326,272 292,284 230,264 168,248 92,246" fill="#e3d4b4" opacity="0.92"/>
+        <polygon points="132,246 198,241 252,246 290,262 282,271 232,255 178,248" fill="#f0e4c8" opacity="0.7"/>
+        <!-- 左侧秋树 -->
+        <polygon points="34,200 44,200 42,172 36,172" fill="#73543a"/>
+        <polygon points="44,200 50,200 47,175 42,172" fill="#8a6845"/>
+        <polygon points="22,172 30,150 50,142 66,154 62,172 46,180 28,178" fill="#e0804c"/>
+        <polygon points="22,172 30,150 50,162 40,174" fill="#c96a3a"/>
+        <polygon points="30,150 50,142 66,154 46,162" fill="#f0a068"/>
+        <polygon points="46,162 66,154 62,172 46,180" fill="#d2723f"/>
+        <polygon points="36,150 46,144 52,154 42,160" fill="#f7c99a" opacity="0.55"/>
+        <!-- 石拱门：左柱、右柱、拱顶、暗色门洞 -->
+        <polygon points="112,222 114,150 134,132 150,146 164,150 164,222" fill="#1f4a53"/>
+        <polygon points="82,222 86,150 112,140 116,222" fill="#d9c7a3"/>
+        <polygon points="82,222 86,150 94,146 92,222" fill="#c7ae85"/>
+        <polygon points="164,222 164,146 190,138 196,218" fill="#cdb58d"/>
+        <polygon points="186,218 190,138 196,218" fill="#b79a72"/>
+        <polygon points="84,150 104,122 132,112 160,120 192,140 188,150 160,132 132,124 106,134 88,158" fill="#e2d2b0"/>
+        <polygon points="84,150 104,122 112,132 94,154" fill="#cdb58d"/>
+        <polygon points="132,112 160,120 154,130 132,124" fill="#f0e4c8"/>
+        <polygon points="160,120 192,140 174,144 154,130" fill="#c7ae85"/>
+        <!-- 红灰浆勾缝：拱顶与柱子的接缝 -->
+        <g stroke="#a8442f" stroke-width="2.6" fill="none" opacity="0.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M94 148 L108 136 L132 128 L160 136 L184 150"/>
+          <path d="M132 112 L130 127"/><path d="M106 138 L102 159"/><path d="M160 121 L164 150"/>
+          <path d="M86 180 L116 180"/><path d="M84 200 L116 200"/>
+          <path d="M164 176 L190 172"/><path d="M164 196 L192 192"/>
+          <path d="M84 150 L116 150"/><path d="M164 146 L190 138"/>
+        </g>
+        <!-- 墙面裂缝与“矿物结痂” -->
+        <path d="M150 148 L158 160 L151 171 L159 183 L153 196 L160 208" fill="none" stroke="#f6f2e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <polygon points="158,174 163,180 158,186 153,180" fill="#f7c99a" opacity="0.95"/>
+        <polygon points="160,190 164,195 160,200 156,195" fill="#e9c98f" opacity="0.9"/>
+        <polygon points="154,162 157,165 154,168 151,165" fill="#f7c99a" opacity="0.8"/>
+        <!-- 墙脚青苔 -->
+        <polygon points="86,219 98,213 112,219 102,223" fill="#4f8672" opacity="0.8"/>
+        <polygon points="170,216 184,210 196,217 184,221" fill="#4f8672" opacity="0.75"/>
+        <!-- 小羊（左） -->
+        <g>
+          <line x1="49" y1="207" x2="48" y2="222" stroke="#5a3f2b" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="64" y1="207" x2="65" y2="222" stroke="#5a3f2b" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="55" y1="208" x2="55" y2="220" stroke="#5a3f2b" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          <polygon points="42,200 48,189 64,185 78,192 78,204 64,211 48,209" fill="#f6f2e9"/>
+          <polygon points="48,189 64,185 78,192 64,197 50,196" fill="#e7dcc7"/>
+          <polygon points="62,203 78,199 78,208 64,211" fill="#e0d2b8"/>
+          <polygon points="34,194 42,188 49,192 47,201 37,203" fill="#5a3f2b"/>
+          <polygon points="34,194 42,188 38,186 30,190" fill="#73543a"/>
+          <circle cx="40" cy="194" r="1.4" fill="#f6f2e9"/>
+        </g>
+        <!-- 木桶：暗红血灰浆 -->
+        <g>
+          <polygon points="222,206 264,204 258,236 230,236" fill="#c79a6b"/>
+          <polygon points="252,205 264,204 258,236 250,236" fill="#9a724b"/>
+          <polygon points="222,206 230,212 230,236 224,230" fill="#b98758"/>
+          <ellipse cx="243" cy="205" rx="21" ry="6.4" fill="#c79a6b"/>
+          <ellipse cx="243" cy="205" rx="17.5" ry="4.6" fill="#98362a"/>
+          <ellipse cx="239" cy="204" rx="8" ry="1.8" fill="#bf5746" opacity="0.75"/>
+          <path d="M228 220 L258 220" stroke="#8a6845" stroke-width="2" opacity="0.7"/>
+          <path d="M230 230 L256 230" stroke="#8a6845" stroke-width="2" opacity="0.7"/>
+          <!-- 抹刀 -->
+          <line x1="256" y1="203" x2="286" y2="178" stroke="#5a3f2b" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="238,202 253,196 262,202 249,209" fill="#cfe3e2"/>
+          <polygon points="238,202 249,209 244,212 233,205" fill="#9bbcc0"/>
+          <polygon points="283,174 291,170 294,176 287,181" fill="#73543a"/>
+        </g>
+        <!-- 紫外灯与干血粉托盘（右上） -->
+        <g>
+          <polygon points="232,68 268,56 300,70 288,84 246,86" fill="#3f7d8c"/>
+          <polygon points="246,72 268,64 288,72 278,79 254,82" fill="#5fa0ad" opacity="0.85"/>
+          <polygon points="258,84 274,84 271,91 262,91" fill="#f7c99a"/>
+          <g stroke="#cfe3e2" stroke-width="1.8" opacity="0.6" stroke-linecap="round">
+            <line x1="252" y1="94" x2="244" y2="142"/>
+            <line x1="264" y1="94" x2="264" y2="140"/>
+            <line x1="278" y1="92" x2="288" y2="138"/>
+          </g>
+          <polygon points="238,146 294,142 304,152 246,158" fill="#a9774c"/>
+          <polygon points="246,147 288,144 296,149 258,153" fill="#8f3325"/>
+          <polygon points="262,142 268,136 275,141 269,146" fill="#bf5746" opacity="0.85"/>
+          <polygon points="280,139 285,134 291,139 286,143" fill="#f7c99a" opacity="0.9"/>
+          <path d="M230 148l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#f7c99a" opacity="0.8"/>
+          <path d="M298 128l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.55"/>
+        </g>
+        <!-- 荷叶与水珠（右下） -->
+        <g>
+          <polygon points="250,254 260,242 280,238 300,243 304,253 288,260 264,260" fill="#4f8672"/>
+          <polygon points="250,254 260,242 280,238 276,248 258,254" fill="#79b199"/>
+          <polygon points="276,248 280,238 300,243 304,253 288,260" fill="#3f7d8c" opacity="0.7"/>
+          <line x1="260" y1="242" x2="276" y2="250" stroke="#2b6774" stroke-width="1.6" opacity="0.7"/>
+          <circle cx="264" cy="250" r="3.4" fill="#cfe3e2" opacity="0.95"/>
+          <circle cx="263" cy="249" r="1.1" fill="#ffffff" opacity="0.85"/>
+          <circle cx="282" cy="252" r="2.6" fill="#cfe3e2" opacity="0.92"/>
+          <circle cx="290" cy="246" r="2.1" fill="#cfe3e2" opacity="0.85"/>
+          <polygon points="272,218 268,227 272,232 277,227" fill="#cfe3e2" opacity="0.9"/>
+          <path d="M270 224 q2 2 4 0" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.8"/>
+        </g>
+        <!-- 前景草丛与小花 -->
+        <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round">
+          <path d="M206 250 C208 243 210 239 213 235"/>
+          <path d="M212 251 C213 246 214 243 216 239"/>
+          <path d="M102 252 C100 246 98 242 96 237"/>
+          <path d="M108 252 C109 246 110 242 113 237"/>
+          <path d="M196 240 C197 236 199 233 201 231"/>
+        </g>
+        <circle cx="96" cy="235" r="2.2" fill="#f7c99a"/>
+        <circle cx="113" cy="235" r="2" fill="#e0804c"/>
+        <circle cx="213" cy="233" r="2.1" fill="#f7c99a"/>
+        <circle cx="201" cy="229" r="1.7" fill="#f6f2e9" opacity="0.85"/>
+        <!-- 水面波纹 -->
+        <g>
+          <path d="M42 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.55"/>
+          <path d="M270 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M94 291 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>有些古建筑的材料配方，听起来像“黑暗料理”：蛋清、植物黏液、贝壳粉，甚至——血。对许多古代文明来说，血不只是生命之源，也是好用的建筑材料：两千多年前，中国咸阳宫把猪血和石灰、石料混合，做出光滑的暗红色地面；后来紫禁城彩画的保护底层也用了猪血灰浆；欧洲几百年前的建筑手册则记载用牛血拌灰浆，看重它的防水、黏结和快凝。</p>
+    <p>但“古法有效”一直缺一套现代解释：血液里的蛋白质会随时间降解，现存古建筑里很难直接验出，历史文献也只能说明“人们这样干过”，说不清“为什么干得成”。2026 年 12 月 26 日，科学新闻网站 <b>ScienceAlert</b> 报道了土耳其一团队的研究：他们照着古法，用绵羊血、紫外灯和天然水硬性石灰，把这个配方在实验室里复现了一遍。论文发表在《文化遗产杂志》（<b>Journal of Cultural Heritage</b>）。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：先“复原古法”。</b>研究者从屠宰场取新鲜羊血，冷藏并用扫帚搅打防止凝固；为模拟日晒，把血铺在平板上、用紫外灯照 <b>9 小时</b>，再磨成蛋白含量超过 <b>86%</b> 的干血粉。然后配三批灰浆：一批不加血，两批分别加相当于石灰重量 <b>1%</b> 和 <b>3%</b> 的干血粉。</p>
+    <p><b>第二层：一个反直觉的结果。</b>加血后，灰浆变得<b>更“多孔”</b>，却<b>更不容易进水</b>：含 3% 血粉的灰浆，初始毛细吸水速率降低了 <b>95%</b>。研究者用“毛线球”打比方：蛋白质平时把斥水的部分藏在里面、把亲水的部分露在外面；在紫外干燥、石灰的强碱富钙环境和附着孔壁这三步里，毛线球逐步展开，把更多“怕水”的部分翻到孔壁表面。同时蛋白质像起泡剂，搅拌时留下许多大球形气腔——大孔比细毛细管“抽水”弱得多，孔壁又斥水，表面气腔还能托住小气垫，水珠就像落在荷叶上一样滚成球。所以它“孔更多、吸水却更慢”，但并非完全防水。</p>
+    <p><b>第三层：变弱，反而是优点。</b>加血还让灰浆明显变弱：90 天后，3% 血粉灰浆的抗压强度不到无血灰浆的一半。听起来是缺点，但在文物保护里却是好事——修复材料绝不应该比原材料更强。历史墙体一直随温度、湿度和沉降微微移动；如果补上去的灰浆太硬、太僵，应力就集中到老砖石上，裂的是文物本体，而不是修复层。</p>
+    <p><b>第四层：一个还没证实的“自愈”愿景。</b>研究者从富血灰浆里分离出活的细菌，它们能产生碳酸钙，理论上可以沉积在裂缝里形成“矿物结痂”。生物学家把干血比作“砌在墙里的食品储藏室”：裂缝进水进空气，休眠的细菌醒来，吃血蛋白、吐矿物，慢慢把裂缝补上。但文章说得很清楚：这<b>仍是假想</b>，实验室只证明了细菌能产生碳酸钙，还没有证明灰浆裂缝真的能自愈；耐候性和与老砖石的兼容性也都待研究。团队已申请土耳其专利，并认为这是“用今天的科学，重新发现八十年前一位父亲做过的事”。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一、有画面、有反转。</b>“往灰浆里掺血”先激发好奇，“更多孔却更防水”制造反直觉，“变弱反而是优点”再翻一层，“细菌当维修工”收尾——一篇短文里有四次认知翻转，读起来像探案。</p>
+    <p><b>二、六级/考研的常考话题。</b>科技与历史、传统知识的科学解释、文物保护、实验设计（对照组、浓度梯度、90 天强度测试）都是阅读和写作常见素材；文章“古法记载 → 实验复现 → 机制解释 → 应用价值 → 证据边界”的结构，很适合当科学说明文的模板。</p>
+    <p><b>三、实验和数据说得具体。</b>9 小时紫外灯、&gt;86% 蛋白、1% 和 3% 两个浓度、95% 吸水速率下降、90 天后不到一半抗压强度——数字把“有没有用、有多大用、有什么代价”讲得清清楚楚，也提醒我们：科研报道里的“可能”和“已证实”要分开看。</p>
+    <p><b>四、词根很能打。</b>ingredient（grad/gress 走）、replicate（plic 折）、repel（pel 推）、conservation（serv 守）、endurance（dur 硬/持久），每个都能串出一大串六级考研词；再配上 porous、ingress、alkaline、fabric（建筑本体）这些“认识但会用错”的词，收获很实在。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>你听过哪些“听着奇怪、其实有道理”的民间做法？（比如往粥里加一点盐、用淘米水洗菜、往墙面涂料里加东西……）你会怎样设计实验，判断它到底有没有用？</li>
+        <li>如果一种修补材料“更弱”，在什么场景下反而更好？想一想：修古建筑、补牙、修路、做衣服，对“强”和“韧/软”的要求一样吗？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Long after the flesh and bones of their builders have crumbled into dust, some ancient buildings still stand. And the secret of their endurance often includes, ironically, biology – egg whites, plant goo, or seashells pulverized to powder. For many ancient cultures around the world, the very fluid of life itself became just such a building ingredient. From Qin dynasty China to the agricultural writings of Roman scholar Palladius, the use of blood in construction was surprisingly widespread. But what made gore such an effective secret sauce for their building glue?</p>
+      <div class="zh-trans" id="zh-p1" hidden>建造者的血肉与骸骨早已化为尘土，一些古建筑却依然屹立。而它们经久不衰的秘密，说来讽刺，常常来自生物：蛋清、植物黏液，或磨成粉的贝壳。对世界上许多古代文化而言，生命本身的液体——血——也成了这样一种建筑材料。从中国秦朝到古罗马农学家帕拉迪乌斯（Palladius）的农书，用血施工的做法出人意料地普遍。可血液究竟为什么能成为建筑黏合剂如此有效的“秘方”？</div>
+      <div class="notes"><span class="note"><b>Long after the flesh and bones of their builders have crumbled into dust, some ancient buildings still stand.</b> 建造者的血肉与骸骨早已化为尘土，一些古建筑却依然屹立（long after… 在……过去很久之后；crumble into dust 化为尘土；still stand 依然矗立）</span><span class="note"><b>biology – egg whites, plant goo, or seashells pulverized to powder</b> 来自生物——蛋清、植物黏液，或磨成粉的贝壳（goo 黏稠物；pulverize 磨成粉、粉碎；powder 粉末）</span><span class="note"><b>what made gore such an effective secret sauce for their building glue</b> 血液为什么能成为建筑黏合剂如此有效的“秘方”（gore 血污、凝固的血；secret sauce 秘方、法宝；building glue 建筑黏合剂）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">For their experiments, they collected fresh sheep blood from a slaughterhouse, keeping it chilled and whisking it with a broom to stave off coagulation. To replicate the traditional method of drying blood in the sunshine, the team spread the blood onto plates and placed them under ultraviolet lamps for 9 hours. The dried blood was then ground into a fine powder consisting of more than 86 percent protein. The researchers prepared three batches of mortar using sand, water, and natural hydraulic lime – a traditional binder used in the restoration of historic buildings. One batch contained no blood; the other two contained dried blood powder at concentrations of 1 and 3 percent of the weight of the lime, respectively.</p>
+      <div class="zh-trans" id="zh-p2" hidden>为了做实验，他们从屠宰场取来新鲜羊血，冷藏保存，并用扫帚不断搅打，以防血液凝固。为复制传统“日晒干血”的做法，团队把血铺在平板上，放在紫外线灯下照了 9 小时。随后把干血磨成细粉，其中蛋白质含量超过 86%。研究人员用河沙、水和天然水硬性石灰配了三批灰浆——天然水硬性石灰是一种用于历史建筑修复的传统胶凝材料。一批不含血，另外两批分别加入相当于石灰重量 1% 和 3% 的干血粉。</div>
+      <div class="notes"><span class="note"><b>keeping it chilled and whisking it with a broom to stave off coagulation</b> 冷藏保存，并用扫帚不断搅打以防血液凝固（chilled 冷藏的；whisk 搅打；stave off 防止、延缓；coagulation 凝固）</span><span class="note"><b>natural hydraulic lime – a traditional binder used in the restoration of historic buildings</b> 天然水硬性石灰——一种用于历史建筑修复的传统胶凝材料（hydraulic 水硬的、水凝的；binder 胶凝材料、黏合剂；restoration 修复）</span><span class="note"><b>at concentrations of 1 and 3 percent of the weight of the lime, respectively</b> 浓度分别为石灰重量的 1% 和 3%（concentration 浓度；respectively 分别地；the weight of the lime 石灰的重量）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">And this is where things got interesting. Adding blood could make the mortar more porous, yet dramatically more resistant to the ingress of water. “The secret lies in the blood proteins. You can think of a protein as a tightly wound ball of yarn: it hides its water-repelling parts on the inside and keeps its water-loving parts on the outside,” Özdoğru, environmental engineer Oruç Kaan Türk of Sinop University, and food scientist Mustafa Onur Yüzer of Bayburt University explained to ScienceAlert. “In our process, this ball partly unwinds in three steps: during UV drying, in the strongly alkaline, calcium-rich environment of the lime, and finally as the proteins attach to the pore walls. At each step, more of the hidden water-repelling parts turn towards the pore surfaces.”</p>
+      <div class="zh-trans" id="zh-p3" hidden>有意思的地方就在这里：加血会让灰浆更多孔，却出人意料地更能抵抗水分渗入。“秘密就在血液里的蛋白质。你可以把蛋白质想成一团缠得紧紧的毛线球：它把斥水的部分藏在里面，把亲水的部分露在外面，”安卡拉大学土木工程博士生埃米内·厄兹多乌鲁（Emine Özdoğru）、锡诺普大学环境工程师奥鲁奇·卡安·蒂尔克（Oruç Kaan Türk）和拜布尔特大学食品科学家穆斯塔法·奥努尔·于泽尔（Mustafa Onur Yüzer）向 ScienceAlert 解释道。“在我们的处理过程中，这个毛线球会分三步部分展开：紫外线干燥时、处于石灰强碱性且富钙的环境时，以及最后蛋白质附着到孔壁上时。每走一步，都有更多原本藏着的斥水部分转向孔壁表面。”</div>
+      <div class="notes"><span class="note"><b>more porous, yet dramatically more resistant to the ingress of water</b> 更加多孔，却显著更能抵抗水分渗入（porous 多孔的；yet 却、然而；dramatically 显著地；resistant 抵抗的；ingress 进入、渗入）</span><span class="note"><b>a tightly wound ball of yarn: it hides its water-repelling parts on the inside and keeps its water-loving parts on the outside</b> 一团缠得紧紧的毛线球：它把斥水部分藏在里面，把亲水部分留在外面（tightly wound 缠得紧的；ball of yarn 毛线球；water-repelling 斥水的；water-loving 亲水的）</span><span class="note"><b>this ball partly unwinds in three steps: during UV drying, in the strongly alkaline, calcium-rich environment of the lime, and finally as the proteins attach to the pore walls</b> 这个毛线球分三步部分展开：紫外线干燥时、在石灰强碱性且富钙的环境中，最后在蛋白质附着到孔壁时（unwind 展开、解开；alkaline 碱性的；calcium-rich 富钙的；attach to 附着于；pore 孔隙）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Water repellency wasn’t the only interesting property the blood conferred on the mortar. It also made it significantly weaker – which, paradoxically, could actually be an advantage. “There is a basic rule in conservation: a repair material should never be stronger than the original. Historic walls are constantly moving slightly with changes in temperature, moisture and settlement. If the repair mortar is harder and stiffer than the surrounding stone or brick, these stresses concentrate in the historic material, and it is the original fabric that cracks, not the repair,” Özdoğru said.</p>
+      <div class="zh-trans" id="zh-p4" hidden>防水并不是血液赋予灰浆的唯一有趣特性。它还让灰浆明显变弱——看似矛盾的是，这反而可能是一种优势。“文物保护有一条基本原则：修复材料绝不应该比原材料更强。历史墙体一直在随温度、湿度和沉降发生细微移动。如果修复灰浆比周围的石头或砖更硬、更僵硬，这些应力就会集中在历史材料上，开裂的是原有建筑本体，而不是修复层，”厄兹多乌鲁说。</div>
+      <div class="notes"><span class="note"><b>Water repellency wasn't the only interesting property the blood conferred on the mortar.</b> 防水并不是血液赋予灰浆的唯一有趣特性（water repellency 防水性、斥水性；property 特性、性能；confer sth on sth 把……赋予……）</span><span class="note"><b>which, paradoxically, could actually be an advantage</b> 看似矛盾的是，这反而可能是一种优势（paradoxically 看似矛盾地；advantage 优势）</span><span class="note"><b>If the repair mortar is harder and stiffer than the surrounding stone or brick, these stresses concentrate in the historic material, and it is the original fabric that cracks, not the repair</b> 如果修复灰浆比周围的石头或砖更硬、更僵硬，这些应力就会集中在历史材料上，开裂的是原有建筑本体，而不是修复层（stiff 硬的；stress 应力；concentrate 集中；original fabric 原有建筑本体；it is…that… 强调句）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">But perhaps the most intriguing possibility is that the blood could help buildings do something living organisms do – heal their own wounds. The mechanism would be quite a bit different, though. The researchers isolated living bacteria from the blood-enriched mortar that were capable of producing calcium carbonate – a mineral that could potentially be deposited in cracks, forming a sort of mineral scab. “Think of the dried blood as a pantry built into the wall,” biologist Gözde Koşarsoy-Ağçeli of Hacettepe University told ScienceAlert. “The vision is a mortar that carries a small living repair crew. The bacteria would sit dormant until a crack lets in water and air. They would then wake up, feed on the blood proteins and lay down new mineral that gradually fills the crack.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>但最耐人寻味的可能性，也许是血液能帮建筑做一件活物才会做的事——自我疗伤。不过，其中的机制会大不相同。研究人员从富血灰浆中分离出了活的细菌，它们能产生碳酸钙——这种矿物有可能沉积在裂缝里，形成类似“矿物结痂”的修补层。“把干血想成砌在墙里的一间食品储藏室吧，”哈杰泰佩大学的生物学家格兹德·科沙尔索伊-阿奇利（Gözde Koşarsoy-Ağçeli）告诉 ScienceAlert。“设想中的灰浆带着一支小小的活体维修队：细菌休眠着，直到裂缝让水和空气进来；它们随即醒来，以血蛋白为食，沉积出新的矿物，慢慢把裂缝填满。”</div>
+      <div class="notes"><span class="note"><b>the most intriguing possibility is that the blood could help buildings do something living organisms do – heal their own wounds</b> 最耐人寻味的可能性，是血液能帮建筑做活物才会做的事——自我疗伤（intriguing 引人入胜的、耐人寻味的；living organisms 活生物体；heal one's wounds 疗伤）</span><span class="note"><b>isolated living bacteria from the blood-enriched mortar that were capable of producing calcium carbonate – a mineral that could potentially be deposited in cracks, forming a sort of mineral scab</b> 从富血灰浆中分离出能产生碳酸钙的活细菌——这种矿物有可能沉积在裂缝里，形成类似“矿物结痂”的修补层（isolate 分离；bacteria 细菌复数；be capable of 能够；calcium carbonate 碳酸钙；deposit 沉积；scab 痂）</span><span class="note"><b>Think of the dried blood as a pantry built into the wall</b> 把干血想成砌在墙里的一间食品储藏室（think of A as B 把 A 看作 B；pantry 食品储藏室；built into 嵌入、砌入）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">endurance</td><td class="ph">/ɪnˈdjʊərəns/</td><td class="pos">n.</td><td>耐久性；持久；忍耐力</td><td class="ex">And the secret of their endurance often includes, ironically, biology – egg whites, plant goo, or seashells pulverized to powder.</td></tr>
+        <tr><td class="vw">widespread</td><td class="ph">/ˈwaɪdspred/</td><td class="pos">adj.</td><td>广泛的；普遍的</td><td class="ex">From Qin dynasty China to the agricultural writings of Roman scholar Palladius, the use of blood in construction was surprisingly widespread.</td></tr>
+        <tr><td class="vw">ingredient</td><td class="ph">/ɪnˈɡriːdiənt/</td><td class="pos">n.</td><td>成分；原料；（成功的）要素</td><td class="ex">For many ancient cultures around the world, the very fluid of life itself became just such a building ingredient.</td></tr>
+        <tr><td class="vw">mortar</td><td class="ph">/ˈmɔːtə(r)/</td><td class="pos">n.</td><td>灰浆；砂浆；迫击炮</td><td class="ex">Adding blood could make the mortar more porous, yet dramatically more resistant to the ingress of water.</td></tr>
+        <tr><td class="vw">coagulation</td><td class="ph">/kəʊˌæɡjuˈleɪʃn/</td><td class="pos">n.</td><td>凝固；凝结</td><td class="ex">For their experiments, they collected fresh sheep blood from a slaughterhouse, keeping it chilled and whisking it with a broom to stave off coagulation.</td></tr>
+        <tr><td class="vw">replicate</td><td class="ph">/ˈreplɪkeɪt/</td><td class="pos">v.</td><td>复制；重现；模拟；重复（实验）</td><td class="ex">To replicate the traditional method of drying blood in the sunshine, the team spread the blood onto plates and placed them under ultraviolet lamps for 9 hours.</td></tr>
+        <tr><td class="vw">porous</td><td class="ph">/ˈpɔːrəs/</td><td class="pos">adj.</td><td>多孔的；可渗透的</td><td class="ex">Adding blood could make the mortar more porous, yet dramatically more resistant to the ingress of water.</td></tr>
+        <tr><td class="vw">ingress</td><td class="ph">/ˈɪnɡres/</td><td class="pos">n.</td><td>进入；渗入；侵入</td><td class="ex">Adding blood could make the mortar more porous, yet dramatically more resistant to the ingress of water.</td></tr>
+        <tr><td class="vw">repel (water-repelling)</td><td class="ph">/rɪˈpel/</td><td class="pos">v.</td><td>排斥；击退；使厌恶（water-repelling 斥水的）</td><td class="ex">it hides its water-repelling parts on the inside and keeps its water-loving parts on the outside</td></tr>
+        <tr><td class="vw">unwind</td><td class="ph">/ˌʌnˈwaɪnd/</td><td class="pos">v.</td><td>展开；解开；放松</td><td class="ex">this ball partly unwinds in three steps: during UV drying, in the strongly alkaline, calcium-rich environment of the lime, and finally as the proteins attach to the pore walls</td></tr>
+        <tr><td class="vw">alkaline</td><td class="ph">/ˈælkəlaɪn/</td><td class="pos">adj.</td><td>碱性的；含碱的</td><td class="ex">this ball partly unwinds in three steps: during UV drying, in the strongly alkaline, calcium-rich environment of the lime, and finally as the proteins attach to the pore walls</td></tr>
+        <tr><td class="vw">paradoxically</td><td class="ph">/ˌpærəˈdɒksɪkli/</td><td class="pos">adv.</td><td>似非而是地；看似矛盾地</td><td class="ex">It also made it significantly weaker – which, paradoxically, could actually be an advantage.</td></tr>
+        <tr><td class="vw">conservation</td><td class="ph">/ˌkɒnsəˈveɪʃn/</td><td class="pos">n.</td><td>保护；文物修复；节约；（物理）守恒</td><td class="ex">There is a basic rule in conservation: a repair material should never be stronger than the original.</td></tr>
+        <tr><td class="vw">stiff</td><td class="ph">/stɪf/</td><td class="pos">adj.</td><td>硬的；僵硬的；生硬的（stiffer 更硬的）</td><td class="ex">If the repair mortar is harder and stiffer than the surrounding stone or brick, these stresses concentrate in the historic material, and it is the original fabric that cracks, not the repair</td></tr>
+        <tr><td class="vw">fabric</td><td class="ph">/ˈfæbrɪk/</td><td class="pos">n.</td><td>织物；建筑本体；结构</td><td class="ex">If the repair mortar is harder and stiffer than the surrounding stone or brick, these stresses concentrate in the historic material, and it is the original fabric that cracks, not the repair</td></tr>
+        <tr><td class="vw">intriguing</td><td class="ph">/ɪnˈtriːɡɪŋ/</td><td class="pos">adj.</td><td>引人入胜的；耐人寻味的</td><td class="ex">But perhaps the most intriguing possibility is that the blood could help buildings do something living organisms do – heal their own wounds.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-ingredient">
+    <h3 class="fw-h"><span class="fw-w">1. ingredient</span><span class="fw-ph">/ɪnˈɡriːdiənt/</span><span class="fw-pos">n.</span><span class="fw-zh">成分；原料；（成功的）要素</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">in-</span>（向里、进入）＋ <span class="k-rt">gredi</span>（迈步、走，拉丁 gradi“走”）＋ <span class="k-suf">-ent</span>（名词后缀，……的东西）。字面义：走进去的东西 → 进入混合物里的成分 → 成分；原料；要素。</p><div class="wt"><div class="wt-root"><b>拉丁 gradi / gressus · 迈步、走 ｜ 词干 grad- / gred- / gress-</b><span>step / go —— 一步一步走进去，就成了配方里的一员</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>grad- · 一步一步走</b><span>grade 等级 · -ual …的 · -uate 动词 · up- 向上</span></div>
+<div class="wt-card"><div class="wt-cw">grade</div><div class="wt-bd">拉丁 <span class="k-rt">grad</span>（步、级）＋ <span class="k-suf">-e</span></div><div class="wt-m">一级 → 等级；年级；成绩；v. 分级；评分</div></div>
+<div class="wt-card"><div class="wt-cw">gradual</div><div class="wt-bd"><span class="k-rt">grad</span>（步）＋ <span class="k-suf">-ual</span>（……的）</div><div class="wt-m">一步一步的 → 逐渐的；平缓的</div></div>
+<div class="wt-card"><div class="wt-cw">graduate</div><div class="wt-bd"><span class="k-rt">grad</span>（步、级）＋ <span class="k-suf">-uate</span>（动词）</div><div class="wt-m">走完学业 → 毕业；n. 毕业生；研究生</div></div>
+<div class="wt-card"><div class="wt-cw">upgrade</div><div class="wt-bd"><span class="k-pre">up-</span>（向上）＋ <span class="k-rt">grade</span>（等级）</div><div class="wt-m">往上走一级 → 升级；提升；改造</div></div>
+<div class="wt-note"><b>词根画面</b><span>grade 是“一级” → 年级、成绩、等级</span><span>gradual 是“一步一步的” → 逐渐的</span><span>graduate 是“走完学业” → 毕业；graduation 毕业典礼</span><span>upgrade 往上走一级 → 升级；downgrade 往下降级</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>gress- · 往不同方向走</b><span>pro- 向前 · re- 向后 · ad- 向 · con- 一起</span></div>
+<div class="wt-card"><div class="wt-cw">progress</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">往前走 → 进步；进展；v. 前进</div></div>
+<div class="wt-card"><div class="wt-cw">regress</div><div class="wt-bd"><span class="k-pre">re-</span>（向后）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">往回走 → 倒退；退化；回归</div></div>
+<div class="wt-card"><div class="wt-cw">aggressive</div><div class="wt-bd"><span class="k-pre">ag-</span>（ad- 向）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">逼上前去 → 有攻击性的；强势的；积极进取的</div></div>
+<div class="wt-card"><div class="wt-cw">congress</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">走到一起 → 代表大会；国会</div></div>
+<div class="wt-note"><b>方向图</b><span>pro- 向前 → progress 进步；re- 向后 → regress 倒退</span><span>ag- = ad- 向 → aggressive 逼近的、有攻击性的；也可褒义“积极进取的”</span><span>con- 一起 → congress 走到一起开会 → 国会；代表大会</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>gred- / gress- · 走进混合物</b><span>in- 向里 · -ent 名词 · e- 向外</span></div>
+<div class="wt-card hi"><div class="wt-cw">ingredient <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">in-</span>（向里）＋ <span class="k-rt">gred</span>（走）＋ <span class="k-suf">-ient</span>（名词）</div><div class="wt-m">走进去的东西 → 成分；原料；要素（原文 a building ingredient）</div></div>
+<div class="wt-card"><div class="wt-cw">ingress</div><div class="wt-bd"><span class="k-pre">in-</span>（向里）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">往里走 → 进入；渗入；侵入（原文 the ingress of water）</div></div>
+<div class="wt-card"><div class="wt-cw">egress</div><div class="wt-bd"><span class="k-pre">e-</span>（向外）＋ <span class="k-rt">gress</span>（走）</div><div class="wt-m">往外走 → 出去；出口（较正式，同 entrance/exit 对应）</div></div>
+<div class="wt-note"><b>搭配</b><span>food ingredients 食材；ingredient list 配料表</span><span>active ingredient 有效成分（药品、护肤品）</span><span>key ingredient of success 成功的关键要素</span><span>ingress of water 水分渗入；ingress of tourists 游客涌入</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · step（一步）与 go（走）。</b>它们和 ingredient 共享印欧词根 *ghredh-“迈步、走”，拉丁语里变成 gradi“走、迈步”，过去分词词干是 gressus。in-“向里”＋ gradi“走”＝ ingredi“走进去”，它的现在分词 ingrediens 就是“正在走进去的东西”。</p><p><b>历史演变。</b>15 世纪的英语从拉丁语借来 ingredient，最初用在炼金术和药方里，字面意思是“进入混合物的东西”——一份药里“走进去”的每一味料。后来范围扩大：菜谱里的食材、工业配方里的原料、乃至抽象意义上的“成功要素”（the ingredients of success），都叫 ingredient。词根家族很整齐：<b>progress</b> 向前走→进步；<b>regress</b> 向后走→倒退；<b>aggressive</b> 逼近→有攻击性的；<b>congress</b> 走到一起→国会；<b>gradient</b> 坡度/梯度；<b>gradual</b> 一步一步→逐渐的；<b>graduate</b> 走完学业→毕业。原文 <b>the very fluid of life itself became just such a building ingredient</b> 里，ingredient 不是“食材”，而是“建筑配方的一味原料”。一个易错点：ingredient 泛指混合物中的成分，不一定是“有效成分”；药品标签上的“有效成分”是 active ingredient。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>one of the substances or parts that make up a mixture, food, medicine, or other product; a factor that contributes to a result.</p><p><b>基本义 → 衍生义。</b>基本义：走进去的东西 → ① 食物：食材、配料（fresh ingredients 新鲜食材）；② 药品/化妆品/化工：成分（active ingredient 有效成分）；③ 建筑材料/工业配方：原料、添加料（原文 a building ingredient）；④ 抽象：要素、因素（the key ingredient of success）；⑤ 搭配 be made from natural ingredients、a list of ingredients。</p><ul class="fw-ex"><li>For many ancient cultures around the world, the very fluid of life itself became just such a building ingredient.<span>原文：对世界上许多古代文化而言，生命本身的液体——血——也成了这样一种建筑材料。</span></li><li>Dried blood powder was the unexpected ingredient in the lime mortar.<span>干血粉是这批石灰灰浆里出人意料的成分。</span></li><li>Patience is a key ingredient of good scientific research.<span>耐心是做好科学研究的关键要素。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>component（组成部分，偏机械、系统）；element（元素、要素，范围最广）；factor（因素，偏抽象因果）；constituent（成分，正式/化学）；material（材料，偏实体）。</p><p><b>反义 · </b>whole（整体）；finished product（成品）；end product（最终产物）；result（结果）。</p><p><b>形近 / 易混 · </b>ingredient vs. <b>gradient</b>（坡度；梯度，grad- 走/级）vs. <b>graduate</b>（毕业）vs. <b>ingrate</b>（忘恩负义的人）vs. <b>integral</b>（完整的；必不可少的）。tip：in-（向里）＋ gred（走）＋ -ent（东西）→ 走进去的东西 → 成分；拼写是 ingredient，不是 “ingradient”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-replicate">
+    <h3 class="fw-h"><span class="fw-w">2. replicate</span><span class="fw-ph">/ˈreplɪkeɪt/</span><span class="fw-pos">v. / adj.</span><span class="fw-zh">复制；重现；模拟；重复（实验）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">re-</span>（再、重新）＋ <span class="k-rt">plic</span>（折叠，拉丁 plicare“折叠”）＋ <span class="k-suf">-ate</span>（动词后缀，使……）。字面义：重新折回去 → 再做一个同样的 → 复制；重现；模拟。</p><div class="wt"><div class="wt-root"><b>拉丁 plicare / plicatus · 折叠 ｜ 词干 plic- / ply-</b><span>fold —— 把同一张纸再折一遍，就是 replicate</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>plic- · 折在一起 / 折开来</b><span>com- 一起 · ex- 向外 · im- 向内 · du- 两</span></div>
+<div class="wt-card"><div class="wt-cw">complicate</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">把东西折在一起 → 使复杂；使难懂</div></div>
+<div class="wt-card"><div class="wt-cw">explicit</div><div class="wt-bd"><span class="k-pre">ex-</span>（向外）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-it</span>（…的）</div><div class="wt-m">向外展开的 → 明确的；直言的；露骨的</div></div>
+<div class="wt-card"><div class="wt-cw">implicit</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-it</span>（…的）</div><div class="wt-m">折在里面的 → 含蓄的；默认的；内含的</div></div>
+<div class="wt-card"><div class="wt-cw">duplicate</div><div class="wt-bd"><span class="k-pre">du-</span>（两）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">折成两份 → 复制；重复；n. 副本；adj. 复制的</div></div>
+<div class="wt-note"><b>词根画面</b><span>complicate 折在一起 → 复杂；complicated 复杂的</span><span>explicit 向外展开 → 明明白白说；implicit 折在里面 → 没说出来但能懂</span><span>duplicate 两份 → 复制；duplicate a key 配一把钥匙；a duplicate copy 一份副本</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>re- · 再折一次 → 复制</b><span>re- 再 · -a 名词 · -ion 名词 · -able 可…的</span></div>
+<div class="wt-card hi"><div class="wt-cw">replicate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">再折一遍 → 复制；重现；重复实验（原文 replicate the traditional method）</div></div>
+<div class="wt-card"><div class="wt-cw">replica</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">plic</span>（折）＋ <span class="k-suf">-a</span>（名词）</div><div class="wt-m">复制品；仿制品（a replica of the ancient wall）</div></div>
+<div class="wt-card"><div class="wt-cw">replication</div><div class="wt-bd"><span class="k-rt">replic</span>（复制）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">复制；重复实验；回应（科学语境：replication study 重复研究）</div></div>
+<div class="wt-card"><div class="wt-cw">replicable</div><div class="wt-bd"><span class="k-rt">replic</span>（复制）＋ <span class="k-suf">-able</span>（可……的）</div><div class="wt-m">可重复的；可复制的（replicable results 可重复的结果）</div></div>
+<div class="wt-note"><b>用法提示</b><span>replicate an experiment / a study 重复实验/研究（验证结果是否可靠）</span><span>replicate the method 复制做法（原文：为还原传统做法）</span><span>replicate itself 自我复制：viruses replicate inside host cells</span><span>名词 replica 重音在 /ˈreplɪkə/，复制品</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>ply- · 折向不同地方</b><span>ap- 向 · multi- 多 · com- 一起 · re- 回</span></div>
+<div class="wt-card"><div class="wt-cw">apply</div><div class="wt-bd"><span class="k-pre">ap-</span>（ad- 向）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折过去 → 贴上 → 应用；申请；涂抹</div></div>
+<div class="wt-card"><div class="wt-cw">multiply</div><div class="wt-bd"><span class="k-pre">multi-</span>（多）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">多折几层 → 乘；成倍增加；繁殖</div></div>
+<div class="wt-card"><div class="wt-cw">comply</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折在一起 → 顺从；遵守（comply with rules）</div></div>
+<div class="wt-card"><div class="wt-cw">reply</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折回去 → 回答；答复；n. 回答</div></div>
+<div class="wt-note"><b>词根彩蛋</b><span>-ply 看起来不一样，其实都是 plicare“折”的变体</span><span>apply for a job 申请工作；apply to 适用于；apply a rule 运用规则</span><span>comply with 遵守；compliance 合规</span><span>reply 是“折回去” → 回应；同根词 implicit / explicit / complicate / duplicate</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · fold（折叠）与 ply（层）。</b>它们和 replicate 共享拉丁语 plicare“折叠、缠绕”。re-“再、重新”＋ plicare“折”＝ replicare“折回去、重复”，16 世纪的英语借来表示“重复、复制”。</p><p><b>历史演变。</b>replicate 最早用于“折叠、折回”的意义，后来在讨论“重复别人的话、重复某种做法”时引申出“照做一遍、复制”。19 世纪起，科学界开始强调：一项实验的结果只有能被别人独立重复，才算可靠——于是 replicate 成了科研高频动词（replicate the study / the findings）。文化/科学彩蛋：当代心理学和生物医学里有个热词 <b>replication crisis</b>“可重复性危机”：许多已发表结果在独立重复时无法再现；原文 <b>To replicate the traditional method of drying blood in the sunshine</b> 用的是“复现古法”，不是“抄古人的配方”。词根地图：plic- / ply- = 折；complicate 折在一起→复杂；explicit 向外折→明确；implicit 折在里面→含蓄；duplicate 两份→复制；multiply 多折→乘、繁殖。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to make an exact copy of something; to repeat an experiment or procedure to see if the result can be achieved again; to reproduce a biological or chemical process.</p><p><b>基本义 → 衍生义。</b>基本义：再折一遍 → 复制 → ① 复制物件/结构（replicate a design）；② 重现实验、研究结果（replicate the method / results，原文用法）；③ 生物：自我复制（DNA/cells replicate）；④ 计算机：数据复制（replicate a database）；⑤ 名词 replica 复制品；replication 重复；replicable 可重复的。</p><ul class="fw-ex"><li>To replicate the traditional method of drying blood in the sunshine, the team spread the blood onto plates and placed them under ultraviolet lamps for 9 hours.<span>原文：为复制传统“日晒干血”的做法，团队把血铺在平板上，放在紫外线灯下照了 9 小时。</span></li><li>Another lab tried to replicate the result with a larger sample.<span>另一个实验室尝试用更大的样本重现这一结果。</span></li><li>A good methods section gives others enough detail to replicate the study.<span>好的方法部分会给出足够细节，让别人能重复这项研究。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>reproduce（再现结果；生物繁殖）；duplicate（复制副本，偏物件/文件）；copy（最通用，照抄）；mimic（模仿表面方式）；simulate（模拟，不要求完全一样）；repeat（重复一次，不一定复制出同样结果）。</p><p><b>反义 · </b>originate（创始）；create（创造）；invent（发明）；diverge（偏离）；distort（扭曲）。</p><p><b>形近 / 易混 · </b><b>replicate</b>（v. 复制/重现）vs. <b>replica</b>（n. 复制品）vs. <b>replication</b>（n. 复制；重复实验）vs. <b>replicable</b>（adj. 可重复的）vs. <b>explicit</b>（明确的）vs. <b>implicit</b>（含蓄的）vs. <b>complicate</b>（使复杂）。tip：plic- = 折（fold）；re- 再折 → 复制；ex- 外折 → 明白；im- 内折 → 含蓄。</p></div>
+  </article>
+
+  <article class="fw" id="fw-repel">
+    <h3 class="fw-h"><span class="fw-w">3. repel</span><span class="fw-ph">/rɪˈpel/</span><span class="fw-pos">v.</span><span class="fw-zh">排斥；击退；使厌恶（water-repelling 斥水的）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">re-</span>（往回、向后）＋ <span class="k-rt">pel</span>（推、驱赶，拉丁 pellere“推、赶”）。字面义：往回推 → 击退；使排斥；使厌恶。water-repelling 就是“把水往回推的”→ 斥水的；防水的。</p><div class="wt"><div class="wt-root"><b>拉丁 pellere / pulsus · 推、驱赶 ｜ 词干 pel- / puls-</b><span>push —— 往回一推，水珠就从表面滚开了</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>pel- · 往不同方向推</b><span>re- 回 · com- 一起 · ex- 向外 · im- 向里 · pro- 向前</span></div>
+<div class="wt-card hi"><div class="wt-cw">repel <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">re-</span>（往回）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">往回推 → 击退；排斥；使厌恶（water-repelling 斥水的）</div></div>
+<div class="wt-card"><div class="wt-cw">compel</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">一起推 → 强迫；迫使（compel sb to do sth）</div></div>
+<div class="wt-card"><div class="wt-cw">expel</div><div class="wt-bd"><span class="k-pre">ex-</span>（向外）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">往外推 → 驱逐；开除；排出</div></div>
+<div class="wt-card"><div class="wt-cw">impel</div><div class="wt-bd"><span class="k-pre">im-</span>（向里）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">从里面推 → 促使；激励</div></div>
+<div class="wt-card"><div class="wt-cw">propel</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">向前推 → 推进；推动（propeller 螺旋桨）</div></div>
+<div class="wt-note"><b>方向图</b><span>re- 回 → repel 往回推 → 击退、排斥</span><span>ex- 外 → expel 往外推 → 开除、驱逐</span><span>pro- 前 → propel 往前推 → 推进</span><span>im- 里 → impel 从里面推 → 促使；com- 一起 → compel 强迫</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>pel- · 推出来的形容词 / 名词</b><span>-ent …的 · -er 物 · -ion 名词 · dis- 散开</span></div>
+<div class="wt-card"><div class="wt-cw">repellent</div><div class="wt-bd"><span class="k-rt">repel</span>（排斥）＋ <span class="k-suf">-ent</span>（……的）</div><div class="wt-m">排斥的；令人厌恶的；n. 驱虫剂（insect repellent）</div></div>
+<div class="wt-card"><div class="wt-cw">repulsion</div><div class="wt-bd"><span class="k-rt">repuls</span>（推开）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">排斥；反感；（物理）斥力</div></div>
+<div class="wt-card"><div class="wt-cw">propeller</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">pell</span>（推）＋ <span class="k-suf">-er</span>（物）</div><div class="wt-m">向前推的装置 → 螺旋桨；推进器</div></div>
+<div class="wt-card"><div class="wt-cw">dispel</div><div class="wt-bd"><span class="k-pre">dis-</span>（散开）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">推散 → 消除（疑虑、谣言）；驱散</div></div>
+<div class="wt-note"><b>用法提示</b><span>water-repellent 斥水的、防泼水的（≠ waterproof 完全防水）</span><span>原文说 blood mortar “wasn’t completely waterproof”，只是吸水更慢</span><span>insect repellent 驱虫剂；repellent 也可作形容词“令人反感的”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>puls- · 反复推 → 脉动</b><span>im- 向里 · com- 一起 · -ory …的 · -ive …的</span></div>
+<div class="wt-card"><div class="wt-cw">pulse</div><div class="wt-bd">拉丁 <span class="k-rt">puls</span>（推、打）＋ <span class="k-suf">-e</span></div><div class="wt-m">脉搏；脉冲；v. 脉动；搏动</div></div>
+<div class="wt-card"><div class="wt-cw">impulse</div><div class="wt-bd"><span class="k-pre">im-</span>（向里）＋ <span class="k-rt">puls</span>（推）＋ <span class="k-suf">-e</span></div><div class="wt-m">内部一推 → 冲动；脉冲；推动力</div></div>
+<div class="wt-card"><div class="wt-cw">compulsory</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">puls</span>（推）＋ <span class="k-suf">-ory</span>（…的）</div><div class="wt-m">一起推着去做 → 强制的；必修的</div></div>
+<div class="wt-card"><div class="wt-cw">repulsive</div><div class="wt-bd"><span class="k-pre">re-</span>（往回）＋ <span class="k-rt">puls</span>（推）＋ <span class="k-suf">-ive</span>（…的）</div><div class="wt-m">让人往后退 → 令人厌恶的；排斥的</div></div>
+<div class="wt-note"><b>科学/文化彩蛋</b><span>pulse 是“一下一下地推” → 脉搏、脉冲；pulse rate 脉率</span><span>impulse 是“心里被推一下” → 冲动；on impulse 一时冲动</span><span>compulsory course 必修课；compulsory education 义务教育</span><span>同极相斥：Like poles repel. 异极相吸：Opposites attract.</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · push（推）与 drive（驱赶）。</b>它们和 repel 共享拉丁语 pellere“推、赶”，反复推动的词干是 puls-。re-“往回”＋ pellere“推”＝ repellere“推回去、击退”，15 世纪的英语经古法语借入，写作 repel。</p><p><b>历史演变。</b>repel 最早是军事词“击退敌人”（repel an attack），后来用于“驱赶害虫”（repel mosquitoes）、“排斥某物”（repel water / dust），再引申为“使厌恶、让人想后退”（The smell repelled me）。形容词 <b>repellent</b> 既表示“令人反感的”，也作名词“驱虫剂”；<b>water-repellent</b> 是材料科学里的“斥水的、防泼水的”：它并不等于完全防水（waterproof），只是让水更容易聚成水珠滚落。原文里 3% 血粉让灰浆“吸水更慢，但不是完全不透水”，用词很准确。科学彩蛋：英文说 <b>Like poles repel, unlike poles attract</b>（同极相斥，异极相吸）；生物里还有“驱避剂” insect repellent。词根地图：pel- / puls- = 推；compel 强迫；expel 开除；propel 推进；pulse 脉搏；impulse 冲动；compulsory 强制的。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to drive or force something back; to keep something away or refuse to let it enter; to cause a feeling of dislike or disgust; (of a surface) to resist water.</p><p><b>基本义 → 衍生义。</b>基本义：往回推 → ① 击退攻击（repel invaders / an attack）；② 驱除、排斥（spray to repel insects）；③ 材料：斥水（water-repelling surface，原文用法）；④ 使厌恶（The sight repelled him.）；⑤ 物理：同极相斥；⑥ 派生 repellent（驱虫剂；令人反感的）、repulsion（排斥；反感）、repulsive（令人厌恶的）。</p><ul class="fw-ex"><li>You can think of a protein as a tightly wound ball of yarn: it hides its water-repelling parts on the inside and keeps its water-loving parts on the outside.<span>原文：你可以把蛋白质想成一团缠得紧紧的毛线球：它把斥水的部分藏在里面，把亲水的部分留在外面。</span></li><li>The treated cloth repels water but still lets steam pass through.<span>处理过的布能斥水，但仍能让水蒸气透过。</span></li><li>That selfish remark repelled everyone at the dinner table.<span>那句自私的话让餐桌上的每个人都反感。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>repulse（击退；使厌恶，更书面、更强烈）；drive away / off（赶走）；ward off（避开；防止）；fend off（挡开）；deter（威慑、阻止）；sicken（使恶心）。</p><p><b>反义 · </b>attract（吸引）；draw（吸引）；invite（招致；吸引）；entice（诱使）；appeal to（吸引）。</p><p><b>形近 / 易混 · </b><b>repel</b>（v. 排斥；击退）vs. <b>repeal</b>（v. 废除法律）vs. <b>compel</b>（强迫）vs. <b>propel</b>（推进）vs. <b>repellent</b>（adj. 令人反感的；n. 驱虫剂）vs. <b>repulsive</b>（adj. 令人厌恶的）。tip：re- 回 ＋ pel 推 → 往回推；plea 是“请求”，repeal 是“撤回请求 → 废除”，别和 repel 混。</p></div>
+  </article>
+
+  <article class="fw" id="fw-conservation">
+    <h3 class="fw-h"><span class="fw-w">4. conservation</span><span class="fw-ph">/ˌkɒnsəˈveɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">保护；保存；文物修复；节约；守恒</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">con-</span>（共同、一起）＋ <span class="k-rt">serv</span>（保持、守护，拉丁 servare“保护、保持”）＋ <span class="k-suf">-ation</span>（名词后缀）。字面义：一起守护住 → 保存；保护；文物修复；节约；（物理）守恒。</p><div class="wt"><div class="wt-root"><b>拉丁 servare · 保持、守护 ｜ 词干 serv-</b><span>keep / guard —— 把重要的东西一起守住，不让它坏掉</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>con- · 一起守住</b><span>con- 共同 · -ation 名词 · -ative …的 · -ator 人</span></div>
+<div class="wt-card"><div class="wt-cw">conserve</div><div class="wt-bd"><span class="k-pre">con-</span>（共同）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-e</span></div><div class="wt-m">v. 保护；保存；节约（能源、水）</div></div>
+<div class="wt-card hi"><div class="wt-cw">conservation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">con-</span>（共同）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">保护；文物修复；节约；守恒（原文 a basic rule in conservation）</div></div>
+<div class="wt-card"><div class="wt-cw">conservative</div><div class="wt-bd"><span class="k-pre">con-</span>（共同）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-ative</span>（…的）</div><div class="wt-m">守旧的 → 保守的；n. 保守派；（物理）守恒的</div></div>
+<div class="wt-card"><div class="wt-cw">conservator</div><div class="wt-bd"><span class="k-pre">con-</span>（共同）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-ator</span>（人）</div><div class="wt-m">守护的人 → 文物修复师；保护者；管理员</div></div>
+<div class="wt-note"><b>搭配</b><span>architectural / heritage conservation 建筑/文物保护</span><span>conservation area 保护区；conservationist 环保主义者</span><span>energy / water conservation 节约能源/水资源</span><span>conservation of energy / mass 能量守恒/质量守恒</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>pre- / re- · 提前留、再守住</b><span>pre- 预先 · re- 再/向后 · -ation 名词 · -oir 场所</span></div>
+<div class="wt-card"><div class="wt-cw">preserve</div><div class="wt-bd"><span class="k-pre">pre-</span>（预先）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-e</span></div><div class="wt-m">预先守住 → 保存；保护；腌制；n. 保护区</div></div>
+<div class="wt-card"><div class="wt-cw">reserve</div><div class="wt-bd"><span class="k-pre">re-</span>（向后、再）＋ <span class="k-rt">serv</span>（守护）＋ <span class="k-suf">-e</span></div><div class="wt-m">留到以后 → 预订；储备；保留；n. 储备；保护区</div></div>
+<div class="wt-card"><div class="wt-cw">reservoir</div><div class="wt-bd"><span class="k-rt">reserv</span>（储存）＋ <span class="k-suf">-oir</span>（场所）</div><div class="wt-m">存水的地方 → 水库；蓄水池；储备</div></div>
+<div class="wt-card"><div class="wt-cw">reservation</div><div class="wt-bd"><span class="k-rt">reserv</span>（留存）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">预订；保留意见；（美）保留地</div></div>
+<div class="wt-note"><b>区别</b><span>conserve：强调“节约使用、不让浪费”，也可指保护自然/文物</span><span>preserve：强调“保持原样、防止腐坏”，也可指腌渍（preserved fruit）</span><span>reserve：强调“留起来以后用” → 预订、储备；reservation 预订；保留意见</span><span>conservator 是文物修复师；conservative 是保守的/保守派</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>ob- · 朝着守着 → 观察</b><span>ob- 向 · -ation 名词 · -er 人 · -ory 场所</span></div>
+<div class="wt-card"><div class="wt-cw">observe</div><div class="wt-bd"><span class="k-pre">ob-</span>（朝向）＋ <span class="k-rt">serv</span>（守护、看守）＋ <span class="k-suf">-e</span></div><div class="wt-m">朝着看守 → 观察；注意到；遵守</div></div>
+<div class="wt-card"><div class="wt-cw">observation</div><div class="wt-bd"><span class="k-rt">observ</span>（观察）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">观察；观察力；评论</div></div>
+<div class="wt-card"><div class="wt-cw">observer</div><div class="wt-bd"><span class="k-rt">observ</span>（观察）＋ <span class="k-suf">-er</span>（人）</div><div class="wt-m">观察者；观察员；旁听者</div></div>
+<div class="wt-card"><div class="wt-cw">observatory</div><div class="wt-bd"><span class="k-rt">observ</span>（观察）＋ <span class="k-suf">-atory</span>（场所）</div><div class="wt-m">观察的场所 → 天文台；观测站</div></div>
+<div class="wt-note"><b>词源彩蛋</b><span>observe 原义“朝着某处看守” → 观察，也指“遵守”（observe the rules）</span><span>observatory 是天文学家的“守望台” → 天文台</span><span>注意：serve / servant / service 来自拉丁 servus“奴隶”，和 servare“守护”不是同一支</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · keep（保持）与 guard（守护）。</b>它们和 conservation 共享拉丁语 servare“保持、保护、看守”。con-“共同、完全”＋ servare“守护”＝ conservare“一起守住、保护起来”，名词是 conservatio，经古法语进入英语成为 conservation。</p><p><b>历史演变。</b>conservation 最早（14—15 世纪）表示“保存、维护、防止损坏”；19 世纪工业化和城市化后，开始指“对自然资源、森林、野生动物的保护”（nature conservation）；20 世纪扩展到“建筑物、艺术品、文献的修复与保护”（architectural / heritage conservation），也就是原文说的“文物保护原则”。物理学家则用 conservation 表示“守恒”：某种总量在变化中保持不变（conservation of energy / mass / momentum）。文化彩蛋：文物保护里的 <b>conservation</b> 不等于“修得跟新的一样”——它强调最小干预、可逆、可识别，尽量保留原材料和岁月痕迹。原文“a repair material should never be stronger than the original”就是这一原则的具体体现。词根地图：serv- = 守护；conserve 保存；preserve 预先保存→防腐；reserve 留起来→预订；observe 朝着看→观察；observatory 天文台。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the protection of natural resources, wildlife, and cultural heritage from damage or destruction; the careful use of resources to avoid waste; (physics) the principle that a quantity remains constant.</p><p><b>基本义 → 衍生义。</b>基本义：一起守护 → ① 自然/生态保护（wildlife conservation）；② 文物/建筑保护与修复（heritage / architectural conservation，原文用法）；③ 资源节约（energy / water conservation）；④ 物理：守恒（conservation of energy）；⑤ 派生 conserve、conservative、conservator、conservationist。</p><ul class="fw-ex"><li>There is a basic rule in conservation: a repair material should never be stronger than the original.<span>原文：文物保护有一条基本原则：修复材料绝不应该比原材料更强。</span></li><li>Modern architectural conservation tries to keep as much of the original material as possible.<span>现代建筑保护尽量保留原有材料。</span></li><li>Water conservation is especially important in dry regions.<span>在水资源紧张的地区，节约用水尤为重要。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>preservation（保存，强调维持原状、防止腐坏）；protection（保护，免受伤害）；restoration（修复，恢复到原貌）；maintenance（维护，日常保养）；safeguarding（保卫）；economy（节约）。</p><p><b>反义 · </b>destruction（破坏）；waste（浪费）；neglect（忽视）；damage（损害）；loss（丧失）；exploitation（过度开发）。</p><p><b>形近 / 易混 · </b><b>conservation</b>（保护；节约；守恒）vs. <b>conversation</b>（谈话）vs. <b>reservation</b>（预订；保留意见）vs. <b>preservation</b>（保存；防腐）vs. <b>conservative</b>（保守的；守恒的）vs. <b>conservatory</b>（温室；音乐学院）。tip：con- ＋ serv（守）＋ -ation；conservation 中间是 -serv-，conversation 中间是 -vers-（转）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-endurance">
+    <h3 class="fw-h"><span class="fw-w">5. endurance</span><span class="fw-ph">/ɪnˈdjʊərəns/</span><span class="fw-pos">n.</span><span class="fw-zh">耐久性；持久；忍耐力</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">en-</span>（使……）＋ <span class="k-rt">dur</span>（坚硬、持久，拉丁 durare“持续；使坚硬”）＋ <span class="k-suf">-ance</span>（名词后缀）。字面义：使变得能长久坚持 → 忍耐力；耐久性；持久。</p><div class="wt"><div class="wt-root"><b>拉丁 durus / durare · 硬、持久 ｜ 词干 dur-</b><span>hard / last —— 熬得住、撑得久，就是 endurance</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>dur- · 熬得住 / 持续</b><span>en- 使 · -ance 名词 · -e 动词 · -ation 名词</span></div>
+<div class="wt-card"><div class="wt-cw">endure</div><div class="wt-bd"><span class="k-pre">en-</span>（使）＋ <span class="k-rt">dur</span>（硬、持久）＋ <span class="k-suf">-e</span></div><div class="wt-m">v. 忍受；忍耐；持久；继续存在</div></div>
+<div class="wt-card hi"><div class="wt-cw">endurance <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">en-</span>（使）＋ <span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-ance</span>（名词）</div><div class="wt-m">耐力；忍耐力；耐久性（原文 the secret of their endurance）</div></div>
+<div class="wt-card"><div class="wt-cw">durable</div><div class="wt-bd"><span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-able</span>（能……的）</div><div class="wt-m">能持久的 → 耐用的；结实的；持久的</div></div>
+<div class="wt-card"><div class="wt-cw">duration</div><div class="wt-bd"><span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">持续的时间 → 持续时间；期间；期间长度</div></div>
+<div class="wt-note"><b>用法提示</b><span>endure ① 忍受：endure pain / noise ② 持久：Their friendship endured for decades.</span><span>endurance ① 人的耐力：physical endurance ② 物的耐久性：the endurance of ancient buildings</span><span>durable goods 耐用品；durable peace 持久和平</span><span>for the duration 在整个期间；of short duration 短暂的</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>dur- · 耐久 / 可忍</b><span>-ability 名词 · -ing …的 · -able 能…的 · duress 胁迫</span></div>
+<div class="wt-card"><div class="wt-cw">durability</div><div class="wt-bd"><span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-ability</span>（能力、性质）</div><div class="wt-m">耐用性；耐久性（材料的耐久性能）</div></div>
+<div class="wt-card"><div class="wt-cw">enduring</div><div class="wt-bd"><span class="k-pre">en-</span>（使）＋ <span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-ing</span>（…的）</div><div class="wt-m">持久的；持续的；长久的（an enduring mystery）</div></div>
+<div class="wt-card"><div class="wt-cw">endurable</div><div class="wt-bd"><span class="k-pre">en-</span>（使）＋ <span class="k-rt">dur</span>（持久）＋ <span class="k-suf">-able</span>（能…的）</div><div class="wt-m">可忍受的；能容忍的</div></div>
+<div class="wt-card"><div class="wt-cw">duress</div><div class="wt-bd">拉丁 <span class="k-rt">dur</span>（硬）＋ <span class="k-suf">-itia</span>（性质）→ duress</div><div class="wt-m">硬逼 → 胁迫；强迫（under duress 在胁迫下）</div></div>
+<div class="wt-note"><b>区别</b><span>endurance（耐力）vs. patience（耐心）：跑步靠 endurance，等结果靠 patience</span><span>durable（耐用的）vs. enduring（持久的，偏抽象）：durable shoes；enduring love</span><span>duress 常考搭配：sign a contract under duress 在胁迫下签约</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>dur- · 硬到底 / 持续着</b><span>during 期间 · ob- 反 · -ate …的 · durum 硬粒</span></div>
+<div class="wt-card"><div class="wt-cw">during</div><div class="wt-bd">古法语 <span class="k-rt">dur</span>er（持续）＋ <span class="k-suf">-ing</span>（现在分词）</div><div class="wt-m">在……持续期间 → 在……期间</div></div>
+<div class="wt-card"><div class="wt-cw">obdurate</div><div class="wt-bd"><span class="k-pre">ob-</span>（对抗）＋ <span class="k-rt">dur</span>（硬）＋ <span class="k-suf">-ate</span>（…的）</div><div class="wt-m">硬到底 → 固执的；顽固的；冷酷的</div></div>
+<div class="wt-card"><div class="wt-cw">durum</div><div class="wt-bd">拉丁 <span class="k-rt">durum</span>（硬的，durus 的中性）</div><div class="wt-m">硬粒小麦 → durum wheat（做意大利面的小麦）</div></div>
+<div class="wt-note"><b>词源彩蛋</b><span>during 字面是“在持续着的时候”，来自古法语 durer“持续”</span><span>obdurate：心硬到底、说不通 → 固执的；同根 endure 忍得住</span><span>durum wheat 硬粒小麦；durian 榴莲（马来语，和 durus 无关）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · hard（硬）与 last（持续）。</b>它们和 endurance 共享拉丁语 durus“硬的”和 durare“持续、使坚硬”。en-“使”＋ durare“持久”＋ -ance“性质”＝ endurance：字面就是“能一直硬撑下去的性质”。</p><p><b>历史演变。</b>16 世纪的英语从古法语借来 endurance，最早表示“忍耐心、逆来顺受”，后来词义扩大为两路：① 人承受痛苦、疲劳而不放弃的“忍耐力、耐力”（physical / mental endurance）；② 事物“耐得住时间”的“耐久性、持久性”（the endurance of ancient buildings）。原文 <b>the secret of their endurance often includes, ironically, biology</b> 谈的是古建筑的“耐久”，不是人的“忍耐”。文化/科学彩蛋：体育里有 endurance training“耐力训练”、endurance test“耐久测试”；材料科学会测 fatigue endurance“疲劳耐久性”；动词 endure 同时有“忍受”（endure pain）和“持久”（Their friendship endured for decades）两个方向。词根地图：dur- = 硬、持久；durable 耐用的；duration 持续时间；during 在……期间（来自 durer“持续”）；duress 胁迫；obdurate 固执的。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the ability to keep going or bear pain, hardship, or tiredness for a long time; the quality of lasting or surviving for a long time.</p><p><b>基本义 → 衍生义。</b>基本义：能长久硬撑 → ① 人的体力/意志耐力（physical / mental endurance）；② 事物的耐久性、耐用性（the endurance of ancient buildings / materials，原文用法）；③ 持久、延续（the endurance of a tradition）；④ 动词 endure：忍受；持久；⑤ 派生 enduring、durable、durability、endurable。</p><ul class="fw-ex"><li>Long after the flesh and bones of their builders have crumbled into dust, some ancient buildings still stand. And the secret of their endurance often includes, ironically, biology…<span>原文（节选）：建造者的血肉与骸骨早已化为尘土，一些古建筑却依然屹立。而它们经久不衰的秘密，说来讽刺，常常来自生物……</span></li><li>Long-distance running demands both endurance and patience.<span>长跑既需要耐力，也需要耐心。</span></li><li>The endurance of the ancient wall depends partly on the strange red mortar.<span>这道古墙之所以能持久屹立，部分要归功于那种奇特的红色灰浆。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>persistence（坚持不懈，强调不放弃）；stamina（体力耐力，偏生理）；staying power（耐力；后劲）；durability（耐用性，偏物）；fortitude（坚韧，面对痛苦/逆境的勇气）；longevity（长寿；持久）。</p><p><b>反义 · </b>weakness（虚弱）；frailty（脆弱）；fragility（易碎；脆弱）；impatience（不耐烦）；transience（短暂）；collapse（崩塌）。</p><p><b>形近 / 易混 · </b><b>endurance</b>（n. 耐力/耐久）vs. <b>endure</b>（v. 忍受；持久）vs. <b>enduring</b>（adj. 持久的）vs. <b>durability</b>（n. 耐用性）vs. <b>duration</b>（n. 持续时间）vs. <b>during</b>（prep. 在……期间）vs. <b>ensure / insure</b>（确保/投保，和 endure 只是形近）。tip：en- 使 ＋ dur（硬、持久）＋ -ance → 能撑得住的性质；endure 重音在后 /ɪnˈdjʊə(r)/，endurance 重音在 /ˈdjʊərəns/。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Ancient builders used blood as a surprising ______ in their mortar, yet its role remained a mystery for centuries.</li>
+<li>To ______ the traditional method of drying blood in the sun, the team used ultraviolet lamps for nine hours.</li>
+<li>The exposed blood proteins lining the pore walls ______ water, slowing its absorption into the mortar.</li>
+<li>In architectural ______, a repair mortar should never be stronger than the original material it touches.</li>
+<li>The ______ of ancient buildings often depends on materials and techniques that were designed to last.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>ingredient</b> — 成分；原料（a surprising ingredient in their mortar）。</li>
+<li><b>replicate</b> — 复制；重现（replicate the traditional method）。</li>
+<li><b>repel</b> — 排斥；斥水（repel water）。</li>
+<li><b>conservation</b> — 保护；文物修复（in architectural conservation）。</li>
+<li><b>endurance</b> — 耐久性；持久（the endurance of ancient buildings）。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">The researchers prepared three batches of mortar using sand, water, and natural hydraulic lime – a traditional binder used in the restoration of historic buildings.</span></p>
+      <p class="break"><b>结构：</b>① 主干是 <b>The researchers prepared three batches of mortar</b>“研究人员配了三批灰浆”：prepare 是“配制、制备”，three batches of 三批。<br>② <b>using sand, water, and natural hydraulic lime</b> 是现在分词短语作方式状语，说明“用什么配”：sand 河沙、water 水、natural hydraulic lime 天然水硬性石灰。<br>③ 破折号后面的 <b>a traditional binder used in the restoration of historic buildings</b> 是 <b>natural hydraulic lime 的同位语</b>，用来解释这种石灰是什么：binder“胶凝材料、黏合剂”；<b>used in…</b> 是过去分词短语作后置定语，修饰 binder——“被用于历史建筑修复的”。<br>④ 读法：主句读稳，using 后面三项稍作停顿，破折号后放慢、降调，像是在给读者补一条注释。翻译时可以把同位语拆成“——天然水硬性石灰，一种……”。</p>
+      <p class="tr"><b>译文：</b>研究人员用河沙、水和天然水硬性石灰配了三批灰浆——天然水硬性石灰是一种用于历史建筑修复的传统胶凝材料。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">If the repair mortar is harder and stiffer than the surrounding stone or brick, these stresses concentrate in the historic material, and it is the original fabric that cracks, not the repair,</span></p>
+      <p class="break"><b>结构：</b>① 前半句是 <b>If</b> 引导的条件状语从句：主语 the repair mortar，系动词 is，表语 harder and stiffer；<b>than the surrounding stone or brick</b> 是比较对象“比周围的石头或砖”。<b>stiff</b> 指材料“硬、不易变形”，不只是“僵硬”。<br>② 主句一：<b>these stresses concentrate in the historic material</b>“这些应力集中在历史材料上”：stress 在工程语境里是“应力”，不是“压力/紧张”；concentrate in 集中到……。<br>③ 主句二：<b>it is the original fabric that cracks, not the repair</b> 是 <b>it is … that … 强调句</b>，强调主语 the original fabric“原有建筑本体”；<b>fabric</b> 在这里不是“布料”，而是“建筑的结构、本体、墙体材料”；<b>not the repair</b> 与 the original fabric 对照，省略了 that cracks。<br>④ 逻辑链：修复灰浆太硬 → 墙体微小移动时，应力都转移到老砖石上 → 裂的是文物本体，不是新补的部分。读的时候 if 从句稍快，在主句的 <b>it is</b> 和 <b>not the repair</b> 上加重。</p>
+      <p class="tr"><b>译文：</b>如果修复灰浆比周围的石头或砖更硬、更僵硬，这些应力就会集中在历史材料上，开裂的是原有建筑本体，而不是修复层。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">The researchers isolated living bacteria from the blood-enriched mortar that were capable of producing calcium carbonate – a mineral that could potentially be deposited in cracks, forming a sort of mineral scab.</span></p>
+      <p class="break"><b>结构：</b>① 主干：<b>The researchers isolated living bacteria from the blood-enriched mortar</b>“研究人员从富血灰浆中分离出活细菌”。isolate 是“分离（微生物、物质）”，blood-enriched 是“富含血的、加了血的”。<br>② <b>that were capable of producing calcium carbonate</b> 是修饰 <b>bacteria</b> 的定语从句：that 指细菌（复数，所以用 were）；<b>be capable of doing sth</b>“能够做某事”；calcium carbonate 碳酸钙。<br>③ 破折号后的 <b>a mineral</b> 是 calcium carbonate 的同位语；<b>that could potentially be deposited in cracks</b> 是修饰 mineral 的定语从句：could potentially“有可能”，be deposited“被沉积”，in cracks“在裂缝里”。<br>④ 句末 <b>forming a sort of mineral scab</b> 是现在分词短语作结果状语：form“形成”，a sort of“一种类似……的”，scab 本义“痂”，这里形象地指裂缝里结出的矿物“疤”。<br>⑤ 读法：主干 → that 从句贴近 bacteria 读，破折号后像补充说明一样放慢，forming 处收束。注意两个 that 从句分别修饰不同先行词（bacteria / mineral），别读串。</p>
+      <p class="tr"><b>译文：</b>研究人员从富血灰浆中分离出了活的细菌，它们能产生碳酸钙——这种矿物有可能沉积在裂缝里，形成类似“矿物结痂”的修补层。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">You can think of a protein as a tightly wound ball of yarn: it hides its water-repelling parts on the inside and keeps its water-loving parts on the outside,</span></p>
+      <p class="break"><b>结构：</b>① 主干用 <b>think of A as B</b>“把 A 看作 B”：A = a protein，B = a tightly wound ball of yarn“一团缠得紧紧的毛线球”；tightly 修饰 wound（wind 的过去分词），wound 在这里读 /waʊnd/，不是 /wuːnd/“伤口”。<br>② 冒号后面的 <b>it hides… and keeps…</b> 解释这个比喻：it 指 the protein；两个并列谓语 <b>hides</b> 和 <b>keeps</b>；<b>on the inside</b>“在里面”、<b>on the outside</b>“在外面”形成对照。<br>③ <b>water-repelling</b>“斥水的、防水的”和 <b>water-loving</b>“亲水的”都是“名词 + 现在分词”构成的复合形容词：repel 是“推回去、排斥”，所以“把水往回推”；loving 是“喜欢”，所以“喜欢水、亲水”。<br>④ 读法：冒号前用打比方的语气，冒号后稍停；hides / keeps 两个动词重读，on the inside / on the outside 对照读。这个句子把“蛋白质两面性”讲得很有画面，写作里也可以用 A is like…: it… 的句式来解释抽象概念。</p>
+      <p class="tr"><b>译文：</b>你可以把蛋白质想成一团缠得紧紧的毛线球：它把斥水的部分藏在里面，把亲水的部分留在外面。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>古法有据：</b>从咸阳宫的猪血地面、紫禁城彩画的保护底层，到欧洲手册里的牛血灰浆，用血拌灰浆在多个文明里反复出现；但血液蛋白会降解，现存建筑里难直接验出，需要实验室“复现古法”。</li>
+        <li><b>复现：</b>土耳其团队取新鲜羊血，紫外灯照 <b>9 小时</b>模拟日晒，磨成蛋白含量 <b>&gt;86%</b> 的干血粉；以天然水硬性石灰配三批灰浆，血粉占石灰重量 <b>0%、1%、3%</b>。</li>
+        <li><b>机制：</b>加血让灰浆更“多孔”却更抗水。蛋白质在干燥、碱性富钙和附着孔壁三步中展开，露出斥水部分；发泡留下的大气腔削弱细毛细管的抽水，孔壁斥水、表面气腔托住气垫，水珠像在荷叶上聚成球。3% 血粉让初始毛细吸水速率降 <b>95%</b>，但不是完全不透水。</li>
+        <li><b>变弱是优点：</b>90 天后 3% 血粉灰浆抗压强度不到无血灰浆的一半。文物保护讲“修复材料不应强于原材料”，否则应力集中到老砖石，裂的是建筑本体；修复层应是可替换的那部分。</li>
+        <li><b>自愈仍是假设：</b>富血灰浆里分离出的细菌能产生碳酸钙，“干血像墙里的食品储藏室”；但裂缝自愈只在设想中，耐候性和兼容性待测，研究已申请专利。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>From Qin dynasty China to the agricultural writings of Roman scholar Palladius, the use of blood in construction was surprisingly <input type="text" data-ans="widespread" data-alt="widespread|common|prevalent|universal|pervasive|broad|extensive|usual|typical|frequent" data-hint="广泛的；普遍的">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>For their experiments, they collected fresh sheep blood from a slaughterhouse, keeping it chilled and whisking it with a broom to stave off <input type="text" data-ans="coagulation" data-alt="coagulation|clotting|clot|thickening|solidification|curdling|hardening|congealing" data-hint="凝固；凝结">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>To <input type="text" data-ans="replicate" data-alt="replicate|reproduce|copy|imitate|recreate|simulate|duplicate|mirror|repeat|emulate" data-hint="复制；重现"> the traditional method of drying blood in the sunshine, the team spread the blood onto plates and placed them under ultraviolet lamps for 9 hours.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Adding blood could make the mortar more porous, yet dramatically more <input type="text" data-ans="resistant" data-alt="resistant|impervious|immune|proof|repellent|waterproof|protective|defensive|resilient|impermeable" data-hint="抵抗的；有抵抗力的"> to the ingress of water.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>It also made it significantly weaker – which, <input type="text" data-ans="paradoxically" data-alt="paradoxically|surprisingly|ironically|counterintuitively|unexpectedly|oddly|curiously|strangely|contradictorily" data-hint="看似矛盾地">, could actually be an advantage.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>古书里从中国到欧洲都提到往灰浆里掺血。研究者为什么怀疑“血真的有用”，又怎样用实验来验证？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>历史线索：</b>文章列举：两千多年前，中国咸阳宫把猪血与石灰、石料混合，做出光滑的暗红色地面；后来紫禁城彩画的保护底层也用了猪血灰浆；欧洲几百年前的建筑手册记载用牛血拌灰浆，看中它的防水、黏结和快凝。但血液里的蛋白质会随时间降解，现存古建筑里很难直接验出，所以研究团队决定“复活古方”自己配。<br><br><b>实验设计：</b>① <b>原料：</b>从屠宰场取新鲜羊血，冷藏并不断搅打防止凝固；为模拟日晒，把血铺在板上、用紫外线灯照 <b>9 小时</b>，再磨成蛋白含量 <b>&gt;86%</b> 的细粉。<br>② <b>三批灰浆：</b>用河沙、水和天然水硬性石灰，一批不加血（对照），两批分别加相当于石灰重量 <b>1%</b> 和 <b>3%</b> 的干血粉。<br>③ <b>关键结果：</b>加血后灰浆孔隙率上升，却更抗水；含 <b>3%</b> 血粉的灰浆，初始毛细吸水速率降低 <b>95%</b>——不是完全防水，而是吸水慢得多。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>“更多孔”和“更防水”听起来相反，为什么能同时成立？请按“蛋白质—孔隙—毛细作用”的顺序解释。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>第一步：蛋白质展开，露出斥水的一面。</b>研究者把蛋白质比作一团缠紧的毛线球：斥水部分藏在里面，亲水部分露在外面。在紫外干燥、石灰强碱富钙环境、以及蛋白质附着到孔壁这三个阶段，毛线球逐步部分展开，越来越多斥水部分转向孔壁表面。<br><br><b>第二步：蛋白质让灰浆“发泡”，反而更吸水？</b>蛋白质还像起泡剂，搅拌时把空气裹进灰浆，硬化后留下许多球形气腔——所以孔隙变多。<br><br><b>第三步：大孔断断了细毛细管的“抽水”。</b>普通灰浆靠极细的毛细管（capillaries）把水往里拉，像纸巾吸水；球形气腔比毛细管大得多，产生的毛细拉力弱得多。再加上孔壁表面排布着斥水蛋白，表面气腔还能在液滴下困住小气垫，让水聚成水珠滚落，像荷叶上的雨滴。结果就是：整体更“多孔”，水却进得更慢——3% 血粉让初始毛细吸水速率下降 <b>95%</b>，但它并非完全不透水。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>为什么“灰浆变弱”在文物保护里反而是优点？细菌“自愈”的设想目前走到哪一步，哪些话还不能说？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>为什么变弱是优点：</b>古建筑保护有一条基本原则：<b>修复材料绝不应该比原材料更强</b>。历史墙体一直在随温度、湿度、沉降轻微移动；如果修补灰浆比周围老砖石更硬、更僵硬，应力就会集中在老材料上，裂的是原建筑本体，而不是修复层。所以奥兹多乌鲁说：“修复灰浆应当是那个可以被替换的部分，而不是以牺牲整栋建筑为代价硬撑的部分。”实验里，3% 血粉灰浆 <b>90 天</b>后的抗压强度不到无血灰浆的一半，正好落在历史建筑修复灰浆的常见范围内。<br><br><b>自愈设想：</b>研究者从富血灰浆中分离出活的细菌，它们能产生碳酸钙——一种可能沉积在裂缝里、形成“矿物结痂”的矿物。研究者把干血比作“砌在墙里的食品储藏室”：裂缝进水进空气后，休眠的细菌醒来，吃血蛋白、吐矿物，慢慢把裂缝填上。<br><br><b>边界（文章明确说的）：</b>① 这<b>仍是假设</b>，实验室只证明了细菌能产生碳酸钙，<b>还没有证明</b>灰浆裂缝真的能自愈；② 这种灰浆耐不耐候、跟老砖石兼不兼容，都还要继续测；③ 它也不是完全防水；④ 研究已申请土耳其专利，并给出了“把古法重新发现”的漂亮结尾，但专利不等于自愈已被证实。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>A new study reveals an unexpected trick: ____. At first glance, ____. The secret lies in ____. In the experiment, ____. The findings matter because ____. Still, the researchers caution that ____.</b>”的骨架，写 3–5 句，解释一个“听起来奇怪、其实有道理”的旧做法或生活偏方（比如：往甜食里加一小撮盐、揉面时抹一点油、用淘米水洗菜、给绿植盆底垫陶粒），按“<b>现象 → 表面看起来 → 真正原因 → 实验/例子 → 意义 → 边界</b>”的顺序写。</p>
+      <textarea placeholder="在这里写你的句子（3–5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>（示例一，写本期研究：）A new study reveals an unexpected trick: a little dried sheep blood makes lime mortar resist water. At first glance, adding blood to a building material sounds gruesome. The secret lies in proteins that unfold and turn their water-repelling parts toward the pore walls. In the experiment, mortar containing 3 percent blood powder absorbed water 95 percent more slowly at the start. The findings matter because they point to gentler ways to repair historic masonry. Still, the researchers caution that the mortar is not completely waterproof and that self-healing cracks remain only a hypothesis.</p>
+        <p style="font-size:13px;color:#5b6b68">（示例二，写厨房经验：）A new kitchen trial reveals an unexpected trick: a tiny pinch of salt makes a bowl of bean soup taste rounder. At first glance, adding salt to a dish that already seems salty sounds contradictory. The secret lies in balance: a small amount of salt masks bitterness and makes sweetness and aroma easier to notice. In the test, my father and I tasted two bowls without knowing which had the pinch of salt, and both of us chose the same one. The findings matter because a small adjustment can improve flavour without extra sugar or oil. Still, cooks caution that timing and quantity matter, since too much salt quickly ruins the whole pot.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceAlert（2026-12-26，作者 Michelle Starr；事实核查 Fiona MacDonald）：<br><a href="https://www.sciencealert.com/ancient-builders-mixed-blood-into-their-mortar-now-were-learning-why" target="_blank" rel="noopener">Ancient Builders Mixed a Particularly Gruesome Ingredient Into Their Mortar. Now We're Learning Why.</a><br>
+      科学新闻网站 ScienceAlert 的<b>媒体科普报道</b>（与上一期 UC Berkeley News 的机构稿相反）。文章采访了 Emine Özdoğru、Nabi Yüzer、Gözde Koşarsoy-Ağçeli 等研究者，把论文中的实验、机制和文物保护含义讲给大众读者。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>① <a href="https://doi.org/10.1016/j.culher.2026.11.001" target="_blank" rel="noopener">Potentials of using UV-dried ovine blood as a hydrophobic and bio-compatible additive for natural hydraulic lime repair mortars</a>（Emine Özdoğru, Yunus Emre Talas, Nabi Yüzer, Mustafa Onur Yüzer, Oruç Kaan Türk, Gözde Koşarsoy Ağçeli, Ozan Köse，<i>Journal of Cultural Heritage</i>，Vol. 83，pp. 230–245，2027 年 1 月期；DOI: 10.1016/j.culher.2026.11.001）：研究用紫外干燥的羊血粉改性天然水硬性石灰修复灰浆，测试其疏水性、力学性能与生物相容性。<br>
+      ② DOI 元数据通过 Crossref（<code>api.crossref.org/works/10.1016/j.culher.2026.11.001</code>）核对：标题、7 位作者、期刊名、卷 83、页码 230–245、2027-01 出版期一致；ScienceDirect 页面在云主机访问时被合规策略拦截，未读取付费全文，因此论文内部的统计细节未单独核对，本页数字均以 ScienceAlert 报道口径为准。<br>
+      ③ 核对方式：ScienceAlert 页面在云主机 <code>web_fetch</code> 可读全文（含作者、日期、全部引语与数据），并已保存为 41 段 1276 词正文缓存；curl 直连返回 <b>403</b>，未绕过。本期未采用其他转载页作程序化互校，所有引文与数字均直接对照 ScienceAlert 正文缓存；论文全文付费、未读取，因此论文内部的统计表格未逐项核对。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>ScienceAlert 原文正文清洗为 <b>41 段 1276 词</b>（缓存 <code>/tmp/sciencealert_blood_body.json</code>：逐段从 <code>web_fetch</code> 正文摘录，去掉图片说明）。本期五段取第 <b>1—4、17—19、20—22、28—29、33—36</b> 段（1 起算；合并相邻段），合计 <b>557 词 / 全文 1276 词 = 43.7%</b>（低于 45% 上限）。未选入的段落包括：团队缘起与 Yüzer 父亲 1940 年代晒血的故事（第 5—12 段）、历史记载与现存物证稀少（第 13—16 段）、发泡与毛细作用的完整推导（第 23—27 段）、修复层可替换与 90 天强度数据（第 30—32 段），以及“这仍是假想”、耐候性/兼容性与专利（第 37—41 段）；这些内容在导读、问答与总结中概述。<br>
+      <b>数字与口径：</b>247 名儿童等不是本期内容；本文关键数字为：羊血紫外干燥 9 小时、干血粉蛋白 &gt;86%、血粉浓度 1% 与 3%（相对石灰重量）、初始毛细吸水速率下降 95%、90 天后 3% 血粉灰浆抗压强度不到无血灰浆的一半。所有这些数字均直接来自 ScienceAlert 原文。<br>
+      <b>说明：</b>“自愈”部分文章明确用了 hypothetical scenario（假设情景），并指出实验室只证明了细菌产碳酸钙，尚未证明灰浆裂缝愈合；正文与问答均保留这一边界，不把“可能”写成“已经”。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“悬念 + 反差”：Long after… 放慢，像讲故事；ironically 后稍停；最后一句 But what made gore… 是设问，句尾语调上扬。<b>再读 <b>PARA 03</b>，练“打比方 + 并列”：a tightly wound ball of yarn 后冒号处停顿；hides… on the inside 与 keeps… on the outside 两句对照，重读 inside / outside；三个 in / during / as 步骤一层层推上去。<b>最后读 <b>PARA 04</b>，练“条件 + 强调”：If 从句稍快，主句 it is the original fabric that cracks, not the repair 在 it is 和 not the repair 上加重，读出“裂的是本体，不是补丁”的对照。<br>数字读法：9 hours、86 percent、1 and 3 percent、95 percent、90 days——重音落在数字和 percent 上。人名与地名（土耳其语）较长：Emine Özdoğru、Nabi Yüzer、Oruç Kaan Türk、Mustafa Onur Yüzer、Gözde Koşarsoy-Ağçeli、Yildiz Technical University、Hacettepe University（均以本人读法为准，跟读时不必纠结，先把句子的重音和停顿读出来）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“古人怎么做、实验发现什么、哪些还不能确定”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Natural hydraulic lime（天然水硬性石灰）</b>：由含黏土的石灰石低温烧制而成，既能像普通石灰那样靠碳化变硬，又能在潮湿环境中发生水化反应，常用于历史建筑修复。<b>Capillary action（毛细作用）</b>：液体在细管里被“拉”上去的现象，纸巾吸水、砖墙返潮都靠它；孔越细，毛细拉力越强，所以大孔反而“抽水”弱。<b>Water-repellent vs. waterproof（斥水 vs. 防水）</b>：water-repellent 只是让水不容易润湿、吸水变慢，并不等于完全不让水透过；原文特别强调“不是完全防水”。<b>Compressive strength（抗压强度）</b>：材料承受压力而不破坏的能力；文物保护里，修复砂浆的强度通常要接近或低于原有砖石，避免应力集中。<b>Calcium carbonate（碳酸钙）</b>：石灰石、大理石、贝壳的主要成分；某些细菌代谢能产生碳酸钙，因此被研究用于“生物自愈混凝土/灰浆”。<b>Architectural conservation（建筑保护/文物修复）</b>：强调最小干预、可逆、可识别，尽量保留原材料与历史信息；不是“修得像新的一样”。<b>UV-dried ovine blood（紫外干燥羊血）</b>：ovine 是“绵羊的”（拉丁 ovis“羊”），不是 bovine“牛的”；论文标题用 ovine，正文说 sheep blood。</span></div>
+      <div class="tags">
+        <span class="tag">water-repellent 斥水的</span>
+        <span class="tag">capillary action 毛细作用</span>
+        <span class="tag">natural hydraulic lime 天然水硬性石灰</span>
+        <span class="tag">compressive strength 抗压强度</span>
+        <span class="tag">calcium carbonate 碳酸钙</span>
+        <span class="tag">conservation 文物保护</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceAlert 2026-12-26 刊出的文章《Ancient Builders Mixed a Particularly Gruesome Ingredient Into Their Mortar. Now We're Learning Why.》（作者 Michelle Starr），按原文顺序摘录并合并相邻段为 5 段（对应清洗后第 1—4、17—19、20—22、28—29、33—36 段），未改动任何词句，仅将直引号统一为弯引号排版。中文导读、注释、长难句、总结、四步法为本页编写，非原文全篇翻译。本页仅作语言学习材料；原文版权归 ScienceAlert 与作者 Michelle Starr 所有；论文信息与结论请以 Journal of Cultural Heritage 原文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-26-孩子为什么爱冒险.html">← 上一期 · 第 41 期《孩子为什么爱冒险：明知可能落空，也要拆开看看》</a>
+    <a class="pg" href="2026-12-28-肠道里的黑匣子.html">下一期 · 第 43 期《肠道里的黑匣子：细菌把吃过的写进 DNA》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencealert.com/ancient-builders-mixed-blood-into-their-mortar-now-were-learning-why" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 42 期 · 2026-12-27 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 ScienceAlert 与作者 Michelle Starr 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

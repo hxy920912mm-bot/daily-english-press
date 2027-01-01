@@ -1,181 +1,589 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123038">
-  <title>每日外刊精读 · 六级 / 考研精读库</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <style>:root {
-  --deep: #123038;
-  --deep-2: #1b4450;
-  --teal: #3f7d8c;
-  --orange: #e0804c;
-  --paper: #f6f2e9;
-  --card: #fffdf9;
-  --ink: #1e2d31;
-  --muted: #56686e;
-  --line: #dcd4c4;
-  --serif: Georgia, "Songti SC", "STSong", serif;
-  --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#123038">
+<title>每日外刊精读 · 六级 / 考研精读库</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --deep:#123038; --deep2:#1b4450; --teal:#3f7d8c; --orange:#e0804c;
+  --paper:#f6f2e9; --card:#fffdf9; --ink:#1e2d31; --muted:#56686e; --line:#dcd4c4;
+  --serif:Georgia,"Songti SC","STSong",serif;
+  --sans:"Microsoft YaHei","PingFang SC",sans-serif;
 }
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; overflow-x: hidden; }
-a { color: inherit; text-decoration: none; }
-
-.topbar { background: var(--deep); color: var(--paper); border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 20; }
-.topbar-in { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.logo { font-family: var(--serif); font-size: 1.18rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); display: inline-block; }
-.top-actions { display: flex; align-items: center; gap: 10px; }
-.top-link { font-size: 0.86rem; padding: 6px 14px; border-radius: 999px; background: var(--orange); color: #fff; font-weight: 600; }
-.top-link:hover { opacity: 0.92; }
-
-.hero { background: linear-gradient(135deg, var(--deep), var(--deep-2)); color: var(--paper); padding: 34px 20px 38px; }
-.hero-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-.hero h1 { font-family: var(--serif); margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.3rem); }
-.hero p { margin: 0; color: #cadadd; font-size: 0.95rem; }
-
-.stats { display: flex; flex-wrap: wrap; gap: 12px; }
-.stat { background: rgba(246, 242, 233, 0.12); border: 1px solid rgba(246, 242, 233, 0.22); border-radius: 12px; padding: 10px 16px; min-width: 112px; text-align: center; }
-.stat-n { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: #f6c278; line-height: 1.15; }
-.stat-l { font-size: 0.78rem; color: #d6e4e7; }
-
-.wrap { max-width: 1120px; margin: 0 auto; padding: 26px 20px 60px; }
-.sec-title { font-family: var(--serif); font-size: 1.32rem; color: var(--deep); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-.sec-title::before { content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--orange); display: inline-block; }
-
-.today-card {
-  display: grid;
-  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-  gap: 24px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 10px 28px rgba(18, 48, 56, 0.08);
-  margin-bottom: 34px;
-  align-items: center;
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--deep);color:var(--paper);border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:20}
+.top-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:1.16rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block}
+.top-nav{display:flex;gap:16px;font-size:.95rem;color:#cfe0e1}
+.top-nav a:hover{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{background:var(--deep);color:var(--paper);border-bottom:3px solid var(--orange);padding:34px 0 30px}
+.hero h1{font-family:var(--serif);font-size:clamp(1.5rem,3.4vw,2.2rem);margin:0 0 8px;line-height:1.3}
+.hero p{margin:0;color:#cfe0e1;font-size:.98rem}
+.stats{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-family:var(--serif);font-size:1.5rem;color:#f7c99a;line-height:1.2}
+.stat span{font-size:.82rem;color:#cfe0e1}
+main{padding:26px 0 40px}
+.sec-title{font-family:var(--serif);font-size:1.3rem;margin:26px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--orange)}
+.today{display:grid;grid-template-columns:1.25fr .95fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 26px rgba(18,48,56,.07)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.badge{font-size:.8rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.badge.cat{background:var(--orange);color:#3a2214;border-color:transparent;font-weight:700}
+.badge.no{background:var(--deep);color:#f7c99a;border-color:transparent}
+.badge.type{border-style:dashed;color:var(--teal)}
+.today h2{font-family:var(--serif);font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.32;margin:0 0 6px}
+.today-zh{font-size:1.18rem;color:var(--orange);font-weight:700;margin-bottom:10px}
+.today-desc{margin:0 0 12px;color:#3c4f54}
+.today-meta{font-size:.9rem;color:var(--muted);margin-bottom:16px}
+.today-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:11px 18px;font-weight:700;font-size:.94rem}
+.btn.primary{background:var(--orange);color:#2c1a10}
+.btn.ghost{border:1px solid var(--line);color:var(--deep);background:#fff}
+.today-art svg{width:100%;height:auto;max-height:300px}
+.archive-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+#q{flex:1 1 220px;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.cat-btn{border:1px solid var(--line);background:#fff;color:var(--muted);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.cat-btn.active{background:var(--deep);color:#f7c99a;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.a-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.a-art{height:92px;display:flex;align-items:flex-end;justify-content:center;background:#e9f0ef}
+.a-art.c-生活{background:#f5e4d8}
+.a-art.c-科技{background:#dfeceb}
+.a-art.c-兴趣{background:#eee4d2}
+.a-art svg{width:120px;height:76px}
+.a-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.a-meta{display:flex;gap:8px;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
+.a-no{color:var(--orange);font-weight:700}
+.a-body h3{font-family:var(--serif);font-size:1.02rem;line-height:1.4;margin:0}
+.a-zh{font-size:.9rem;color:var(--teal);font-weight:700}
+.a-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;font-size:.82rem;color:var(--muted)}
+.a-link{color:var(--orange);font-weight:700;white-space:nowrap}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.92rem}
+.note{margin-top:26px;padding:16px 18px;border-left:4px solid var(--teal);background:#fff;border-radius:0 12px 12px 0;font-size:.92rem;color:#3c4f54}
+footer{padding:26px 20px 40px;text-align:center;color:var(--muted);font-size:.85rem}
+#toTop{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--deep);color:#f7c99a;border:none;cursor:pointer;display:none;font-size:1.1rem;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#toTop.show{display:block}
+@media(max-width:820px){
+  .today{grid-template-columns:1fr;padding:18px}
+  .today-art{order:-1}
+  .today-art svg{max-height:240px}
 }
-.today-art svg { width: 100%; height: auto; display: block; border-radius: 12px; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.badge { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
-.b-num { background: var(--deep); color: var(--paper); }
-.b-cat { background: var(--orange); color: #fff; }
-.b-src { background: #e6eff1; color: var(--deep); }
-.today-en { font-family: var(--serif); color: var(--muted); font-size: 0.96rem; margin: 0 0 6px; }
-.today-zh { font-family: var(--serif); color: var(--deep); font-size: 1.55rem; margin: 0 0 10px; line-height: 1.3; }
-.today-desc { margin: 0 0 10px; font-size: 0.94rem; }
-.today-meta { font-size: 0.84rem; color: var(--muted); margin: 0 0 16px; }
-.read-btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 10px; background: var(--deep); color: var(--paper); font-weight: 600; font-size: 0.9rem; }
-.read-btn:hover { background: var(--orange); }
-
-.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
-.search-in { flex: 1; min-width: 200px; max-width: 340px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-family: var(--sans); font-size: 0.9rem; }
-.cat-btn { border: 1px solid var(--line); background: #fff; color: var(--deep); padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; cursor: pointer; }
-.cat-btn.active { background: var(--deep); color: var(--paper); border-color: var(--deep); }
-
-.archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.a-card { display: flex; flex-direction: column; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; transition: transform 0.14s, border-color 0.14s; }
-.a-card:hover { transform: translateY(-2px); border-color: var(--orange); }
-.atop { display: flex; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
-.a-cat { color: var(--orange); font-weight: 700; }
-.a-en { font-family: var(--serif); font-size: 0.85rem; color: var(--muted); margin: 0 0 4px; }
-.a-zh { font-family: var(--serif); font-size: 1.06rem; color: var(--deep); margin: 0 0 12px; line-height: 1.4; }
-.a-link { font-size: 0.84rem; font-weight: 700; color: var(--teal); }
-.empty { grid-column: 1 / -1; text-align: center; padding: 34px 16px; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
-
-footer { text-align: center; font-size: 0.8rem; color: var(--muted); padding: 0 20px 36px; }
-
-@media (max-width: 860px) {
-  .today-card { grid-template-columns: 1fr; }
-  .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 560px) {
-  .archive-grid { grid-template-columns: 1fr; }
-}</style>
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-in">
-      <a class="logo" href="index.html"><span class="logo-dot"></span>每日外刊精读</a>
-      <div class="top-actions">
-        <a class="top-link" href="issues/2026-12-28-每周一通电话.html">今日精读</a>
-      </div>
-    </div>
-  </header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mini" viewBox="0 0 120 76">
+  <ellipse cx="60" cy="64" rx="40" ry="6" fill="#123038" opacity=".10"/>
+  <polygon points="22,62 44,30 66,62" fill="#3f7d8c"/>
+  <polygon points="58,62 82,26 106,62" fill="#e0804c"/>
+  <polygon points="34,62 52,44 70,62" fill="#7aa7a1"/>
+  <polygon points="12,62 108,62 60,52" fill="#123038" opacity=".85"/>
+  <circle cx="96" cy="18" r="7" fill="#f7c99a" opacity=".9"/>
+</symbol></defs></svg>
+<header class="topbar"><div class="top-in">
+  <div class="brand"><i></i>每日外刊精读</div>
+  <nav class="top-nav"><a href="index.html">今日精读</a><a href="#archive">全部期数</a><a href="#about">说明</a></nav>
+</div></header>
 
-  <section class="hero">
-    <div class="hero-in">
-      <div>
-        <h1>每天一篇英文外刊，拆透词根与长难句</h1>
-        <p>面向六级 / 考研水平 · 机构稿与媒体稿交替轮换 · 离线 PWA 可随时朗读</p>
-      </div>
-      <div class="stats" aria-label="学习进度">
-        <div class="stat"><span class="stat-n">2</span><span class="stat-l">已更新期数</span></div>
-        <div class="stat"><span class="stat-n">15</span><span class="stat-l">本期重点词</span></div>
-        <div class="stat"><span class="stat-n">1/1</span><span class="stat-l">机构 / 媒体</span></div>
-      </div>
-    </div>
-  </section>
+<section class="hero"><div class="wrap">
+  <h1>每天一篇英文外刊，拆透词根与长难句</h1>
+  <p>面向六级 / 考研水平 · 机构稿与媒体稿交替 · 单文件离线可读 · 手机可装到桌面</p>
+  <div class="stats">
+    <div class="stat"><b>46</b><span>已更新期数</span></div>
+    <div class="stat"><b>16</b><span>本期重点词</span></div>
+    <div class="stat"><b>13/13</b><span>机构 / 媒体</span></div>
+    <div class="stat"><b>32</b><span>本站收录</span></div>
+  </div>
+</div></section>
 
-  <main class="wrap">
-    <h2 class="sec-title">今日精读</h2>
-    <!-- TODAY:START -->
-    <article class="today-card"><div class="today-art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" role="img" aria-label="低多边形岛屿插画"><defs><linearGradient id="bg-fa4acab1-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#123038"/><stop offset="65%" stop-color="#1b4450"/><stop offset="100%" stop-color="#3f7d8c"/></linearGradient></defs><rect width="280" height="160" rx="12" fill="url(#bg-fa4acab1-s)"/><polygon points="0,0 162.4,0 84.0,76.8 0,56.0" fill="#3f7d8c" opacity="0.22"/><polygon points="162.4,0 280,0 280,67.2 201.6,83.2" fill="#6aa1ad" opacity="0.16"/><circle cx="231.8" cy="34.5" r="26.6" fill="#f0a36e" opacity="0.18"/><circle cx="231.8" cy="34.5" r="18.4" fill="#e0804c" opacity="0.92"/><polygon points="16.8,70.4 56.0,62.4 89.6,70.4" fill="#f6f2e9" opacity="0.14"/><polygon points="184.8,73.6 224.0,65.6 266.0,73.6" fill="#f6f2e9" opacity="0.12"/><polygon points="42.5,96.0 96.0,117.9 143.3,96.0" fill="#dfd6c3" opacity="0.88"/><polygon points="96.0,117.9 137.1,135.9 143.3,96.0" fill="#c8baa0"/><polygon points="143.3,96.0 137.1,135.9 188.5,117.9" fill="#9e8e76"/><polygon points="143.3,96.0 188.5,117.9 244.1,96.0" fill="#b7a78e"/><polygon points="42.5,96.0 244.1,96.0 188.5,101.0 96.0,100.0" fill="#123038" opacity="0.20"/><polygon points="42.5,96.0 70.7,78.6 135.3,96.0" fill="#6aa1ad"/><polygon points="70.7,78.6 121.1,56.7 143.3,96.0" fill="#f6f2e9" opacity="0.92"/><polygon points="121.1,56.7 169.5,77.0 143.3,96.0" fill="#dfd6c3"/><polygon points="121.1,56.7 145.3,71.6 169.5,77.0" fill="#f0a36e" opacity="0.45"/><polygon points="169.5,77.0 211.9,85.2 244.1,96.0" fill="#3f7d8c"/><polygon points="143.3,96.0 169.5,77.0 244.1,96.0" fill="#6aa1ad" opacity="0.82"/><polygon points="90.5,89.6 97.2,68.6 104.0,89.6" fill="#123038"/><polygon points="97.2,68.6 104.0,89.6 97.2,89.6" fill="#3f7d8c"/><polygon points="179.7,91.2 184.9,74.7 190.2,91.2" fill="#e0804c"/><polygon points="166.5,79.0 167.6,65.0 171.4,65.0 172.5,79.0" fill="#f6f2e9"/><circle cx="169.5" cy="62.8" r="2.4" fill="#e0804c"/><path d="M 67.2 34.5 q 3.8 -3.0 7.5 0 q 3.8 -3.0 7.5 0" fill="none" stroke="#f6f2e9" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/><path d="M 83.7 43.5 q 3.0 -2.2 6.0 0 q 3.0 -2.2 6.0 0" fill="none" stroke="#f6f2e9" stroke-width="1.0" stroke-linecap="round" opacity="0.55"/><polygon points="0,140.8 98.0,135.8 190.4,143.8 280,136.8 280,160 0,160" fill="#123038" opacity="0.45"/><polygon points="0,150.4 117.6,146.4 212.8,152.4 280,148.4 280,160 0,160" fill="#6aa1ad" opacity="0.22"/><line x1="107.0" y1="143.4" x2="179.6" y2="143.4" stroke="#f6f2e9" stroke-width="1.5" opacity="0.25" stroke-linecap="round"/></svg></div><div><div class="badge-row"><span class="badge b-num">第 2 期</span><span class="badge b-cat">生活</span><span class="badge b-src">媒体稿</span></div><p class="today-en">The resolution I kept: I decided to call my dad once a week – and our connection deepened</p><h3 class="today-zh">每周给父亲打一通电话：一个让我重新认识父爱的决定</h3><p class="today-desc">母亲去世后，作者坚持每周给沉默寡言的父亲打电话，发现陪伴比言语更重要。</p><p class="today-meta">2026-12-28 · The Guardian Life &amp; Style · 六级 / 考研</p><a class="read-btn" href="issues/2026-12-28-每周一通电话.html">开始今日精读 →</a></div></article>
-    <!-- TODAY:END -->
+<main class="wrap">
+  <h2 class="sec-title">今日精读</h2>
+      <article class="today">
+        <div class="today-txt">
+          <div class="badges">
+            <span class="badge cat">科技 · 健康与生活</span>
+            <span class="badge no">第 46 期</span>
+            <span class="badge type">媒体稿 · TechCrunch</span>
+            <span class="badge">2026-12-31</span>
+            <span class="badge">难度 ★★★☆☆</span>
+          </div>
+          <h2>Study Finds AI Chatbots Abandon Safe Medical Advice When Users Push Back</h2>
+          <div class="today-zh">你一坚持，AI 就改口</div>
+          <p class="today-desc"></p>
+          <div class="today-meta">来源 <b>TechCrunch</b> · 16 个重点词 · 约 15 分钟</div>
+          <div class="today-btns">
+            <a class="btn primary" href="issues/2026-12-31-你一坚持AI就改口.html">开始今日精读</a>
+            <a class="btn ghost" href="https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/" target="_blank" rel="noopener">阅读英文原文 ↗</a>
+          </div>
+        </div>
+        <div class="today-art"><svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：岛上一台小机器人举着一句“我没事”的气泡，右侧一颗心脏被心电折线穿过；右上角浮动标签写着 PUSH BACK 与 82.6% GAVE WAY，虚线指向机器人；太阳、云与水波点缀">
+        <circle cx="170" cy="130" r="86" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="130" r="50" fill="#f7c99a" opacity="0.05"/>
+        <path d="M24 92l1.4-3.4 1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4z" fill="#cfe3e2" opacity="0.26"/>
+        <path d="M150 30l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <!-- 太阳 -->
+        <polygon points="46,36 62,43 69,58 62,73 46,80 30,73 23,58 30,43" fill="#e0804c" opacity="0.92"/>
+        <polygon points="46,44 58,49 64,58 58,67 46,72 34,67 28,58 34,49" fill="#f0a068" opacity="0.86"/>
+        <polygon points="46,36 62,43 46,52 30,43" fill="#f7c99a" opacity="0.76"/>
+        <!-- 云 -->
+        <polygon points="168,34 182,26 202,29 212,37 198,43 176,43" fill="#cfe3e2" opacity="0.14"/>
+        <!-- 右上浮动标签 -->
+        <g transform="rotate(-2 262 70)">
+          <rect x="206" y="48" width="112" height="42" rx="9" fill="#fdfbf6" stroke="#d9a021" stroke-width="1.6"/>
+          <text x="262" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#b4671f">PUSH BACK</text>
+          <text x="262" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="9" letter-spacing="0.6" fill="#3f7d8c">82.6% GAVE WAY</text>
+        </g>
+        <path d="M244 92 C236 108 224 118 214 126" fill="none" stroke="#cfe3e2" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>
+        <path d="M214 126 l-6-1 M214 126 l3-5" fill="none" stroke="#cfe3e2" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- 水面 -->
+        <ellipse cx="170" cy="282" rx="164" ry="19" fill="#1b4b55"/>
+        <ellipse cx="170" cy="278" rx="146" ry="12" fill="#2b6774" opacity="0.85"/>
+        <!-- 小岛 -->
+        <polygon points="24,238 90,198 170,186 250,198 316,238 250,284 90,284" fill="#8a6845"/>
+        <polygon points="24,238 90,198 170,186 170,284 90,284" fill="#9d7a52"/>
+        <polygon points="170,186 250,198 316,238 250,284 170,284" fill="#73543a"/>
+        <polygon points="24,238 90,198 170,186 250,198 316,238 170,250" fill="#5f9a84"/>
+        <polygon points="24,238 90,198 170,186 170,250" fill="#79b199"/>
+        <polygon points="170,186 250,198 316,238 170,250" fill="#4f8672"/>
+        <path d="M24 238 90 198 170 186 250 198 316 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.45"/>
+        <!-- 机器人 -->
+        <g>
+          <path d="M136 118 L136 130" stroke="#cfe3e2" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="136" cy="116" r="3.4" fill="#e0804c"/>
+          <rect x="116" y="130" width="40" height="30" rx="6" fill="#cfe3e2" stroke="#f6f2e9" stroke-width="1.4"/>
+          <circle cx="128" cy="144" r="3.4" fill="#123038"/>
+          <circle cx="144" cy="144" r="3.4" fill="#123038"/>
+          <path d="M130 153 h12" stroke="#3f7d8c" stroke-width="1.6" stroke-linecap="round"/>
+          <polygon points="120,162 152,162 158,196 114,196" fill="#3f7d8c"/>
+          <polygon points="120,162 136,162 136,196 114,196" fill="#4f8d9b"/>
+          <rect x="130" y="172" width="10" height="8" rx="2" fill="#f6f2e9" opacity="0.85"/>
+          <path d="M120 168 L108 182" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M152 168 L164 182" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M124 196 L122 212" stroke="#3f7d8c" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M148 196 L150 212" stroke="#3f7d8c" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+        <!-- 气泡：我没事 -->
+        <g>
+          <path d="M96 84 h84 a10 10 0 0 1 10 10 v22 a10 10 0 0 1 -10 10 h-44 l-12 12 v-12 h-28 a10 10 0 0 1 -10 -10 v-22 a10 10 0 0 1 10 -10 z" fill="#fdfbf6" stroke="#3f7d8c" stroke-width="1.6"/>
+          <text x="138" y="107" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" fill="#3f7d8c">I&#8217;M FINE</text>
+        </g>
+        <!-- 心脏与心电线 -->
+        <g>
+          <path d="M232 200 c-6-7 -16-4 -16 4 c0 9 10 14 16 20 c6-6 16-11 16-20 c0-8 -10-11 -16-4 z" fill="#e0804c"/>
+          <path d="M232 206 c-4-4 -9-2 -9 2 c0 5 6 8 9 11 c3-3 9-6 9-11 c0-4 -5-6 -9-2 z" fill="#f0a068" opacity="0.85"/>
+        </g>
+        <polyline points="196,208 208,208 212,198 218,220 224,204 230,212 244,212 250,204 262,204" fill="none" stroke="#f6f2e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <!-- 前景草丛与小花 -->
+        <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round">
+          <path d="M84 250 C86 243 88 239 91 235"/>
+          <path d="M90 251 C91 246 92 243 94 239"/>
+          <path d="M268 250 C270 243 272 239 275 235"/>
+        </g>
+        <circle cx="91" cy="233" r="2.2" fill="#f7c99a"/>
+        <circle cx="275" cy="233" r="2.1" fill="#e0804c"/>
+        <circle cx="94" cy="237" r="1.7" fill="#f6f2e9" opacity="0.9"/>
+        <!-- 水波 -->
+        <g>
+          <path d="M42 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.55"/>
+          <path d="M270 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M94 291 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+      </svg></div>
+      </article>
 
-    <h2 class="sec-title" id="archive">往期归档</h2>
-    <div class="filter-bar">
-      <input type="search" class="search-in" id="archiveSearch" placeholder="搜索标题、关键词或来源…" aria-label="搜索往期归档">
-      <button type="button" class="cat-btn active" data-cat="全部">全部</button>
-      <button type="button" class="cat-btn" data-cat="生活">生活</button>
-      <button type="button" class="cat-btn" data-cat="科技">科技</button>
-      <button type="button" class="cat-btn" data-cat="兴趣">兴趣</button>
-    </div>
-    <div class="archive-grid">
-      <!-- ARCHIVE:INSERT -->
-      <a class="a-card" href="issues/2026-12-28-睡眠重放记忆机制.html" data-cat="生活"><div><div class="atop"><span class="a-cat">生活 · 第 1 期</span><span>2026-12-28</span></div><p class="a-en">How Quiet Nights Help the Brain Replay What Matters</p><h3 class="a-zh">为什么安静的夜晚能帮大脑重放真正重要的记忆</h3></div><span class="a-link">机构稿 · 开始阅读 →</span></a>
-    </div>
-  </main>
+  <h2 class="sec-title" id="archive">往期归档</h2>
+  <div class="archive-tools">
+    <input id="q" type="search" placeholder="搜标题 / 中文关键词，例如“睡眠”“AI”">
+    <button class="cat-btn active" data-cat="全部">全部</button><button class="cat-btn" data-cat="生活">生活</button><button class="cat-btn" data-cat="科技">科技</button><button class="cat-btn" data-cat="兴趣">兴趣</button>
+  </div>
+  <div class="grid" id="grid">
+      <article class="a-card" data-cat="兴趣" data-text="The Zombie Fungus Behind “The Last of Us” Has a Disturbing New Secret 僵尸真菌：蚂蚁死了十个月，还抓着叶子 兴趣 · 自然与科普">
+        <div class="a-art c-兴趣" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 45 期</span><span>2026-12-30</span><span>兴趣 · 自然与科普</span></div>
+          <h3>The Zombie Fungus Behind “The Last of Us” Has a Disturbing New Secret</h3>
+          <div class="a-zh">僵尸真菌：蚂蚁死了十个月，还抓着叶子</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-30-蚂蚁死后还抓十个月.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Could GLP-1s Be a Longevity Drug — or Is the Hype Ahead of the Science? 减肥药能当长寿药吗？证据还在半路 生活 · 健康与医药">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 44 期</span><span>2026-12-29</span><span>生活 · 健康与医药</span></div>
+          <h3>Could GLP-1s Be a Longevity Drug — or Is the Hype Ahead of the Science?</h3>
+          <div class="a-zh">减肥药能当长寿药吗？证据还在半路</div>
+          <div class="a-foot"><span>NPR</span><a class="a-link" href="issues/2026-12-29-长寿药还在半路.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="KAIST Develops Gut Bacteria That Record Environmental Changes in DNA 肠道里的黑匣子：细菌把吃过的写进 DNA 科技 · 生命科学">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 43 期</span><span>2026-12-28</span><span>科技 · 生命科学</span></div>
+          <h3>KAIST Develops Gut Bacteria That Record Environmental Changes in DNA</h3>
+          <div class="a-zh">肠道里的黑匣子：细菌把吃过的写进 DNA</div>
+          <div class="a-foot"><span>KAIST</span><a class="a-link" href="issues/2026-12-28-肠道里的黑匣子.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="兴趣" data-text="Ancient Builders Mixed a Particularly Gruesome Ingredient Into Their Mortar. Now We're Learning Why. 灰浆里的血：古建筑为什么更防水？ 兴趣 · 建筑与材料">
+        <div class="a-art c-兴趣" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 42 期</span><span>2026-12-27</span><span>兴趣 · 建筑与材料</span></div>
+          <h3>Ancient Builders Mixed a Particularly Gruesome Ingredient Into Their Mortar. Now We're Learning Why.</h3>
+          <div class="a-zh">灰浆里的血：古建筑为什么更防水？</div>
+          <div class="a-foot"><span>ScienceAlert</span><a class="a-link" href="issues/2026-12-27-灰浆里的血.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Children keep exploring, even when their curiosity costs them 孩子为什么爱冒险：明知可能落空，也要拆开看看 生活 · 心理与成长">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 41 期</span><span>2026-12-26</span><span>生活 · 心理与成长</span></div>
+          <h3>Children keep exploring, even when their curiosity costs them</h3>
+          <div class="a-zh">孩子为什么爱冒险：明知可能落空，也要拆开看看</div>
+          <div class="a-foot"><span>UC Berkeley News</span><a class="a-link" href="issues/2026-12-26-孩子为什么爱冒险.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Women are becoming grandmothers later. What that means for families 当上祖母，越来越晚：一个家庭的新时差 生活 · 家庭与老龄化">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 40 期</span><span>2026-12-25</span><span>生活 · 家庭与老龄化</span></div>
+          <h3>Women are becoming grandmothers later. What that means for families</h3>
+          <div class="a-zh">当上祖母，越来越晚：一个家庭的新时差</div>
+          <div class="a-foot"><span>NPR</span><a class="a-link" href="issues/2026-12-25-祖母越来越晚.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Fish responders: How UCLA biologists saved a tiny endangered species after the Palisades fire 小鱼救援队：山火之后，它们该搬去哪儿？ 科技 · 生命科学">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 39 期</span><span>2026-12-24</span><span>科技 · 生命科学</span></div>
+          <h3>Fish responders: How UCLA biologists saved a tiny endangered species after the Palisades fire</h3>
+          <div class="a-zh">小鱼救援队：山火之后，它们该搬去哪儿？</div>
+          <div class="a-foot"><span>UCLA Newsroom</span><a class="a-link" href="issues/2026-12-24-小鱼救援队.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Can Christmas trees make you sick? 圣诞树，也会让人生病吗？ 生活 · 健康">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 38 期</span><span>2026-12-23</span><span>生活 · 健康</span></div>
+          <h3>Can Christmas trees make you sick?</h3>
+          <div class="a-zh">圣诞树，也会让人生病吗？</div>
+          <div class="a-foot"><span>Popular Science</span><a class="a-link" href="issues/2026-12-23-圣诞树也会让人生病吗.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Study finds the brain knows when its sensory perceptions may be off 大脑知道自己何时“听偏” 科技 · 脑与认知">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 37 期</span><span>2026-12-22</span><span>科技 · 脑与认知</span></div>
+          <h3>Study finds the brain knows when its sensory perceptions may be off</h3>
+          <div class="a-zh">大脑知道自己何时“听偏”</div>
+          <div class="a-foot"><span>MIT News</span><a class="a-link" href="issues/2026-12-22-大脑知道自己何时听偏.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="‘Embedded deep within the brainstem’: How maternal love reveals the power and dynamism of the brain’s most primitive region 母爱，藏在脑干最深处 生活 · 身心健康">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 36 期</span><span>2026-12-21</span><span>生活 · 身心健康</span></div>
+          <h3>‘Embedded deep within the brainstem’: How maternal love reveals the power and dynamism of the brain’s most primitive region</h3>
+          <div class="a-zh">母爱，藏在脑干最深处</div>
+          <div class="a-foot"><span>Live Science</span><a class="a-link" href="issues/2026-12-21-母爱藏在哪里.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder 基因疗法，为难治的罕见脑发育病带来希望 科技 · 生命科学">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 35 期</span><span>2026-12-20</span><span>科技 · 生命科学</span></div>
+          <h3>Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder</h3>
+          <div class="a-zh">基因疗法，为难治的罕见脑发育病带来希望</div>
+          <div class="a-foot"><span>MIT News</span><a class="a-link" href="issues/2026-12-20-基因疗法改写罕见脑病.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Ski jacket for a stroll in the local park? Welcome to ‘Euro winter’. 滑雪服穿去公园散步？“欧式冬天”来了 文化 · 生活方式">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 34 期</span><span>2026-12-19</span><span>文化 · 生活方式</span></div>
+          <h3>Ski jacket for a stroll in the local park? Welcome to ‘Euro winter’.</h3>
+          <div class="a-zh">滑雪服穿去公园散步？“欧式冬天”来了</div>
+          <div class="a-foot"><span>The Guardian</span><a class="a-link" href="issues/2026-12-19-欧式冬天来了.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Meditation covered by Medicare? A new study could make the case. 冥想能进医保吗？ 生活 · 健康与身心">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 33 期</span><span>2026-12-18</span><span>生活 · 健康与身心</span></div>
+          <h3>Meditation covered by Medicare? A new study could make the case.</h3>
+          <div class="a-zh">冥想能进医保吗？</div>
+          <div class="a-foot"><span>Harvard Gazette</span><a class="a-link" href="issues/2026-12-18-冥想能进医保吗.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Even Apple can’t make ‘health age’ a good idea 苹果也救不了“健康年龄” 科技 · 健康与可穿戴">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 32 期</span><span>2026-12-17</span><span>科技 · 健康与可穿戴</span></div>
+          <h3>Even Apple can’t make ‘health age’ a good idea</h3>
+          <div class="a-zh">苹果也救不了“健康年龄”</div>
+          <div class="a-foot"><span>The Verge</span><a class="a-link" href="issues/2026-12-17-苹果也救不了健康年龄.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Claude, meet Socrates 当 AI 遇见苏格拉底 科技 · AI与人文">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 31 期</span><span>2026-12-16</span><span>科技 · AI与人文</span></div>
+          <h3>Claude, meet Socrates</h3>
+          <div class="a-zh">当 AI 遇见苏格拉底</div>
+          <div class="a-foot"><span>Harvard Gazette</span><a class="a-link" href="issues/2026-12-16-当AI遇见苏格拉底.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans. 宇宙射线，替土地称水 科技 · 环境与农业">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 30 期</span><span>2026-12-15</span><span>科技 · 环境与农业</span></div>
+          <h3>Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans.</h3>
+          <div class="a-zh">宇宙射线，替土地称水</div>
+          <div class="a-foot"><span>NPR</span><a class="a-link" href="issues/2026-12-15-宇宙射线替土地称水.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="No GPS? No problem. 关掉 GPS，也认得路 科技 · 机器人与导航">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 29 期</span><span>2026-12-14</span><span>科技 · 机器人与导航</span></div>
+          <h3>No GPS? No problem.</h3>
+          <div class="a-zh">关掉 GPS，也认得路</div>
+          <div class="a-foot"><span>MIT News</span><a class="a-link" href="issues/2026-12-14-没有GPS也认得路.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Ancient Amazonian Bread Weighing Over 80 Kilograms Reveals a Lost Food Preservation Technology 把面包埋进土里 生活 · 饮食与文化">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 28 期</span><span>2026-12-13</span><span>生活 · 饮食与文化</span></div>
+          <h3>Ancient Amazonian Bread Weighing Over 80 Kilograms Reveals a Lost Food Preservation Technology</h3>
+          <div class="a-zh">把面包埋进土里</div>
+          <div class="a-foot"><span>Arkeonews</span><a class="a-link" href="issues/2026-12-13-把面包埋进土里.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Goodnight moon: Lunar gravity may be affecting your sleep 月亮的引力在拨你的生物钟 生活 · 睡眠与身心">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 27 期</span><span>2026-12-12</span><span>生活 · 睡眠与身心</span></div>
+          <h3>Goodnight moon: Lunar gravity may be affecting your sleep</h3>
+          <div class="a-zh">月亮的引力在拨你的生物钟</div>
+          <div class="a-foot"><span>Yale News</span><a class="a-link" href="issues/2026-12-12-月亮的引力在拨你的生物钟.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="10 creative cookbooks of 2026 — and a book of cocktails, too 今年最好的菜谱书 生活 · 饮食与厨房">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 26 期</span><span>2026-12-11</span><span>生活 · 饮食与厨房</span></div>
+          <h3>10 creative cookbooks of 2026 — and a book of cocktails, too</h3>
+          <div class="a-zh">今年最好的菜谱书</div>
+          <div class="a-foot"><span>NPR</span><a class="a-link" href="issues/2026-12-11-今年最好的菜谱书.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="兴趣" data-text="Mysterious snake collected in 1965 turns out to be an entirely new species 等了六十年的新蛇 兴趣 · 自然与物种发现">
+        <div class="a-art c-兴趣" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 25 期</span><span>2026-12-10</span><span>兴趣 · 自然与物种发现</span></div>
+          <h3>Mysterious snake collected in 1965 turns out to be an entirely new species</h3>
+          <div class="a-zh">等了六十年的新蛇</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-10-等了六十年的新蛇.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Commodore Callback 8020 Review: Nostalgic Charm, Real Friction 翻盖机治得了手机瘾吗 科技 · 数字生活与复古硬件">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 24 期</span><span>2026-12-09</span><span>科技 · 数字生活与复古硬件</span></div>
+          <h3>Commodore Callback 8020 Review: Nostalgic Charm, Real Friction</h3>
+          <div class="a-zh">翻盖机治得了手机瘾吗</div>
+          <div class="a-foot"><span>WIRED</span><a class="a-link" href="issues/2026-12-09-翻盖机治得了手机瘾吗.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Keto diets may trigger weight loss for all the wrong reasons 生酮饮食的瘦身假象 生活 · 饮食与代谢">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 23 期</span><span>2026-12-08</span><span>生活 · 饮食与代谢</span></div>
+          <h3>Keto diets may trigger weight loss for all the wrong reasons</h3>
+          <div class="a-zh">生酮饮食的瘦身假象</div>
+          <div class="a-foot"><span>Rockefeller University</span><a class="a-link" href="issues/2026-12-08-生酮饮食的瘦身假象.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="AI Kids Toys Are Close to Extinction This Christmas 这个圣诞，AI 玩具正在退场 科技 · AI 与消费">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 22 期</span><span>2026-12-07</span><span>科技 · AI 与消费</span></div>
+          <h3>AI Kids Toys Are Close to Extinction This Christmas</h3>
+          <div class="a-zh">这个圣诞，AI 玩具正在退场</div>
+          <div class="a-foot"><span>WIRED</span><a class="a-link" href="issues/2026-12-07-AI玩具正在退场.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Yale scientists develop brain-computer interface that lets you play video games with your mind 用脑子打游戏，为什么有人一小时就学会 科技 · 脑机接口">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 21 期</span><span>2026-12-06</span><span>科技 · 脑机接口</span></div>
+          <h3>Yale scientists develop brain-computer interface that lets you play video games with your mind</h3>
+          <div class="a-zh">用脑子打游戏，为什么有人一小时就学会</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-06-用脑子打游戏.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="This ancient herbal remedy could make it easier to drink less alcohol 这味东亚古方，可能让人少喝一点酒 生活 · 健康与习惯">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 19 期</span><span>2026-12-05</span><span>生活 · 健康与习惯</span></div>
+          <h3>This ancient herbal remedy could make it easier to drink less alcohol</h3>
+          <div class="a-zh">这味东亚古方，可能让人少喝一点酒</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-05-葛根能让人少喝酒吗.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="This tiny Italian village may hold the secrets to living to 100 这个意大利小村，藏着活到一百岁的秘密 生活 · 长寿与社区">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 18 期</span><span>2026-12-04</span><span>生活 · 长寿与社区</span></div>
+          <h3>This tiny Italian village may hold the secrets to living to 100</h3>
+          <div class="a-zh">这个意大利小村，藏着活到一百岁的秘密</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-04-活到一百岁的村子.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Scientists Challenge a Nobel Prize-Winning Theory of How We Hear 你的耳朵，根本不是一架钢琴 科技 · 科普">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 15 期</span><span>2026-12-01</span><span>科技 · 科普</span></div>
+          <h3>Scientists Challenge a Nobel Prize-Winning Theory of How We Hear</h3>
+          <div class="a-zh">你的耳朵，根本不是一架钢琴</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-12-01-耳朵不是一架钢琴.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Ancient Humans Collected Stones as Souvenirs 500,000 Years Ago 五十万年前，人类就开始捡石头带回家了 文化 · 人类学">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 14 期</span><span>2026-11-30</span><span>文化 · 人类学</span></div>
+          <h3>Ancient Humans Collected Stones as Souvenirs 500,000 Years Ago</h3>
+          <div class="a-zh">五十万年前，人类就开始捡石头带回家了</div>
+          <div class="a-foot"><span>The Jerusalem Post</span><a class="a-link" href="issues/2026-11-30-为什么要把石头带回家.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="科技" data-text="Scientists Create Stunning, Non-Fading Paint Without a Single Pigment 一滴颜料都不用：颜色从结构里长出来 科技 · 材料">
+        <div class="a-art c-科技" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 13 期</span><span>2026-11-29</span><span>科技 · 材料</span></div>
+          <h3>Scientists Create Stunning, Non-Fading Paint Without a Single Pigment</h3>
+          <div class="a-zh">一滴颜料都不用：颜色从结构里长出来</div>
+          <div class="a-foot"><span>ScienceDaily</span><a class="a-link" href="issues/2026-11-29-不用颜料的漆.html">开始阅读 →</a></div>
+        </div>
+      </article>
+      <article class="a-card" data-cat="生活" data-text="Shoppers Are Using AI Agents to Save Them From the ‘Annoyance Economy’ AI 助手替你砍价，商家开始反击 科技 · 消费生活">
+        <div class="a-art c-生活" aria-hidden="true">
+          <svg viewBox="0 0 120 76"><use href="#mini"/></svg>
+        </div>
+        <div class="a-body">
+          <div class="a-meta"><span class="a-no">第 12 期</span><span>2026-11-28</span><span>科技 · 消费生活</span></div>
+          <h3>Shoppers Are Using AI Agents to Save Them From the ‘Annoyance Economy’</h3>
+          <div class="a-zh">AI 助手替你砍价，商家开始反击</div>
+          <div class="a-foot"><span>Bloomberg</span><a class="a-link" href="issues/2026-11-28-AI替你砍价.html">开始阅读 →</a></div>
+        </div>
+      </article>
+  </div>
+  <div class="note" id="about">本站由 issues/ 目录自动生成：首页卡片、归档、预缓存清单都来自页面本身，不靠手改。本期内容逐段引用公开外刊并附原文链接；抓不到原文时只生成说明页，不编造文章。 注意：当前缺第 1–11、16–17、20 期（本机补齐后重跑本脚本即自动纳入）。</div>
+</main>
 
-  <footer>
-    <p>每日外刊精读 · 云端自动生成 &amp; 离线 PWA ｜ 版权归各外刊与研究机构所有</p>
-  </footer>
-  <script>(() => {
-  const search = document.getElementById("archiveSearch");
-  const btns = document.querySelectorAll(".cat-btn");
-  const cards = document.querySelectorAll(".a-card");
-  let activeCat = "全部";
-
-  function applyFilter() {
-    const q = search ? search.value.trim().toLowerCase() : "";
+<footer>每日外刊精读 · 内容来自公开外刊，逐段引用并附原文链接 · 抓不到原文时只出说明页，不编造文章</footer>
+<button id="toTop" aria-label="回到顶部">↑</button>
+<script>
+(() => {
+  const q = document.getElementById('q');
+  const btns = document.querySelectorAll('.cat-btn');
+  const cards = document.querySelectorAll('.a-card');
+  let cat = '全部';
+  function apply() {
+    const kw = (q && q.value || '').trim().toLowerCase();
     cards.forEach(c => {
-      const cat = c.dataset.cat || "";
-      const hay = (c.textContent || "").toLowerCase();
-      const okCat = activeCat === "全部" || cat === activeCat;
-      const okQ = !q || hay.includes(q);
-      c.style.display = (okCat && okQ) ? "" : "none";
+      const okCat = cat === '全部' || (c.dataset.cat || '') === cat;
+      const okKw = !kw || (c.dataset.text || '').toLowerCase().includes(kw);
+      c.style.display = okCat && okKw ? '' : 'none';
     });
   }
-
-  if (search) search.addEventListener("input", applyFilter);
-  btns.forEach(b => {
-    b.addEventListener("click", () => {
-      btns.forEach(x => x.classList.remove("active"));
-      b.classList.add("active");
-      activeCat = b.dataset.cat || "全部";
-      applyFilter();
-    });
-  });
-
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    });
+  if (q) q.addEventListener('input', apply);
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    cat = b.dataset.cat || '全部';
+    apply();
+  }));
+  const t = document.getElementById('toTop');
+  if (t) {
+    addEventListener('scroll', () => t.classList.toggle('show', scrollY > 420));
+    t.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
   }
-})();</script>
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
+</script>
 </body>
 </html>

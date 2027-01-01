@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第35期 · 基因疗法，为难治的罕见脑发育病带来希望 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 生命科学</span>
+          <span class="badge no">第 35 期</span>
+          <span class="badge type" title="大学新闻办公室发布的研究通稿，与媒体记者采写相对">机构稿 · MIT News（麻省理工学院新闻室）</span>
+          <span class="badge">2026-12-20 周日</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder
+          <span class="zh">基因疗法，为难治的罕见脑发育病带来希望</span>
+        </h1>
+        <div class="meta">
+          来源：<b>MIT News</b>（麻省理工学院新闻室，撰稿 Jennifer Michalowski；研究由 McGovern 脑研究所 Robert Desimone 与 Guoping Feng 实验室主导）<br>
+          发表日期：<b>2026 年 12 月 17 日</b>（美国东部时间）<br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217" target="_blank" rel="noopener">
+          阅读英文原文（MIT News）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：海浪之上，岛中央是一座带暖灯窗的圆顶实验室，门前立着一段发光的双螺旋，右侧长着一株树枝状的神经元，天空中有几颗星">
+        <circle cx="170" cy="74" r="66" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="74" r="38" fill="#f7c99a" opacity="0.08"/>
+        <path d="M30 50l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M306 60l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M302 108l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="42,236 106,208 170,200 238,210 298,238 244,282 98,282" fill="#8a6845"/>
+        <polygon points="42,236 106,208 170,200 170,282 98,282" fill="#9d7a52"/>
+        <polygon points="170,200 238,210 298,238 244,282 170,282" fill="#73543a"/>
+        <polygon points="42,236 106,208 170,200 238,210 298,238 170,249" fill="#dfe9e6"/>
+        <polygon points="42,236 106,208 170,200 170,249" fill="#f0f5f2"/>
+        <polygon points="170,200 238,210 298,238 170,249" fill="#c6d7d4"/>
+        <path d="M42 236 106 208 170 200 238 210 298 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M42 236 106 208 170 200 238 210 298 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <polygon points="108,246 166,180 224,246" fill="#3f7d8c"/>
+          <polygon points="166,180 224,246 196,246" fill="#2f6370"/>
+          <ellipse cx="166" cy="246" rx="56" ry="9" fill="#123038" opacity="0.25"/>
+          <polygon points="132,246 166,196 200,246" fill="#f6f2e9" opacity="0.14"/>
+          <rect x="150" y="218" width="32" height="28" fill="#9d7a52"/>
+          <rect x="166" y="218" width="16" height="28" fill="#73543a"/>
+          <rect x="156" y="224" width="10" height="10" fill="#f7c99a"/>
+          <rect x="176" y="224" width="10" height="10" fill="#f7c99a"/>
+          <path d="M166 180 v-10" stroke="#cfe3e2" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="166" cy="168" r="4.2" fill="#e0804c"/>
+        </g>
+        <g transform="translate(76,196)">
+          <path d="M10 58 C22 40 0 30 10 12 C18 0 6 -8 12 -18" fill="none" stroke="#f6f2e9" stroke-width="3.2" stroke-linecap="round" opacity="0.9"/>
+          <path d="M22 58 C10 40 32 30 22 12 C14 0 26 -8 20 -18" fill="none" stroke="#e0804c" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+          <path d="M16 52 v-10M16 30 v-10M16 8 v-10" stroke="#cfe3e2" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+        </g>
+        <g>
+          <path d="M252 236 C244 220 232 212 220 206" fill="none" stroke="#2f7a88" stroke-width="3" stroke-linecap="round"/>
+          <path d="M252 236 C258 216 272 206 284 198" fill="none" stroke="#2f7a88" stroke-width="3" stroke-linecap="round"/>
+          <path d="M252 236 C250 216 252 200 248 186" fill="none" stroke="#2f7a88" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M220 206 l-10 -5M220 206 l-5 -11M284 198 l10 -4M284 198 l5 -11M248 186 l-7 -9M248 186 l8 -8" stroke="#2f7a88" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="252" cy="236" r="9" fill="#f7c99a"/>
+          <circle cx="252" cy="236" r="4.2" fill="#e0804c"/>
+          <circle cx="210" cy="201" r="2.6" fill="#cfe3e2"/>
+          <circle cx="215" cy="195" r="2.6" fill="#cfe3e2"/>
+          <circle cx="294" cy="194" r="2.6" fill="#cfe3e2"/>
+          <circle cx="289" cy="187" r="2.6" fill="#cfe3e2"/>
+          <circle cx="241" cy="177" r="2.4" fill="#cfe3e2"/>
+          <circle cx="256" cy="178" r="2.4" fill="#cfe3e2"/>
+        </g>
+        <g fill="#2f6a5a">
+          <polygon points="292,244 302,220 312,244"/>
+          <polygon points="292,244 302,214 312,244" fill="#3c7e6c"/>
+          <polygon points="56,252 66,228 76,252"/>
+          <polygon points="56,252 66,222 76,252" fill="#3c7e6c"/>
+        </g>
+        <g>
+          <polygon points="40,270 60,263 82,270 62,278" fill="#f6f2e9" opacity="0.85"/>
+          <path d="M92 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.6"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>一个基因“写错”了，会怎样？有些病，答案就是从出生起就很难学会说话、很难和人对视、走路也不稳。这类病叫<b>神经发育障碍</b>。本期要读的是其中一种罕见病：<b>菲兰-麦克德米德综合征</b>（Phelan-McDermid syndrome）。</p>
+    <p>12 月 17 日，麻省理工学院新闻室（<b>MIT News</b>）发布了一篇研究通稿：MIT 麦戈文脑研究所 <b>Robert Desimone</b> 与 <b>Guoping Feng</b> 实验室研发的一种<b>基因疗法</b>，在动物实验中取得了令人鼓舞的结果，相关论文于 12 月 9 日发表在<b>《Nature》</b>上（开放获取）。</p>
+    <p>需要先说明体裁：这是一篇<b>机构稿</b>——由学校新闻室撰稿，作者会引用研究者原话，但视角来自“自家实验室”。读它，既要读懂“好消息”，也要学会看清好消息的边界。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：这是种什么病。</b>菲兰-麦克德米德综合征是一种罕见的遗传病，表现因人而异：严重的医学与行为问题、发育迟缓、<b>癫痫发作</b>（seizures）、运动技能缺陷、智力障碍；多数患者符合自闭症的诊断标准，很多人没有口语能力，需要大量照护。</p>
+    <p><b>第二层：病因与思路。</b>病因是 <b>SHANK3 基因</b>发生突变。大脑里的<b>神经元</b>靠这个基因制造一种对神经信号传递至关重要的蛋白质——基因坏了，蛋白质缺了，信号就乱了。团队的办法很直接：设计一条能编码“有功能的 SHANK3 蛋白”的<b>治疗性基因</b>，把它送进大脑，<b>替换</b>掉缺失的那一份。</p>
+    <p><b>第三层：怎么验证。</b>他们在<b>两种带 SHANK3 突变的动物模型</b>里做实验：一个重点看安全性——注射后随访 <b>4 年</b>，载体持续表达、没有重大安全问题；另一个看更广的行为谱——成群活动、面对陌生个体和物品、用触摸屏平板做认知测试，同时用功能性磁共振（functional MRI）无创监测脑活动。结果：动物的行为“大体上非常接近正常动物”，<b>唯一没能改善的是最难认知任务上的表现</b>。</p>
+    <p><b>第四层：走到哪了。</b>该疗法已<b>授权给 Jaguar Gene Therapy</b>，后者<b>2025 年已经开始临床试验</b>。团队同时在做下一代治疗策略。原文反复用 hope、might、promising——这是通稿的分寸：<b>动物身上看到希望 ≠ 在人身上已证明有效</b>。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，六级/考研的高频话题。</b>基因治疗、罕见病、自闭症、动物实验——科技类阅读和翻译题的常客。这篇篇幅不长（13 段 721 词），但“临床前—临床试验”“基因—蛋白—神经信号”这些链条说得完整，适合当科普范文读。</p>
+    <p><b>二，它教你怎么读“科研通稿”。</b>注意每一句的“确定性刻度”：<b>have shown promising results</b>（有希望）→ <b>hope it might be possible</b>（希望可能）→ <b>is now underway</b>（正在进行）→ <b>We hope it can be effective in clinical trials</b>（希望临床有效）。把这几个箭头读清，你就不会被标题里的 promise 带跑。</p>
+    <p><b>三，词汇成串：</b>preclinical / clinical testing、mutation、neuron、alleviate、therapeutic、encode、complementary、noninvasively、connectivity——一套“生命科学”语域词，写科技类作文时直接可用。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一种病是“基因写错了字母”，你觉得治疗应该“改字母”还是“补一份正确的”？两种办法各有什么难处？</li>
+        <li>看一条“新药有希望”的新闻时，你会先看哪三个信息来判断它有多可信？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Preclinical studies of a gene therapy developed in the labs of Robert Desimone and Guoping Feng at MIT’s McGovern Institute for Brain Research have shown promising results, driving improvements in social behavior, cognitive performance, and neural function associated with the severe neurodevelopmental disorder Phelan-McDermid syndrome.</p>
+      <div class="zh-trans" id="zh-p1" hidden>由麻省理工学院（MIT）麦戈文脑研究所 <b>Robert Desimone</b> 和 <b>Guoping Feng</b> 实验室研发的一种<b>基因疗法</b>，其<b>临床前研究</b>已显示出令人鼓舞的结果：它带动的改善，覆盖了与重度<b>神经发育障碍</b>——<b>菲兰-麦克德米德综合征</b>（Phelan-McDermid syndrome）——相关的社交行为、认知表现和神经功能。</div>
+      <div class="notes"><span class="note"><b>Preclinical studies</b> 临床前研究（pre- 在……之前 ＋ clinical 临床的：还在实验室与动物阶段，尚未用于人；与下文 clinical testing 对照）</span><span class="note"><b>have shown promising results</b> 显示出有希望的结果（promising 有前景的——科研报道里的谨慎用语：看到希望，但不等于“治好了”）</span><span class="note"><b>driving improvements in social behavior, cognitive performance, and neural function</b> 带动了社交行为、认知表现和神经功能的改善（现在分词短语作结果状语，drive 这里不是“开车”，而是“推动、带来”）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Phelan-McDermid syndrome is a rare genetic disorder. Its effects, which vary from person to person, can include severe medical and behavioral challenges, developmental delays, seizures, motor skill deficits, and intellectual disability. Most people with Phelan-McDermid syndrome also meet the diagnostic criteria for autism. Many are nonverbal and require substantial care.</p>
+      <div class="zh-trans" id="zh-p2" hidden>菲兰-麦克德米德综合征是一种<b>罕见的遗传病</b>。它的影响<b>因人而异</b>，可能包括严重的医学与行为问题、发育迟缓、<b>癫痫发作</b>、运动技能<b>缺陷</b>以及智力障碍。多数患者也<b>符合自闭症的诊断标准</b>。许多人<b>没有口语能力</b>，需要<b>大量照护</b>。</div>
+      <div class="notes"><span class="note"><b>developmental delays, seizures, motor skill deficits, and intellectual disability</b> 发育迟缓、癫痫发作、运动技能缺陷、智力障碍（四个名词短语并列作 include 的宾语；seizure 在此是“癫痫发作”，不是“夺取”）</span><span class="note"><b>meet the diagnostic criteria for autism</b> 符合自闭症的诊断标准（meet the criteria for 满足……标准；criteria 是 criterion 的复数）</span><span class="note"><b>Many are nonverbal and require substantial care</b> 许多人没有口语能力，需要大量照护（nonverbal = non- 不 ＋ verbal 言语的；不是“不想说话”，而是“不能用语言表达”；substantial 大量的）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The disorder is caused by mutations in the SHANK3 gene, which neurons in the brain use to produce a protein important for neural communication. Feng and Desimone’s teams hope it might be possible to restore normal signaling in the brains of people with Phelan-McDermid syndrome and alleviate the symptoms of the disorder by delivering an intact gene to replace the missing SHANK3.</p>
+      <div class="zh-trans" id="zh-p3" hidden>这种病由 <b>SHANK3 基因</b>的<b>突变</b>引起。大脑中的神经元靠这个基因制造一种对<b>神经信号传递</b>至关重要的蛋白质。Feng 和 Desimone 的团队希望：给患者<b>递送</b>一条<b>完整的基因</b>，补上缺失的 SHANK3，就有可能恢复患者大脑里的正常信号传递，从而<b>缓解</b>这种疾病的症状。</div>
+      <div class="notes"><span class="note"><b>is caused by mutations in the SHANK3 gene</b> 由 SHANK3 基因的突变引起（be caused by 由……引起；mutation 突变，基因“抄错了一个字母”）</span><span class="note"><b>a protein important for neural communication</b> 一种对神经信号传递至关重要的蛋白质（important for … 形容词短语后置，等于 which is important for …；communication 这里指神经元之间的“通讯”）</span><span class="note"><b>alleviate the symptoms of the disorder by delivering an intact gene</b> 通过递送一条完整的基因来缓解这种病的症状（alleviate 缓解、减轻，比 relieve 更书面；deliver 这里指“把基因送进细胞”；intact 完整的、未受损的）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Following treatment, the team saw significant improvement in the behavior of the animals with SHANK3 mutations. “In general, they're just broadly very similar to the typically developing animals after they get the treatment,” Menegas says. “Almost all the features that were unusual in the animals with the mutations, like being afraid of a novel animal, or afraid of a novel object, or frustrated on the tablet test, were improved to be more similar to the typically developing animals. The only thing that wasn’t rescued was their cognitive performance on the most difficult tasks.”</p>
+      <div class="zh-trans" id="zh-p4" hidden><b>接受治疗后</b>，团队看到带 SHANK3 突变的动物行为明显改善。“总的来说，它们接受治疗后，和正常发育的动物已经<b>大体上非常相似</b>了，”Menegas 说。“突变动物身上那些不寻常的表现——比如<b>害怕陌生的动物</b>、害怕陌生的物体，或者在<b>平板测试</b>里<b>受挫</b>——几乎都改善到更接近正常动物的样子。唯一<b>没能被‘救回来’</b>的，是它们在<b>最难的任务</b>上的认知表现。”</div>
+      <div class="notes"><span class="note"><b>Following treatment</b> 接受治疗后（following 作介词 = after，新闻与学术写作里比 after 更正式；后面接主句 “the team saw…”）</span><span class="note"><b>afraid of a novel animal, or afraid of a novel object, or frustrated on the tablet test</b> 害怕陌生的动物、害怕陌生的物体，或在平板测试里受挫（novel 这里是“新奇的、陌生的”，不是“小说”；frustrated 受挫的、挫败的）</span><span class="note"><b>The only thing that wasn’t rescued was</b> 唯一没能被“救回来”的是……（rescue 原义“营救”，这里指把功能拉回正常水平；The only thing that … was … 是强调句式）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The gene therapy has been licensed to Jaguar Gene Therapy, which began clinical testing in 2025. While clinical testing continues, Desimone, Feng, and their colleagues are investigating the next generation of treatment strategies for Phelan-McDermid syndrome and other severe neurodevelopment disorders.</p>
+      <div class="zh-trans" id="zh-p5" hidden>这种基因疗法已<b>授权给</b> Jaguar Gene Therapy 公司，该公司已于 2025 年开始<b>临床试验</b>。在临床试验继续进行的同时，Desimone、Feng 和同事正在研究<b>下一代治疗策略</b>，针对菲兰-麦克德米德综合征以及其他重度神经发育疾病。</div>
+      <div class="notes"><span class="note"><b>has been licensed to Jaguar Gene Therapy</b> 已授权给 Jaguar Gene Therapy 公司（license 作动词“授权、许可”；has been ＋ 过去分词是现在完成时被动，强调“已经完成、结果延续到现在”）</span><span class="note"><b>began clinical testing in 2025</b> 于 2025 年开始临床试验（clinical testing = clinical trial，人体试验，与第一段的 preclinical 相对）</span><span class="note"><b>the next generation of treatment strategies</b> 下一代治疗策略（strategy 可数，复数 strategies；next generation of … 做……的下一代）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">preclinical</td><td class="ph">/ˌpriːˈklɪnɪkl/</td><td class="pos">adj.</td><td>临床前的（尚未进入人体试验）</td><td class="ex">Preclinical studies of a gene therapy developed in the labs of Robert Desimone and Guoping Feng</td></tr>
+        <tr><td class="vw">neurodevelopmental</td><td class="ph">/ˌnjʊərəʊdɪveləpˈmentl/</td><td class="pos">adj.</td><td>神经发育的（neuro- 神经 ＋ development 发育 ＋ -al）</td><td class="ex">the severe neurodevelopmental disorder Phelan-McDermid syndrome</td></tr>
+        <tr><td class="vw">cognitive</td><td class="ph">/ˈkɒɡnətɪv/</td><td class="pos">adj.</td><td>认知的，认识能力的</td><td class="ex">driving improvements in social behavior, cognitive performance, and neural function</td></tr>
+        <tr><td class="vw">syndrome</td><td class="ph">/ˈsɪndrəʊm/</td><td class="pos">n.</td><td>综合征，症候群</td><td class="ex">Phelan-McDermid syndrome is a rare genetic disorder.</td></tr>
+        <tr><td class="vw">seizure</td><td class="ph">/ˈsiːʒə(r)/</td><td class="pos">n.</td><td>癫痫发作；（疾病）突然发作</td><td class="ex">developmental delays, seizures, motor skill deficits, and intellectual disability</td></tr>
+        <tr><td class="vw">deficit</td><td class="ph">/ˈdefɪsɪt/</td><td class="pos">n.</td><td>缺陷，不足；赤字</td><td class="ex">motor skill deficits, and intellectual disability</td></tr>
+        <tr><td class="vw">mutation</td><td class="ph">/mjuːˈteɪʃn/</td><td class="pos">n.</td><td>突变，变异</td><td class="ex">The disorder is caused by mutations in the SHANK3 gene</td></tr>
+        <tr><td class="vw">neuron</td><td class="ph">/ˈnjʊərɒn/</td><td class="pos">n.</td><td>神经元（神经细胞）</td><td class="ex">which neurons in the brain use to produce a protein important for neural communication</td></tr>
+        <tr><td class="vw">alleviate</td><td class="ph">/əˈliːvieɪt/</td><td class="pos">v.</td><td>缓解，减轻（痛苦、症状）</td><td class="ex">alleviate the symptoms of the disorder by delivering an intact gene</td></tr>
+        <tr><td class="vw">intact</td><td class="ph">/ɪnˈtækt/</td><td class="pos">adj.</td><td>完整的，完好无损的</td><td class="ex">by delivering an intact gene to replace the missing SHANK3</td></tr>
+        <tr><td class="vw">therapeutic</td><td class="ph">/ˌθerəˈpjuːtɪk/</td><td class="pos">adj.</td><td>治疗的；有疗效的</td><td class="ex">The research team designed a therapeutic gene that encodes a functional SHANK3 protein</td></tr>
+        <tr><td class="vw">encode</td><td class="ph">/ɪnˈkəʊd/</td><td class="pos">v.</td><td>编码；把……译成密码</td><td class="ex">a therapeutic gene that encodes a functional SHANK3 protein</td></tr>
+        <tr><td class="vw">complementary</td><td class="ph">/ˌkɒmplɪˈmentri/</td><td class="pos">adj.</td><td>互补的，相互补充的</td><td class="ex">These complementary animal models allowed the team to investigate the safety of the treatment</td></tr>
+        <tr><td class="vw">noninvasively</td><td class="ph">/ˌnɒnɪnˈveɪsɪvli/</td><td class="pos">adv.</td><td>无创地（不侵入体内）</td><td class="ex">the team used functional MRI scans to noninvasively monitor brain activity</td></tr>
+        <tr><td class="vw">connectivity</td><td class="ph">/ˌkɒnekˈtɪvəti/</td><td class="pos">n.</td><td>连通性，连接（状态）</td><td class="ex">animals with SHANK3 mutations had less functional connectivity between certain parts of the brain</td></tr>
+        <tr><td class="vw">license</td><td class="ph">/ˈlaɪsns/</td><td class="pos">v.</td><td>授权，许可（n. 许可证）</td><td class="ex">The gene therapy has been licensed to Jaguar Gene Therapy</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-syndrome">
+    <h3 class="fw-h"><span class="fw-w">1. syndrome</span><span class="fw-ph">/ˈsɪndrəʊm/</span><span class="fw-pos">n.</span><span class="fw-zh">综合征，症候群</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">syn-</span>（一起、同时，希腊 syn）＋ <span class="k-rt">drom-</span>（跑，希腊 dramein）＋ <span class="k-suf">-e</span>。字面义：一堆症状“一起跑”出来。</p><div class="wt"><div class="wt-root"><b>希腊 syn + dramein · 一起跑</b><span>run together —— 一群症状同进同退，才叫“综合征”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 syndromē · 一起奔跑</b><span>主干形态 drom- ｜ 跑：跑道、跑出来的症状群</span></div>
+<div class="wt-card hi"><div class="wt-cw">syndrome <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">drom-</span>（跑）＋ <span class="k-suf">-e</span></div><div class="wt-m">综合征：一组总是一起出现的症状</div></div>
+<div class="wt-card"><div class="wt-cw">dromedary</div><div class="wt-bd"><span class="k-rt">drom-</span>（跑）＋ <span class="k-suf">-edary</span></div><div class="wt-m">单峰驼（善跑的骆驼）</div></div>
+<div class="wt-card"><div class="wt-cw">hippodrome</div><div class="wt-bd"><span class="k-rt">hippo-</span>（马）＋ <span class="k-rt">drom-</span>（跑）</div><div class="wt-m">古希腊赛马场</div></div>
+<div class="wt-note"><b>搭配</b><span>Phelan-McDermid syndrome 菲兰-麦克德米德综合征（人名命名）</span><span>a rare genetic disorder — syndrome 和 disorder 常互换，但 syndrome 更强调“一组症状捆在一起”</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>aero-（空气）＋ drom-</b><span>在空气里跑 → 机场；跑进来的 → 入口</span></div>
+<div class="wt-card"><div class="wt-cw">aerodrome</div><div class="wt-bd"><span class="k-pre">aero-</span>（空气）＋ <span class="k-rt">drom-</span>（跑）＋ <span class="k-suf">-e</span></div><div class="wt-m">（小型）机场（英式用法）</div></div>
+<div class="wt-card"><div class="wt-cw">airport</div><div class="wt-bd"><span class="k-rt">air</span> ＋ <span class="k-rt">port</span>（港口）</div><div class="wt-m">机场（更现代的说法）</div></div>
+<div class="wt-note"><b>一词一景</b><span>aerodrome 是“跑飞机的场子”，airport 是“空中的港口”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>syn-（一起）的家族</b><span>同一个“一起”，跑出好多高频词</span></div>
+<div class="wt-card"><div class="wt-cw">synonym</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">onym</span>（名字）</div><div class="wt-m">同义词</div></div>
+<div class="wt-card"><div class="wt-cw">synchronize</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">chron</span>（时间）</div><div class="wt-m">使同步</div></div>
+<div class="wt-card"><div class="wt-cw">synthesis</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">thesis</span>（放置）</div><div class="wt-m">把东西放到一起 → 合成；综合</div></div>
+<div class="wt-note"><b>防混</b><span>syn- = 一起；sym- 是它在 b/p/m 前的变体（sympathy, symmetry）</span><span>syndrome 与 symptom 不同：symptom 是单个症状，syndrome 是一群</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · 你已经认识的 syn-。</b>synonym 同义词、synchronize 同步、synthesis 合成——前缀 syn- 都是“一起”。syndrome 里的 drom- 是“跑”，合起来就是“一起跑”。</p><p><b>历史演变。</b>希腊 syn-（一起）＋ dramein（跑）→ syndromē“一起奔跑、汇合”→ 17 世纪进入医学拉丁语，指“一组同时出现、彼此关联的症状群”→ 现代医学把一类有共同病因或规律的病叫作 syndrome，人名命名的如 Phelan-McDermid syndrome、Down syndrome（唐氏综合征）。<br>逻辑彩蛋：单个症状叫 symptom；一群症状“结伴跑来”才叫 syndrome——所以名字里就带着“它们是一伙的”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a set of medical signs and symptoms that occur together and are characteristic of a particular disease or condition; (figurative) a set of attitudes or behaviours that form a typical pattern.</p><p><b>基本义 → 衍生义。</b>基本义：一组同时出现的症状 → ① 医学：综合征（Phelan-McDermid syndrome）；② 泛指：一组相关现象的总称（the “I’m fine” syndrome 死撑型人格）；③ 可作定语：syndrome patient 综合征患者；④ 常见搭配：a rare genetic syndrome、a severe neurodevelopmental syndrome。</p><ul class="fw-ex"><li>Phelan-McDermid syndrome is a rare genetic disorder.<span>原文：菲兰-麦克德米德综合征是一种罕见的遗传病。</span></li><li>Chronic fatigue syndrome is diagnosed only when the tiredness lasts for months and other causes are ruled out.<span>慢性疲劳综合征只有在疲劳持续数月、排除其他原因后才能确诊。</span></li><li>“I can fix it myself” syndrome often appears when a new manager is too afraid to ask for help.<span>“我自己能搞定”综合征，常出现在不敢求助的新经理身上。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>disorder（功能障碍、疾病，范围更大，不强调症状组合）；condition（健康状况、疾病，中性委婉）；disease（疾病，病因病理最明确）。</p><p><b>反义 · </b>health（健康）／ normal development（正常发育）——反义层面并无直接反义词。</p><p><b>形近 · </b>syndrome（综合征）vs. symptom（症状）vs. synonym（同义词，-onym 名字）vs. synchronous（同步的，-chron 时间）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-cognitive">
+    <h3 class="fw-h"><span class="fw-w">2. cognitive</span><span class="fw-ph">/ˈkɒɡnətɪv/</span><span class="fw-pos">adj.</span><span class="fw-zh">认知的，认识能力的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">co-</span>（← con- 加强）＋ <span class="k-rt">gn-</span>（知道，拉丁 gnoscere / 希腊 gignoskein）＋ <span class="k-suf">-it-</span> ＋ <span class="k-suf">-ive</span>（形容词后缀）。字面义：与“知道、认识”有关的。</p><div class="wt"><div class="wt-root"><b>拉丁/希腊 gn- · 知道、认识</b><span>know —— 一切“认得出、想得明”的词都从这里来</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 cognoscere · 认识</b><span>主干形态 cogn- ｜ co- 加强 + gn- 知道 → 把东西真正认下来</span></div>
+<div class="wt-card hi"><div class="wt-cw">cognitive <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">co-</span>（加强）＋ <span class="k-rt">gn-</span>（知道）＋ <span class="k-suf">-it-ive</span></div><div class="wt-m">认知的：注意力、记忆、判断、解决问题</div></div>
+<div class="wt-card"><div class="wt-cw">cognition</div><div class="wt-bd"><span class="k-pre">co-</span> ＋ <span class="k-rt">gn-</span>（知道）＋ <span class="k-suf">-ition</span></div><div class="wt-m">认知；认识过程</div></div>
+<div class="wt-card"><div class="wt-cw">recognize</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-pre">co-</span> ＋ <span class="k-rt">gn-</span>（知道）＋ <span class="k-suf">-ize</span></div><div class="wt-m">再次认出 → 认出；承认</div></div>
+<div class="wt-note"><b>搭配</b><span>cognitive performance 认知表现（原文）</span><span>cognitive decline 认知衰退（医学科普高频）</span><span>cognitive behavioral therapy 认知行为疗法（CBT）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>gn- 家族：认识自己与不知道</b><span>diagnose 诊断 · ignore 忽视 · noble 高贵的</span></div>
+<div class="wt-card"><div class="wt-cw">diagnose</div><div class="wt-bd"><span class="k-pre">dia-</span>（穿过）＋ <span class="k-rt">gn-</span>（知道）＋ <span class="k-suf">-ose</span></div><div class="wt-m">彻底查明 → 诊断</div></div>
+<div class="wt-card"><div class="wt-cw">ignore</div><div class="wt-bd"><span class="k-pre">i-</span>（不）＋ <span class="k-rt">gn-</span>（知道）＋ <span class="k-suf">-ore</span></div><div class="wt-m">装着不知道 → 忽视</div></div>
+<div class="wt-card"><div class="wt-cw">diagnostic</div><div class="wt-bd"><span class="k-pre">dia-</span> ＋ <span class="k-rt">gn-</span> ＋ <span class="k-suf">-ostic</span></div><div class="wt-m">诊断的；诊断标准（diagnostic criteria）</div></div>
+<div class="wt-note"><b>同根彩蛋</b><span>原文 "meet the diagnostic criteria for autism" 里的 diagnostic 也是 gn- 家族</span><span>希腊 gignoskein 知道 → 哲学词 gnosis 灵知</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>gn- 的变体（k/g/n 交替）</b><span>know / noble / notice 都是同一个“知道”</span></div>
+<div class="wt-card"><div class="wt-cw">know</div><div class="wt-bd"><span class="k-rt">kn-</span>（← gn-，k 不发音）＋ <span class="k-suf">-ow</span></div><div class="wt-m">知道（日耳曼语兄弟）</div></div>
+<div class="wt-card"><div class="wt-cw">noble</div><div class="wt-bd"><span class="k-rt">n-</span>（知道）＋ <span class="k-suf">-oble</span>（能被认出的）</div><div class="wt-m">出名的、高贵的</div></div>
+<div class="wt-card"><div class="wt-cw">notice</div><div class="wt-bd"><span class="k-rt">not-</span>（知道）＋ <span class="k-suf">-ice</span></div><div class="wt-m">注意到；通知</div></div>
+<div class="wt-note"><b>字母涨落</b><span>gn- → kn- → n-：同源词的起首辅音会“掉队”</span><span>这就是为什么 know 的第一个字母 k 不发音</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · recognize（认出）和 diagnose（诊断）。</b>它们都带着 gn“知道”：re-cogn-ize 是“再一次知道”，dia-gn-ose 是“彻底看穿地知道”。cognition 就是“知道的能力”。</p><p><b>历史演变。</b>拉丁 cognoscere“认识、知道”（co- 加强 ＋ gnoscere 知道）→ 拉丁 cognitivus“与认识有关的”→ 16 世纪进入英语作 cognition，20 世纪心理学、神经科学把 cognitive 变成核心术语——注意力、记忆、语言、判断、解决问题都统称 cognitive functions。原文的 <b>cognitive performance</b> 就是动物在平板测试里表现出的“认得出、记得住、学得会”的能力。<br>彩蛋：同一根 gn- 的反面是 ignore——in-（不）＋ gn-（知道）＝“装作不知道”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>relating to the mental processes of knowing, understanding, thinking, learning and remembering.</p><p><b>基本义 → 衍生义。</b>基本义：与“知道、认识”有关的 → ① 认知的、认识能力的（cognitive performance / cognitive development / cognitive decline）；② 认知治疗的：cognitive therapy（认知疗法）；③ 名词 cognition 认知（过程与能力）；④ 语境提示：原文 cognitive performance on the most difficult tasks——最难任务上的认知表现（记忆、学习、判断一起上）。</p><ul class="fw-ex"><li>…driving improvements in social behavior, cognitive performance, and neural function.<span>原文：带动了社交行为、认知表现和神经功能的改善。</span></li><li>Sleep is not “wasted” time: it is when the brain consolidates memory and restores cognitive performance.<span>睡眠不是“浪费”的时间：大脑正是在睡眠中巩固记忆、恢复认知表现。</span></li><li>The app claims to train your cognition, but the research so far only shows small, temporary effects.<span>这款 App 宣称能训练认知能力，但现有研究只显示出微小而且短暂的效果。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>mental（心理的、脑力的，范围更宽）；intellectual（智力的，偏学术与思维能力）；cerebral（大脑的，也指“高雅的”，偏书面）。</p><p><b>反义 · </b>physical（身体的，与 cognitive 相对的一组概念）；emotional（情绪的）；behavioural（行为的，原文三类改善正是 social behavior / cognitive performance / neural function）。</p><p><b>形近 · </b>cognitive（认知的）vs. recognize（认出）vs. diagnose（诊断）vs. cognition（认知）——四者共享 gn- 知道；别把 cognitive 和 congenital（先天的，gen- 出生）看混。</p></div>
+  </article>
+
+  <article class="fw" id="fw-mutation">
+    <h3 class="fw-h"><span class="fw-w">3. mutation</span><span class="fw-ph">/mjuːˈteɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">突变，变异</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>无前缀 ＋ <span class="k-rt">mut-</span>（改变，拉丁 mutare）＋ <span class="k-suf">-ation</span>（名词后缀，表动作或结果）。字面义：一次“改变”——在基因里就是“抄错了一个字母”。</p><div class="wt"><div class="wt-root"><b>拉丁 mutare · 改变、交换</b><span>change —— 基因里的一个“改字”，能改写一整套程序</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 mutare · 改变</b><span>主干形态 mut- ｜ 变化、交换、变动</span></div>
+<div class="wt-card hi"><div class="wt-cw">mutation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">mut-</span>（改变）＋ <span class="k-suf">-ation</span></div><div class="wt-m">（基因）突变；变异</div></div>
+<div class="wt-card"><div class="wt-cw">mutate</div><div class="wt-bd"><span class="k-rt">mut-</span>（改变）＋ <span class="k-suf">-ate</span></div><div class="wt-m">（使）突变；变异</div></div>
+<div class="wt-card"><div class="wt-cw">mutable</div><div class="wt-bd"><span class="k-rt">mut-</span>（改变）＋ <span class="k-suf">-able</span>（能……的）</div><div class="wt-m">可变的，易变的</div></div>
+<div class="wt-card"><div class="wt-cw">immutable</div><div class="wt-bd"><span class="k-pre">im-</span>（不）＋ <span class="k-rt">mut-</span>（改变）＋ <span class="k-suf">-able</span></div><div class="wt-m">不可改变的，永恒的</div></div>
+<div class="wt-note"><b>搭配</b><span>mutations in the SHANK3 gene 这个基因里的突变（原文）</span><span>a mutation in a single gene 单个基因上的突变</span><span>genetic mutation 基因突变</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>拉丁 mutare 的分枝</b><span>mutual 互相交换 · commute 来回换 · transmute 变过去</span></div>
+<div class="wt-card"><div class="wt-cw">mutual</div><div class="wt-bd"><span class="k-rt">mut-</span>（交换）＋ <span class="k-suf">-ual</span></div><div class="wt-m">相互交换的 → 互相的，共同的</div></div>
+<div class="wt-card"><div class="wt-cw">commute</div><div class="wt-bd"><span class="k-pre">com-</span>（来回）＋ <span class="k-rt">mut-</span>（换）</div><div class="wt-m">交换通勤 → 上下班往返；减刑</div></div>
+<div class="wt-card"><div class="wt-cw">transmute</div><div class="wt-bd"><span class="k-pre">trans-</span>（转换）＋ <span class="k-rt">mut-</span>（改变）</div><div class="wt-m">使完全转变（炼金术“点石成金”那类）</div></div>
+<div class="wt-note"><b>记法</b><span>mutual“互相的”其实是“你换我、我换你”</span><span>mute 沉默（mute）是另一个词源，别混</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>同一词根的近义辨析</b><span>变异 · 转变 · 置换：各管一段</span></div>
+<div class="wt-card"><div class="wt-cw">variation</div><div class="wt-bd"><span class="k-rt">vari-</span>（不同）＋ <span class="k-suf">-ation</span></div><div class="wt-m">变异：个体之间的“差异”，不一定是坏</div></div>
+<div class="wt-card"><div class="wt-cw">alteration</div><div class="wt-bd"><span class="k-rt">alter-</span>（另外的）＋ <span class="k-suf">-ation</span></div><div class="wt-m">改动、修改（中性，多用于结构或文字）</div></div>
+<div class="wt-card"><div class="wt-cw">variant</div><div class="wt-bd"><span class="k-rt">vari-</span>（不同）＋ <span class="k-suf">-ant</span></div><div class="wt-m">变体；变异株（病毒语境）</div></div>
+<div class="wt-note"><b>说清区别</b><span>mutation 是“基因层面的改写”（可遗传）</span><span>variation 是“同种之内的差异”（结果）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · mutual（互相的）和 immutable（不可变的）。</b>mutual 里是 mut“交换”：你换我、我换你；immutable 是 in-（不）＋ mut（变）＋ able＝不能变的。mutation 就是“mut（改变）＋ ation（动作）”。</p><p><b>历史演变。</b>拉丁 mutare“改变、交换”→ mutatio“改变”→ 14 世纪英语先指“变化、改变”→ 19 世纪末遗传学兴起后专指“基因的突然改变”（孟德尔之后的变异研究）→ 20 世纪分子生物学用它指 DNA 序列的突变（点突变、缺失、插入等）。原文里的逻辑链是：<b>SHANK3 基因突变 → 蛋白缺/坏 → 神经元信号传递出问题 → 发育障碍</b>。<br>彩蛋：mute（沉默）与 mut- 不同源，后者是“改变”——别看拼写相似就往一起想。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a permanent change in the DNA sequence of a gene; a genetic change that may or may not be harmful.</p><p><b>基本义 → 衍生义。</b>基本义：改变、变化（旧义）→ ① 现代医学/遗传学：基因突变（mutations in the SHANK3 gene）；② 动植物新变种：a rare mutation in a flower；③ 可作动词 mutate：the virus mutates（病毒会变异）；④ 计算机领域（少见）：mutation testing 变异测试。</p><ul class="fw-ex"><li>The disorder is caused by mutations in the SHANK3 gene.<span>原文：这种病由 SHANK3 基因的突变引起。</span></li><li>Most mutations are harmless; a few, like the one in this study, stop a protein from doing its job.<span>大多数突变是无害的；少数像本研究中这个，会让一种蛋白没法干活。</span></li><li>Because the immune system sees the mutated protein as “new”, a gene therapy has to deliver a working copy of the gene itself.<span>因为免疫系统会把突变的蛋白当成“新东西”，基因疗法就必须把基因的工作副本送进去。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>alteration（改动，偏结构或文字，中性）；variation（变异、差异，偏群体统计）；defect（缺陷，偏“坏掉了”的结果）。</p><p><b>反义 · </b>conservation（保守性，序列上“不变”）；normality（正常）——生物学上常对照 wild type（野生型，正常型）。</p><p><b>形近 · </b>mutation（突变）vs. mutilation（残害、损毁，同形但语义更狠）vs. commotion（骚动，别混）；动词 mutate vs. mutate 的名词 mutation。</p></div>
+  </article>
+
+  <article class="fw" id="fw-alleviate">
+    <h3 class="fw-h"><span class="fw-w">4. alleviate</span><span class="fw-ph">/əˈliːvieɪt/</span><span class="fw-pos">v.</span><span class="fw-zh">缓解，减轻（痛苦、症状）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">al-</span>（← ad 向、加强）＋ <span class="k-rt">lev-</span>（轻，拉丁 levis）＋ <span class="k-suf">-i-</span> ＋ <span class="k-suf">-ate</span>（动词后缀）。字面义：把重量拿起来 → 变轻 → 缓解。</p><div class="wt"><div class="wt-root"><b>拉丁 levis · 轻</b><span>light (weight) —— 把压在身上的东西抬起来，症状就“轻”了</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 alleviare · 抬起来减轻</b><span>主干形态 lev- ｜ 与 elevate（抬高）同根</span></div>
+<div class="wt-card hi"><div class="wt-cw">alleviate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">al-</span>（向）＋ <span class="k-rt">lev-</span>（轻）＋ <span class="k-suf">-i-ate</span></div><div class="wt-m">缓解，减轻（痛苦、症状）</div></div>
+<div class="wt-card"><div class="wt-cw">alleviation</div><div class="wt-bd"><span class="k-pre">al-</span> ＋ <span class="k-rt">lev-</span> ＋ <span class="k-suf">-iation</span></div><div class="wt-m">缓解、缓和（名词）</div></div>
+<div class="wt-card"><div class="wt-cw">elevate</div><div class="wt-bd"><span class="k-pre">e-</span>（出）＋ <span class="k-rt">lev-</span>（轻→举起）＋ <span class="k-suf">-ate</span></div><div class="wt-m">举起；抬高；提升</div></div>
+<div class="wt-card"><div class="wt-cw">elevator</div><div class="wt-bd"><span class="k-pre">e-</span> ＋ <span class="k-rt">lev-</span> ＋ <span class="k-suf">-ator</span>（器物）</div><div class="wt-m">电梯（把人举起来的东西）</div></div>
+<div class="wt-note"><b>用法</b><span>alleviate the symptoms 缓解症状（原文）</span><span>alleviate the pain / suffering / pressure 减轻疼痛、痛苦、压力</span><span>不能说 alleviate the disease（病本身），只能说缓解它的症状</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>lev-（轻、举）的另两个方向</b><span>levity 轻浮 · lever 杠杆 · relief 缓解</span></div>
+<div class="wt-card"><div class="wt-cw">levity</div><div class="wt-bd"><span class="k-rt">lev-</span>（轻）＋ <span class="k-suf">-ity</span></div><div class="wt-m">（态度上的）轻浮；玩笑</div></div>
+<div class="wt-card"><div class="wt-cw">lever</div><div class="wt-bd"><span class="k-rt">lev-</span>（举起）＋ <span class="k-suf">-er</span>（器物）</div><div class="wt-m">杠杆；撬动</div></div>
+<div class="wt-card"><div class="wt-cw">relief</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">lieve</span>（轻）</div><div class="wt-m">（经古法语）减轻，宽慰</div></div>
+<div class="wt-note"><b>同根彩蛋</b><span>alleviate 和 relief 其实是一家：一个走拉丁直线，一个走古法语</span><span>电梯 elevator 与“轻”同根：把重物变“轻”地送上去</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>“缓解”的近义邻里</b><span>程度与对象各不同</span></div>
+<div class="wt-card"><div class="wt-cw">relieve</div><div class="wt-bd"><span class="k-rt">re-</span> ＋ <span class="k-rt">lieve</span>（轻）</div><div class="wt-m">缓解、减轻（最常用，口语书面通用）</div></div>
+<div class="wt-card"><div class="wt-cw">ease</div><div class="wt-bd"><span class="k-rt">ease</span>（自在）</div><div class="wt-m">使缓和、减轻（ease the pain）</div></div>
+<div class="wt-card"><div class="wt-cw">mitigate</div><div class="wt-bd"><span class="k-rt">mit-</span>（软）＋ <span class="k-suf">-ig-ate</span></div><div class="wt-m">缓和（风险、损失，多用于抽象对象）</div></div>
+<div class="wt-note"><b>选词</b><span>alleviate 最书面：症状、痛苦、贫困、压力</span><span>mitigate 多配风险/损害；relieve 最百搭</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · elevate（抬起、提升）。</b>e-（出）＋ lev（轻→举）＝ 举起来；al-（向）＋ levi（轻）＋ ate＝把重量拿掉 → 变轻 → 缓解。同根词 elevator 电梯，就是“举起”的器物化。</p><p><b>历史演变。</b>拉丁 levis“轻”→ levare“举起、减轻”→ adlevare → 晚期拉丁 alleviare“抬起来、减轻”→ 15 世纪英语 alleviate，专用于“痛苦、症状、贫困”等沉重之物。另一支经古法语走成了 relieve / relief。原文的 <b>alleviate the symptoms of the disorder</b> 就是这个老用法：不承诺“治好病”，只承诺“让症状轻一些”。<br>彩蛋：一个 lev“轻”，一边是 elevator 电梯（举起），一边是 levity 轻浮（没分量）——同一根，两个世界。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to make pain, a problem or suffering less severe; to ease.</p><p><b>基本义 → 衍生义。</b>基本义：使（重量）变轻 → ① 医学：缓解症状、疼痛（alleviate symptoms / pain）；② 社会议题：缓解贫困、压力、拥堵（alleviate poverty / pressure / congestion）；③ 名词 alleviation：缓解、缓和；④ 语域：正式、书面，常见于新闻报道、学术论文、政策文件。</p><ul class="fw-ex"><li>…restore normal signaling in the brains of people with Phelan-McDermid syndrome and alleviate the symptoms of the disorder.<span>原文：恢复患者大脑中的正常信号传递，并缓解这种病的症状。</span></li><li>The new policy is meant to alleviate pressure on emergency rooms, not to replace family doctors.<span>新政策的目的是缓解急诊室的压力，而不是取代家庭医生。</span></li><li>Lighter work schedules can alleviate fatigue, but they cannot cure the underlying disease.<span>更轻的工作安排能缓解疲劳，但治不了底层的病。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>relieve（缓解，最通用）；ease（缓和，偏轻松感）；mitigate（缓和风险、损害，正式，多用于抽象对象）；soothe（安抚、镇痛，偏感官）。</p><p><b>反义 · </b>aggravate（加重、恶化）；worsen（使更糟）；intensify（加剧）。</p><p><b>形近 · </b>alleviate（缓解）vs. elevate（抬高）vs. abbreviate（缩写）vs. alleviate 别和 alleviate 的名词 alleviation 拼丢 i；lever 杠杆。</p></div>
+  </article>
+
+  <article class="fw" id="fw-therapeutic">
+    <h3 class="fw-h"><span class="fw-w">5. therapeutic</span><span class="fw-ph">/ˌθerəˈpjuːtɪk/</span><span class="fw-pos">adj.</span><span class="fw-zh">治疗的；有疗效的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>无前缀 ＋ <span class="k-rt">therap-</span>（治疗、照料，希腊 therapeuein）＋ <span class="k-suf">-eu-</span> ＋ <span class="k-suf">-tic</span>（形容词后缀，……的）。字面义：与“照护、治疗”有关的。</p><div class="wt"><div class="wt-root"><b>希腊 therapeuein · 照料、治疗</b><span>attend / heal —— 像侍从一样守着你，直到你缓过来</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 therapeutēs · 照料者</b><span>主干形态 therap- ｜ therapy 的门面</span></div>
+<div class="wt-card hi"><div class="wt-cw">therapeutic <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">therap-</span>（治疗）＋ <span class="k-suf">-eu-tic</span></div><div class="wt-m">治疗的；有疗效的</div></div>
+<div class="wt-card"><div class="wt-cw">therapy</div><div class="wt-bd"><span class="k-rt">therap-</span>（治疗）＋ <span class="k-suf">-y</span></div><div class="wt-m">疗法，治疗（gene therapy 基因疗法）</div></div>
+<div class="wt-card"><div class="wt-cw">therapist</div><div class="wt-bd"><span class="k-rt">therap-</span>（治疗）＋ <span class="k-suf">-ist</span>（人）</div><div class="wt-m">治疗师（物理治疗师、心理治疗师等）</div></div>
+<div class="wt-note"><b>搭配</b><span>a therapeutic gene 一条“治疗用”基因（原文）</span><span>gene therapy 基因治疗</span><span>therapeutic benefit / effect 疗效</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>同一词根的派生</b><span>从“治疗”到“治疗学”</span></div>
+<div class="wt-card"><div class="wt-cw">therapeutics</div><div class="wt-bd"><span class="k-rt">therap-</span> ＋ <span class="k-suf">-eutics</span>（学科）</div><div class="wt-m">治疗学（学科名）</div></div>
+<div class="wt-card"><div class="wt-cw">therapeutically</div><div class="wt-bd"><span class="k-rt">therap-</span> ＋ <span class="k-suf">-eutic-ally</span></div><div class="wt-m">从治疗角度；通过治疗手段</div></div>
+<div class="wt-note"><b>词性变形</b><span>therapy（名词）→ therapeutic（形容词）→ therapeutically（副词）</span><span>注意拼写：therap-eu-tic，中间的 eu 别丢</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>“治疗”这层意思的邻居</b><span>同一语义场里的常见词</span></div>
+<div class="wt-card"><div class="wt-cw">treatment</div><div class="wt-bd"><span class="k-rt">treat-</span>（对待、处理）＋ <span class="k-suf">-ment</span></div><div class="wt-m">治疗；疗法（最常用、最中性）</div></div>
+<div class="wt-card"><div class="wt-cw">clinical</div><div class="wt-bd"><span class="k-rt">clin-</span>（床边）＋ <span class="k-suf">-ical</span></div><div class="wt-m">临床的（clinical testing 临床试验）</div></div>
+<div class="wt-card"><div class="wt-cw">remedy</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">med-</span>（治）＋ <span class="k-suf">-y</span></div><div class="wt-m">疗法；补救办法</div></div>
+<div class="wt-note"><b>区分</b><span>treatment 是“治这个动作”，therapeutic 是“有治疗作用的”</span><span>clinical 强调“在病床边、在病人身上做的研究/试验”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · therapy（疗法）与 therapist（治疗师）。</b>三个词共用希腊 therapeuein“照料、服侍、医治”——最早的意思更接近“在身边伺候照料的人”，后来才专指医疗意义上的治疗。</p><p><b>历史演变。</b>希腊 therapeuein“照料、治疗”→ therapeutikos“擅长治疗的”→ 英语 therapeutic 17 世纪起指“与治疗有关的”→ 20 世纪出现短语 <b>therapeutic gene / gene therapy</b>（基因治疗）。原文 <b>designed a therapeutic gene</b> = 设计了一条“起治疗作用”的基因；注意它与 <b>therapy</b> 的分工：therapy 是名词（gene therapy），therapeutic 是形容词（a therapeutic gene）。<br>彩蛋：在心理学语境里，therapeutic 还可指“让人放松、有疗愈感的”（a therapeutic walk in the woods）。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>relating to the treating of disease; having a healing or healing-like effect.</p><p><b>基本义 → 衍生义。</b>基本义：与治疗有关的 → ① 医疗：治疗用的、有疗效的（a therapeutic gene / therapeutic effect）；② 口语延伸：有疗愈感的、让人放松的（therapeutic gardening 疗愈园艺）；③ 常见名词搭配：gene therapy（基因疗法）、physical therapy（物理治疗）、talk therapy（谈话治疗）。</p><ul class="fw-ex"><li>The research team designed a therapeutic gene that encodes a functional SHANK3 protein.<span>原文：研究团队设计了一条治疗性基因，它能编码有功能的 SHANK3 蛋白。</span></li><li>For many patients, a slow walk after dinner is therapeutic in a way that no pill can match.<span>对很多患者来说，晚饭后的慢走有一种药片给不了的疗愈感。</span></li><li>“Therapeutic” in a press release usually means “being tested”, not “proven to work”.<span>新闻稿里的“therapeutic”通常只意味着“正在试验”，而不是“已被证明有效”。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>healing（治愈性的，偏自然、整体）；curative（治本的、根治的，语气更强）；remedial（补救的、治疗的，偏教育/补救）。</p><p><b>反义 · </b>harmful（有害的）；toxic（有毒的）；damaging（破坏性的）——医学语境也常说 adverse（不良反应的）。</p><p><b>形近 · </b>therapeutic（治疗的）vs. therapy（疗法）vs. therapist（治疗师）vs. therapeutically（副词）——拼写注意 -eu-；别与 theoretic（理论的）混淆，一字之差、意思天壤。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Many people with Phelan-McDermid ______ are nonverbal and require substantial care.</li>
+<li>Sleep is not wasted time; it is when the brain restores ______ performance and consolidates memory.</li>
+<li>A single ______ in the SHANK3 gene can stop a protein from doing its job in neural communication.</li>
+<li>The new drug does not cure the disease, but it can significantly ______ the symptoms.</li>
+<li>The research team designed a ______ gene that encodes a functional copy of the missing protein.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>syndrome</b> — Phelan-McDermid syndrome 固定病名，名词。</li>
+<li><b>cognitive</b> — cognitive performance 认知表现，与 sleep / memory 语境同现。</li>
+<li><b>mutation</b> — a single mutation in the gene 基因上的一个突变。</li>
+<li><b>alleviate</b> — alleviate the symptoms 缓解症状；does not cure… but can… 转折结构。</li>
+<li><b>therapeutic</b> — a therapeutic gene 起治疗作用的基因，形容词修饰 gene。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Preclinical studies of a gene therapy <span class="hl">developed in the labs of</span> Robert Desimone and Guoping Feng at MIT’s McGovern Institute for Brain Research <span class="hl">have shown</span> promising results, <span class="hl">driving</span> improvements in social behavior, cognitive performance, and neural function <span class="hl">associated with</span> the severe neurodevelopmental disorder Phelan-McDermid syndrome.</p>
+      <p class="break"><b>结构：</b>① 先拎主干：<b>Preclinical studies have shown promising results</b>（临床前研究已经显示出有希望的结果）——主语是 studies，谓语是 have shown，宾语是 promising results。② <b>of a gene therapy</b> 介词短语修饰 studies；<b>developed in the labs of … at MIT’s McGovern Institute for Brain Research</b> 是过去分词短语作后置定语，修饰 a gene therapy，等于 <i>which was developed in the labs of…</i>——“由 MIT 麦戈文脑研究所的 Robert Desimone 和 Guoping Feng 实验室研发的”。③ <b>driving improvements in social behavior, cognitive performance, and neural function</b> 是现在分词短语作<b>结果状语</b>：这些研究“带来了”三方面的改善（三个名词并列作 in 的宾语）。④ <b>associated with the severe neurodevelopmental disorder Phelan-McDermid syndrome</b> 是过去分词短语作后置定语，修饰前面的三项改善：这是“与这种重度神经发育障碍相关的”三方面功能。读法：主语（圈出 studies）→ 谓语 → 宾语 → 结果状语 → 定语收尾。</p>
+      <p class="tr"><b>译文：</b>由麻省理工学院麦戈文脑研究所 Robert Desimone 和 Guoping Feng 实验室研发的一种基因疗法，其临床前研究已显示出令人鼓舞的结果——带动了与重度神经发育障碍“菲兰-麦克德米德综合征”相关的社交行为、认知表现和神经功能的改善。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Feng and Desimone’s teams <span class="hl">hope</span> <span class="hl">it might be possible</span> to restore normal signaling in the brains of people with Phelan-McDermid syndrome <span class="hl">and alleviate</span> the symptoms of the disorder <span class="hl">by delivering</span> an intact gene <span class="hl">to replace</span> the missing SHANK3.</p>
+      <p class="break"><b>结构：</b>① 主干：<b>Feng and Desimone’s teams hope (that) it might be possible to do A and do B</b>。② <b>it</b> 是<b>形式主语</b>，真正的主语是不定式 <b>to restore … and alleviate …</b>（两个动词共用 to，alleviate 前省略了 to）：恢复……并缓解……。③ <b>to restore normal signaling in the brains of people with Phelan-McDermid syndrome</b>：恢复“患有该综合征的人”大脑里的正常信号传递（people with … 介词短语修饰 people）。④ <b>by delivering an intact gene</b> 是方式状语，“通过递送一条完整的基因”；<b>to replace the missing SHANK3</b> 是目的状语，“去补上缺失的 SHANK3”。⑤ 句子逻辑：团队希望 → 通过（递送完整基因来替换）→ 实现（恢复信号 + 缓解症状）。</p>
+      <p class="tr"><b>译文：</b>Feng 和 Desimone 的团队希望：通过递送一条完整的基因来补上缺失的 SHANK3，就有可能恢复菲兰-麦克德米德综合征患者大脑中的正常信号传递，并缓解这种病的症状。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Almost all the features <span class="hl">that were unusual in the animals with the mutations</span>, like being afraid of a novel animal, or afraid of a novel object, or frustrated on the tablet test, <span class="hl">were improved</span> to be more similar to the typically developing animals.</p>
+      <p class="break"><b>结构：</b>① 主语很长，先把插入成分括掉：<b>Almost all the features were improved</b>（几乎所有特征都得到了改善）。② <b>that were unusual in the animals with the mutations</b> 是定语从句，修饰 features：那些“在带突变动物身上显得不寻常的”特征。③ <b>like being afraid of …, or afraid of …, or frustrated on …</b> 是举例，三个并列：like 是介词，后面跟动名词 being；三个形容词 afraid / afraid / frustrated 都是“动名词 being + 形容词”的省略变体。④ <b>were improved to be more similar to the typically developing animals</b>：be improved 被动“被改善”，to be more similar to … 不定式表结果——“改善到更接近正常发育的动物”。typically developing 是发育领域的固定说法：“正常发育的”。</p>
+      <p class="tr"><b>译文：</b>突变动物身上那些不寻常的表现——比如害怕陌生的动物、害怕陌生的物体，或者在平板测试里受挫——几乎都得到了改善，变得更接近正常发育的动物。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Functional MRIs <span class="hl">showed that</span> animals with SHANK3 mutations <span class="hl">had less functional connectivity</span> between certain parts of the brain <span class="hl">than</span> animals without the mutations, <span class="hl">but</span> that difference went away after treatment.</p>
+      <p class="break"><b>结构：</b>① 主干是 <b>Functional MRIs showed that …, but that difference went away</b>：一个动词 showed 带两个由 but 连接的分句。② <b>showed that</b> 后的宾语从句：animals with SHANK3 mutations had less functional connectivity between certain parts of the brain than animals without the mutations——这是 <b>less … than …</b> 的比较结构，“比没有突变的动物，连接更少”。③ <b>with / without the mutations</b> 两个介词短语分别修饰 animals，是对照组与被对照组的写作套路。④ <b>but that difference went away after treatment</b>：but 引出转折，“但这个差异在治疗后消失了”；that difference 指代前面整个比较结果；go away 口语“消失”，after treatment 时间状语。⑤ 读的时候要盯住两件事：比较对象（with vs. without）和转折后的主语 that difference。</p>
+      <p class="tr"><b>译文：</b>功能性磁共振成像显示：带 SHANK3 突变的动物，大脑某些区域之间的功能连接比没有突变的动物要少；但接受治疗后，这一差异消失了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>病是什么：</b>菲兰-麦克德米德综合征（Phelan-McDermid syndrome）是一种罕见遗传病，表现因人而异——发育迟缓、癫痫发作、运动技能缺陷、智力障碍，多数符合自闭症诊断标准，许多人没有口语能力、需要大量照护；病因是 <b>SHANK3 基因突变</b>，导致神经元之间信号传递所需的一种蛋白缺失或失能。</li>
+        <li><b>疗法怎么做：</b>MIT 麦戈文脑研究所 Desimone 与 Feng 实验室设计了一条<b>能编码功能完整 SHANK3 蛋白的治疗性基因</b>，把“完整基因”送进大脑，补上缺失的 SHANK3（an intact gene to replace the missing SHANK3）。</li>
+        <li><b>证据来自哪：</b>两种带 SHANK3 突变的<b>互补动物模型</b>——第一只模型：递送安全、随访 4 年持续表达且无重大安全问题，运动能力改善、类焦虑行为减少、神经信号改善；第二只模型：成群社交、面对陌生个体与物体、触摸屏平板认知测试，加功能性磁共振（fMRI）——治疗后动物行为“大体上非常接近正常发育动物”，<b>唯一没被改善的是最难任务上的认知表现</b>；fMRI 上“连接更少”的差异在治疗后消失。</li>
+        <li><b>现在到哪了：</b>论文 12 月 9 日发表于《Nature》（开放获取）；疗法授权给 <b>Jaguar Gene Therapy</b>，后者 2025 年已开始临床试验；团队同时在研究下一代治疗策略。原文用词（promising / hope / might / we hope it can be effective in clinical trials）表明<b>目前是动物实验阶段的“有希望”</b>，不是人体疗效的结论。</li>
+        <li><b>读法与边界：</b>这是 MIT 新闻室发布的<b>机构稿</b>，与研究团队关系密切——引用的是领衔作者 Menegas、Gao 的原话，资助方也由自家中心（Yang Tan Collective、Poitras Center 等）组成；它适合用来学“研究通稿怎么写”，但判断疗效要看临床试验结果。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Feng and Desimone’s teams hope it might be possible to restore normal signaling and <input type="text" data-ans="alleviate" data-alt="ease|relieve|lessen|reduce|mitigate|soothe|diminish" data-hint="缓解，减轻"> the symptoms of the disorder.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The disorder is caused by <input type="text" data-ans="mutations" data-alt="mutations?|alterations?|changes?|variants?|defects?|errors?" data-hint="突变"> in the SHANK3 gene, which neurons use to produce a protein important for neural communication.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>These <input type="text" data-ans="complementary" data-alt="paired|parallel|two|both|complementary|matching" data-hint="互补的"> animal models allowed the team to investigate the safety of the treatment.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>In addition to their behavioral analyses, the team used functional MRI scans to <input type="text" data-ans="noninvasively" data-alt="non-invasive(ly)?|harmlessly|safely|passively" data-hint="无创地"> monitor brain activity.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The gene therapy has been <input type="text" data-ans="licensed" data-alt="licenced|licensed|granted|transferred|out-licensed|sold" data-hint="授权"> to Jaguar Gene Therapy, which began clinical testing in 2025.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>什么是菲兰-麦克德米德综合征（Phelan-McDermid syndrome）？它由什么引起？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>一句话定义：</b>原文说它是 <b>a rare genetic disorder</b>（一种罕见的遗传病）。<br><br><b>临床表现（its effects, which vary from person to person）：</b>可能包括 <b>severe medical and behavioral challenges</b>（严重的医学与行为问题）、<b>developmental delays</b>（发育迟缓）、<b>seizures</b>（癫痫发作）、<b>motor skill deficits</b>（运动技能缺陷）和 <b>intellectual disability</b>（智力障碍）；<b>Most people with Phelan-McDermid syndrome also meet the diagnostic criteria for autism</b>（多数患者也符合自闭症的诊断标准）；<b>Many are nonverbal and require substantial care</b>（许多人没有口语能力，需要大量照护）。<br><br><b>病因：</b><b>caused by mutations in the SHANK3 gene</b>——大脑中的神经元用这个基因制造一种对神经信号传递至关重要的蛋白质；基因坏了，蛋白质就缺了，<b>neural communication</b> 就乱了。<br><br><b>治疗思路：</b>把一条完整的基因 (<b>an intact gene</b>) 递送进去，代替缺失的 SHANK3，恢复正常的信号传递。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究团队是怎么验证这种基因疗法的？在两种动物模型里各看到了什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>整体设计：</b>先设计出一条能编码“有功能的 SHANK3 蛋白”的治疗性基因（<b>a therapeutic gene that encodes a functional SHANK3 protein</b>），然后在<b>两种带有 SHANK3 突变的动物</b>里做研究。原文称它们 <b>complementary animal models</b>（互补的动物模型）——互补的意思是各自负责不同的侧面：一个看安全性和长期表达，一个看更广的行为谱。<br><br><b>第一个模型：</b>① 安全：基因疗法能<b>安全地送达大脑</b>；其中一组动物注射后被<b>随访了四年</b>——治疗载体<b>长期表达</b>，<b>没有出现重大安全问题</b>。② 效果：<b>improved locomotion</b>（运动能力改善）、<b>a reduction in anxiety-like behavior</b>（类焦虑行为减少）、<b>an improvement in neural signaling</b>（神经信号改善）。<br><br><b>第二个模型：</b>① 行为学：让动物<b>成群活动</b>，看它们如何回应<b>不熟悉的个体和物体</b>，再用<b>触摸屏平板</b>测认知任务；研究者发现带 SHANK3 突变的动物在所有这些场景里都和正常动物不同。② 影像学：用<b>功能性磁共振（functional MRI）</b>无创监测脑活动。<br><br><b>结果：</b>Menegas 的原话——治疗后这些动物 <b>broadly very similar to the typically developing animals</b>；几乎全部异常特征都改善了，<b>唯一没被“救回来”的，是最难认知任务上的表现</b>；fMRI 上“突变动物连接更少”的差异，<b>治疗后消失</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这项研究现在走到哪一步了？读这篇报道时，应该守住哪些证据边界？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>走到哪一步：</b>结果以<b>开放获取（open-access）</b>形式发表在 <b>12 月 9 日的《Nature》</b>上；论文为<b>临床前研究（preclinical studies）</b>铺平了道路，<b>人体试验已在推进</b>；该疗法已<b>授权给 Jaguar Gene Therapy</b>，后者<b>于 2025 年开始临床试验</b>（原文：which began clinical testing in 2025；另一处：clinical testing … is now underway）。与此同时，团队在研发<b>下一代治疗策略</b>。<br><br><b>证据边界：</b>① 这是<b>动物模型</b>研究，不是人体疗效结论——原文对疗效的措辞是 <b>promising results</b>、<b>hope</b>、<b>might be possible</b>、<b>we hope it can be effective in clinical trials</b>，都是“希望、可能”，不是“证明有效”。② 即便是最好的结果也有限：<b>最难任务的认知表现没有被改善</b>。③ 这是一篇<b>机构新闻稿</b>（MIT News 新闻室发布，研究由 MIT 等机构的中心资助），有<a href="https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217" target="_blank" rel="noopener">原文链接</a>，适合当科技报道的“通稿版”来读；临床数据要等试验结果发表后再看。④ 翻译阅读提示：面对这类报道，把“谁做的（MIT 实验室）—发在哪（Nature，开放获取）—做到哪（动物—>临床 I 期）”三格填清楚，就不会被标题里的 promising 带跑。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>… hope it might be possible to A and B by C</b>”（……希望：通过 C，就有可能 A 并 B）的骨架，配上 “<b>The only thing that wasn’t … was …</b>”（唯一没有被……的是……）的收束，写 2–3 句，谈谈一个你身边“正在慢慢变好、但还差最后一步”的事（学习、工作现场、生活都可以）：<br>
+      <b>______ hope it might be possible to ______ and ______ by ______. The only thing that wasn’t ______ was ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Our plant’s engineers hope it might be possible to cut false alarms and shorten response time by moving the first check from the end of the line to the moment each board is loaded. The only thing that wasn’t solved was the night shift’s handover: the alarm gets quieter, but the person who has to explain it is still the one holding a clipboard at 3 a.m.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写学习：）My classmates hope it might be possible to remember more words and forget fewer by reading one short article every morning instead of scrolling through word lists. The only thing that wasn’t improved was the willingness to speak them aloud — the words are there, but they stay on the page.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>MIT News（2026-12-17，麻省理工学院新闻室）：<br><a href="https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217" target="_blank" rel="noopener">Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder</a><br>
+      机构新闻室发布的<b>研究通稿</b>，属<b>机构稿</b>（与上一期 The Guardian 媒体稿交替）。副题要点：Preclinical studies pave the way to clinical testing of a potential treatment for Phelan-McDermid syndrome。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机直连 news.mit.edu 返回 <b>200</b>，全文 HTML 已缓存；正文 14 个 &lt;p&gt; 中第 1 个是 “Press Inquiries / Press Contact: Julie Pryor” 联系框，已剔除，余 <b>13 段 721 词</b> 作逐段断言基准。本期五段取原段落 <b>2、5、6、10、14</b>，只删不改，合计 <b>291 词 / 全文 721 词 = 40.4%</b>。<br>
+      未选入的段落：第 3 段（Menegas 引语“如果能有一部分改善，就是生活质量的大提升”）、第 4 段（资助方名单：Hock E. Tan and K. Lisa Yang Center for Autism Research、Poitras Center 等）、第 7 段（设计治疗基因、两种动物模型）、第 8 段（递送安全、4 年随访）、第 9 段（第二个模型的方法）、第 12 段（Menegas 关于“大体非常相似”的完整引语）、第 16 段（脑影像结果）、第 13 段（团队“备受鼓舞”）、第 15 段（Gao 引语“逆转了两种动物的症状”）——只在中文导读、问答、总结里转述。<br>
+      <b>来源性质说明：</b>MIT News 是 MIT 新闻与传播办公室的官方新闻稿，研究团队即被报道方，属单一来源；论文本身（《Nature》2026 年 12 月 9 日刊，开放获取）才是原始依据，本页未直接查阅论文全文，仅以通稿为文本。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，这句长但骨架很清楚：主语 Preclinical studies 之后是一长串修饰，读到 <b>have shown promising results</b> 时提速；<b>promising</b> 往上扬、<b>results</b> 落下来，分词短语 driving… 轻读带过。<b>再读 PARA 04</b>，这是口语引语，读出 Menegas 的松弛与兴奋：<i>almost all the features… were improved</i> 慢慢数，最后一句 <i>The only thing that wasn’t rescued…</i> 停半拍、压低声音，像在“补一句实话”。<b>最后读 PARA 05</b>，练“被动 + 时间线”：<b>has been licensed to…</b>、<b>began… in 2025</b>，把 2025 读清楚。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“这是什么病、疗法怎么做、现在走到哪一步”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Phelan-McDermid syndrome（菲兰-麦克德米德综合征）</b>：以两位描述该病的科学家命名的罕见遗传病，多由 22 号染色体长臂末端 22q13.3 区域缺失或其中的 <b>SHANK3</b> 基因突变引起；属自闭症谱系障碍相关的单基因病之一。<b>SHANK3</b>：编码突触后支架蛋白（scaffold protein），像神经元之间“信号接收端的支架”，少了它突触传递就打折扣。<b>Gene therapy（基因治疗）</b>：把起作用的基因材料（或用载体递送的“完整基因”）送进细胞，以补偿缺陷基因的功能——与“基因编辑”（gene editing，直接改 DNA 字母）是两条技术路线。<b>Preclinical / Clinical</b>：临床前（细胞与动物）→ I/II/III 期临床试验（人）→ 上市审批。<b>Functional MRI（fMRI）</b>：功能性磁共振，靠血流变化间接看脑区活动，是无创检查。<b>Typically developing（TD）</b>：发育领域术语，“正常发育的”，常作为对照组。<b>Jaguar Gene Therapy</b>：美国一家专注基因治疗的公司，取得了该疗法的授权。</span></div>
+      <div class="tags">
+        <span class="tag">gene therapy 基因治疗</span>
+        <span class="tag">Phelan-McDermid syndrome 菲兰-麦克德米德综合征</span>
+        <span class="tag">SHANK3 基因</span>
+        <span class="tag">preclinical 临床前的</span>
+        <span class="tag">mutation 突变</span>
+        <span class="tag">alleviate 缓解</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 MIT News 2026-12-17 稿件（作者为 MIT News 新闻室；研究由 Robert Desimone 与 Guoping Feng 实验室主导，论文发表于 2026 年 12 月 9 日《Nature》），按原文顺序摘录原段落 2、5、6、10、14，未改动任何词；未选入其他段落。中文导读、注释、长难句、总结、四步法为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Massachusetts Institute of Technology 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-19-欧式冬天来了.html">← 上一期 · 第 34 期《滑雪服穿去公园？“欧式冬天”来了》</a>
+    <a class="pg" href="2026-12-21-母爱藏在哪里.html">下一期 · 第 36 期《母爱，藏在脑干最深处》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 35 期 · 2026-12-20 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 MIT News 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

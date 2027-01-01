@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第29期 · 关掉 GPS，也认得路 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 机器人与导航</span>
+          <span class="badge no">第 29 期</span>
+          <span class="badge type" title="高校或研究机构自己发布的新闻稿，含作者与论文信息">机构稿 · MIT News（麻省理工学院新闻室）</span>
+          <span class="badge">2026-12-14 周一</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          No GPS? No problem.
+          <span class="zh">关掉 GPS，也认得路</span>
+        </h1>
+        <div class="meta">
+          来源：<b>MIT News</b>（作者 Jennifer Chu；论文发表于 <i>IEEE Robotics and Automation Letters</i>）<br>
+          发表日期：<b>2026 年 12 月 10 日</b><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://news.mit.edu/2026/no-gps-no-problem-1210" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：一颗卫星向岛面投下扫描光锥，岛上一台四轮漫游车靠线点地图定位自己">
+        <circle cx="170" cy="50" r="54" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="50" r="30" fill="#f7c99a" opacity="0.10"/>
+        <path d="M44 78l1.9-4.4 1.9 4.4 4.4 1.9-4.4 1.9-1.9 4.4-1.9-4.4-4.4-1.9z" fill="#cfe3e2" opacity="0.45"/>
+        <path d="M294 116l1.6-3.7 1.6 3.7 3.7 1.6-3.7 1.6-1.6 3.7-1.6-3.7-3.7-1.6z" fill="#cfe3e2" opacity="0.28"/>
+        <circle cx="88" cy="48" r="1.8" fill="#e9e1d2" opacity="0.5"/>
+        <circle cx="256" cy="66" r="1.5" fill="#e9e1d2" opacity="0.42"/>
+        <circle cx="120" cy="98" r="1.4" fill="#e9e1d2" opacity="0.3"/>
+        <g transform="translate(170,44)">
+          <rect x="-13" y="-8" width="26" height="15" rx="2.5" fill="#cfe3e2"/>
+          <rect x="-13" y="-8" width="26" height="5" rx="2.5" fill="#9fc4c6"/>
+          <rect x="-30" y="-6" width="15" height="11" rx="1.5" fill="#3f7d8c"/>
+          <rect x="15" y="-6" width="15" height="11" rx="1.5" fill="#3f7d8c"/>
+          <path d="M-30-5h15M-30 0h15M15-5h15M15 0h15" stroke="#123038" stroke-width="0.9" opacity="0.45"/>
+          <path d="M0 7v10" stroke="#cfe3e2" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="0" cy="19" r="3" fill="#e0804c"/>
+        </g>
+        <path d="M165 64 112 214M175 64 232 214" stroke="#7fb6bd" stroke-width="1.6" stroke-dasharray="5 7" opacity="0.55"/>
+        <ellipse cx="170" cy="284" rx="162" ry="22" fill="#1b4b55"/>
+        <ellipse cx="170" cy="279" rx="142" ry="15" fill="#2b6774" opacity="0.85"/>
+        <polygon points="58,240 116,212 170,203 226,214 278,241 230,280 110,280" fill="#7d5c3f"/>
+        <polygon points="58,240 116,212 170,203 170,280" fill="#95734f"/>
+        <polygon points="170,203 226,214 278,241 230,280 170,280" fill="#6a4d35"/>
+        <polygon points="58,240 116,212 170,203 226,214 278,241 170,247" fill="#5f8f6a"/>
+        <polygon points="58,240 116,212 170,203 170,247" fill="#6d9d76"/>
+        <polygon points="170,203 226,214 278,241 170,247" fill="#527f5e"/>
+        <path d="M58 240 116 212 170 203 226 214 278 241" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M58 240 116 212 170 203 226 214 278 241" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <ellipse cx="170" cy="227" rx="62" ry="12" fill="none" stroke="#f7c99a" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.55"/>
+        <path d="M92 234 190 222M96 226 196 214M104 218 200 208" stroke="#cfe3e2" stroke-width="1.2" opacity="0.32"/>
+        <path d="M120 244 132 208M158 244 160 204M196 246 190 210M232 246 220 214" stroke="#cfe3e2" stroke-width="1.1" opacity="0.17"/>
+        <g transform="translate(208,224)">
+          <rect x="-8.4" y="-33" width="1.8" height="23" fill="#b08a5c"/>
+          <circle cx="-7.5" cy="-34" r="3.1" fill="#e0804c"/>
+          <circle cx="-7.5" cy="-34" r="1.1" fill="#f7c99a"/>
+          <polygon points="-16,-11 16,-11 19,-4 -19,-4" fill="#e9e1d2"/>
+          <polygon points="-16,-11 0,-11 0,-4 -19,-4" fill="#f8f4ec"/>
+          <rect x="-12" y="-5" width="24" height="5" rx="1.4" fill="#c9bfae"/>
+          <circle cx="-12" cy="2" r="6" fill="#123038"/>
+          <circle cx="-12" cy="2" r="2.9" fill="#3f7d8c"/>
+          <circle cx="12" cy="2" r="6" fill="#123038"/>
+          <circle cx="12" cy="2" r="2.9" fill="#3f7d8c"/>
+        </g>
+        <path d="M112 226q-4-15 3-24" stroke="#a9814f" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M115 202q-11-8-18-5M115 202q9-9 17-5M115 202q-3-11 4-14" stroke="#4f8f5c" stroke-width="3.1" fill="none" stroke-linecap="round"/>
+        <rect x="86" y="238" width="16" height="3.4" rx="1" fill="#c9bfae" opacity="0.7"/>
+        <circle cx="140" cy="212" r="2.4" fill="#cfe3e2" opacity="0.7"/>
+        <circle cx="152" cy="220" r="1.9" fill="#cfe3e2" opacity="0.55"/>
+        <path d="M66 274q14 4 26 0M286 276q-12 4-22 0" stroke="#cfdfe2" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>手机地图是一件太方便的东西，方便到我们忘了它是<b>一整套系统在托着</b>：天上有 GPS 卫星发信号，地面有站点校准，你的手机收到之后做<b>三角定位</b>（triangulate）。三段里断一段，地图上的那个小蓝点就开始漂。</p>
+    <p>更麻烦的是，GPS 的信号来自两万多公里外，功率低得可怜——高楼之间、隧道里、地下车库，甚至一片被干扰的区域，都足以让它失灵。火星上则根本没有 GPS 星座。可人类其实早就拍了几十年火星的高分辨率卫星影像。<b>天上有一张很细的地图，地上有一个不知道自己在哪的东西——</b>这正是 MIT 团队想解决的问题。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：现场。</b>2026 年秋的一个早晨，一台<b>手提箱大小</b>的四轮漫游车（rover）在 MIT 校园里跑。它身上只有一张校园航拍图和一台相机，靠“在地面上看见了什么”一路锁定自己的<b>坐标</b>，折返、绕行都没跑偏，全程没有 GPS。</p>
+    <p><b>第二层：思路。</b>这套办法叫<b>跨视角地理定位</b>（cross-view geo-localization）——把地面视角和上方视角对比着定位。难点在于：从地面看，一棵树就是一棵树；从卫星看，它只是一个绿点。两个视角几乎没有共同语言。</p>
+    <p><b>第三层：做法。</b>Meridian 分两步，把两张图压成同一种“语言”。第一步，把航拍图变成<b>线 + 点</b>：连续的边界（田埂、小径）记为线，各自分明的物体（长椅、树）记为点。第二步，把地面相机拍到的画面也变成线点，再用一个硬约束去筛——<b>机器人知道自己开了 20 米</b>，那么正确匹配在航拍图上也必须往前推 20 米。不靠外形像不像，靠<b>运动一致性</b>。</p>
+    <p><b>第四层：结果。</b>公园、荒野营地、波士顿附近林地，三处都测了，误差<b>约 2 米以内</b>。甚至跨季节也成立：卫星图里树冠还是绿的，漫游车去的时候叶子已经落了大半。作者把这个结果往远处推了一步——<b>火星</b>。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是学会看“备份思维”。</b>越方便的东西，越该有一条不依赖它的备用路径。GPS 是典型的单点故障，这篇是工程上的标准答案。<b>二是学会看“把问题换一种语言”。</b>两个视角对不上，不是因为信息不够，而是因为表达方式不同；把两边都压成线和点，问题就变成了可计算的匹配。这个思路在质量管理里天天用——把外观、电测、X-Ray 三套语言压成同一张判定表。<b>三是句子本身好用。</b>同位语破折号、identify A as B、by comparing A with B、even when 让步——四个句式，正好是“提出一个新方法并解释它”的四颗螺丝。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>误差“约 2 米”，对一台在荒野找路的机器人够用；换成给你送外卖的无人机，还够吗？</li>
+        <li>这套方法的前提是“已经有那张航拍图”。如果要去一个从没被卫星拍过的地方，它还有用吗？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">On a recent fall morning, a briefcase-sized rover roamed around MIT, equipped only with an aerial image of the campus and an onboard camera. The rover was working to pinpoint its location based on what it saw at ground level. As it meandered along a sidewalk and doubled back around, it correctly locked in on its coordinates — all without the help of GPS. The rover’s ability to self-locate is thanks to Meridian — a new geomapping algorithm developed by MIT aerospace engineers.</p>
+      <div class="zh-trans" id="zh-p1" hidden>一个秋天的早晨，一台<b>手提箱大小</b>的漫游车在 MIT 校园里游荡，随身只带了一张校园的<b>航拍图</b>和一台车载相机。它靠“在地面上看见了什么”来<b>确定自己的位置</b>：沿着人行道慢慢绕，又折回来，最后准确<b>锁定了自己的坐标</b>——全程<b>没用 GPS</b>。它能自己定位，靠的是一个叫 Meridian 的新算法，由 MIT 航空航天工程师开发。</div>
+      <div class="notes"><span class="note"><b>a briefcase-sized rover roamed around MIT</b> 一台手提箱大小的漫游车在 MIT 周边游荡（rover 指无人驾驶的巡视器；briefcase-sized 是“名词 + sized”的造词法）</span><span class="note"><b>it correctly locked in on its coordinates</b> 它准确锁定了自己的坐标（lock in on 原意“锁定目标”，这里指把位置算准、定死</span><span class="note"><b>a new geomapping algorithm developed by MIT aerospace engineers</b> MIT 航空航天工程师开发的新地理测绘算法（developed… 是过去分词后置定语，修饰 algorithm，不是修饰 engineers）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">But what if the app is down or restricted? Or you’re in the middle of a city with patchy service? Or, you’re on another planet entirely? In these situations, engineers are developing methods of “cross-view geo-localization” — computer vision tools that determine one’s location by comparing multiple view from the ground with views from above, such as from publicly accessible satellite images and street maps.</p>
+      <div class="zh-trans" id="zh-p2" hidden>可要是地图 App 挂了、或者被限制了呢？或者你正好在一座<b>信号时断时续</b>的城市中间？又或者，你干脆在<b>另一颗星球</b>上？遇到这些情况，工程师们在开发一种叫<b>“跨视角地理定位”</b>的办法：用计算机视觉，把地面看到的画面和从上方拍到的画面做比对，从而确定你在哪——比对素材可以是公开可用的卫星影像、街景地图。</div>
+      <div class="notes"><span class="note"><b>in the middle of a city with patchy service</b> 在一座信号时断时续的城市中间（patchy 指“一块有一块没有”，形容信号最传神）</span><span class="note"><b>comparing multiple view from the ground with views from above</b> 把地面的多个视角与上方视角作比较（compare A with B；原文这里 view 少了个复数 s，属笔误，读时不必纠结）</span><span class="note"><b>publicly accessible satellite images and street maps</b> 公开可获取的卫星影像与街景地图（publicly accessible 强调“不用自己发射卫星”，这是整个思路成立的前提）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The MIT team aimed to develop a cross-view geolocalization approach that would not require prior training and that could also apply to unstructured, undeveloped, and natural terrains. Meridian works through a two-step process. In the first step, the algorithm takes an aerial image, such as a Google Earth view of a nature preserve, and represents the image as a map of lines and dots. It identifies continuous borders, such as the edge of a field or trail, as a line and represents distinct objects, such as a park bench or a tree, as dots.</p>
+      <div class="zh-trans" id="zh-p3" hidden>MIT 团队想做的，是一种<b>不需要预先训练</b>、还能用在<b>非结构化、未开发的自然地形</b>上的跨视角定位方法。Meridian 分两步走。第一步：拿一张航拍图（比如谷歌地球里一片自然保护区的俯视图），把它<b>画成一张“线 + 点”的地图</b>——连续<b>边界</b>（田埂、小径的边）记作线，各自分明的物体（长椅、一棵树）记作点。</div>
+      <div class="notes"><span class="note"><b>would not require prior training</b> 不需要预先训练（would 表“设想中的方案会具备的性质”，不是过去时；prior training 指先拿大量标注数据把模型训出来</span><span class="note"><b>represents the image as a map of lines and dots</b> 把图像表示成一张线点地图（represent A as B：把 A 表现为 B，学术写作高频</span><span class="note"><b>It identifies continuous borders</b> 它辨认出连续的边界（identify A as B 与后半句 represent A as B 是同一套“认定为”的句式，一个用于线、一个用于点）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">In the second step, Meridian takes in images from the ground, for instance through a robot’s cameras, and similarly represents the robot’s surroundings as dots and lines. As the robot keeps track of how far it’s driven and where it has made turns, Meridian marks dots and lines along the recorded path. The algorithm looks for aerial patterns that are consistent with the robot’s own motion. If it knows it drove 20 meters, a correct match should place it 20 meters further along the aerial map.</p>
+      <div class="zh-trans" id="zh-p4" hidden>第二步：把地面拍到的画面（比如机器人相机）也照同样办法变成点与线。<b>机器人一路记着自己开了多远、在哪里拐了弯</b>，Meridian 就把这些点线<b>沿走过的轨迹</b>标出来。算法要找的是<b>与机器人自身运动相符</b>的航拍图案：如果它知道自己开了 <b>20 米</b>，那么一个正确的匹配，就应该把它的位置在航拍图上<b>往前推 20 米</b>。</div>
+      <div class="notes"><span class="note"><b>marks dots and lines along the recorded path</b> 沿着已记录的轨迹标出点与线（along 表“顺着……这条线”，不是“沿着某个方向”</span><span class="note"><b>aerial patterns that are consistent with the robot's own motion</b> 与机器人自身运动相符的航拍图案（be consistent with：与……一致；这句是全文的技术核心——用“我走了多远”来筛掉错配</span><span class="note"><b>place it 20 meters further along the aerial map</b> 把它的位置在航拍图上往前推 20 米（place it + 距离 + along，一个动词带了位置和位移两层信息）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">In every environment, the rover identified its location to within about 2 meters of its actual location. It did so even when the satellite image showed the area in a different season, depicting a forested area, for instance, as lush green treetops, when the rover explored the same area after most of the trees’ leaves had fallen. “Planetary exploration would be a really exciting use case for Meridian,” Peterson says. “For example, we have high-resolution satellite imagery of Mars. This could be used to help a robot navigate with meter-level precision in an area no person or ground vehicle has ever visited.</p>
+      <div class="zh-trans" id="zh-p5" hidden>在每一个环境里，它都把位置定在<b>离真实位置约 2 米以内</b>。甚至在卫星图上是<b>另一个季节</b>的样子时也成立——比如卫星图里那片林子还是郁郁葱葱的树冠，而漫游车去的时候，大部分叶子已经落了。Peterson 说，<b>行星探索</b>会是 Meridian 很带劲的用场：火星有高分辨率卫星影像，可以用它帮机器人在<b>从没有人或地面车辆去过的地方</b>，做<b>米级精度</b>的导航。</div>
+      <div class="notes"><span class="note"><b>to within about 2 meters of its actual location</b> 与真实位置相差约 2 米以内（to within + 距离，是“误差不超过”的标准说法</span><span class="note"><b>depicting a forested area, for instance, as lush green treetops</b> 比如把一片林地画成郁郁葱葱的绿色树冠（depict A as B；现在分词 depicting 作补充说明，逻辑主语是 satellite image</span><span class="note"><b>navigate with meter-level precision</b> 以米级精度导航（meter-level 是“名词 + level”构词，表示“达到……量级”）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">rover</td><td class="ph">/ˈrəʊvə(r)/</td><td class="pos">n.</td><td>漫游车，巡视器（无人驾驶的探测车）</td><td class="ex">a briefcase-sized rover roamed around MIT</td></tr>
+        <tr><td class="vw">aerial</td><td class="ph">/ˈeəriəl/</td><td class="pos">adj.</td><td>空中的；航拍的</td><td class="ex">equipped only with an aerial image of the campus</td></tr>
+        <tr><td class="vw">pinpoint</td><td class="ph">/ˈpɪnpɔɪnt/</td><td class="pos">v.</td><td>精确定位，准确指出</td><td class="ex">The rover was working to pinpoint its location</td></tr>
+        <tr><td class="vw">coordinates</td><td class="ph">/kəʊˈɔːdɪnəts/</td><td class="pos">n.</td><td>坐标（复数）</td><td class="ex">it correctly locked in on its coordinates</td></tr>
+        <tr><td class="vw">algorithm</td><td class="ph">/ˈælɡərɪðəm/</td><td class="pos">n.</td><td>算法</td><td class="ex">a new geomapping algorithm developed by MIT aerospace engineers</td></tr>
+        <tr><td class="vw">triangulate</td><td class="ph">/traɪˈæŋɡjuleɪt/</td><td class="pos">v.</td><td>三角定位（用三点或多源测出位置）</td><td class="ex">will quickly triangulate with your device</td></tr>
+        <tr><td class="vw">patchy</td><td class="ph">/ˈpætʃi/</td><td class="pos">adj.</td><td>零零散散的，时有时无的</td><td class="ex">in the middle of a city with patchy service</td></tr>
+        <tr><td class="vw">geo-localization</td><td class="ph">/ˌdʒiːəʊˌləʊkəlaɪˈzeɪʃn/</td><td class="pos">n.</td><td>地理定位（判断自己在地球上的位置）</td><td class="ex">engineers are developing methods of "cross-view geo-localization"</td></tr>
+        <tr><td class="vw">terrain</td><td class="ph">/təˈreɪn/</td><td class="pos">n.</td><td>地形，地带</td><td class="ex">apply to unstructured, undeveloped, and natural terrains</td></tr>
+        <tr><td class="vw">preserve</td><td class="ph">/prɪˈzɜːv/</td><td class="pos">n.</td><td>自然保护区</td><td class="ex">a Google Earth view of a nature preserve</td></tr>
+        <tr><td class="vw">continuous</td><td class="ph">/kənˈtɪnjuəs/</td><td class="pos">adj.</td><td>连续的，连绵不断的</td><td class="ex">It identifies continuous borders</td></tr>
+        <tr><td class="vw">distinct</td><td class="ph">/dɪˈstɪŋkt/</td><td class="pos">adj.</td><td>清晰可辨的，各自分明的</td><td class="ex">represents distinct objects</td></tr>
+        <tr><td class="vw">consistent</td><td class="ph">/kənˈsɪstənt/</td><td class="pos">adj.</td><td>一致的，相符的</td><td class="ex">aerial patterns that are consistent with the robot's own motion</td></tr>
+        <tr><td class="vw">depict</td><td class="ph">/dɪˈpɪkt/</td><td class="pos">v.</td><td>描绘，呈现（图像里画的是什么）</td><td class="ex">depicting a forested area, for instance, as lush green treetops</td></tr>
+        <tr><td class="vw">precision</td><td class="ph">/prɪˈsɪʒn/</td><td class="pos">n.</td><td>精度，精确度</td><td class="ex">navigate with meter-level precision</td></tr>
+        <tr><td class="vw">imagery</td><td class="ph">/ˈɪmɪdʒəri/</td><td class="pos">n.</td><td>影像资料（卫星、航拍得到的图）</td><td class="ex">high-resolution satellite imagery of Mars</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">The rover's ability to self-locate</span> is thanks to Meridian <span class="hl">—</span> a new geomapping algorithm <span class="hl">developed</span> by MIT aerospace engineers.</p>
+      <p class="break"><b>结构：</b>一句话里塞了三个层级的“谁是什么”。① <b>主语其实是 ability</b>，不是 rover：rover's ability to self-locate（漫游车“自我定位的能力”）——所有格 + 抽象名词 + 不定式，是英语最爱的“名词化”写法，比 The rover can locate itself 更书面；② 破折号后面 <b>a new geomapping algorithm</b> 是对 Meridian 的<b>同位语</b>解释，删掉主句照样成立；③ <b>developed by…</b> 是过去分词后置定语，修饰 algorithm（= which was developed by…），千万别读成“工程师被开发”。<b>读法</b>：看到 is thanks to，先问“谁 thanks to 谁”——主语是 ability，Meridian 是“功臣”。写作时可套用：<b>X's ability to do Y is thanks to Z — a new A developed by B</b>，介绍一个新工具一句话就够。</p>
+      <p class="tr"><b>译文：</b>漫游车之所以能自己定位，靠的是 Meridian——MIT 航空航天工程师开发的一种新地理测绘算法。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">In these situations, engineers are developing methods of <span class="hl">“cross-view geo-localization”</span> <span class="hl">—</span> computer vision tools <span class="hl">that</span> determine one's location <span class="hl">by comparing</span> multiple view from the ground <span class="hl">with</span> views from above, <span class="hl">such as</span> from publicly accessible satellite images and street maps.</p>
+      <p class="break"><b>结构：</b>全篇概念句：一个生造词 + 一段解释。① <b>破折号后是同位语</b>，把术语翻译成人话（computer vision tools = 计算机视觉工具）；② <b>that determine…</b> 是定语从句，修饰 tools，从句内部用 <b>by comparing A with B</b>（通过把 A 与 B 对比）交代“怎么定”；③ A 是 multiple view from the ground（地面视角），B 是 views from above（上方视角），<b>with</b> 是那个“比”的接口；④ 末尾 <b>such as</b> 举两种可用素材（卫星影像、街景地图），说明“不用自己发卫星”。顺便：原文这里 view 少了复数 s，属笔误——读技术新闻时遇到这种小疵，别怀疑自己的语法。</p>
+      <p class="tr"><b>译文：</b>遇到这些情况，工程师们在开发一种“跨视角地理定位”的方法——也就是计算机视觉工具：把地面的多个视角与上方视角做比对，从而判定一个人的位置；比对素材可以是公开的卫星影像与街景地图。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">It <span class="hl">identifies</span> continuous borders, <span class="hl">such as</span> the edge of a field or trail, <span class="hl">as</span> a line and <span class="hl">represents</span> distinct objects, <span class="hl">such as</span> a park bench or a tree, <span class="hl">as</span> dots.</p>
+      <p class="break"><b>结构：</b>一句里两次 <b>V + A + as + B</b>，中间还插了两个 such as，最容易读串行。① 骨架：It <b>identifies</b> [continuous borders] <b>as</b> [a line] <b>and represents</b> [distinct objects] <b>as</b> [dots]——两个动词、两个宾语、两个“认定为”的结果；② <b>such as the edge of a field or trail</b> 是插在宾语后面的举例，用<b>一对逗号</b>括起来，读的时候可以整块跳过；③ 第二个 such as a park bench or a tree 同理。所以这句话真正的信息只有一句：<b>边界→线，物体→点</b>。<b>读法提示</b>：长句里先找“动词 + as”的配对，再把 such as 的例子里外里外剔掉，剩下的就是骨架。</p>
+      <p class="tr"><b>译文：</b>它把连续的边界（比如田埂或小径的边缘）认作一条线，把各自分明的物体（比如公园长椅或一棵树）认作一个点。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">It <span class="hl">did so</span> <span class="hl">even when</span> the satellite image showed the area in a different season, <span class="hl">depicting</span> a forested area, for instance, as lush green treetops, <span class="hl">when</span> the rover explored the same area after most of the trees' leaves had fallen.</p>
+      <p class="break"><b>结构：</b>两个 when，一个让步、一个时间，最考验“从句归属”。① 主句只有 It did so（它做到了），后面全是状语；② <b>even when…</b> 是<b>让步</b>（“即使……也”），管到句末的第二个 when 之前；③ <b>depicting…</b> 是现在分词短语，逻辑主语是 the satellite image（卫星图“把这片林子画成”绿树冠）；④ 第二个 <b>when the rover explored…</b> 是<b>时间</b>状语，说明“漫游车去的时候是什么季节”；⑤ 末尾 had fallen 用<b>过去完成时</b>，因为落叶发生在“去探索”之前。<b>一句话记住</b>：even when 让步、when 定时，两个 when 别合并成一个“当……时”。</p>
+      <p class="tr"><b>译文：</b>它做到了——即使卫星图显示的是另一个季节：比如卫星图里那片林地还是郁郁葱葱的绿色树冠，而漫游车去同一片地方时，大部分树叶已经落了。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>问题：</b>GPS 好用但脆——城市里<b>信号时断时续</b>、可能被限制或干扰、别的星球上压根没有。定位需要一个不依赖卫星信号的备份。</li>
+        <li><b>思路：</b>跨视角地理定位——把<b>地面视角</b>和<b>上方视角</b>对比着判定位置。难点是两种视角几乎没有共同语言。</li>
+        <li><b>做法：</b>Meridian 两步走。航拍图压成“线 + 点”（<b>边界→线、物体→点</b>），地面画面同样压成线点；再靠<b>运动一致性</b>筛错配——走了 20 米，匹配位置也必须前推 20 米。</li>
+        <li><b>结果：</b>公园、荒野营地、波士顿林地三处测试，误差<b>约 2 米内</b>；卫星图是另一个季节、树冠与落叶差别很大时也成立。</li>
+        <li><b>没说满的地方：</b>测试只在波士顿周边几处、只跑四轮 rover；2 米对机器够用、对人不够；方法的<b>前提是已有航拍图</b>。标题是断言（No problem），正文用的是 could be used（设想）——这一层要分开看。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>The rover carried only an <input type="text" data-ans="aerial" data-alt="air|sky|drone|satellite|overhead" data-hint="航拍的"> image of the campus and an onboard camera.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>As it meandered along a sidewalk, it correctly locked in on its <input type="text" data-ans="coordinates" data-alt="position|location|spot|bearing|address" data-hint="坐标">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>In a city with <input type="text" data-ans="patchy" data-alt="weak|poor|spotty|unstable|broken" data-hint="时断时续"> service, the map app may simply stop working.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>The method also applies to unstructured and natural <input type="text" data-ans="terrains" data-alt="terrain|land|landscape|ground|areas" data-hint="地形">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Meridian lets a robot navigate with meter-level <input type="text" data-ans="precision" data-alt="accuracy|exactness|resolution|detail|fidelity" data-hint="精度">.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>“没有 GPS”为什么算个真问题？手机地图不是一直都在吗？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为 GPS 不是“天上有个东西在替你算”，而是一整套<b>三段式系统</b>：卫星发信号、地面站校准、你的设备接收并<b>三角定位</b>（triangulate）。原文用了两个词点出它的脆弱：<b>patchy service</b>（城市里信号一段有一段没有，高楼、隧道、地下车库都是黑洞）和 <b>restricted</b>（被限制、被干扰）。GPS 信号从两万多公里外来，功率极低，压不住干扰。再加上第三种场景——<b>另一颗星球</b>：火星上没有 GPS 星座，但人类已经有火星的高分辨率卫星影像。<b>所以这篇的价值不是“替代 GPS”，而是“给定位准备一条不需要卫星信号的备份路径”</b>。这也正是工程上常说的单点故障：越方便的东西，一旦失效，替代方案越难临时抱佛脚。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>Meridian 的两步法，凭什么能把“地面看到的”和“天上拍的”对上？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为它把两张完全不像的图，<b>压成了同一种语言：线 + 点</b>。① 第一步，航拍图被简化成“线点地图”——连续的东西（田埂、小径边缘）是线，独立的东西（长椅、树）是点；② 第二步，地面相机拍到的画面也同样变成线点；③ 关键在第三个约束：<b>运动一致性</b>（consistent with the robot's own motion）。机器人知道自己开了 20 米、在哪里拐弯，所以一个正确的匹配必须“在航拍图上往前推 20 米也对得上”。<b>这就是把几何当成了筛子</b>：不是靠外观像不像（树叶会掉、季节会变），而是靠“我走了多远”这个硬约束去排掉大多数错误答案。它聪明的地方是<b>不需要预先训练</b>——传统方法要先拿大量标注数据教模型认路、认建筑，换个荒野就失灵；Meridian 用的是几何，不挑地形。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这项研究自己承认了哪些边界？哪些话不能替它说满？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">四条边界，都在原文里。<b>① 场景有限</b>：测试是几个非结构化环境——一个公园、一个荒野营地、波士顿附近的林地；都是“有树有路”的地方，不是沙漠、雪原或密集城区。<b>② 载体单一</b>：跑的是四轮 rover，速度慢、路线可回折；换成高速无人机或水下设备，结论未必照搬。<b>③ 精度是“约 2 米”</b>：to within about 2 meters——对机器人找路够用，对“叫车停到门口”不够；而且这是平均值口径，原文没给最差情况。<b>④ 依赖航拍图存在</b>：它的前提是“有公开卫星影像”，火星能行是因为人类已经拍了几十年；真到没拍过的地方，这套方法就无从下手。<b>读法提示</b>：标题是 No GPS? No problem.，正文却是 could be used to help——一个是断言，一个是设想。新闻标题比论文摘要乐观，这是常态，读的时候要把这两层分开。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先说它一直好用 → 再说它一旦失效就全盘皆输 → 最后说你们在做的备份方案</b>”的三步骨架，写 3–4 句，讲一件你工作里“太依赖某一条路径”的事：<br>
+      <b>______ works well — until it doesn't. When ______, everything depends on ______. But if ______, the system has no answer. ______ is developing ______ that ______ without ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Electrical test works well — until it doesn't. When the probe card is properly aligned, a panel can be judged in seconds. But if the probes drift or the fixture is misaligned, good boards start failing for no clear reason, and the line stops to chase a defect that was never there. Our team is developing a cross-check that puts the test log against the AOI images, so that a false open can be told apart from a real one without stopping the line.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>MIT News（2026-12-10，作者 Jennifer Chu，MIT News Office）：<br><a href="https://news.mit.edu/2026/no-gps-no-problem-1210" target="_blank" rel="noopener">news.mit.edu · No GPS? No problem.</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>研究论文（<i>IEEE Robotics and Automation Letters</i>；“Meridian: Metric-Semantic Primitive Matching for Cross-View Geo-Localization Beyond Urban Environments”）：<br><a href="https://ieeexplore.ieee.org/document/11802971" target="_blank" rel="noopener">ieeexplore.ieee.org/document/11802971</a><br>
+      对照：本期五段均为原文节选（430 词 / 全文 882 词 = 48.8%），按原文顺序合并相邻段落，未改动任何词（原文 multiple view 少一个复数 s，一并保留并已在长难句里注明）；其余内容（GPS 三段式原理、团队构成、三处测试场地、资金来源、Popular Science 的跟进报道等）只在中文导读与总结里转述，不作为英文引文。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>“找主语”</strong>：The rover's ability to self-locate — 真正的主语是 <b>ability</b>，不是 rover；善用破折号，后面的同位语可以先跳过。再读 PARA 03，句子里套了两个 such as，<b>把例子整块剔掉</b>，只剩“边界→线、物体→点”。最后读 PARA 05，那句 It did so even when… 是<b>让步节奏</b>：even when 要读得轻、往上提，第二个 when 才是落点。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“它凭什么对上两张图”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>GPS</b>：Global Positioning System，美国运营的全球定位系统；手机里说的“GPS”通常泛指所有卫星导航星座（GPS、北斗、GLONASS、Galileo）。<b>三角定位</b>：收到至少 4 颗卫星的信号，用到达时间差算出经纬度与高度。<b>rover</b>：巡视器、漫游车，NASA 的火星车（Curiosity、Perseverance）都叫 rover。<b>跨视角地理定位</b>：cross-view geo-localization，用地面视角与航拍视角互相印证来确定位置，是计算机视觉的一个分支。<b>线点表示</b>：把图像抽成“线（边界）”与“点（独立物体）”，是地图匹配（map matching）常用的抽象，好处是不受季节、光照、植被变化影响。<b>IEEE RA-L</b>：IEEE 机器人与自动化快报，机器人领域的主流期刊之一。</span></div>
+      <div class="tags">
+        <span class="tag">GPS 全球定位系统</span>
+        <span class="tag">cross-view geo-localization 跨视角地理定位</span>
+        <span class="tag">rover 巡视器</span>
+        <span class="tag">map matching 地图匹配</span>
+        <span class="tag">planetary exploration 行星探索</span>
+        <span class="tag">single point of failure 单点故障</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 MIT News 2026-12-10 的报道，按原文顺序合并相邻段落，未改动任何词；省略了开篇两段引语（Normally… / The fact that…）、作者致谢与资助说明、图片说明。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 MIT 与作者所有，技术细节以 <i>IEEE RA-L</i> 论文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-13-把面包埋进土里.html">← 上一期 · 第 28 期《把面包埋进土里》</a>
+    <a class="pg" href="2026-12-15-宇宙射线替土地称水.html">下一期 · 第 30 期《宇宙射线，替土地称水》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.mit.edu/2026/no-gps-no-problem-1210" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 29 期 · 2026-12-14 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 MIT News 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

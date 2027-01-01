@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19期 · 这味东亚古方，可能让人少喝一点酒 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 健康与习惯</span>
+          <span class="badge no">第 19 期</span>
+          <span class="badge">2026-12-05 周六</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          This ancient herbal remedy could make it easier to drink less alcohol
+          <span class="zh">这味东亚古方，可能让人少喝一点酒</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b>（加州大学旧金山分校 UCSF 供稿）<br>
+          发表日期：<b>2026 年 12 月 4 日</b> · 论文见 <i>American Journal of Psychiatry</i><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/11/261130004228.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="海岛上的葛根藤、叶片与一杯酒的替身插画">
+        <ellipse cx="170" cy="228" rx="152" ry="46" fill="#255f6b"/>
+        <ellipse cx="170" cy="220" rx="134" ry="38" fill="#31737f"/>
+        <polygon points="34,214 118,158 214,166 300,216" fill="#2f6a78"/>
+        <polygon points="118,158 168,186 150,214 100,206" fill="#4a8b98"/>
+        <circle cx="62" cy="70" r="20" fill="#f7c99a"/>
+        <circle cx="62" cy="70" r="32" fill="#f7c99a" opacity="0.16"/>
+        <circle cx="62" cy="70" r="44" fill="#f7c99a" opacity="0.07"/>
+        <path d="M86 96q10-12 22-4M232 74q9-9 18-1" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.65"/>
+        <polygon points="112,132 92,104 112,82 132,104" fill="#6f8f6a"/>
+        <polygon points="112,132 112,82 132,104" fill="#8faa7e"/>
+        <polygon points="168,112 142,78 168,50 194,78" fill="#5d7f5c"/>
+        <polygon points="168,112 168,50 194,78" fill="#7ea273"/>
+        <polygon points="220,146 204,122 220,104 236,122" fill="#6f8f6a"/>
+        <polygon points="220,146 220,104 236,122" fill="#8faa7e"/>
+        <path d="M112 132q-4 26 2 44M168 112q2 30 4 50M220 146q-2 22-4 34" stroke="#4f6b4e" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <polygon points="52,206 66,206 66,214 52,214" fill="#8d7f66"/>
+        <polygon points="48,202 74,194 78,202 54,210" fill="#6f8f6a"/>
+        <polygon points="54,198 66,186 74,198" fill="#8faa7e"/>
+        <polygon points="256,172 280,172 276,214 260,214" fill="#c96b3c"/>
+        <polygon points="258,172 278,172 275,182 261,182" fill="#e8a06a"/>
+        <path d="M256 214h20" stroke="#f6f2e9" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="112,224 168,216 226,222 216,236 122,238" fill="#d7c6a8"/>
+        <polygon points="122,238 216,236 210,248 130,250" fill="#8d7f66"/>
+        <path d="M150 196q8-8 16 0M172 190q7-7 14 0" stroke="#cfe3e2" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>葛根（kudzu）在东亚传统医学里用了几百年。这次它被拿来试的场合很具体：<b>不是天天吃，而是在明知道自己要喝多的那顿饭之前吃</b>。这个用法叫“按需给药”（targeted use），和每天固定吃一片药完全不同——它针对的是“暴饮”这种集中发生的风险，而不是笼统的“少喝点”。</p>
+    <p>为什么值得认真对待？暴饮（binge drinking）在美国每年与约 8 万例酒精相关死亡中的一半以上有关，但真正接受过药物治疗的酒精使用障碍患者不到 10%。原文引用研究者的说法：暴饮太常见，而愿意少喝的人手里能用的工具太少。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p>加州大学旧金山分校（UCSF）的团队做了 120 人的试验：参与者都是酒精使用障碍患者，且每周至少暴饮一次（男性一次 5 杯以上，女性 4 杯以上）。他们被分成两组，一组服用标准化葛根提取物，一组服用安慰剂，持续 12 周，在预计要大量饮酒的场合前约 2.5 小时服用，同时每周接受简短咨询。</p>
+    <p>结果是这样：葛根组每周暴饮天数从 2.15 天降到 1.42 天（约降 34%），安慰剂组只从 2.15 天降到 2.06 天；<b>有暴饮的周数比例</b>从 88% 降到 58%，安慰剂组只从 88% 降到 81%。停药三个月后，葛根组报告的暴饮天数仍少于安慰剂组，副作用也不比安慰剂多。</p>
+    <p>作者同时划了两条线：一是这项结果需要更大、更多样的人群来验证；二是试验用的是<b>标准化提取物</b>，市售葛根产品成分不一，不能指望效果相同。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是学会读“效果大小”。</b>“下降 34%”听着很唬人，但换算成绝对值只是每周少了约 0.7 天；把相对降幅和绝对差值并排看，才不会被数字带着走——这是考研阅读数据题最常设的陷阱。<b>二是学会读“适用条件”。</b>standardized extract 与 commercially available supplement 的区别，决定了这个结论能不能直接用到你身边那瓶东西上。<b>三是词汇硬。</b>remedy、derive、anticipate、placebo、standardized、substantial、episode、tolerate、adverse、comparable，全是六级与考研的高频词，而且都出现在真实语境里。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一种东西能把“每周暴饮天数”从 2.15 天降到 1.42 天，你会说它“有效”吗？除了这两个数字，你还想看到什么？</li>
+        <li>研究者为什么非要强调“标准化提取物”？这句话是在保护谁——读者、厂商，还是研究本身？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      </div>
+      <p class="en">A plant with a long history in traditional East Asian medicine could provide a promising new tool for reducing binge drinking. Researchers at UC San Francisco (UCSF) found that an herbal supplement derived from kudzu helped people with alcohol use disorder cut back on heavy drinking. Participants who took kudzu before situations in which they anticipated drinking heavily experienced significantly fewer binge-drinking days than those who took a placebo.</p>
+      <div class="notes"><span class="note"><b>remedy</b> n. 疗法；药物</span><span class="note"><b>derive</b> v. 提取；源自</span><span class="note"><b>anticipate</b> v. 预料，预计</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      </div>
+      <p class="en">The study, published on November 4 in the American Journal of Psychiatry, enrolled 120 adults with alcohol use disorder who engaged in binge drinking at least once a week. The researchers defined binge drinking as consuming five or more alcoholic drinks on a single occasion for men and four or more for women.</p>
+      <div class="notes"><span class="note"><b>enroll</b> v. 招募；使加入</span><span class="note"><b>disorder</b> n. 失调，障碍</span><span class="note"><b>occasion</b> n. 场合；一次</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      </div>
+      <p class="en">The participants were divided into two groups. One received a standardized extract of kudzu, while the other received a placebo. Over the course of 12 weeks, participants were asked to take their assigned treatment approximately 2.5 hours before situations in which they anticipated drinking heavily. Everyone in the study also attended brief counseling sessions each week.</p>
+      <div class="notes"><span class="note"><b>standardized</b> adj. 标准化的</span><span class="note"><b>approximately</b> adv. 大约，左右</span><span class="note"><b>counseling</b> n. 咨询，辅导</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      </div>
+      <p class="en">The results revealed a substantial difference between the two groups. Participants taking kudzu reduced their average number of weekly binge-drinking days from 2.15 to 1.42, a decline of approximately 34%. In contrast, those receiving the placebo experienced only a slight reduction, from 2.15 to 2.06 days per week. The researchers also examined how frequently participants went an entire week without binge drinking. In the kudzu group, the percentage of weeks involving at least one episode of binge drinking dropped from 88% to 58%. Among participants receiving the placebo, that figure decreased only modestly, from 88% to 81%.</p>
+      <div class="notes"><span class="note"><b>substantial</b> adj. 显著的，相当大的</span><span class="note"><b>decline</b> n. 下降，减少</span><span class="note"><b>episode</b> n. 一次事件；发作</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+      </div>
+      <p class="en">One of the most encouraging findings emerged after the treatment period was over. Three months after participants stopped taking their assigned supplements, those in the kudzu group continued to report significantly fewer binge-drinking days than those in the placebo group. Kudzu was generally well tolerated throughout the study. Participants receiving the herbal extract experienced no more side effects than those taking the placebo, and no serious adverse effects were attributed to the treatment. Although the findings are promising, the researchers emphasize that consumers should not expect every commercially available kudzu supplement to deliver comparable benefits.</p>
+      <div class="notes"><span class="note"><b>tolerate</b> v. 耐受；忍受</span><span class="note"><b>adverse</b> adj. 不良的，有害的</span><span class="note"><b>comparable</b> adj. 可比的，相当的</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">remedy</td><td class="ph">/ˈremədi/</td><td class="pos">n.</td><td>疗法；药物</td><td class="ex">an herbal remedy used for centuries in traditional East Asian medicine</td></tr>
+        <tr><td class="vw">derive</td><td class="ph">/dɪˈraɪv/</td><td class="pos">v.</td><td>提取；源自</td><td class="ex">an herbal supplement derived from kudzu</td></tr>
+        <tr><td class="vw">anticipate</td><td class="ph">/ænˈtɪsɪpeɪt/</td><td class="pos">v.</td><td>预料，预计</td><td class="ex">before situations in which they anticipated drinking heavily</td></tr>
+        <tr><td class="vw">binge</td><td class="ph">/bɪndʒ/</td><td class="pos">n.</td><td>（短时间的）过量，暴饮暴食</td><td class="ex">significantly fewer binge-drinking days</td></tr>
+        <tr><td class="vw">enroll</td><td class="ph">/ɪnˈrəʊl/</td><td class="pos">v.</td><td>招募；使加入</td><td class="ex">enrolled 120 adults with alcohol use disorder</td></tr>
+        <tr><td class="vw">disorder</td><td class="ph">/dɪsˈɔːdə/</td><td class="pos">n.</td><td>失调，障碍</td><td class="ex">120 adults with alcohol use disorder</td></tr>
+        <tr><td class="vw">occasion</td><td class="ph">/əˈkeɪʒn/</td><td class="pos">n.</td><td>场合；一次</td><td class="ex">five or more alcoholic drinks on a single occasion</td></tr>
+        <tr><td class="vw">standardized</td><td class="ph">/ˈstændədaɪzd/</td><td class="pos">adj.</td><td>标准化的</td><td class="ex">a standardized extract of kudzu</td></tr>
+        <tr><td class="vw">approximately</td><td class="ph">/əˈprɒksɪmətli/</td><td class="pos">adv.</td><td>大约，左右</td><td class="ex">approximately 2.5 hours before situations</td></tr>
+        <tr><td class="vw">counseling</td><td class="ph">/ˈkaʊnsəlɪŋ/</td><td class="pos">n.</td><td>咨询，辅导</td><td class="ex">brief counseling sessions each week</td></tr>
+        <tr><td class="vw">substantial</td><td class="ph">/səbˈstænʃl/</td><td class="pos">adj.</td><td>显著的，相当大的</td><td class="ex">revealed a substantial difference between the two groups</td></tr>
+        <tr><td class="vw">decline</td><td class="ph">/dɪˈklaɪn/</td><td class="pos">n.</td><td>下降，减少</td><td class="ex">a decline of approximately 34%</td></tr>
+        <tr><td class="vw">episode</td><td class="ph">/ˈepɪsəʊd/</td><td class="pos">n.</td><td>一次事件；发作</td><td class="ex">at least one episode of binge drinking</td></tr>
+        <tr><td class="vw">tolerate</td><td class="ph">/ˈtɒləreɪt/</td><td class="pos">v.</td><td>耐受；忍受</td><td class="ex">Kudzu was generally well tolerated throughout the study</td></tr>
+        <tr><td class="vw">adverse</td><td class="ph">/ˈædvɜːs/</td><td class="pos">adj.</td><td>不良的，有害的</td><td class="ex">no serious adverse effects were attributed to the treatment</td></tr>
+        <tr><td class="vw">comparable</td><td class="ph">/ˈkɒmpərəbl/</td><td class="pos">adj.</td><td>可比的，相当的</td><td class="ex">deliver comparable benefits</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Participants <span class="hl">who took kudzu before situations in which they anticipated drinking heavily</span> experienced significantly fewer binge-drinking days <span class="hl">than those who took a placebo</span>.</p>
+      <p class="break"><b>结构：</b>主干是 Participants experienced fewer days：主语 Participants 后面挂了一个很长的定语从句 who took kudzu before situations...，从句里 situations 又被 in which they anticipated drinking heavily 这个“介词+which”从句修饰，形成两层嵌套。句尾 than those who took a placebo 是比较结构，those 指代 participants，后面再跟一个定语从句。读这种句子，先删掉所有 who/which 引导的部分，剩下的骨架是 Participants experienced fewer days than those.</p>
+      <p class="tr"><b>译文：</b>在预计要大量饮酒的场合之前服用葛根的参与者，其暴饮天数明显少于服用安慰剂的参与者。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Over the course of 12 weeks</span>, participants were asked to take their assigned treatment approximately 2.5 hours before situations <span class="hl">in which</span> they anticipated drinking heavily.</p>
+      <p class="break"><b>结构：</b>Over the course of 12 weeks 是时间状语，提前放在句首。主句是被动语态 participants were asked to take...，动作的发出者（研究者）被省略，这是实验报告里常见的客观写法。take their assigned treatment 是“服用分到的那份药”，assigned 暗含“分组后分配”的意思。句末 before situations in which... 又是“介词+which”定语从句，先行词是 situations。</p>
+      <p class="tr"><b>译文：</b>在 12 周的时间里，参与者被要求在预计会大量饮酒的场合前约 2.5 小时服用分到的药物。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Three months after participants stopped taking their assigned supplements</span>, those in the kudzu group continued to report significantly fewer binge-drinking days <span class="hl">than those in the placebo group</span>.</p>
+      <p class="break"><b>结构：</b>句首 Three months after... 是时间状语从句，after 后面跟的是“参与者停止服药”这一事件，注意 stop 后接动名词 taking，表示“停止做某事”。主句 those in the kudzu group continued to report...，those 指 participants。后半句 than those in the placebo group 是比较结构，为了避免重复，只用 those 代替 participants，这也是英语比较句最典型的省略方式。</p>
+      <p class="tr"><b>译文：</b>在参与者停用所分药物三个月后，葛根组报告的暴饮天数仍显著少于安慰剂组。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Although</span> the findings are promising, the researchers emphasize <span class="hl">that</span> consumers should not expect every commercially available kudzu supplement <span class="hl">to deliver</span> comparable benefits.</p>
+      <p class="break"><b>结构：</b>Although 引导让步状语从句，先承认“结果有希望”，主句再用 the researchers emphasize that... 把话收回，这是科研报道的标准分寸。that 引导宾语从句，从句谓语是 should not expect，用了虚拟语气式的 should，语气比 don't expect 缓和。expect sb to do sth 是固定搭配：expect every ... supplement to deliver...，注意 every 后面接单数名词，但语义是“每一个”。</p>
+      <p class="tr"><b>译文：</b>尽管这些发现令人鼓舞，研究者强调，消费者不应指望市面上每一种葛根补充剂都能带来相当的效果。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>做法：</b>120 名酒精使用障碍成人，每周至少暴饮一次，随机分两组，12 周内于预计大量饮酒前约 2.5 小时服用标准化葛根提取物或安慰剂，并每周接受简短咨询。</li>
+        <li><b>效果：</b>每周暴饮天数 2.15→1.42 天（约 −34%），安慰剂 2.15→2.06 天；有暴饮的周数比例 88%→58%，安慰剂 88%→81%。</li>
+        <li><b>持久性：</b>停药三个月后葛根组仍报告更少的暴饮天数，作者推测是“成功减少”本身提升了信心、改变了看待饮酒的方式。</li>
+        <li><b>安全性：</b>副作用与安慰剂组无差别，未见与治疗相关的严重不良事件——但这是 120 人的 2b 期试验，不是“可以随便吃”的许可。</li>
+        <li><b>边界：</b>标准化提取物不等于市售产品，样本也需要更大更多样；这条提醒比结果本身更值得记住，因为它决定结论能用在哪里。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>An herbal <input type="text" data-ans="remedy" data-alt="medicine|cure|treatment|solution" data-hint="疗法、药物"> used for centuries in East Asia helped people cut back on heavy drinking.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Participants took the extract about 2.5 hours before situations in which they <input type="text" data-ans="anticipated" data-alt="expected|foresaw|predicted|planned" data-hint="预料、预计"> a heavy night.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The trial <input type="text" data-ans="enrolled" data-alt="included|recruited|involved|accepted" data-hint="招募、纳入"> 120 adults who drank heavily at least once a week.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>In the kudzu group, the share of weeks with at least one <input type="text" data-ans="episode" data-alt="incident|instance|session|case" data-hint="一次事件、一次发作"> of binge drinking fell from 88% to 58%.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Consumers should not assume every over-the-counter product has the same <input type="text" data-ans="formulation" data-alt="formula|version|composition|recipe" data-hint="配方、制剂"> as the one used in the trial.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这项研究是怎么做的？说清楚三件事：谁参加、吃多久、什么时候吃。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">参加者是 <b>120 名酒精使用障碍（alcohol use disorder）成人</b>，且每周至少暴饮一次（男性一次 5 杯以上、女性 4 杯以上）。他们被分成两组，一组服用<b>标准化葛根提取物</b>，一组服用安慰剂；持续 <b>12 周</b>，在预计会大量饮酒的场合前约 <b>2.5 小时</b>服用，同时每周都参加简短的心理咨询。论文标题写明是 Phase 2b 随机试验（randomized trial）。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>结果到底有多大？为什么“下降 34%”这个说法要小心读？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">34% 是<b>相对</b>降幅：每周暴饮天数从 2.15 天降到 1.42 天，绝对减少约 0.73 天；安慰剂组从 2.15 天降到 2.06 天，只减少约 0.09 天。另一组数字更能说明问题：<b>有暴饮的周数比例</b>从 88% 降到 58%，安慰剂组只从 88% 降到 81%。读药效报道时，相对降幅和绝对差值要一起看——前者听起来大，后者决定生活里到底变了多少。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>作者为什么特意提醒“别自己乱买葛根”？这条提醒重要在哪？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为试验用的是<b>标准化提取物</b>（standardized extract），有效成分含量固定；而市售产品的成分与剂量可能差别很大，包装上写“kudzu”不等于试验里的那一份。作者还强调需要更大、更多样的人群来验证。这条提醒其实是在划边界：<b>试验有效 ≠ 货架上的产品有效</b>，也不要把它当成可以自行替代治疗的东西。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“先给数字、再换算成人能感知的量”的句型，写 2–3 句，描述一组你见过的数据：<br>
+      <b>X reduced ______ from ______ to ______, a decline of approximately ______%. In contrast, ______ experienced only a slight reduction, from ______ to ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>The new commute app reduced the average waiting time at the bus stop from 11.4 minutes to 7.6 minutes, a decline of approximately 33%. In contrast, riders who kept the old app experienced only a slight reduction, from 11.4 to 10.9 minutes. Read together, the two numbers say something the percentage alone hides: most people saved about four minutes, not a third of their wait.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily（加州大学旧金山分校供稿，2026-12-04）：<br><a href="https://www.sciencedaily.com/releases/2026/11/261130004228.htm" target="_blank" rel="noopener">sciencedaily.com · This ancient herbal remedy could make it easier to drink less alcohol</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文 <i>Targeted Use of Kudzu for Binge Drinking Among Adults With Alcohol Use Disorder: A Phase 2b Randomized Trial</i>，<i>American Journal of Psychiatry</i>，2026 年 11 月 4 日，作者 Glenn-Milo Santos、Phillip Coffin 等。<br><a href="https://doi.org/10.1176/appi.ajp.20251354" target="_blank" rel="noopener">doi.org/10.1176/appi.ajp.20251354</a></span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先听 PARA 01，注意 remedy / derive / anticipate 三个词的连读与重音；再跟读 PARA 04 的数字句，2.15 到 1.42 之间要停一下，后面的 a decline of approximately 34% 是同位语式补充，读的时候语气要压低；最后影子跟读 PARA 05，Although 从句读完稍作停顿，再进主句 the researchers emphasize that...。<b>三遍法</b>：一遍只听、一遍看文本跟、一遍脱稿复述要点。</span></div>
+      <div class="frow"><span class="fi">背景</span><span>葛根在东亚传统医学中使用已久，现代研究关注的是其中的异黄酮类成分；本试验用的是<b>标准化提取物</b>（有效成分含量固定），并且是“按需服用”而非每日服药。binge drinking 的量化标准各国略有差异，本试验采用美国 NIAAA 常用口径：男性单次 5 杯以上、女性 4 杯以上。研究由美国国立卫生研究院（NIH）资助（R01AA025930）。</span></div>
+      <div class="tags">
+        <span class="tag">kudzu 葛根</span>
+        <span class="tag">binge drinking 暴饮</span>
+        <span class="tag">placebo 安慰剂</span>
+        <span class="tag">randomized trial 随机试验</span>
+        <span class="tag">standardized extract 标准化提取物</span>
+        <span class="tag">alcohol use disorder 酒精使用障碍</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 报道，仅按句跳选、未改动任何词；省略了研究者完整名单、资助细节与文末推荐阅读。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料，不构成任何医疗建议。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-04-活到一百岁的村子.html">← 上一期 · 第 18 期《这个意大利小村，藏着活到一百岁的秘密》</a>
+    <span class="pg disabled">下一期尚未更新（明早 7:30 自动生成）</span>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/11/261130004228.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 19 期 · 2026-12-05 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 ScienceDaily / University of California, San Francisco 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 分享副本（http/https）没有 ../主页 目录，把返回链接降级为提示，避免点出 404 */
+(function(){
+  if(!/^https?:$/.test(location.protocol)) return;
+  var b=document.getElementById('backHome');
+  if(!b) return;
+  b.removeAttribute('href');
+  b.textContent='分享副本 · 主页请在本机打开';
+  b.style.pointerEvents='none';
+  b.style.opacity='.6';
+})();
+</script>
+</body>
+</html>

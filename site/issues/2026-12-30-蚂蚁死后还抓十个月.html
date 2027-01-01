@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第45期 · 僵尸真菌：蚂蚁死了十个月，还抓着叶子 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+
+/* 扩展阅读：长链接/DOI/代码在窄屏可换行，避免把布局视口撑宽 */
+.frow > span:last-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.frow code{overflow-wrap:anywhere;word-break:break-word}
+.further a{overflow-wrap:anywhere;word-break:break-word}
+@media (max-width:560px){.frow{flex-direction:column;gap:6px}.fi{align-self:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">兴趣 · 自然与科普</span>
+          <span class="badge no">第 45 期</span>
+          <span class="badge type" title="大学官方新闻稿（机构稿），与第 44 期 NPR 的媒体稿相反">机构稿 · 伦敦玛丽女王大学（Queen Mary University of London）</span>
+          <span class="badge">2026-12-30 周三</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          The Zombie Fungus Behind “The Last of Us” Has a Disturbing New Secret
+          <span class="zh">僵尸真菌：蚂蚁死了十个月，还抓着叶子</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b> 转述伦敦玛丽女王大学新闻稿 · 2026-12-29<br>
+          原论文：<b>PeerJ</b>（2026-12-28）· 体裁：大学新闻稿／生态学<br>
+          本期精读：节选 5 段 · 建议 15 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/12/261229020627.htm" target="_blank" rel="noopener">
+          阅读英文原文（ScienceDaily）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形雨林小岛：一片倾斜的大叶子悬在岛上方，叶下一只蚂蚁咬住叶缘死去，头部伸出一根真菌子实体，顶端散出孢子；左侧虚线样方里散着几只小虫；右上角浮动标签写着 10 MONTHS，虚线指向孢子；太阳、云与水波点缀">
+        <circle cx="170" cy="130" r="86" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="130" r="50" fill="#f7c99a" opacity="0.05"/>
+        <path d="M24 92l1.4-3.4 1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4z" fill="#cfe3e2" opacity="0.26"/>
+        <path d="M150 30l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <!-- 太阳 -->
+        <polygon points="46,36 62,43 69,58 62,73 46,80 30,73 23,58 30,43" fill="#e0804c" opacity="0.92"/>
+        <polygon points="46,44 58,49 64,58 58,67 46,72 34,67 28,58 34,49" fill="#f0a068" opacity="0.86"/>
+        <polygon points="46,36 62,43 46,52 30,43" fill="#f7c99a" opacity="0.76"/>
+        <!-- 云 -->
+        <polygon points="168,34 182,26 202,29 212,37 198,43 176,43" fill="#cfe3e2" opacity="0.14"/>
+        <!-- 10 MONTHS 标签（右上） -->
+        <g transform="rotate(-3 262 70)">
+          <rect x="210" y="50" width="102" height="40" rx="9" fill="#fdfbf6" stroke="#d9a021" stroke-width="1.6"/>
+          <text x="261" y="71" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#b4671f">10 MONTHS</text>
+          <text x="261" y="83" text-anchor="middle" font-family="Georgia,serif" font-size="6.2" letter-spacing="1.2" fill="#3f7d8c">STILL CLINGING</text>
+        </g>
+        <path d="M254 90 C252 104 252 112 251 116" fill="none" stroke="#cfe3e2" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>
+        <path d="M251 112 l-5-3 M251 112 l0-6" fill="none" stroke="#cfe3e2" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <!-- 水面 -->
+        <ellipse cx="170" cy="282" rx="164" ry="19" fill="#1b4b55"/>
+        <ellipse cx="170" cy="278" rx="146" ry="12" fill="#2b6774" opacity="0.85"/>
+        <!-- 小岛 -->
+        <polygon points="24,238 90,198 170,186 250,198 316,238 250,284 90,284" fill="#8a6845"/>
+        <polygon points="24,238 90,198 170,186 170,284 90,284" fill="#9d7a52"/>
+        <polygon points="170,186 250,198 316,238 250,284 170,284" fill="#73543a"/>
+        <polygon points="24,238 90,198 170,186 250,198 316,238 170,250" fill="#5f9a84"/>
+        <polygon points="24,238 90,198 170,186 170,250" fill="#79b199"/>
+        <polygon points="170,186 250,198 316,238 170,250" fill="#4f8672"/>
+        <path d="M24 238 90 198 170 186 250 198 316 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.45"/>
+        <!-- 样方（虚线框，25 m²） -->
+        <rect x="40" y="216" width="64" height="28" fill="none" stroke="#f6f2e9" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.7"/>
+        <text x="72" y="211" text-anchor="middle" font-family="Georgia,serif" font-size="5.6" letter-spacing="0.8" fill="#f6f2e9" opacity="0.75">25 m² QUADRAT</text>
+        <circle cx="52" cy="225" r="1.6" fill="#e0804c"/><circle cx="64" cy="234" r="1.4" fill="#e0804c"/>
+        <circle cx="80" cy="223" r="1.4" fill="#e0804c"/><circle cx="94" cy="237" r="1.3" fill="#e0804c"/>
+        <!-- 叶片（悬在岛上方，倾斜） -->
+        <polygon points="116,152 138,130 168,120 204,122 236,129 268,147 262,160 234,169 200,173 168,171 140,164" fill="#5f9a84"/>
+        <polygon points="116,152 138,130 168,120 204,122 200,146 168,152 140,148" fill="#79b199"/>
+        <polygon points="204,122 236,129 268,147 262,160 234,169 200,173 216,152 200,146" fill="#4f8672"/>
+        <path d="M120 153 C168 148 214 149 264 156" stroke="#f6f2e9" stroke-width="1.2" opacity="0.45"/>
+        <path d="M170 152 L176 122" stroke="#f6f2e9" stroke-width="0.8" opacity="0.22"/>
+        <path d="M208 152 L214 124" stroke="#f6f2e9" stroke-width="0.8" opacity="0.2"/>
+        <path d="M240 152 L244 132" stroke="#f6f2e9" stroke-width="0.8" opacity="0.2"/>
+        <path d="M116 152 L100 162" stroke="#4f8672" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- 蚂蚁（咬住叶缘，死在叶下） -->
+        <g>
+          <polygon points="196,180 210,175 218,181 212,188 198,186" fill="#5a3f2b"/>
+          <polygon points="212,179 222,176 227,183 219,188" fill="#6b4a32"/>
+          <circle cx="231" cy="179" r="4.4" fill="#5a3f2b"/>
+          <circle cx="232.6" cy="177.6" r="1.1" fill="#f6f2e9" opacity="0.85"/>
+          <path d="M232 176 L236 171" stroke="#5a3f2b" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M234 178 L240 174" stroke="#5a3f2b" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M229 175 L231 170" stroke="#3f2e21" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M199 184 L196 191" stroke="#5a3f2b" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M205 186 L204 193" stroke="#5a3f2b" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M213 185 L215 192" stroke="#5a3f2b" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M200 179 L196 173" stroke="#5a3f2b" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
+          <path d="M208 177 L207 171" stroke="#5a3f2b" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
+          <path d="M211 178 L214 172" stroke="#5a3f2b" stroke-width="1" stroke-linecap="round" opacity="0.85"/>
+        </g>
+        <!-- 子实体与孢子 -->
+        <path d="M231 177 C244 168 250 152 251 128" fill="none" stroke="#d9cbb4" stroke-width="3.4" stroke-linecap="round"/>
+        <polygon points="251,128 244,122 251,116 259,121 257,129" fill="#d9cbb4"/>
+        <circle cx="251" cy="120" r="4.8" fill="#e8d9c0"/>
+        <circle cx="238" cy="112" r="2.2" fill="#f7c99a" opacity="0.9"/>
+        <circle cx="264" cy="108" r="1.9" fill="#f7c99a" opacity="0.8"/>
+        <circle cx="246" cy="100" r="1.5" fill="#f7c99a" opacity="0.7"/>
+        <circle cx="270" cy="122" r="1.4" fill="#f7c99a" opacity="0.65"/>
+        <circle cx="258" cy="94" r="1.3" fill="#f7c99a" opacity="0.6"/>
+        <circle cx="228" cy="118" r="1.2" fill="#f7c99a" opacity="0.55"/>
+        <!-- 前景草丛与小花 -->
+        <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round">
+          <path d="M118 250 C120 243 122 239 125 235"/>
+          <path d="M124 251 C125 246 126 243 128 239"/>
+          <path d="M282 250 C284 243 286 239 289 235"/>
+        </g>
+        <circle cx="125" cy="233" r="2.2" fill="#f7c99a"/>
+        <circle cx="289" cy="233" r="2.1" fill="#e0804c"/>
+        <circle cx="128" cy="237" r="1.7" fill="#f6f2e9" opacity="0.9"/>
+        <!-- 水波 -->
+        <g>
+          <path d="M42 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.55"/>
+          <path d="M270 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M94 291 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+      </svg>
+
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>2023 年 HBO 的剧集《最后生还者》（<i>The Last of Us</i>）让“僵尸真菌”出了圈：剧里，一种真菌感染人类，把感染者变成只剩本能的“僵尸”。<b>先划清界限：那是虚构。</b>现实中的原型是 <b>Ophiocordyceps unilateralis</b>（单侧蛇形虫草，俗称“僵尸蚂蚁真菌”），它只感染昆虫——最常见的是热带雨林里的木蚁。</p>
+    <p>它的手法很像一部微型惊悚片：孢子落到蚂蚁身上 → 菌丝进入体内 → <b>操控蚂蚁的行为</b>，让它离开蚁群、爬到离地约 25 厘米的叶背 → <b>咬住叶脉</b>（研究者叫它 “death grip”，死亡之咬）→ 蚂蚁死去 → 一根子实体从蚂蚁头部伸出，把孢子撒下去，感染下一批。整套流程，学界叫 <b>behavioural manipulation</b>（行为操控）。</p>
+    <p>过去的研究多在实验室或短期观察里做：看到叶下有尸体，就记录“这里有感染”。但<b>尸体能在叶下留多久</b>，几乎没人系统测过——直到这项在婆罗洲原始雨林里连续跟踪十个月的研究。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>方法：把“一次看见”变成“连续跟踪”。</b>团队（伦敦玛丽女王大学 Tom Fayle 等，论文 2026-12-28 发表在 <b>PeerJ</b>）在马来西亚婆罗洲的原始雨林里划出<b>三块 25 平方米</b>的样方，只统计<b>活植被上、离地 2.2 米以内</b>被虫生真菌感染的节肢动物尸体；在 <b>298 天（约十个月）</b>内回去复查<b>七次</b>，逐具记录种类、高度、位置，并追踪“消失的”与“新出现的”。</p>
+    <p><b>发现一：热带的尸体，居然能挂十个月。</b>高温高湿本该让遗体几天就烂掉，可十个月后回去，很多尸体<b>仍在原来的位置上</b>——蚂蚁尤其久，比其它无脊椎动物都长。论文用生存模型估计：蚂蚁（膜翅目）的中位停留约 <b>413 天</b>，非膜翅目约 <b>240 天</b>；而且<b>挂得越高，留得越久</b>。</p>
+    <p><b>发现二：蚂蚁占了六成以上。</b>在被感染的个体里，蚂蚁占 <b>61.3%</b>，其余是甲虫、蝇、蝽、蜘蛛等；论文共记录 <b>1,760 次观测、417 只个体</b>。</p>
+    <p><b>发现三：结论翻了个面。</b>如果尸体能挂十个月，那么“一片林子里尸体很多”很可能只是<b>几个月的累积</b>，而不是“最近感染率很高”。Fayle 说得很直白：看到大量尸体，可能只说明它们<b>留得久</b>，而不是<b>感染得多</b>。这一句，直接改写了很多“快照式”调查的解读方式。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一、它教你把“看得见”拆成“新增 × 停留”。</b>这是生态学、流行病学乃至库存管理都通用的一条思路：计数型指标背后一定有个“留存时间”，忽略它就会读错。读懂了，你看新闻里的“某地发现大量××”会多问一句“它们在那儿待了多久”。</p>
+    <p><b>二、六级/考研的典型科普结构。</b>“现象 → 机制 → 方法 → 反直觉结果 → 意义”是标准模板；文里 <b>yet / rather than / could mean / still</b> 这些词，正是把“直觉”掰到“证据”的关节，阅读题最爱在这里设问。</p>
+    <p><b>三、故事性强，好记。</b>蚂蚁咬住叶子死去的画面很好记，记画面的时候顺手记住 cling / manipulate / compel / decompose / invertebrate 五个词——这五个词的词根（手、推、放、转、知道）几乎能拆开半本生物类文章。</p>
+    <p><b>四、顺便纠一个流行误解。</b>《最后生还者》的设定很吓人，但真实的虫草菌不感染人。把“虚构的恐怖”和“真实的奇妙”分开，是读科普最实用的一种能力。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果你在一片林子里数到 100 具虫子尸体，你能直接说“这里的感染很严重”吗？还需要知道哪个数字才能下判断？</li>
+        <li>为什么“十个月后还在”这件事，比“发现了新真菌”更值得发一篇论文？（提示：它改变的是别人怎么读数据。）</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Deep in the tropical forests of Malaysian Borneo, scientists have discovered that ants killed by a notorious fungus can remain clinging to plants for at least 10 months after death. The discovery reveals another unsettling detail about the real fungus that inspired the zombie outbreak in HBO’s popular drama The Last of Us, which is set to return in 2027. The findings come from an international study led by a team that included ecologist Dr. Tom Fayle of Queen Mary University of London and published in the journal PeerJ.</p>
+      <div class="zh-trans" id="zh-p1" hidden>在马来西亚婆罗洲的热带雨林深处，科学家发现，被一种臭名昭著的真菌杀死的蚂蚁，死后至少十个月仍能紧抓在植物上。这一发现揭示了又一个令人不安的细节——关于那种启发了 HBO 热门剧集《最后生还者》里僵尸疫情的真实真菌，该剧将于 2027 年回归。这些发现来自一项国际研究，团队中包括伦敦玛丽女王大学的生态学家 Tom Fayle 博士，论文发表在《PeerJ》期刊上。</div>
+      <div class="notes"><span class="note"><b>can remain clinging to plants for at least 10 months after death</b> 死后至少十个月仍能紧抓在植物上（remain ＋ 现在分词表持续状态；cling to 紧抓、附着；at least 至少）</span><span class="note"><b>the real fungus that inspired the zombie outbreak</b> 启发了那场僵尸疫情的真实真菌（inspire 启发、催生；outbreak 爆发、疫情）</span><span class="note"><b>led by a team that included ecologist Dr. Tom Fayle</b> 由一支包括生态学家 Tom Fayle 博士在内的团队领导（be led by 由……领导；include 包括）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Among the most notorious are the “zombie-ant fungi” belonging to the genus Ophiocordyceps. Once inside a worker ant, these fungi manipulate its behavior, compelling it to climb nearby vegetation and firmly grip a plant before dying. What happens next is even more gruesome. A fungal stalk emerges from the dead ant’s head and releases spores into the surrounding environment, giving the fungus an opportunity to infect new victims and repeat the cycle.</p>
+      <div class="zh-trans" id="zh-p2" hidden>其中最臭名昭著的，是属名为 Ophiocordyceps（蛇形虫草属）的“僵尸蚂蚁真菌”。一旦进入一只工蚁体内，这些真菌就会操控它的行为，迫使它爬上附近的植被、紧紧抓住一株植物，然后死去。接下来发生的事更加毛骨悚然：一根真菌子实体从死蚂蚁的头部伸出，把孢子释放到周围环境中，让真菌有机会感染新的受害者，循环往复。</div>
+      <div class="notes"><span class="note"><b>these fungi manipulate its behavior</b> 这些真菌操控它的行为（manipulate 操控；behavior 行为）</span><span class="note"><b>compelling it to climb nearby vegetation and firmly grip a plant</b> 迫使它爬上附近的植被并紧紧抓住一株植物（compel sb to do 迫使某人做；firmly 牢牢地；grip 抓握）</span><span class="note"><b>A fungal stalk emerges from the dead ant's head and releases spores</b> 一根真菌子实体从死蚂蚁的头上长出并释放孢子（stalk 茎、柄；emerge 冒出；release 释放；spore 孢子）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Over 10 months, the researchers conducted seven surveys across three forest plots, each covering 25 square meters. During each visit, they searched vegetation reaching up to 2.2 meters above the ground and recorded every dead arthropod they could find that showed signs of fungal infection. Ants accounted for more than 60% of the infected creatures. The remaining specimens included beetles, flies, true bugs and other arthropods, including spiders.</p>
+      <div class="zh-trans" id="zh-p3" hidden>在十个月里，研究者对三块各 25 平方米的森林样方做了七次调查。每次调查，他们都搜索离地最高 2.2 米以内的植被，并记录下每一只他们能找到的、显示出真菌感染迹象的死亡节肢动物。蚂蚁占被感染生物的一半以上；其余标本包括甲虫、蝇类、真正的蝽类，以及其他节肢动物，其中有蜘蛛。</div>
+      <div class="notes"><span class="note"><b>conducted seven surveys across three forest plots, each covering 25 square meters</b> 在三块各 25 平方米的森林样方上做了七次调查（conduct 开展；survey 调查；plot 地块、样方）</span><span class="note"><b>recorded every dead arthropod they could find that showed signs of fungal infection</b> 记录下每一只他们能找到的、带有真菌感染迹象的死节肢动物（record 记录；arthropod 节肢动物；show signs of 显示出……的迹象）</span><span class="note"><b>The remaining specimens included beetles, flies, true bugs and other arthropods</b> 其余标本包括甲虫、蝇类、真正的蝽类以及其他节肢动物（remaining 其余的；specimen 标本；true bugs 指半翅目“真正的蝽”，区别于口语里的 bug）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">The tropical climate made one discovery particularly surprising. Heat and moisture typically cause animal remains to decompose quickly, yet many of the infected creatures remained in the same positions on the plants where they had died for months. “It was very interesting to see that many of the cadavers were still there when we checked again after 10 months, with ants staying for longer than other invertebrates,” says Koid. “This might be because of the ‘death grip’, where the fungus makes the ant bite onto a leaf before the ant dies.”</p>
+      <div class="zh-trans" id="zh-p4" hidden>热带气候让其中一个发现格外令人意外。高温与潮湿通常会让动物遗体迅速分解，然而许多被感染的生物，仍停留在它们死去时所在的那株植物的同一位置上，一停就是好几个月。“十个月后再去检查，许多尸体还在那里，这非常有意思；而且蚂蚁停留的时间比其它无脊椎动物更长，”Koid 说，“这可能是因为那记‘死亡之咬’——真菌让蚂蚁在死前咬住一片叶子。”</div>
+      <div class="notes"><span class="note"><b>Heat and moisture typically cause animal remains to decompose quickly</b> 高温与潮湿通常会让动物遗体迅速分解（moisture 湿气；cause sth to do 使某物……；remains 遗体；decompose 分解）</span><span class="note"><b>remained in the same positions on the plants where they had died</b> 仍停留在它们死去时所在植物的同一位置（remain 保持；the same … where 定语从句）</span><span class="note"><b>where the fungus makes the ant bite onto a leaf before the ant dies</b> 真菌让蚂蚁在死前咬住一片叶子（where 引导定语从句解释“死亡之咬”；bite onto 咬住）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The discovery that infected bodies can remain visible for so many months could change how scientists estimate the frequency of fungal infections in the wild. A forest filled with dead insects may reflect months of accumulated deaths, even if relatively few new infections are occurring. “Our finding is useful because it allows better interpretation of studies that only took a ‘snapshot’ of the insect-killing fungi present at a single time,” says Fayle. “Our work indicates that seeing lots of infected cadavers could mean that they stay for a long time in the environment, rather than showing that there is a high rate of infection.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>被感染的尸体能在野外可见这么久，这一发现可能会改变科学家对真菌感染频率的估计：一片布满死昆虫的森林，可能反映的是好几个月累积起来的死亡，即便新感染其实并不多。Fayle 说：“我们的发现有用，因为它能让人们更好地解读那些只对某一时刻存在的杀虫真菌拍了一张‘快照’的研究。我们的工作表明，看到大量被感染的尸体，可能只是说明它们会在环境中停留很久，而不是说明感染率很高。”</div>
+      <div class="notes"><span class="note"><b>could change how scientists estimate the frequency of fungal infections in the wild</b> 可能会改变科学家对野外真菌感染频率的估计（estimate 估计；frequency 频率；in the wild 在野外）</span><span class="note"><b>may reflect months of accumulated deaths</b> 可能反映的是好几个月累积起来的死亡（reflect 反映；accumulated 累积的）</span><span class="note"><b>of the insect-killing fungi present at a single time</b> 某一时刻存在的杀虫真菌的（present 存在的；at a single time 在某一时点）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">notorious</td><td class="ph">/nəˈtɔːriəs/</td><td class="pos">adj.</td><td>臭名昭著的；声名狼藉的</td><td class="ex">ants killed by a notorious fungus can remain clinging to plants for at least 10 months after death</td></tr>
+        <tr><td class="vw">cling</td><td class="ph">/klɪŋ/</td><td class="pos">v.</td><td>紧抓；附着；粘住；（对观念等）固守</td><td class="ex">can remain clinging to plants for at least 10 months after death</td></tr>
+        <tr><td class="vw">unsettling</td><td class="ph">/ʌnˈsetlɪŋ/</td><td class="pos">adj.</td><td>令人不安的；使人心里不踏实的</td><td class="ex">The discovery reveals another unsettling detail about the real fungus</td></tr>
+        <tr><td class="vw">outbreak</td><td class="ph">/ˈaʊtbreɪk/</td><td class="pos">n.</td><td>（疾病、战争、疫情）爆发；突然发生</td><td class="ex">the real fungus that inspired the zombie outbreak in HBO's popular drama The Last of Us</td></tr>
+        <tr><td class="vw">ecologist</td><td class="ph">/ɪˈkɒlədʒɪst/</td><td class="pos">n.</td><td>生态学家</td><td class="ex">a team that included ecologist Dr. Tom Fayle of Queen Mary University of London</td></tr>
+        <tr><td class="vw">genus</td><td class="ph">/ˈdʒiːnəs/</td><td class="pos">n.</td><td>（生物分类）属（复数 genera）</td><td class="ex">belonging to the genus Ophiocordyceps</td></tr>
+        <tr><td class="vw">manipulate</td><td class="ph">/məˈnɪpjuleɪt/</td><td class="pos">v.</td><td>操控；操纵；（熟练地）操作；篡改</td><td class="ex">these fungi manipulate its behavior</td></tr>
+        <tr><td class="vw">compel</td><td class="ph">/kəmˈpel/</td><td class="pos">v.</td><td>迫使；强迫；使不得不</td><td class="ex">compelling it to climb nearby vegetation and firmly grip a plant</td></tr>
+        <tr><td class="vw">vegetation</td><td class="ph">/ˌvedʒəˈteɪʃn/</td><td class="pos">n.</td><td>植被；（某一地区的）植物</td><td class="ex">climb nearby vegetation and firmly grip a plant</td></tr>
+        <tr><td class="vw">gruesome</td><td class="ph">/ˈɡruːsəm/</td><td class="pos">adj.</td><td>令人毛骨悚然的；可怕的</td><td class="ex">What happens next is even more gruesome.</td></tr>
+        <tr><td class="vw">stalk</td><td class="ph">/stɔːk/</td><td class="pos">n.</td><td>茎；柄；（真菌）子实体柄</td><td class="ex">A fungal stalk emerges from the dead ant's head and releases spores</td></tr>
+        <tr><td class="vw">spore</td><td class="ph">/spɔː(r)/</td><td class="pos">n.</td><td>孢子</td><td class="ex">releases spores into the surrounding environment</td></tr>
+        <tr><td class="vw">decompose</td><td class="ph">/ˌdiːkəmˈpəʊz/</td><td class="pos">v.</td><td>分解；腐烂；（使）瓦解</td><td class="ex">Heat and moisture typically cause animal remains to decompose quickly</td></tr>
+        <tr><td class="vw">cadaver</td><td class="ph">/kəˈdævə(r)/</td><td class="pos">n.</td><td>尸体（尤指供解剖、研究或案发现场的）</td><td class="ex">many of the cadavers were still there when we checked again after 10 months</td></tr>
+        <tr><td class="vw">invertebrate</td><td class="ph">/ɪnˈvɜːtɪbrət/</td><td class="pos">n./adj.</td><td>无脊椎动物；无脊椎的</td><td class="ex">with ants staying for longer than other invertebrates</td></tr>
+        <tr><td class="vw">snapshot</td><td class="ph">/ˈsnæpʃɒt/</td><td class="pos">n.</td><td>快照；某一时刻的片段（比喻）</td><td class="ex">of the insect-killing fungi present at a single time</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-notorious">
+    <h3 class="fw-h"><span class="fw-w">1. notorious</span><span class="fw-ph">/nəˈtɔːriəs/</span><span class="fw-pos">adj.</span><span class="fw-zh">臭名昭著的；声名狼藉的；出了名的（多指坏名声）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">not</span>（知道、被认出，拉丁 notus“已知的”）＋ <span class="k-suf">-orius</span>（晚期拉丁形容词后缀）＋ <span class="k-suf">-ous</span>（……的）。字面义：人人都知道的 → 出了名的；落到今天多半指坏名声 → 臭名昭著的。</p><div class="wt"><div class="wt-root"><b>拉丁 noscere / notus · 知道、被认出来 ｜ 词干 not- / nosc- / gnos-</b><span>known —— 一个人人都知道的名字，往往不是好名声</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>not- · 知道</b><span>not 知道 · -ice 名词 · -able …的 · -ify 使…</span></div>
+<div class="wt-card"><div class="wt-cw">notice</div><div class="wt-bd"><span class="k-rt">not</span>（知道）＋ <span class="k-suf">-ice</span>（名词）</div><div class="wt-m">注意到；通知；告示</div></div>
+<div class="wt-card"><div class="wt-cw">notable</div><div class="wt-bd"><span class="k-rt">not</span>（知道）＋ <span class="k-suf">-able</span>（值得…的）</div><div class="wt-m">值得注意的；显著的；名人</div></div>
+<div class="wt-card"><div class="wt-cw">notify</div><div class="wt-bd"><span class="k-rt">not</span>（知道）＋ <span class="k-suf">-ify</span>（使…）</div><div class="wt-m">使别人知道 → 通知；告知</div></div>
+<div class="wt-card"><div class="wt-cw">notion</div><div class="wt-bd"><span class="k-rt">not</span>（知道）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">脑中的一个“知道” → 概念；想法</div></div>
+<div class="wt-note"><b>词根画面</b><span>notice 是“知道”这个动作本身；notify 是“让别人知道”</span><span>notable 是“值得被知道”；notion 是“脑子里的那个知道”</span><span>所有 not- 开头的常用词，几乎都在“知道/标记”这条线上</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>nosc- / gnos- · 认得（同族）</b><span>co- 加强 · dia- 彻底 · re- 再 · i- 不</span></div>
+<div class="wt-card"><div class="wt-cw">recognize</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">cogn</span>（知道）＋ <span class="k-suf">-ize</span>（动词）</div><div class="wt-m">再认出来 → 认出；承认</div></div>
+<div class="wt-card"><div class="wt-cw">diagnose</div><div class="wt-bd"><span class="k-pre">dia-</span>（彻底）＋ <span class="k-rt">gnos</span>（知道）＋ <span class="k-suf">-e</span></div><div class="wt-m">彻底弄清楚 → 诊断</div></div>
+<div class="wt-card"><div class="wt-cw">cognition</div><div class="wt-bd"><span class="k-pre">co-</span>（加强）＋ <span class="k-rt">gnit</span>（知道）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">认知（第 44 期精读词，同一条根）</div></div>
+<div class="wt-card"><div class="wt-cw">ignore</div><div class="wt-bd"><span class="k-pre">i-</span>（不）＋ <span class="k-rt">gnor</span>（知道）</div><div class="wt-m">字面“不知道”→ 不理；忽视</div></div>
+<div class="wt-note"><b>彩蛋</b><span>拉丁有两个写法：noscere 和 gnoscere，只差一个 g，进英语后分成 not- 和 -gnit-/-gnos- 两串</span><span>所以 notice 和 cognition 是“亲戚”：一个走日常，一个走学术</span><span>第 44 期学的 cognition、diagnose 都在这一枝上</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>notori- · 出了名</b><span>notor 闻名 · -ious …的 · -ety 名词 · -ly 副词</span></div>
+<div class="wt-card hi"><div class="wt-cw">notorious <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">not</span>（知道）＋ <span class="k-suf">-orius</span>＋ <span class="k-suf">-ous</span></div><div class="wt-m">臭名昭著的；出了名的（原文 a notorious fungus）</div></div>
+<div class="wt-card"><div class="wt-cw">notoriety</div><div class="wt-bd"><span class="k-rt">notori</span>（闻名）＋ <span class="k-suf">-ety</span>（名词）</div><div class="wt-m">臭名；声名狼藉（因坏事上新闻）</div></div>
+<div class="wt-card"><div class="wt-cw">notoriously</div><div class="wt-bd"><span class="k-rt">notori</span>＋ <span class="k-suf">-ous</span>＋ <span class="k-suf">-ly</span>（副词）</div><div class="wt-m">众所周知地（常接“难、慢、不可靠”）</div></div>
+<div class="wt-note"><b>搭配</b><span>a notorious fungus / criminal / case 臭名昭著的真菌 / 罪犯 / 案件</span><span>be notorious for 以……臭名远扬（≠ famous for）</span><span>notoriously difficult / slow / unreliable 出了名地难 / 慢 / 不可靠</span><span>注意：notorious 几乎没有褒义；想夸人请用 famous / renowned / celebrated</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · know（知道）＋ notice（注意到）。</b>拉丁语 noscere（gnoscere 的变体）是“开始知道、认识”，它的过去分词 notus 就是“已知的”。晚期拉丁 notorius 意为“众所周知的”，16 世纪进入英语时还只是中性词：a notorious fact 就是“人人皆知的事实”。</p><p><b>历史演变。</b>到了 19 世纪，notorious 基本固定在“因坏事出名”这一层：a notorious liar、a notorious slum。名词 notoriety（臭名）与 fame（名声）形成对照：fame 可以靠好事，notoriety 几乎只能靠坏事或丑闻。<b>文化/科学彩蛋：</b>法律里有个短语 <b>notorious possession</b>（公开、众所周知地占有），是“逆权占有”（adverse possession）的构成要件之一——这里的 notorious 又回到“公开、人人知道”的老意思，不带贬义。科普写作里它常用来形容病原体、害虫和骗局：a notorious pathogen（臭名昭著的病原体）。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>famous or well known, typically for some bad quality or deed.</p><p><b>基本义 → 衍生义。</b>① 人/机构因坏事出名：a notorious criminal；② 地方/场所：a notorious neighbourhood；③ 事物“出了名地难对付”：a notorious problem、notoriously difficult；④ 中性旧义“公开、人人皆知”（法律文书）；⑤ 名词 notoriety：臭名、因丑闻而知名。</p><ul class="fw-ex"><li>ants killed by a notorious fungus can remain clinging to plants for at least 10 months after death<span>原文：被一种臭名昭著的真菌杀死的蚂蚁，死后至少十个月仍能紧抓在植物上。</span></li><li>The trail is notorious for sudden storms in summer.<span>这条徒步路线以夏天突来的暴风雨而出名（不是好名声）。</span></li><li>Sugar is notoriously hard to give up.<span>糖出了名地难戒。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>infamous（臭名昭著的，语气更重，多指罪行与恶行）；famous（著名的，可褒可中性）；well-known（众所周知的，中性）；celebrated（备受赞誉的，褒义）。tip：新闻里 infamous 比 notorious 更狠；notorious 还留着一点“大家都知道”的中性底色。</p><p><b>反义 · </b>obscure（默默无闻的）；unknown（不为人知的）；anonymous（匿名的、无名的）；respected（受尊敬的）；reputable（名声好的）。</p><p><b>形近 / 易混 · </b><b>notorious</b>（adj. 臭名昭著的）vs. <b>notable</b>（adj. 显著的、值得注意的，中性偏褒）vs. <b>noticeable</b>（adj. 显而易见的）vs. <b>notion</b>（n. 概念）vs. <b>notoriety</b>（n. 臭名）。tip：not- 都是“知道”，差别在结尾：-able 值得注意（中性）、-ious 出了名（多半是坏名）、-ion 是脑子里的概念。</p></div>
+  </article>
+
+  <article class="fw" id="fw-manipulate">
+    <h3 class="fw-h"><span class="fw-w">2. manipulate</span><span class="fw-ph">/məˈnɪpjuleɪt/</span><span class="fw-pos">v.</span><span class="fw-zh">操控；操纵；（熟练地）操作；篡改</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">mani</span>（手，拉丁 manus）＋ <span class="k-rt">pul</span>（一把、满握，拉丁 plere“填满”→ manipulus 一把）＋ <span class="k-suf">-ate</span>（动词后缀）。字面义：用手一把抓起来摆弄 → 熟练操作 → 操控、操纵。</p><div class="wt"><div class="wt-root"><b>拉丁 manus（手）＋ plere（填满）｜ 词干 man- / manip-</b><span>handful —— 一把抓在手里，就能随便摆弄</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>man- · 手</b><span>man 手 · -ual …的 · -script 写 · -facture 做</span></div>
+<div class="wt-card"><div class="wt-cw">manual</div><div class="wt-bd"><span class="k-rt">man</span>（手）＋ <span class="k-suf">-ual</span>（…的）</div><div class="wt-m">手册；手动的（manual work 手工活）</div></div>
+<div class="wt-card"><div class="wt-cw">manuscript</div><div class="wt-bd"><span class="k-rt">manu</span>（手）＋ <span class="k-suf">-script</span>（写）</div><div class="wt-m">手写的稿子 → 手稿；原稿</div></div>
+<div class="wt-card"><div class="wt-cw">manufacture</div><div class="wt-bd"><span class="k-rt">manu</span>（手）＋ <span class="k-suf">-fact</span>（做）＋ <span class="k-suf">-ure</span>（名词）</div><div class="wt-m">用手做出来 → 制造；制造业</div></div>
+<div class="wt-card"><div class="wt-cw">manicure</div><div class="wt-bd"><span class="k-rt">mani</span>（手）＋ <span class="k-suf">-cure</span>（护理）</div><div class="wt-m">修指甲；手部护理</div></div>
+<div class="wt-note"><b>词根画面</b><span>man- 开头的常用词，几乎都跟“手”有关：manual 用手做、manuscript 手写、manufacture 手工制造</span><span>manufacture 今天指机器大批量生产，字面却是“用手做”——工业革命把词义放大了</span><span>manicure 是“护理手”，pedicure 是“护理脚”（ped- 脚）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>manip- · 一把、摆弄</b><span>manip 摆弄 · -ulate 动词 · -ation 名词 · -ative …的</span></div>
+<div class="wt-card hi"><div class="wt-cw">manipulate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">mani</span>（手）＋ <span class="k-rt">pul</span>（一把）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">操控；操纵（原文 manipulate its behavior）</div></div>
+<div class="wt-card"><div class="wt-cw">manipulation</div><div class="wt-bd"><span class="k-rt">manipul</span>（摆弄）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">操控；操纵；（医）手法操作</div></div>
+<div class="wt-card"><div class="wt-cw">manipulative</div><div class="wt-bd"><span class="k-rt">manipul</span>（摆弄）＋ <span class="k-suf">-ative</span>（…的）</div><div class="wt-m">善于操控别人的（贬义，形容人）</div></div>
+<div class="wt-note"><b>搭配</b><span>manipulate its behavior / the ant 操控它的行为 / 这只蚂蚁（原文）</span><span>manipulate data / accounts / public opinion 篡改数据 / 账目 / 操纵舆论</span><span>manipulative behaviour 操控型行为（心理/教育里常指情感操控）</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>mani- · 用手处理（经法语、意大利语）</b><span>manage 驾驭 · maneuver 机动 · emancipate 解放</span></div>
+<div class="wt-card"><div class="wt-cw">manage</div><div class="wt-bd">意大利语 <span class="k-rt">maneggiare</span>（用手驾驭马）→ manage</div><div class="wt-m">管理；设法做到（本义是“用手控制马”）</div></div>
+<div class="wt-card"><div class="wt-cw">maneuver</div><div class="wt-bd">法语 <span class="k-rt">manœuvre</span>（main 手 ＋ œuvre 工作）</div><div class="wt-m">机动；策略手段；操纵</div></div>
+<div class="wt-card"><div class="wt-cw">emancipate</div><div class="wt-bd"><span class="k-pre">e-</span>（出）＋ <span class="k-rt">man</span>（手）＋ <span class="k-suf">-cip</span>（抓，capere）＋ <span class="k-suf">-ate</span></div><div class="wt-m">从别人手里放出来 → 解放</div></div>
+<div class="wt-note"><b>彩蛋</b><span>manage 最初是“驯马”：用手把马控制住，后来才变成“管理公司”</span><span>emancipate 字面是“从某人的手里拿出来”，所以 emancipation 是“解放”</span><span>maneuver 的美式拼写少了 o，英式写 manoeuvre</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · hand（手）。</b>拉丁语 manus 是“手”。由它派生的 manipulus 本义是“一把”（一把草、一把麦穗），罗马军队里也用它指一个“小队”。动词 manipulare 就是“用手一把一把地处理”，18 世纪经法语进入英语，最初专指化学实验和外科手术里的“手法操作”。</p><p><b>历史演变。</b>因为“手法”可以很轻巧、也可以很隐蔽，19 世纪起 manipulate 引申出“通过手段影响他人”：manipulate public opinion（操纵舆论）、manipulate the market（操纵市场）。今天它的贬义最常用：<b>manipulate data</b>（篡改数据）、<b>manipulative person</b>（善于操控别人的人）。<b>文化/科学彩蛋：</b>生物学里把真菌让蚂蚁爬到特定位置、咬住叶脉再死去的现象叫 <b>behavioural manipulation</b>（行为操控），本期原文用的正是这个词的动词形式：these fungi manipulate its behavior。另一个同根词 <b>emancipate</b>（解放）字面是“从手里拿出来”（e- 出 ＋ man- 手 ＋ cap- 抓），跟“操控”正好相反。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to control or influence a person or situation cleverly, often in a dishonest way; to handle or operate something skillfully.</p><p><b>基本义 → 衍生义。</b>① 熟练操作（工具、机器、关节）：manipulate a microscope；② 操控行为/情绪（生物、心理）：manipulate behaviour；③ 操纵舆论、市场：manipulate prices / opinion；④ 篡改（数据、账目）：manipulate figures；⑤ 医学手法：spinal manipulation（脊柱推拿）；⑥ 名词 manipulation、形容词 manipulative。</p><ul class="fw-ex"><li>these fungi manipulate its behavior<span>原文：这些真菌操控它的行为。</span></li><li>Critics say the company manipulated the safety data.<span>批评者说这家公司篡改了安全数据。</span></li><li>She manipulated the conversation so that he would admit the mistake.<span>她巧妙地把对话引到那儿，让他自己承认错误（带贬义）。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>control（控制，最中性）；influence（影响，温和、不一定有恶意）；handle（操作、处理，中性）；rig（操纵选举/价格，口语，明确违法）；steer（引导，比 manipulate 轻）。tip：manipulate 的关键味道是“暗中、用手段、不光明”，说“熟练操作器械”时反而不带贬义。</p><p><b>反义 · </b>leave alone（不去动）；let be（任其自然）；respect（尊重其自主）；liberate（解放，与“操控”相反）；emancipate（使摆脱控制）。</p><p><b>形近 / 易混 · </b><b>manipulate</b>（v. 操控）vs. <b>manual</b>（adj./n. 手动的；手册）vs. <b>maneuver</b>（v./n. 机动、策略）vs. <b>emancipate</b>（v. 解放）vs. <b>manicure</b>（n./v. 修指甲）。tip：mani- 是“手”，-pul- 是“一把”；看到 -pul- 就想到“抓在手里摆弄”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-compel">
+    <h3 class="fw-h"><span class="fw-w">3. compel</span><span class="fw-ph">/kəmˈpel/</span><span class="fw-pos">v.</span><span class="fw-zh">迫使；强迫；使不得不；引起（敬佩、注意等）</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">com-</span>（一起、加强）＋ <span class="k-rt">pel</span>（推、驱，拉丁 pellere“推、赶”）＋ <span class="k-suf">-e</span>（动词收尾）。字面义：把人一起往前推 → 迫使；使不得不。</p><div class="wt"><div class="wt-root"><b>拉丁 pellere / pulsus · 推、驱、打 ｜ 词干 pel- / puls-</b><span>to drive —— 往前推一步，人就不得不走</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>pel- · 推、驱（四个方向）</b><span>ex- 出 · pro- 向前 · re- 回 · im- 向内</span></div>
+<div class="wt-card"><div class="wt-cw">expel</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">推出去 → 驱逐；开除</div></div>
+<div class="wt-card"><div class="wt-cw">propel</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">向前推 → 推进；驱动</div></div>
+<div class="wt-card"><div class="wt-cw">repel</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">推回去 → 击退；排斥；令人反感</div></div>
+<div class="wt-card"><div class="wt-cw">impel</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">pel</span>（推）</div><div class="wt-m">从内心推 → 驱使；促使</div></div>
+<div class="wt-note"><b>词根画面</b><span>同一个“推”，换个前缀就换个方向：ex 推出、pro 前推、re 推回、im 往心里推</span><span>expel a student 开除学生；repel insects 驱虫；propel a boat 推动船</span><span>impel 偏“内心的冲动”，compel 偏“外部的强制”——这是考试常考的一对</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>puls- · 推打（同根另一形）</b><span>puls 推打 · im- 向内 · -e 名词 · -ate 动词</span></div>
+<div class="wt-card"><div class="wt-cw">impulse</div><div class="wt-bd"><span class="k-pre">im-</span>（向内）＋ <span class="k-rt">puls</span>（推）＋ <span class="k-suf">-e</span></div><div class="wt-m">内心的推动 → 冲动；脉冲</div></div>
+<div class="wt-card"><div class="wt-cw">pulse</div><div class="wt-bd">拉丁 <span class="k-rt">pulsus</span>（推送、搏动）</div><div class="wt-m">脉搏；脉冲；（v.）搏动</div></div>
+<div class="wt-card"><div class="wt-cw">pulsate</div><div class="wt-bd"><span class="k-rt">puls</span>（推打）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">有节奏地搏动；跳动</div></div>
+<div class="wt-note"><b>彩蛋</b><span>pulse 就是“血被心脏推一下”：同一个 puls-</span><span>impulse buying 冲动消费；on impulse 一时冲动</span><span>compulsory（强制的）也在这条线上：com ＋ puls ＋ ory</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>compel- · 逼着</b><span>com- 加强 · pel 推 · -ing …的 · -ion 名词 · -ory …的</span></div>
+<div class="wt-card hi"><div class="wt-cw">compel <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">com-</span>（加强）＋ <span class="k-rt">pel</span>（推）＋ <span class="k-suf">-e</span></div><div class="wt-m">迫使；使不得不（原文 compelling it to climb）</div></div>
+<div class="wt-card"><div class="wt-cw">compelling</div><div class="wt-bd"><span class="k-pre">com-</span>＋ <span class="k-rt">pel</span>＋ <span class="k-suf">-ing</span>（…的）</div><div class="wt-m">强有力的；令人信服的；引人入胜的</div></div>
+<div class="wt-card"><div class="wt-cw">compulsion</div><div class="wt-bd"><span class="k-pre">com-</span>＋ <span class="k-rt">puls</span>＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">强迫；难以抗拒的冲动</div></div>
+<div class="wt-card"><div class="wt-cw">compulsory</div><div class="wt-bd"><span class="k-pre">com-</span>＋ <span class="k-rt">puls</span>＋ <span class="k-suf">-ory</span>（…的）</div><div class="wt-m">强制的；义务的（compulsory education 义务教育）</div></div>
+<div class="wt-note"><b>搭配</b><span>compel sb to do sth 迫使某人做某事（原文 compelling it to climb）</span><span>feel compelled to do 觉得不得不做（心里被推着）</span><span>compelling evidence / reason / story 有力证据 / 充分理由 / 引人入胜的故事</span><span>compulsory 只用于制度、课程、措施；compelling 用于证据和故事</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · drive、push（推、赶）。</b>拉丁语 pellere 是“推、赶、驱使”，过去分词 pulsus 给了英语 puls- 这一串（pulse、impulse、compulsion）。compellere 由 com-（一起、加强）＋ pellere 构成，本义是“赶到一处、逼着走”，14 世纪进入英语时就是“强迫”。</p><p><b>历史演变。</b>“强迫”这层意思一直没变；但它的现在分词 <b>compelling</b> 在 20 世纪长出了新用法：compelling evidence（令人信服的证据）、a compelling story（让人非读下去不可的故事）——都是“逼着你相信/读下去”。<b>文化/科学彩蛋：</b>本期原文写真菌“compelling it to climb nearby vegetation”，用的正是“逼着它往上爬”的本义；而心理学里的 <b>compulsion</b>（强迫行为，如反复洗手）和 <b>compulsory</b>（义务教育）是同一根长出的两个分支，一个向内、一个向外。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to force someone to do something; to make something happen because of need or pressure; (compelling) very convincing, interesting, or attention-grabbing.</p><p><b>基本义 → 衍生义。</b>① 迫使某人：compel sb to do；② 情形所迫：circumstances compelled us to act；③ 引起（敬意、注意）：compel attention / respect；④ 形容词 compelling：有说服力的、引人入胜的；⑤ 名词 compulsion：强迫、冲动；⑥ 形容词 compulsory：强制的、义务的。</p><ul class="fw-ex"><li>compelling it to climb nearby vegetation and firmly grip a plant<span>原文：迫使它爬上附近的植被、紧紧抓住一株植物。</span></li><li>Rising rents compelled the family to move.<span>房租上涨迫使这家人搬家。</span></li><li>He felt compelled to tell the truth.<span>他觉得不得不说实话。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>force（强迫，最直接、可带暴力）；oblige（使有义务、使不得不，较正式）；require（要求，多指规章）；drive（驱使，偏内在动机）；pressure（施压，程度较轻）。tip：compel 偏书面，常出现在“证据/理由/情形”作主语的句子里。</p><p><b>反义 · </b>allow（允许）；permit（准许）；let（让）；free（使自由）；deter（劝阻，反向用力）。</p><p><b>形近 / 易混 · </b><b>compel</b>（v. 迫使）vs. <b>impel</b>（v. 驱使，来自内心）vs. <b>expel</b>（v. 驱逐）vs. <b>propel</b>（v. 推进）vs. <b>repel</b>（v. 击退）vs. <b>compulsory</b>（adj. 强制的）。tip：com- 一起/加强、im- 向内、ex- 出、pro- 向前、re- 回——前缀定方向，pel 都是“推”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-decompose">
+    <h3 class="fw-h"><span class="fw-w">4. decompose</span><span class="fw-ph">/ˌdiːkəmˈpəʊz/</span><span class="fw-pos">v.</span><span class="fw-zh">分解；腐烂；（使）瓦解</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">de-</span>（向下、去掉、反向）＋ <span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pos</span>（放置，拉丁 ponere“放”）＋ <span class="k-suf">-e</span>。字面义：把放在一起的东西拆开 → 分解；腐烂。</p><div class="wt"><div class="wt-root"><b>拉丁 ponere / positus · 放、置 ｜ 词干 pos- / pon-</b><span>to put —— 放一起是 compose，拆开来是 decompose</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>pos- · 放</b><span>com- 一起 · ex- 出 · im- 压上 · -ition 名词</span></div>
+<div class="wt-card"><div class="wt-cw">compose</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pos</span>（放）＋ <span class="k-suf">-e</span></div><div class="wt-m">放在一起 → 组成；创作（乐曲）</div></div>
+<div class="wt-card"><div class="wt-cw">expose</div><div class="wt-bd"><span class="k-pre">ex-</span>（出）＋ <span class="k-rt">pos</span>（放）＋ <span class="k-suf">-e</span></div><div class="wt-m">放到外面 → 暴露；揭露</div></div>
+<div class="wt-card"><div class="wt-cw">impose</div><div class="wt-bd"><span class="k-pre">im-</span>（压上）＋ <span class="k-rt">pos</span>（放）＋ <span class="k-suf">-e</span></div><div class="wt-m">压到别人身上 → 强加；征收</div></div>
+<div class="wt-card"><div class="wt-cw">position</div><div class="wt-bd"><span class="k-rt">posit</span>（放）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">被放的地方 → 位置；立场</div></div>
+<div class="wt-note"><b>词根画面</b><span>compose 把零件放到一起；expose 把东西放到外面；impose 把负担压上去</span><span>composer 作曲家 = “把音符放在一起的人”</span><span>position 就是“被放在那儿”的地方</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>pon- · 放（同族另一形）</b><span>post- 后 · com- 一起 · de- 下 · -ent 名词</span></div>
+<div class="wt-card"><div class="wt-cw">postpone</div><div class="wt-bd"><span class="k-pre">post-</span>（在后）＋ <span class="k-rt">pon</span>（放）＋ <span class="k-suf">-e</span></div><div class="wt-m">往后放 → 推迟；延期</div></div>
+<div class="wt-card"><div class="wt-cw">component</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pon</span>（放）＋ <span class="k-suf">-ent</span>（名词）</div><div class="wt-m">放到一起的部件 → 成分；组件</div></div>
+<div class="wt-card"><div class="wt-cw">deposit</div><div class="wt-bd"><span class="k-pre">de-</span>（向下）＋ <span class="k-rt">pos</span>（放）＋ <span class="k-suf">-it</span></div><div class="wt-m">放下去 → 沉积；存款；押金</div></div>
+<div class="wt-card"><div class="wt-cw">compost</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pos</span>（放）＋ <span class="k-suf">-t</span></div><div class="wt-m">堆在一起 → 堆肥；混合肥料</div></div>
+<div class="wt-note"><b>彩蛋</b><span>compost（堆肥）和 compose 同根：把落叶堆在一起，让它慢慢分解</span><span>deposit 既指“地质沉积”，也指“银行存款”——都是“放下去”</span><span>postpone 字面是“放到后面”，所以是“推迟”不是“取消”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>decom- · 拆开</b><span>de- 反向 · com 一起 · -ition 名词 · -er 者</span></div>
+<div class="wt-card hi"><div class="wt-cw">decompose <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">de-</span>（反向）＋ <span class="k-pre">com-</span>（一起）＋ <span class="k-rt">pos</span>（放）</div><div class="wt-m">分解；腐烂（原文 decompose quickly）</div></div>
+<div class="wt-card"><div class="wt-cw">decomposition</div><div class="wt-bd"><span class="k-rt">decompos</span>＋ <span class="k-suf">-ition</span>（名词）</div><div class="wt-m">分解（作用）；（法医）尸体分解阶段</div></div>
+<div class="wt-card"><div class="wt-cw">decomposer</div><div class="wt-bd"><span class="k-rt">decompos</span>＋ <span class="k-suf">-er</span>（…者）</div><div class="wt-m">分解者（细菌、真菌等）</div></div>
+<div class="wt-card"><div class="wt-cw">biodegradable</div><div class="wt-bd"><span class="k-rt">bio</span>（生物）＋ <span class="k-rt">de</span>＋ <span class="k-rt">grad</span>（步、级）＋ <span class="k-suf">-able</span></div><div class="wt-m">可生物降解的（能被微生物分解）</div></div>
+<div class="wt-note"><b>搭配</b><span>decompose quickly / slowly 迅速 / 缓慢分解（原文）</span><span>decomposition rate 分解速率（生态学常用指标）</span><span>法医的 decomposition 阶段用来推断死亡时间，和本期“尸体能留多久”正好对照</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · put、place（放）。</b>拉丁语 ponere 是“放、置”，过去分词 positus。componere 是“放到一起”，也就是 compose（组成、创作）；decomponere 则是“拆开来”，英语在 18 世纪用它描述化学上的“把化合物分解成元素”。</p><p><b>历史演变。</b>19 世纪，随着生物学发展，decompose 从化学走进自然：落叶、遗体、垃圾“分解、腐烂”。今天它同时保留两条线：<b>化学分解</b>（decomposition reaction）与<b>生物分解</b>（decomposers 分解者）。<b>文化/科学彩蛋：</b><b>compost</b>（堆肥）与 compose 同根——把有机物“放在一起”，靠微生物慢慢分解成肥料；法医学里 <b>decomposition</b> 分为新鲜、膨胀、腐败、后腐败、干化等阶段，是推断死亡时间的重要依据，而本期研究的“尸体在叶下停留十个月”正是对这一常识的反例：在热带，本该几天就烂掉的东西，因为有真菌“固定”在叶上，硬是留了很久。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to decay, or to break down into smaller parts, especially through natural chemical processes; to separate something into its parts.</p><p><b>基本义 → 衍生义。</b>① 生物遗体腐烂：remains decompose；② 化学分解：water decomposes into hydrogen and oxygen；③ 使瓦解、拆分（抽象）：decompose a problem into steps；④ 名词 decomposition：分解作用、分解阶段；⑤ decomposer：分解者；⑥ biodegradable：可生物降解的。</p><ul class="fw-ex"><li>Heat and moisture typically cause animal remains to decompose quickly<span>原文：高温与潮湿通常会让动物遗体迅速分解。</span></li><li>Plastic bottles can take centuries to decompose.<span>塑料瓶可能要几个世纪才能分解。</span></li><li>The teacher decomposed the task into four small steps.<span>老师把这个任务拆成四个小步骤。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>decay（腐烂，也用于牙齿、放射性物质）；rot（腐烂，口语、气味更重）；break down（拆开、失效，最通用）；disintegrate（瓦解、碎裂）。tip：科学写作偏好 decompose，因为它中性、可量化。</p><p><b>反义 / 相对概念 · </b>compose（组成，构词上正相反）；build up（积累）；synthesize（合成）；preserve（保存不腐，如防腐处理）；conserve（保存）。</p><p><b>形近 / 易混 · </b><b>decompose</b>（v. 分解）vs. <b>discompose</b>（v. 使不安、使慌乱，完全不同）vs. <b>compose</b>（v. 组成、创作）vs. <b>compost</b>（n. 堆肥）vs. <b>decomposition</b>（n. 分解）。tip：de- 是“反向/向下”，所以 decompose 是“拆开”；dis- 常表“打散”，discompose 是“把心打乱”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-invertebrate">
+    <h3 class="fw-h"><span class="fw-w">5. invertebrate</span><span class="fw-ph">/ɪnˈvɜːtɪbrət/</span><span class="fw-pos">n./adj.</span><span class="fw-zh">无脊椎动物；无脊椎的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">in-</span>（不、无）＋ <span class="k-rt">vertebr</span>（脊椎，拉丁 vertebra“可转动的骨节”，源自 vertere“转”）＋ <span class="k-suf">-ate</span>（形容词/名词后缀）。字面义：没有脊椎的 → 无脊椎动物。</p><div class="wt"><div class="wt-root"><b>拉丁 vertere / versus · 转 ｜ 词干 vert- / vers- / vertebr-</b><span>to turn —— 一节节能转动的骨头，就是脊椎</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>vert- · 转</b><span>con- 彻底 · re- 回 · di- 分开 · -ible …的</span></div>
+<div class="wt-card"><div class="wt-cw">convert</div><div class="wt-bd"><span class="k-pre">con-</span>（彻底）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">彻底转过来 → 转变；改宗；转换</div></div>
+<div class="wt-card"><div class="wt-cw">reverse</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">转回去 → 反转；倒退；相反</div></div>
+<div class="wt-card"><div class="wt-cw">versatile</div><div class="wt-bd"><span class="k-rt">vers</span>（转）＋ <span class="k-suf">-atile</span>（能…的）</div><div class="wt-m">能转向各处的 → 多才多艺的；多用途的</div></div>
+<div class="wt-card"><div class="wt-cw">divert</div><div class="wt-bd"><span class="k-pre">di-</span>（分开）＋ <span class="k-rt">vert</span>（转）</div><div class="wt-m">转开 → 转移；使分心</div></div>
+<div class="wt-note"><b>词根画面</b><span>vert/vers 就是“转”：con 转个方向、re 转回来、di 转开</span><span>reverse 是“转回去”，所以倒车叫 reverse</span><span>versatile 原指“能转向任何方向”，所以引申为“多面手”</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>vers- · 转向（同族另一形）</b><span>vers 转 · -ion 名词 · di- 分开 · uni- 一</span></div>
+<div class="wt-card"><div class="wt-cw">version</div><div class="wt-bd"><span class="k-rt">vers</span>（转）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">转写成另一种样子 → 版本；说法</div></div>
+<div class="wt-card"><div class="wt-cw">diverse</div><div class="wt-bd"><span class="k-pre">di-</span>（分开）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">转向不同方向 → 多样的；不同的</div></div>
+<div class="wt-card"><div class="wt-cw">universe</div><div class="wt-bd"><span class="k-pre">uni-</span>（一）＋ <span class="k-rt">vers</span>（转）＋ <span class="k-suf">-e</span></div><div class="wt-m">转成一个整体 → 宇宙</div></div>
+<div class="wt-note"><b>彩蛋</b><span>version 是“转写成另一版”，所以软件有 version 1.0、2.0</span><span>universe 字面是“转成一体”：万物合成一个整体</span><span>diverse 是“转向各处”，所以是“多样”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>vertebr- · 脊椎</b><span>vertebr 脊椎 · -ate …的 · in- 无 · -al …的</span></div>
+<div class="wt-card"><div class="wt-cw">vertebrate</div><div class="wt-bd"><span class="k-rt">vertebr</span>（脊椎）＋ <span class="k-suf">-ate</span>（…的）</div><div class="wt-m">脊椎动物；有脊椎的</div></div>
+<div class="wt-card"><div class="wt-cw">vertebra</div><div class="wt-bd">拉丁 <span class="k-rt">vertebra</span>（可转动的骨节）</div><div class="wt-m">一节脊椎（复数 vertebrae）</div></div>
+<div class="wt-card hi"><div class="wt-cw">invertebrate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">in-</span>（无）＋ <span class="k-rt">vertebr</span>（脊椎）＋ <span class="k-suf">-ate</span></div><div class="wt-m">无脊椎动物（原文 other invertebrates）</div></div>
+<div class="wt-card"><div class="wt-cw">vertebral</div><div class="wt-bd"><span class="k-rt">vertebr</span>（脊椎）＋ <span class="k-suf">-al</span>（…的）</div><div class="wt-m">脊椎的（vertebral column 脊柱）</div></div>
+<div class="wt-note"><b>搭配</b><span>invertebrates such as insects, spiders and worms 昆虫、蜘蛛、蠕虫等无脊椎动物</span><span>marine invertebrates 海洋无脊椎动物（生态学高频）</span><span>invertebrate 作形容词：invertebrate animals 无脊椎动物</span><span>注意 in- 在这里是“无”，不是“向内”（invert 的 in- 才是“内/反”）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · turn（转）。</b>拉丁语 vertere 是“转”，名词 vertebra 本指“可转动的骨节”——脊柱正是一节节能弯能转的骨头。1801 年，法国博物学家拉马克（Jean-Baptiste Lamarck）把没有脊柱的动物统称为 <i>animaux sans vertèbres</i>，英语据此造出 invertebrate，用来指昆虫、蜘蛛、蠕虫、软体动物等。</p><p><b>历史演变。</b>这个词从分类学名词扩到生态学常用词：soil invertebrates（土壤无脊椎动物）、marine invertebrates（海洋无脊椎动物）。形容词用法也很常见：invertebrate animals。<b>文化/科学彩蛋：</b>已知动物物种里，无脊椎动物占 <b>95% 以上</b>——我们熟悉的“动物”其实只是少数；本期研究里，蚂蚁占被感染节肢动物的 <b>61.3%</b>，其余是甲虫、蝇、蝽和蜘蛛，全都属于无脊椎动物。另一个词 <b>spineless</b>（无脊椎的）在比喻里指“没骨气”，那是英语借“脊梁”讲勇气，跟生物分类无关。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>an animal without a backbone, such as an insect, spider, worm or snail; (adj.) lacking a backbone.</p><p><b>基本义 → 衍生义。</b>① 生物学：无脊椎动物（昆虫、蛛形、甲壳、软体、环节动物等）；② 形容词：无脊椎的；③ 生态学：invertebrate community（无脊椎动物群落）、soil invertebrates（土壤无脊椎动物）；④ 法医/土壤学：invertebrate activity 参与分解；⑤ 比喻：spineless（懦弱），注意不是 invertebrate 的常规比喻义。</p><ul class="fw-ex"><li>with ants staying for longer than other invertebrates<span>原文：蚂蚁停留的时间比其它无脊椎动物更长。</span></li><li>Insects, spiders and worms are all invertebrates.<span>昆虫、蜘蛛和蠕虫都是无脊椎动物。</span></li><li>Soil invertebrates speed up the breakdown of dead leaves.<span>土壤无脊椎动物会加快枯叶的分解。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 / 近义 · </b>spineless（无脊椎的；也指懦弱，带贬）；bug（口语“虫子”，不严格）；critter（口语“小生物”，美式）。学术写作里没有更精确的同义词——invertebrate 就是分类学上的标准说法。</p><p><b>反义 · </b>vertebrate（脊椎动物；有脊椎的）；比喻义上 courage / guts（有骨气）与 spineless 相对。</p><p><b>形近 / 易混 · </b><b>invertebrate</b>（n./adj. 无脊椎动物）vs. <b>invert</b>（v. 颠倒、倒置）vs. <b>vertebrate</b>（n./adj. 脊椎动物）vs. <b>vertebra</b>（n. 一节脊椎）vs. <b>vertebral</b>（adj. 脊椎的）。tip：同一个 in- 有时表“不/无”（invertebrate、invisible），有时表“向内/反”（invert、invade）——只能靠词义判断，不能一律当否定。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>The fungus behind <i>The Last of Us</i> is ______ for turning ants into “zombies” that bite onto leaves.</li>
+<li>Once inside a worker ant, the fungus can ______ its behaviour so that the insect dies in the right place.</li>
+<li>The infection ______ the ant to climb up a plant and grip a leaf before it dies.</li>
+<li>Heat and moisture usually make animal remains ______ quickly, yet these cadavers lasted for months.</li>
+<li>Ants made up more than 60% of the infected creatures, but the survey also recorded other ______ such as beetles and spiders.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>notorious</b> — 臭名昭著的（be notorious for）。</li>
+<li><b>manipulate</b> — 操控（manipulate its behaviour）。</li>
+<li><b>compels</b> — 迫使（compel sb to do）。</li>
+<li><b>decompose</b> — 分解（decompose quickly）。</li>
+<li><b>invertebrates</b> — 无脊椎动物（other invertebrates such as beetles and spiders）。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Deep in the tropical forests of Malaysian Borneo, scientists have discovered that ants killed by a notorious fungus can remain clinging to plants for at least 10 months after death.</span></p>
+      <p class="break"><b>结构：</b>① 句首 <b>Deep in the tropical forests of Malaysian Borneo</b> 是<b>地点状语前置</b>，把镜头先推到雨林深处；deep in 比 in 更有画面感，Malaysian Borneo“马来西亚婆罗洲”。<br>② 主句 <b>scientists have discovered that ...</b>：that 引导<b>宾语从句</b>，是 discovered 的内容；用现在完成时强调“刚刚被确认”。<br>③ 从句主语 <b>ants killed by a notorious fungus</b>：killed by ... 是<b>过去分词短语作后置定语</b>，等于 ants <b>that were</b> killed by ...；notorious“臭名昭著的”。<br>④ 从句谓语 <b>can remain clinging to plants</b>：remain 是<b>系动词/状态动词</b>，后面接现在分词 clinging 表示“一直保持抓着”的状态；cling to“紧抓、附着”。<br>⑤ 时间 <b>for at least 10 months after death</b>：for ＋ 时间段表持续；after death“死后”。读法：地点状语平缓带过，killed by 后稍停，remain clinging 连读，at least 10 months 重读——整句的新闻点就在这个“十个月”。</p>
+      <p class="tr"><b>译文：</b>在马来西亚婆罗洲的热带雨林深处，科学家发现，被一种臭名昭著的真菌杀死的蚂蚁，死后至少十个月仍能紧抓在植物上。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Once inside a worker ant, these fungi manipulate its behavior, compelling it to climb nearby vegetation and firmly grip a plant before dying.</span></p>
+      <p class="break"><b>结构：</b>① 句首 <b>Once inside a worker ant</b> 是<b>省略式状语从句</b>：完整说法是 Once <b>they are</b> inside a worker ant，主语与主句一致时省略“主语 ＋ be”；once 在这里是“一旦”，不是“一次”。worker ant 指“工蚁”（蚁群里干活的那些）。<br>② 主句 <b>these fungi manipulate its behavior</b>：manipulate“操控”；its 指蚂蚁。<br>③ <b>compelling it to climb ... and firmly grip a plant</b>：现在分词短语作<b>结果/伴随状语</b>，逻辑主语是 the fungi；compel sb to do“迫使某人做”；and 连接两个动作 climb 与 grip；firmly“牢牢地”。<br>④ 句尾 <b>before dying</b>：现在分词短语，逻辑主语是 <b>it（蚂蚁）</b>，不是真菌——“在蚂蚁死之前”。这是易错点：分词的主语要从语义判断，别机械地套最近的名词。读法：Once 后稍停，manipulate 重读，compelling 起句加快，before dying 放慢收尾。</p>
+      <p class="tr"><b>译文：</b>一旦进入一只工蚁体内，这些真菌就会操控它的行为，迫使它爬上附近的植被、紧紧抓住一株植物，然后死去。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">“It was very interesting to see that many of the cadavers were still there when we checked again after 10 months, with ants staying for longer than other invertebrates,” says Koid.</span></p>
+      <p class="break"><b>结构：</b>① <b>It was very interesting to see that ...</b>：It 是<b>形式主语</b>，真正的主语是 to see that ... 这个不定式短语；英文常这样把长主语后置。<br>② <b>that many of the cadavers were still there</b>：that 引导 see 的<b>宾语从句</b>；cadavers“尸体”；still there“还在原地”。<br>③ <b>when we checked again after 10 months</b>：when 引导<b>时间状语从句</b>，after 10 months 是“十个月之后”。<br>④ <b>with ants staying for longer than other invertebrates</b>：<b>with ＋ 名词 ＋ 现在分词</b> 的独立主格结构，表伴随/补充说明；“with ants staying ...”意思是“蚂蚁（停留得）比其它无脊椎动物更久”。<br>⑤ 句尾 <b>says Koid</b> 是<b>引语后的倒装</b>（正常语序 Koid says），新闻写作常用。读法：It was 轻读，very interesting 重读，that 从句一气读完，with 处稍停，longer than 对比重读。</p>
+      <p class="tr"><b>译文：</b>“十个月后再去检查，许多尸体还在那里，这非常有意思；而且蚂蚁停留的时间比其它无脊椎动物更长，”Koid 说。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">“Our work indicates that seeing lots of infected cadavers could mean that they stay for a long time in the environment, rather than showing that there is a high rate of infection.”</span></p>
+      <p class="break"><b>结构：</b>① 主句 <b>Our work indicates that ...</b>：indicate“表明、说明”，后面接<b>宾语从句</b>。<br>② 从句主语 <b>seeing lots of infected cadavers</b> 是<b>动名词短语</b>（“看到大量被感染的尸体”这件事）；谓语 <b>could mean that ...</b>：mean 后面又套一个<b>宾语从句</b>，形成“that 套 that”的两层结构。<br>③ 第二层从句 <b>they stay for a long time in the environment</b>：they 指 cadavers；stay for a long time“停留很久”。<br>④ <b>rather than showing that there is a high rate of infection</b>：rather than“而不是”，连接两个并列的 -ing 成分（mean ... 与 showing ...），表示“与其说意味着 A，不如说不是 B”；showing 后面再带一个 that 从句，说明“感染率很高”。<br>⑤ 逻辑重点：<b>看到很多尸体 ≠ 感染率高</b>，可能只是“死得久”。读法：indicates 后稍停，mean that 重读，rather than 明显转折，high rate of infection 放慢强调——这句是全篇结论。</p>
+      <p class="tr"><b>译文：</b>“我们的工作表明，看到大量被感染的尸体，可能只是说明它们会在环境中停留很久，而不是说明感染率很高。”</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>现象：</b>被“僵尸蚂蚁真菌”（<i>Ophiocordyceps</i>）杀死的蚂蚁，死后至少 <b>十个月</b>仍紧抓在植物叶片上；热带高温高湿本该让遗体几天内分解，这一反常现象此前没有被系统量化。</li>
+        <li><b>方法：</b>婆罗洲原始雨林、<b>三块 25 m² 样方</b>、只统计活植被上 <b>2.2 m 以内</b>的感染尸体；<b>298 天内复查七次</b>，逐具追踪出现与消失，并用生存模型估计“看不见的停留时间”。共 <b>1,760 次观测、417 只个体</b>。</li>
+        <li><b>结果：</b>蚂蚁占被感染个体 <b>61.3%</b>；蚂蚁（膜翅目）中位停留约 <b>413 天</b>，非膜翅目约 <b>240 天</b>；<b>挂得越高留得越久</b>，可能与远离地表竞争性真菌有关。</li>
+        <li><b>意义：</b>“尸体多”可能只反映“留得久”，不等于“感染率高”——只用一次调查的<b>快照式研究</b>会高估感染频率；这一修正对农业用真菌做杀虫剂、以及保护生物学都有用。</li>
+        <li><b>边界：</b>“至少十个月 / 413 天 / 240 天”是<b>观测</b>与<b>模型估计</b>两种口径，不能混用；真菌不感染人类，《最后生还者》的设定是虚构的；论文本身也有未解之谜——尸体里的真菌是否<b>全程仍在释放孢子</b>，目前还不知道。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Ants killed by a <input type="text" data-ans="notorious" data-alt="infamous|well-known|deadly|parasitic|dangerous|sinister|famous" data-hint="臭名昭著的"> fungus can remain clinging to plants for at least 10 months.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Once inside a worker ant, the fungus can <input type="text" data-ans="manipulate" data-alt="control|alter|change|steer|direct|influence|hijack|shape" data-hint="操控"> its behaviour and make it climb before dying.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The infection <input type="text" data-ans="compels" data-alt="forces|drives|pushes|makes|obliges|causes|leads" data-hint="迫使"> the ant to grip a leaf, so that it dies in the right place.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Heat and moisture normally make animal remains <input type="text" data-ans="decompose" data-alt="decay|rot|break|disintegrate|vanish|collapse" data-hint="分解；腐烂"> within days.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Ants made up more than 60% of the infected creatures; the rest were other <input type="text" data-ans="invertebrates" data-alt="arthropods|insects|bugs|animals|creatures|specimens" data-hint="无脊椎动物"> such as beetles and spiders.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>研究者到底是怎么做的？为什么要在同一批样方反复回去查七次，而不是只查一次？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>做法：</b>在马来西亚婆罗洲的原始雨林里设三块 <b>25 平方米</b>的样方（quadrat），只统计<b>活植被上、离地 2.2 米以内</b>的、被虫生真菌感染的节肢动物尸体；随后在 <b>298 天（约十个月）</b>内回去复查 <b>七次</b>，每次记录每具尸体的种类、高度、位置，并追踪“消失的”和“新出现的”。论文统计口径是 <b>1,760 次观测、417 只个体</b>。<br><br><b>为什么不能只查一次：</b>只查一次得到的是一张<b>快照（snapshot）</b>——你看到多少尸体，只能说明“此刻有多少在”，分不清“新感染多”还是“旧尸体留得久”。反复复查才能测出<b>停留时间</b>：某具尸体从第 1 次到最后一次被记录，跨了多少天；再用生存模型（Weibull accelerated failure time）估计那些“中途消失”的个体本来能留多久。<br><br><b>这一步的意义：</b>生态学里“看见的个体数”常被直接当成“种群/感染规模”，而这项研究说明<b>可见量 = 新增 × 停留时间</b>。少了停留时间这一项，就会把“尸体堆得多”误读成“感染率高”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>报道说“至少十个月”，论文里又出现“413 天 / 240 天”，这两个数字是什么关系？为什么高处的、蚂蚁的尸体留得更久？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>三个时间尺度要分开：</b>① <b>观测期 298 天</b>（约十个月）——这是研究者实际跟踪的时长；报道说“至少十个月”，指的是<b>观测事实</b>：十个月后回去，尸体还在原地。② <b>中位存留 413 天（蚂蚁等膜翅目）vs 240 天（非膜翅目）</b>——这是论文用<b>生存模型估计</b>出来的“中位停留时间”，可以超出观测期，属于<b>模型推断</b>，不是亲眼看到 413 天。③ 新闻标题里的“10 months”取的是最保守的观测口径。<br><br><b>为什么蚂蚁更久：</b>论文把“蚂蚁（膜翅目）”和“非膜翅目”分开比，蚂蚁占被感染个体的 <b>61.3%</b>，中位存留显著更长。作者提出的解释是<b>真菌诱导的咬合行为</b>（即“death grip”，死前咬住叶脉/叶缘）加上蚂蚁本身的形态结构，让尸体更牢地固定在叶下，不容易掉落。<br><br><b>为什么高处更久：</b>论文发现两组尸体<b>离地越高，停留越久</b>，并推测是因为远离林地表层——那里有更多<b>竞争性真菌</b>和更潮湿的分解环境，尸体落地后会被更快地分解掉。换句话说，“挂在叶下”相当于给自己找了个相对干燥、少竞争的“存放点”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这项研究对“看到很多死虫子就说明疫情严重”的判断有什么影响？普通人能从中带走什么科学方法？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>直接影响：</b>如果一具尸体能在林子里挂十个月，那么一次调查数到的尸体，是<b>好几个月累积的结果</b>，不是“最近新死的”。论文原话的意思是：看到大量被感染的尸体，<b>可能只说明它们停留得久</b>，而不是感染率高。这会影响三类研究与实践：① <b>只用一次调查的“快照式”研究</b>——它们很可能高估感染率；② <b>把虫生真菌当杀虫剂用的农业场景</b>——评估“田间还有多少活孢子、效果能持续多久”，需要把尸体停留时间算进去；③ <b>保护生物学</b>——这类真菌能抑制某一种无脊椎动物“一家独大”，维持雨林的物种多样性。<br><br><b>可迁移的方法：</b>① <b>纵向优于横断面</b>：同一批样方反复回访，才能把“存量”拆成“新增”和“停留”；② <b>看得见 ≠ 刚发生</b>：任何“计数型”指标，都要问一句“它会在系统里留多久”；③ <b>用模型补看不见的部分</b>：中途消失的个体不是“没发生过”，而是“没被看到”，生存分析就是干这个的；④ <b>分组比较</b>：按宿主类群、按高度分层，才能看出“是什么让停留时间变长”。<br><br><b>顺便纠一个常见误解：</b>《最后生还者》里真菌感染人类是<b>虚构</b>。现实中的 Ophiocordyceps 专性感染昆虫，不会把人变成僵尸；它真正“可怕”的地方，是把蚂蚁的行为精确改写成“爬到合适高度、咬住叶子、然后死去”。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个骨架写 4—5 句，改写一条“看起来很吓人/很惊人”的发现：<b>Researchers have found that ______ can ______ for ______. At first glance, this suggests ______. But the finding may actually mean ______, rather than ______, because ______. What matters is not the number itself but ______.</b> 按“<b>发现 → 表面解读 → 反转：更可能的解释 → 真正要看的东西</b>”的顺序写，注意用 <b>rather than / may mean / at first glance</b> 这类“纠偏词”。</p>
+      <textarea placeholder="在这里写你的句子（4—5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>（示例一，写本期研究：）Researchers have found that fungus-killed ants can stay clinging to leaves for at least ten months. At first glance, this suggests that fungal outbreaks in the forest are far more common than we thought. But the finding may actually mean that the dead bodies simply persist for a long time, rather than that new infections are piling up, because a single survey cannot tell old corpses from fresh ones. What matters is not the number of cadavers you see but how long each one stays in place.</p>
+        <p style="font-size:13px;color:#5b6b68">（示例二，写“APP 使用时长”的说法：）A new study has found that teenagers spend over four hours a day on short-video apps. At first glance, this suggests that screen addiction is getting worse. But the figure may actually mean that the app now counts background playback and idle time, rather than that young people are watching more, because the measurement changed last year. What matters is not the headline number but whether the same thing is being measured.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily 2026-12-29 转述伦敦玛丽女王大学（Queen Mary University of London）新闻稿，标题《The zombie fungus that inspired “The Last of Us” has a disturbing new secret》；本期英文段落即取自此页：<br><a href="https://www.sciencedaily.com/releases/2026/12/261229020627.htm" target="_blank" rel="noopener">The zombie fungus that inspired “The Last of Us” has a disturbing new secret</a><br>
+      本期为<b>机构稿</b>（大学新闻室发布的科研稿；与第 44 期 NPR 的媒体稿相反）。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>论文：<i>Spatiotemporal dynamics of entomopathogenic fungal infections in Bornean lowland tropical rainforest</i>，<b>PeerJ</b>（2026-12-28），DOI: 10.7717/peerj.22065；作者 Qian Qun Koid、Frederik C. De Wint、Jaya Seelan Sathiya Seelan、Kalsum Mohd Yusah、Petr Klimes、Tom M. Fayle。<br>
+      数据核对走 Crossref 元数据接口（<code>api.crossref.org/works/10.7717/peerj.22065</code>）：摘要给出“三块 25 m² 样方、活植被上 2.2 m 以内、298 天内复查七次、1,760 次观测 / 417 只个体、蚂蚁 61.3%、膜翅目中位停留 413 天 / 非膜翅目 240 天”。peerj.com 文章页在本机返回 403（Cloudflare 验证），Europe PMC 尚未收录该 DOI，<b>未绕过</b>，改用 Crossref 摘要核对。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>ScienceDaily 正文清洗为 <b>37 段 1105 词</b>（缓存 <code>/tmp/sd_zombie_body.json</code>）。本期五段取第 <b>1—2、4 / 7—8 / 13—14 / 17—18 / 31—32</b> 段（按原文 1 起算；相邻段合并），合计 <b>424 词 / 全文 1105 词 = 38.4%</b>（低于 45% 上限）。<br>
+      <b>核对结果：</b>① 报道“至少十个月”＝观测事实（298 天 ≈ 十个月），与论文 Methods 的 “revisited seven times over a 298-day period” 一致；② 报道“蚂蚁占一半以上（more than 60%）”＝论文 61.3%，一致；③ 报道“高处停留更久”＝论文 “both groups persisted longer when elevated”，一致；④ 报道没有出现的“中位 413 天 / 240 天”是论文生存模型的<b>估计值</b>，本页在问答中单列，避免与“观测十个月”混为一谈；⑤ 报道的“十个月后仍在”只描述<b>蚂蚁与其它无脊椎动物</b>的观测结果，未声称所有尸体都如此。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“地点状语 + 宾语从句”的节奏：Deep in the tropical forests of Malaysian Borneo 平稳带过，scientists have discovered that 后稍提，killed by a notorious fungus 稍停，remain clinging 连读，at least 10 months 重读。<b>再读 <b>PARA 02</b>，练“纪录片式叙事”：Once inside a worker ant 后停顿，manipulate 重读，compelling it to climb … and firmly grip a plant 两个动作读整齐，before dying 放慢收尾。<b>最后读 <b>PARA 05</b>，练“结论句的对比”：Our work indicates that 轻起，could mean that 重读，rather than showing 明显转折，high rate of infection 放慢——把“不是感染率高”这层意思读出来。<br>
+      专名与数字：Ophiocordyceps /ˌɒfiəˈkɔːdɪseps/、unilateralis /juːnɪlætəˈrɑːlɪs/、Borneo /bɔːˈneɪəʊ/、PeerJ /pɪə dʒeɪ/、Koid /kɔɪd/、Fayle /feɪl/、Yusah /ˈjuːsɑː/、quadrat /ˈkwædrət/、cadaver /kəˈdævə/、arthropod /ˈɑːθrəpɒd/、Hymenoptera /haɪməˈnɒptərə/；10 months、2.2 metres、25 square metres、298 days、61.3%、413 days、240 days。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说清“真菌对蚂蚁做了什么、研究者怎么查、为什么‘尸体多’不等于‘感染多’”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Ophiocordyceps unilateralis（单侧蛇形虫草）</b>：专性感染木蚁的虫生真菌，因让宿主“咬住叶子死去”而被称为 zombie-ant fungus。<b>Entomopathogenic fungus（虫生真菌）</b>：能感染并杀死昆虫的真菌，农业上可作生物杀虫剂。<b>Behavioural manipulation（行为操控）</b>：寄生虫改变宿主行为以利于自身传播的现象。<b>Death grip（死亡之咬）</b>：蚂蚁死前用上颚咬住叶脉/叶缘，把身体固定在叶下的动作。<b>Quadrat（样方）</b>：生态学里划定的固定面积取样框，本研究的样方是 25 m²。<b>Survival analysis（生存分析）</b>：用统计模型估计“个体能持续多久”，可处理观测期结束后仍存活的个体（右删失）。<b>Snapshot study（快照式研究）</b>：只在某一时点调查一次，得到的是存量而非流量。<b>注意：</b>《最后生还者》里真菌感染人类是虚构；真实的虫草菌只感染昆虫，不会感染人。</span></div>
+      <div class="tags">
+        <span class="tag">Ophiocordyceps 蛇形虫草</span>
+        <span class="tag">zombie-ant fungus 僵尸蚂蚁真菌</span>
+        <span class="tag">behavioural manipulation 行为操控</span>
+        <span class="tag">quadrat sampling 样方取样</span>
+        <span class="tag">survival analysis 生存分析</span>
+        <span class="tag">cadaver persistence 尸体留存</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 2026-12-29 页面（转述 Queen Mary 新闻稿），按原文顺序摘录，仅将相邻段合并、直引号统一为弯引号，未改动任何词句。中文导读、注释、长难句、总结、四步法为本页编写，非原文全篇翻译。本页仅作语言学习材料；新闻稿版权归 Queen Mary University of London / ScienceDaily 所有，论文为 PeerJ 开放获取，具体数据与结论请以论文原文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-29-长寿药还在半路.html">← 上一期 · 第 44 期《减肥药能当长寿药吗？证据还在半路》</a>
+    <a class="pg" href="2026-12-31-你一坚持AI就改口.html">下一期 · 第 46 期《你一坚持，AI 就改口》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/12/261229020627.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 45 期 · 2026-12-30 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Queen Mary University of London / ScienceDaily 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

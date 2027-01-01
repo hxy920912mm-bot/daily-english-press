@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第30期 · 宇宙射线，替土地称水 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 环境与农业</span>
+          <span class="badge no">第 30 期</span>
+          <span class="badge type" title="报纸、电台或杂志等媒体机构发布的报道，由记者采访写成">媒体稿 · NPR（美国全国公共广播电台）</span>
+          <span class="badge">2026-12-15 周二</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans.
+          <span class="zh">宇宙射线，替土地称水</span>
+        </h1>
+        <div class="meta">
+          来源：<b>NPR</b>（作者 Durrie Bouscaren；NPR 气候与环境报道）<br>
+          发表日期：<b>2026 年 12 月 14 日</b><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛剖面：宇宙射线从太空斜射下来，撞出中子落到岛上，一辆小卡车后斗载着两个白色长箱沿土路慢慢开过；岛体剖开露出草皮、表土与深层土壤">
+        <circle cx="170" cy="46" r="58" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="46" r="30" fill="#f7c99a" opacity="0.09"/>
+        <path d="M44 72l1.9-4.4 1.9 4.4 4.4 1.9-4.4 1.9-1.9 4.4-1.9-4.4-4.4-1.9z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M298 104l1.6-3.7 1.6 3.7 3.7 1.6-3.7 1.6-1.6 3.7-1.6-3.7-3.7-1.6z" fill="#cfe3e2" opacity="0.26"/>
+        <path d="M84 28 132 200M124 14 158 199M214 12 184 199M256 30 208 201" stroke="#cfe3e2" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.38"/>
+        <circle cx="132" cy="201" r="3.4" fill="#f7c99a" opacity="0.9"/>
+        <circle cx="158" cy="199" r="2.6" fill="#f7c99a" opacity="0.72"/>
+        <circle cx="184" cy="199" r="3" fill="#f7c99a" opacity="0.8"/>
+        <circle cx="208" cy="201" r="2.2" fill="#f7c99a" opacity="0.6"/>
+        <circle cx="104" cy="116" r="1.8" fill="#e9e1d2" opacity="0.45"/>
+        <circle cx="238" cy="132" r="1.5" fill="#e9e1d2" opacity="0.35"/>
+        <circle cx="96" cy="150" r="1.3" fill="#e9e1d2" opacity="0.28"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="42,236 102,208 170,199 238,210 298,238 244,280 96,280" fill="#8a6845"/>
+        <polygon points="42,236 102,208 170,199 170,280 96,280" fill="#9d7a52"/>
+        <polygon points="170,199 238,210 298,238 244,280 170,280" fill="#73543a"/>
+        <path d="M56 246 156 236 284 248M64 258 158 248 274 260M76 270 160 260 262 272" stroke="#6b4d33" stroke-width="1.3" opacity="0.55"/>
+        <circle cx="120" cy="252" r="1.9" fill="#7fb6bd" opacity="0.5"/>
+        <circle cx="146" cy="262" r="1.6" fill="#7fb6bd" opacity="0.42"/>
+        <circle cx="206" cy="254" r="1.8" fill="#7fb6bd" opacity="0.46"/>
+        <circle cx="228" cy="266" r="1.4" fill="#7fb6bd" opacity="0.36"/>
+        <polygon points="42,236 102,208 170,199 238,210 298,238 170,247" fill="#5f8f6a"/>
+        <polygon points="42,236 102,208 170,199 170,247" fill="#6f9f78"/>
+        <polygon points="170,199 238,210 298,238 170,247" fill="#517f5e"/>
+        <polygon points="102,208 170,199 238,210 170,220" fill="#4e8263" opacity="0.55"/>
+        <path d="M42 236 102 208 170 199 238 210 298 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M42 236 102 208 170 199 238 210 298 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <path d="M62 240 148 224 268 234" stroke="#c9bfae" stroke-width="6.4" fill="none" stroke-linecap="round" opacity="0.92"/>
+        <path d="M62 240 148 224 268 234" stroke="#e9e1d2" stroke-width="1.2" stroke-dasharray="5 8" fill="none" opacity="0.5"/>
+        <g transform="translate(166,219) scale(0.78)">
+          <rect x="-26" y="-9" width="34" height="10" rx="1.6" fill="#c9bfae"/>
+          <rect x="-24" y="-14" width="11" height="6" rx="1.2" fill="#f8f4ec" stroke="#cfc4b2" stroke-width="0.7"/>
+          <rect x="-11" y="-14" width="11" height="6" rx="1.2" fill="#f8f4ec" stroke="#cfc4b2" stroke-width="0.7"/>
+          <path d="M8-9h8l6 6v4h-14z" fill="#3f7d8c"/>
+          <path d="M10-7.5h5.4l3.6 4h-9z" fill="#cfe3e2" opacity="0.85"/>
+          <circle cx="-18" cy="2" r="4.6" fill="#123038"/>
+          <circle cx="-18" cy="2" r="2.1" fill="#3f7d8c"/>
+          <circle cx="12" cy="2" r="4.6" fill="#123038"/>
+          <circle cx="12" cy="2" r="2.1" fill="#3f7d8c"/>
+        </g>
+        <path d="M92 226q-4-15 2-22" stroke="#5c4030" stroke-width="3.1" fill="none" stroke-linecap="round"/>
+        <path d="M94 204q-9-6-15-4M94 204q7-7 14-4" stroke="#6b4a35" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="80" cy="199" r="2.1" fill="#e0804c" opacity="0.8"/>
+        <circle cx="104" cy="196" r="1.6" fill="#e0804c" opacity="0.6"/>
+        <path d="M252 232q-3-13 2-19" stroke="#5c4030" stroke-width="2.9" fill="none" stroke-linecap="round"/>
+        <path d="M254 213q-8-5-13-3M254 213q6-6 12-3" stroke="#6b4a35" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+        <rect x="80" y="238" width="14" height="3.2" rx="1" fill="#c9bfae" opacity="0.6"/>
+        <path d="M60 274q14 4 26 0M288 276q-12 4-22 0" stroke="#cfdfe2" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>“土里到底有多少水？”听起来是个小问题，其实是<b>水文学的第一道题</b>：旱了要不要浇、雪化了会不会成洪水、水库该不该提前放水，全从这个数往外推。</p>
+    <p>可这个数很难拿。传统办法是<b>拿根探头插进土里</b>，只能知道脚边那一小撮；或者看<b>降了多少雨</b>，但那只是“可能进了多少水”，蒸发、径流、湿度都会把它吃掉一大块。一块地要几万个点才够密，现实里根本测不起。</p>
+    <p>于是有了这件有点科幻的仪器：<b>宇宙射线中子传感器</b>（cosmic ray neutron sensor）。它不碰土，只是数空气里的中子——而中子的多少，恰恰取决于脚下那片土里含多少水。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一辆开得很慢的车。</b>科罗拉多州立大学的研究生道森·卡尼（Dawson Carney）开着皮卡，在怀俄明州南部的梅迪辛博—鲁特国家森林里跑，时速压在 15 到 20 英里。后斗里两个白色长箱就是传感器主体，一根<b>探头</b>挂在车窗外。开得慢，是为了数据更细；每分钟取一次数，拼成一幅连续的地表水图。</p>
+    <p><b>第二层：它怎么“看见”水。</b>宇宙射线从太空打进来，在大气层里撞出一批中子落到地面。中子遇到<b>水里的氢</b>就容易被吸收减速，跑回空气里的就少了。<b>所以空气里中子多，说明土干；中子少，说明土湿</b>——数中子，等于给土地称水。</p>
+    <p><b>第三层：为什么军方工程队也出钱。</b>因为野火之后，土壤被烧得“吸不住水”，雨雪更容易变成<b>径流</b>冲走，融雪的时间和水量都会变。美国西部数千万人的饮用水来自山上融雪，而陆军工程兵团正管着这些水库和大坝，所以要提前知道“今年有多少水、什么时候下来”，也要防洪水风险。同一套技术还能搬到农田：埃塞俄比亚的沟灌试验省了 25%–30% 的水。</p>
+    <p><b>第四层：它还不便宜。</b>一台固定式传感器几千美元，很多小农买不起；所以现实解法是“数据建模 + 合作社共享”。装在车上的巡测版，原文也直说还<b>新</b>，卡尼的工作就是在探它的边界。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是学会“换一个信号去测”。</b>量不到的东西，不一定要硬量——可以找一个<b>跟着它一起变</b>的替身。中子就是水的替身。这个思路在工厂里天天用：探针测不准，就去看电测 log；温度计漂了，就用水流量和温差反算。<b>二是学会读“数字的边界”。</b>25%–30% 是埃塞俄比亚沟灌的数字，几千美元是一台的价钱，200 米是固定式的半径——每个数都有它的适用条件，这是读科技新闻最该带的习惯。<b>三是句子好用。</b>冒号给定义、破折号补同位语、动名词作主语、引语前置 + says 倒装，四个句式正好是“介绍一件新事物”的四颗螺丝。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果“空气里的中子数”就能代表“土里的水量”，那下雨天和晴天读出来的数，会不会差得离谱？它凭什么还能准？</li>
+        <li>这台仪器一台几千美元、覆盖半径 200 米。换成你负责的一条产线，你会拿它去换掉现在的哪个测量动作？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">As Dawson Carney gently maneuvers a Ford F-150 down a dirt road, he keeps an eye on the speedometer. The needle hovers between 15 and 20 miles per hour. The road dips through fields of wildflowers, yellow-orange aspen groves and the burned remnants of lodgepole pines. Six years ago, a wildfire swept through Medicine Bow-Routt National Forest in southern Wyoming. This summer, Carney started driving out to the burn scar to study its recovery.</p>
+      <div class="zh-trans" id="zh-p1" hidden>道森·卡尼（Dawson Carney）把一辆福特 F-150 <b>慢慢开上土路</b>，眼睛盯着<b>车速表</b>。指针<b>悬在</b>每小时 15 到 20 英里之间。路往下沉，穿过野花地、金黄的白杨林，还有黑松<b>烧剩的残桩</b>。六年前，一场野火扫过怀俄明州南部的<b>梅迪辛博—鲁特国家森林</b>。今年夏天，卡尼开始一趟趟开进这片<b>火烧迹地</b>，看它怎么恢复。</div>
+      <div class="notes"><span class="note"><b>maneuvers a Ford F-150 down a dirt road</b> 把一辆福特 F-150 开过土路（maneuver 原指“调度、机动”，开车时指“小心地操控”；down 在这里是“沿着……往前”，不是“向下”）</span><span class="note"><b>The needle hovers between 15 and 20 miles per hour</b> 指针悬在每小时 15 到 20 英里之间（hover 本义“悬停”，用来写指针在刻度上“悬着不动”很传神）</span><span class="note"><b>the burned remnants of lodgepole pines</b> 黑松烧剩的残骸（remnant 残余物、遗迹；lodgepole pine 是北美常见松树，学名“扭叶松”）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">In the back of the truck are two long, white cases that look like the kind of deep freezer a hunter might keep in the garage. These are the main components of a cosmic ray neutron sensor: an emerging technology that uses the speed of particles in the air to measure how much water is in the topsoil of a given area. A probe hanging out the window helps control for air pressure, temperature and humidity. As he drives, the sensor captures data every minute— piecing together a continuous picture of the landscape.</p>
+      <div class="zh-trans" id="zh-p2" hidden>卡车后斗里是<b>两个白色长箱</b>，长得像猎人搁在车库里的卧式冷柜。这是<b>宇宙射线中子传感器</b>的主体：一门正在成形的新技术——它<b>用空气里粒子的速度</b>，去量某片土地<b>表土里有多少水</b>。一根<b>探头</b>挂在车窗外，帮着把气压、温度、湿度的干扰扣掉。车一路开，传感器<b>每分钟取一次数</b>，拼出一幅连续的<b>地表水图</b>。</div>
+      <div class="notes"><span class="note"><b>two long, white cases that look like the kind of deep freezer a hunter might keep in the garage</b> 两个白色长箱，像猎人放在车库里的卧式冰柜（case 指硬箱；the kind of + 名词是口语里“那种……”的说法）</span><span class="note"><b>uses the speed of particles in the air to measure how much water is in the topsoil</b> 用空气里粒子的速度去测表土里有多少水（use A to do B；how much 引导宾语从句，作 measure 的宾语）</span><span class="note"><b>A probe hanging out the window helps control for air pressure</b> 挂在窗外的一根探头，帮着把气压的影响扣掉（control for 是实验里的固定说法：把某个变量“控制住、扣干净”）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">When cosmic rays hit the earth’s atmosphere, they collide with other particles and send high-energy neutrons down to the surface of the planet. Many of these secondary particles are absorbed by the ground, but others ‘bounce.’ The number of neutrons in the air and the speed that they travel changes, depending on how much moisture is in the top layer of soil. Within the past two decades, scientists have used this phenomenon to calculate soil moisture continuously over wide swaths of land — a measurement that once relied on handheld probes or rainfall data collection.</p>
+      <div class="zh-trans" id="zh-p3" hidden><b>宇宙射线</b>撞上地球大气层时，会与别的粒子<b>相撞</b>，把高能中子送到地面。这些<b>次级粒子</b>很多被地面<b>吸收</b>，另一些则“弹”了回来。空气里中子的数量、跑的速度会变——<b>取决于</b>表层土壤里有多少<b>水分</b>。过去二十年里，科学家就用这个现象，在<b>大片土地</b>上连续测算土壤水分；而从前做这项测量，靠的是手持探头，或者降水记录。</div>
+      <div class="notes"><span class="note"><b>they collide with other particles and send high-energy neutrons down to the surface</b> 它们与其他粒子相撞，把高能中子送到地表（collide with 与……相撞；send…down to 一路送下去）</span><span class="note"><b>Many of these secondary particles are absorbed by the ground, but others 'bounce.'</b> 这些次级粒子很多被地面吸收，另一些则“弹”回来（secondary particle 次级粒子；bounce 加引号是记者的口语化处理）</span><span class="note"><b>depending on how much moisture is in the top layer of soil</b> 取决于表层土壤里有多少水分（depend on 后接从句；moisture 是不可数名词，别加 s。顺带：这句原文 The number… and the speed… 后接了单数 changes，两个并列主语严格说该用 change，属口语化笔误，引文照原样保留）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">As climate change causes wildfires to break out more frequently and at higher altitudes, understanding how a burn scar affects snowmelt has practical implications. Melted snow runs down into rivers and reservoirs, providing drinking water to tens of millions of people in the Western United States. After a wildfire, soil has a harder time soaking up rain and snow, which is then more likely to become runoff.</p>
+      <div class="zh-trans" id="zh-p4" hidden>随着气候变化让野火<b>烧得更勤、海拔更高</b>，“搞清楚火烧迹地怎样影响<b>融雪</b>”这件事，就有了现实意义。雪化了往下流，进河流、进<b>水库</b>，供给美国西部<b>数千万人</b>的饮用水。而一场火过后，土壤<b>吸不住</b>雨雪，水更容易变成<b>径流</b>冲走。</div>
+      <div class="notes"><span class="note"><b>As climate change causes wildfires to break out more frequently and at higher altitudes</b> 随着气候变化让野火烧得更频繁、海拔更高（cause sb/sth to do sth；break out 爆发、突然发生）</span><span class="note"><b>understanding how a burn scar affects snowmelt has practical implications</b> “搞清火烧迹地怎样影响融雪”这件事有现实意义（动名词短语作主语，谓语用单数 has）</span><span class="note"><b>soil has a harder time soaking up rain and snow</b> 土壤吸收雨雪变得更吃力（have a hard time doing sth：做某事很费劲；soak up 吸干、吸收）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">“In test cases in Ethiopia, we could save between 25 and 30% of water in furrow irrigation systems,” says Dercon, who runs a soil and water management laboratory at the IAEA’s joint venture with the FAO. One sensor costs several thousand dollars and is out of reach for many smallholder farmers, but the data can be modeled and shared among farmer cooperatives.</p>
+      <div class="zh-trans" id="zh-p5" hidden>“在埃塞俄比亚的试验里，<b>沟灌</b>系统能省下 <b>25% 到 30%</b> 的水，”德孔（Gerd Dercon）说。他主持国际原子能机构（IAEA）与联合国粮农组织（FAO）合办的一个土壤与水管理实验室。一台传感器要<b>几千美元</b>，很多<b>小农买不起</b>；不过数据可以建模，也可以在<b>农民合作社</b>之间共享。</div>
+      <div class="notes"><span class="note"><b>we could save between 25 and 30% of water in furrow irrigation systems</b> 在沟灌系统里能省下 25% 到 30% 的水（between A and B 表区间；furrow 是田里那道“沟”）</span><span class="note"><b>who runs a soil and water management laboratory at the IAEA's joint venture with the FAO</b> 他主持 IAEA 与 FAO 合办的一个土壤与水管理实验室（who 引导非限定从句补充身份；joint venture 这里指“合办机构”，不是商业合资）</span><span class="note"><b>is out of reach for many smallholder farmers</b> 对很多小农来说买不起（out of reach 够不着，引申为“负担不起”；smallholder 指小农、小规模农户）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">maneuver</td><td class="ph">/məˈnuːvə(r)/</td><td class="pos">v.</td><td>（小心地）操控、挪动（车辆等）</td><td class="ex">gently maneuvers a Ford F-150 down a dirt road</td></tr>
+        <tr><td class="vw">remnant</td><td class="ph">/ˈremnənt/</td><td class="pos">n.</td><td>残余物，遗迹（剩下的一点点）</td><td class="ex">the burned remnants of lodgepole pines</td></tr>
+        <tr><td class="vw">burn scar</td><td class="ph">/bɜːn skɑː(r)/</td><td class="pos">n.</td><td>火烧迹地（森林过火后留下的那片地）</td><td class="ex">Carney started driving out to the burn scar</td></tr>
+        <tr><td class="vw">component</td><td class="ph">/kəmˈpəʊnənt/</td><td class="pos">n.</td><td>部件，组成部分</td><td class="ex">These are the main components of a cosmic ray neutron sensor</td></tr>
+        <tr><td class="vw">probe</td><td class="ph">/prəʊb/</td><td class="pos">n.</td><td>探头，探测头（伸出去取信号的那一根）</td><td class="ex">A probe hanging out the window</td></tr>
+        <tr><td class="vw">topsoil</td><td class="ph">/ˈtɒpsɔɪl/</td><td class="pos">n.</td><td>表土（最上面那一层土）</td><td class="ex">how much water is in the topsoil of a given area</td></tr>
+        <tr><td class="vw">subatomic</td><td class="ph">/ˌsʌbəˈtɒmɪk/</td><td class="pos">adj.</td><td>亚原子的（比原子还小的）</td><td class="ex">Cosmic rays are super-fast, subatomic particles</td></tr>
+        <tr><td class="vw">bombard</td><td class="ph">/bɒmˈbɑːd/</td><td class="pos">v.</td><td>轰击，连续撞击（像雨点一样打过来）</td><td class="ex">They are constantly bombarding our planet</td></tr>
+        <tr><td class="vw">collide</td><td class="ph">/kəˈlaɪd/</td><td class="pos">v.</td><td>碰撞，相撞</td><td class="ex">they collide with other particles</td></tr>
+        <tr><td class="vw">absorb</td><td class="ph">/əbˈzɔːb/</td><td class="pos">v.</td><td>吸收（吞进去，不再出来）</td><td class="ex">Many of these secondary particles are absorbed by the ground</td></tr>
+        <tr><td class="vw">moisture</td><td class="ph">/ˈmɔɪstʃə(r)/</td><td class="pos">n.</td><td>水分，湿气（不可数）</td><td class="ex">depending on how much moisture is in the top layer of soil</td></tr>
+        <tr><td class="vw">swath</td><td class="ph">/swɔːθ/</td><td class="pos">n.</td><td>一大片（长条形的地带）</td><td class="ex">over wide swaths of land</td></tr>
+        <tr><td class="vw">snowmelt</td><td class="ph">/ˈsnəʊmelt/</td><td class="pos">n.</td><td>融雪（雪化成的水）</td><td class="ex">understanding how a burn scar affects snowmelt</td></tr>
+        <tr><td class="vw">runoff</td><td class="ph">/ˈrʌnɒf/</td><td class="pos">n.</td><td>径流（没渗进土、直接流走的水）</td><td class="ex">which is then more likely to become runoff</td></tr>
+        <tr><td class="vw">irrigation</td><td class="ph">/ˌɪrɪˈɡeɪʃn/</td><td class="pos">n.</td><td>灌溉</td><td class="ex">in furrow irrigation systems</td></tr>
+        <tr><td class="vw">cooperative</td><td class="ph">/kəʊˈɒpərətɪv/</td><td class="pos">n.</td><td>合作社（农户合伙的组织）</td><td class="ex">shared among farmer cooperatives</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">These are the main <span class="hl">components</span> of a cosmic ray neutron sensor<span class="hl">:</span> an emerging technology <span class="hl">that</span> uses the speed of particles in the air <span class="hl">to measure</span> <span class="hl">how much</span> water is in the topsoil of a given area.</p>
+      <p class="break"><b>结构：</b>冒号是这篇文章的“定义开关”。① 主句很短：These are the main components of a cosmic ray neutron sensor（这几箱就是……的主体），说完就停；② <b>冒号后面</b>不是并列，而是<b>同位语解释</b>：an emerging technology = 那个传感器，等于把生僻名词翻译成人话；③ 同位语里套了一条 <b>that 定语从句</b>（that uses the speed…），从句内部又是 <b>use A to do B</b>：用“粒子的速度”去 measure“有多少水”；④ <b>how much water is in the topsoil</b> 是宾语从句，<b>of a given area</b> 再给 topsoil 划范围（某一片地的表土）。<b>读法</b>：见到“名词 + 冒号”，先在心里补一句“也就是……”，后面那串再长也只是解释。写作时这招极好用——<b>先给术语，冒号给白话</b>，一句话就把新概念交代清楚。</p>
+      <p class="tr"><b>译文：</b>这些就是宇宙射线中子传感器的主要部件：一门正在成形的新技术——它用空气里粒子的速度，去测量某片土地的表土里含有多少水。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Within the past two decades</span>, scientists <span class="hl">have used</span> this phenomenon <span class="hl">to calculate</span> soil moisture continuously over wide swaths of land <span class="hl">—</span> a measurement <span class="hl">that once</span> relied on handheld probes or rainfall data collection.</p>
+      <p class="break"><b>结构：</b>一句话交代“二十年”和“从前”两个时间层。① 开头的 <b>Within the past two decades</b> 是个信号：后面必用<b>现在完成时</b>（have used），因为动作从过去延续到现在、且和现在有关；② <b>have used this phenomenon to calculate…</b>：use sth to do sth，to 表目的；③ 破折号后 <b>a measurement</b> 是前面 soil moisture 的<b>同位语</b>，把它重新命名一次，好接后面的定语从句；④ <b>that once relied on…</b>：once（曾经）是这句话的转折点——同一个测量，从前靠手持探头或降水记录，如今靠天上的粒子。<b>读法提示</b>：中文习惯“现在如何、过去如何”分两句说，英文常用<b>破折号 + 同位语 + once</b> 压在一句里。翻译时把它拆成两句，反而更像中文。</p>
+      <p class="tr"><b>译文：</b>在过去二十年里，科学家用这一现象在大片土地上连续测算土壤水分——而这项测量，从前靠的是手持探头或降水数据采集。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">As</span> climate change causes wildfires <span class="hl">to break out</span> more frequently and at higher altitudes, <span class="hl">understanding</span> how a burn scar affects snowmelt <span class="hl">has</span> practical implications.</p>
+      <p class="break"><b>结构：</b>这句的坑全在“主语在哪”。① 开头 <b>As…</b> 是状语从句，As 在这里是“<b>随着</b>”，带因果意味：气候变化 → 野火更勤、更高；② 从句内部 <b>cause sth to do sth</b>（让野火发生）+ <b>more frequently</b> 与 <b>at higher altitudes</b> 两个状语并列，一个管频率、一个管海拔；③ 逗号之后才是主句，主语是<b>动名词短语</b> understanding how a burn scar affects snowmelt（“搞清……这件事”），不是 snowmelt，也不是 climate change；④ 因为主语是“一件事”，谓语用<b>单数 has</b>——这是最容易写错的地方。<b>一句话记住</b>：As 从句再长也只是背景，主句的动词一定跟在一个 -ing 主语后面。</p>
+      <p class="tr"><b>译文：</b>随着气候变化让野火烧得更频繁、海拔更高，“搞清楚火烧迹地如何影响融雪”这件事就有了现实意义。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">“In test cases in Ethiopia, we could save between 25 and 30% of water in furrow irrigation systems,”</span> <span class="hl">says</span> Dercon, <span class="hl">who</span> runs a soil and water management laboratory at the IAEA's joint venture with the FAO.</p>
+      <p class="break"><b>结构：</b>引语在前、说话人在后，是新闻英语的标配。① 引号里是一整句，逗号一收，紧跟 <b>says Dercon</b>——<b>谓语前置、主语后置</b>的倒装，作用是让读者先听到话、再知道谁说的；② <b>who runs…</b> 是<b>非限定</b>定语从句，只补充身份，删掉不影响句子成立（限定从句才不能删）；③ 从句里 <b>at the IAEA's joint venture with the FAO</b> 是“机构 + 介词 + 机构”的套娃：at（在……里）+ with（与……合办），中文要反过来译成“IAEA 与 FAO 合办的……”；④ 引语里的 <b>between 25 and 30%</b> 是区间表达，注意 between 后不能用 from。<b>写作建议</b>：引语超过一行就放前面，说话人用 says + 身份从句收尾，读起来最顺。</p>
+      <p class="tr"><b>译文：</b>“在埃塞俄比亚的试验里，沟灌系统能省下 25% 到 30% 的水，”德孔说——他主持着国际原子能机构与联合国粮农组织合办的一个土壤与水管理实验室。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>问题：</b>土壤水分是水文学的第一道题，但传统办法要么只测脚边一小撮（手持探头），要么只能推算“可能进了多少水”（降水记录）。</li>
+        <li><b>原理：</b>宇宙射线在大气层撞出中子，中子遇到水里的氢就容易被吸收。<b>空气里中子多 = 土干，中子少 = 土湿</b>——数中子，等于给土地称水。</li>
+        <li><b>两种形态：</b>装在车上的<b>巡测版</b>（卡尼在怀俄明火烧迹地上跑，时速 15–20 英里、每分钟一个数）；装在农场的<b>固定版</b>（覆盖半径 200 米，更便宜）。</li>
+        <li><b>用处：</b>野火之后土壤吸不住水、融雪更容易变成径流，直接影响水库调度与防洪；农田里埃塞俄比亚沟灌试验省水 <b>25%–30%</b>，还省抽水的电、省化肥。</li>
+        <li><b>没说满的地方：</b>一台几千美元、小农买不起（靠建模与合作社共享）；巡测版<b>还新</b>，是在探边界；节水数字有具体的水文与灌溉方式前提；它量的是土里有多少水，不是作物能喝到多少。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>These are the main <input type="text" data-ans="components" data-alt="parts|pieces|elements|units" data-hint="部件"> of a cosmic ray neutron sensor.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>A <input type="text" data-ans="probe" data-alt="sensor|meter|gauge|instrument" data-hint="探头"> hanging out the window helps control for air pressure, temperature and humidity.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Cosmic rays are super-fast, <input type="text" data-ans="subatomic" data-alt="tiny|microscopic|invisible|atomic" data-hint="亚原子的"> particles that travel through space at nearly the speed of light.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>The number of neutrons changes, depending on how much <input type="text" data-ans="moisture" data-alt="water|wetness|damp|humidity" data-hint="水分"> is in the top layer of soil.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>In Ethiopia, farmers saved 25% to 30% of water in furrow <input type="text" data-ans="irrigation" data-alt="watering|sprinkler|drip" data-hint="灌溉"> systems.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>用“宇宙射线”去量土里的水，凭什么能成立？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为<b>中子就是那杆秤</b>。宇宙射线是高能粒子，撞进大气层后撞出一批<b>中子</b>，撒向地面；中子落到土里，遇到<b>氢原子</b>（水分子里那两个氢）就特别容易被“减速、吸收”。土里水多，跑回空气里的中子就少；土里干，中子就多。<b>所以数一数空气里的中子、量一量它们的速度，就等于间接称了土里的水</b>——不用挖土，不用插探头，一次能覆盖一大片（原文里固定式传感器能盯住半径 200 米）。这也解释了它为什么比“看下了多少雨”靠谱：降雨只是“可能进了多少水”，中子数才是“土里真有多少水”——原文那句 <b>We measure what is really in the soil, not what may be in the soil</b>，说的就是这个区别。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>这套东西跟一座水库、一片林子有什么关系？为什么军方工程队也在意？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为<b>水是沿着一条链走的</b>：野火 → 土壤被烧硬、吸不住水 → 雨雪更容易变成<b>径流</b>冲走 → 融雪提前、集中地涌进河流与水库 → 供水与防洪都受影响。美国西部数千万人的饮用水来自山上的融雪，而陆军工程兵团（Army Corps of Engineers）正是管这些水库和大坝的，所以它出钱支持卡尼的研究，关心两件事：<b>今年山上到底有多少水、什么时候会下来</b>。另一头是农业：埃塞俄比亚的沟灌试验里省下 25%–30% 的水，同时少抽水就少用电、少用水化肥也更省——<b>省水、省电、省肥，三笔账一起算</b>。这就是为什么一台测土的仪器，能同时出现在森林、水库和农田里。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这篇报道自己承认了哪些边界？哪些话不能替它说满？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">四条，都在原文里。<b>① 贵</b>：一台固定式传感器几千美元，对很多小农是 out of reach，所以原文的解法是“数据建模 + 合作社共享”，而不是人手一台。<b>② 数字有条件</b>：25%–30% 的节水是<b>埃塞俄比亚沟灌</b>的试验结果，不能直接套到喷灌、滴灌，也不能套到别的水文条件。<b>③ 移动版还新</b>：装在卡车上的“巡测版”原文明确说 are new，卡尼的工作是“探这条路的边界”，不是已经验证过的成熟产品。<b>④ 它量的是“土里有多少水”，不是“作物能喝到多少水”</b>：土壤类型、根层深度、盐分都会插一脚。<b>读法提示</b>：标题说 a boon to humans（对人类是好事），这是记者的判断；正文给的是试验数字和成本，读新闻时把“判断”和“数据”分开看，才不会被标题带走。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先说老办法一直好用 → 再说它一坏就说不清 → 最后说真正的解法是换一种信号</b>”的三步骨架，写 3–4 句，讲一件你工作里“某个测量一直没人怀疑过”的事：<br>
+      <b>______ has always worked well — until it doesn't. When ______, nobody can tell whether ______. The fix is not a better ______ but a different kind of signal: ______ can be read from ______, without ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>The humidity log in our lamination room has always worked well — until it doesn't. When the wall-mounted sensor drifts, nobody can tell whether a delamination came from the press profile or from the air, and the whole lot gets scrapped while the team argues. The fix is not a better hygrometer but a different kind of signal: moisture can be read from the boards themselves, without trusting a single number on the wall.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>NPR（2026-12-14，作者 Durrie Bouscaren）：<br><a href="https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors" target="_blank" rel="noopener">npr.org · Cosmic ray neutron sensors sound like sci-fi</a><br>
+      若 npr.org 打不开，可用同一篇的电台转载页：<a href="https://www.kedm.org/npr-news/2026-12-14/cosmic-ray-neutron-sensors-sound-like-sci-fi-theyre-real-and-a-boon-to-humans" target="_blank" rel="noopener">KEDM（NPR 成员台）</a></span></div>
+      <div class="frow"><span class="fi">背景源</span><span>宇宙射线与次生中子（芝加哥大学 News 的科普解释，NPR 正文里“cosmic rays”一词即外链此页）：<br><a href="https://news.uchicago.edu/explainer/what-are-cosmic-rays" target="_blank" rel="noopener">news.uchicago.edu · What are cosmic rays?</a><br>
+      对照：本期五段均为 NPR 原文节选（391 词 / 全文 1157 词 = 33.8%），按原文顺序合并相邻段落，只删不改；省略了图片说明、记者串场句与部分受访者引语。<b>文中 25%–30% 节水、200 米覆盖半径、数千美元单价、安装与校准耗时，均只有 NPR 这一处来源</b>（均为 Gerd Dercon 的受访表述），未找到第二家独立报道可比对；IAEA 与 FAO 的联合项目页面（iaea.org）介绍同类传感器，但对本站自动访问返回 403，故未作为链接提供。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 02，练<b>“冒号定义”</b>：These are the main components of… 后面那串再长，也只是在解释前面那个名词，读的时候把它当括号。<b>再读 PARA 03</b>，注意三个短句的节奏——hit / collide / bounce，全是动作，读快点；最后一句突然拉长（Within the past two decades…），语速放慢，破折号处停半拍。<b>最后读 PARA 04</b>，那句 As climate change causes… 的 As 要读得轻，主句 understanding… has 才是落点。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“中子为什么能代表水”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>宇宙射线</b>（cosmic rays）：来自太阳、其他恒星甚至黑洞的高能粒子，速度接近光速，进入大气后撞出一串次级粒子；到地面的主要是中子，对人无害。<b>中子为什么怕氢</b>：中子与氢原子核质量相近，一撞就损失大量动能，所以含水（H₂O）多的土壤会把中子“吃掉”。<b>土壤水分</b>（soil moisture）：指土壤孔隙里的水，是气象、水文、农业模式里最关键的输入之一。<b>火烧迹地</b>（burn scar）：过火后留下的一片焦土，常出现“拒水性”，雨水不易下渗。<b>融雪径流</b>（snowmelt runoff）：美国西部水库的主要补给来源，融雪时间提前会同时加剧春汛与夏旱。<b>IAEA / FAO</b>：国际原子能机构与联合国粮农组织，十多年前开始把这类传感器装到干旱国家的农田上。</span></div>
+      <div class="tags">
+        <span class="tag">cosmic ray 宇宙射线</span>
+        <span class="tag">neutron 中子</span>
+        <span class="tag">soil moisture 土壤水分</span>
+        <span class="tag">burn scar 火烧迹地</span>
+        <span class="tag">snowmelt runoff 融雪径流</span>
+        <span class="tag">precision irrigation 精准灌溉</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 NPR 2026-12-14 的报道，按原文顺序合并相邻段落，未改动任何词；省略了图片说明、记者串场句与部分受访者引语。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 NPR 与作者所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-14-没有GPS也认得路.html">← 上一期 · 第 29 期《关掉 GPS，也认得路》</a>
+    <a class="pg" href="2026-12-16-当AI遇见苏格拉底.html">下一期 · 第 31 期《当 AI 遇见苏格拉底》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 30 期 · 2026-12-15 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 NPR 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

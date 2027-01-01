@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第28期 · 把面包埋进土里 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 饮食与文化</span>
+          <span class="badge no">第 28 期</span>
+          <span class="badge type" title="媒体独立采写的报道，非高校或研究机构新闻稿">媒体稿 · Arkeonews 考古新闻</span>
+          <span class="badge">2026-12-13 周日</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Ancient Amazonian Bread Weighing Over 80 Kilograms Reveals a Lost Food Preservation Technology
+          <span class="zh">把面包埋进土里</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Arkeonews</b>（考古新闻网站；研究发表于 <i>Science</i>）<br>
+          发表日期：<b>2026 年 12 月 12 日</b><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://arkeonews.net/ancient-amazonian-bread-weighing-over-80-kilograms-reveals-a-lost-food-preservation-technology/" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 20 340 276" role="img" aria-label="低多边形小岛的土层剖面：坑里埋着一个圆面包，岛上有棕榈与一缕炊烟">
+        <circle cx="286" cy="50" r="46" fill="#f7c99a" opacity="0.06"/>
+        <circle cx="286" cy="50" r="27" fill="#f7c99a" opacity="0.12"/>
+        <circle cx="286" cy="50" r="14" fill="#f7c99a" opacity="0.86"/>
+        <g transform="translate(0,-18)">
+        <ellipse cx="170" cy="280" rx="170" ry="24" fill="#1b4b55"/>
+        <ellipse cx="170" cy="274" rx="150" ry="17" fill="#2b6774" opacity="0.8"/>
+        <polygon points="46,262 110,190 170,174 236,192 296,262 170,288" fill="#8f6b48"/>
+        <polygon points="46,262 110,190 170,174 170,288" fill="#a07a53"/>
+        <polygon points="170,174 236,192 296,262 170,288" fill="#7a5a3c"/>
+        <path d="M46 262 110 190 170 174 236 192 296 262" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M46 262 110 190 170 174 236 192 296 262" stroke="#3f7d8c" stroke-width="4.6" fill="none" stroke-linejoin="round"/>
+        <polygon points="146,180 196,185 189,241 153,236" fill="#5a4330"/>
+        <polygon points="146,180 171,183 171,238 153,236" fill="#6f5340"/>
+        <polygon points="171,183 196,185 189,241 171,238" fill="#4a3626"/>
+        <path d="M146 180 196 185" stroke="#c9a068" stroke-width="2.2" opacity="0.45"/>
+        <ellipse cx="172" cy="221" rx="21" ry="12" fill="#d8b483"/>
+        <ellipse cx="172" cy="221" rx="21" ry="12" fill="none" stroke="#7a5237" stroke-width="3.4"/>
+        <path d="M160 219q12-7 24 1" stroke="#a8804f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M206 186v34" stroke="#cfe3e2" stroke-width="1.7" stroke-dasharray="2 5" opacity="0.6"/>
+        <path d="M201 187h10M201 219h10" stroke="#cfe3e2" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="96" cy="236" r="2" fill="#e9e1d2" opacity="0.75"/>
+        <circle cx="116" cy="258" r="2.4" fill="#e9e1d2" opacity="0.65"/>
+        <circle cx="140" cy="252" r="1.9" fill="#e9e1d2" opacity="0.6"/>
+        <circle cx="206" cy="264" r="2.6" fill="#e9e1d2" opacity="0.55"/>
+        <circle cx="232" cy="240" r="2.2" fill="#e9e1d2" opacity="0.7"/>
+        <circle cx="252" cy="258" r="1.8" fill="#e9e1d2" opacity="0.55"/>
+        <path d="M104 240q-4-24 2-46" stroke="#b08a5c" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <path d="M106 194q-22-12-34-4M106 194q-18-20-4-30M106 194q16-16 32-12M106 194q14 4 24 16" stroke="#3f7d8c" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <path d="M246 244q-2-14 2-26" stroke="#b08a5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M248 218q-12-6-19-2M248 218q11-8 18-4M248 218q-2-11 5-16" stroke="#4f8f9b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M262 248q9-9 4-18-4-8 3-15" stroke="#cfe3e2" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.38"/>
+        <path d="M250 256q6-6 3-13" stroke="#cfe3e2" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.26"/>
+        <path d="M74 250q-4-9 0-14M80 250q-1-8 3-13M68 250q-5-7-3-11" stroke="#4f8f9b" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M120 274q16 5 30 0M214 276q13 4 24 0" stroke="#cfdfe2" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.22"/>
+        </g>
+        <path d="M56 92l2.4-5.6 2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4z" fill="#cfe3e2" opacity="0.4"/>
+        <path d="M132 62l2-4.6 2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2z" fill="#cfe3e2" opacity="0.3"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>亚马逊雨林里，一直有个东西在流传：当地人叫它 <b>pães-de-índio</b>，“印第安面包”。它看上去像一块长了霉的褐色圆饼，外头一层深色硬壳，挖出来时里面的面团竟然还是软的。从 1980 年代起，科学界给它的身份是<b>一种真菌</b>（Pachyphyma 属）——也就是说，半个世纪里，它被当成雨林自己长出来的东西。</p>
+    <p>2026 年 12 月 10 日，一项发表在 <i>Science</i> 的研究把这个身份翻了回来。第一作者 Laura Pereira Furquim（圣保罗大学），末位作者 Patrick Roberts（马克斯·普朗克地质人类学研究所）。研究把淀粉粒、脂肪残留、显微结构三类证据合起来，结论是：<b>这是人做的、以植物为原料的食物，被专门埋进土里长期保存</b>。Arkeonews 在 12 月 12 日做了报道。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：现场。</b>2026 年 4 月，Padaria do Punaenã 遗址一次出土五个面包，最大的超过 <b>80 公斤</b>，四个人才抬得动。这项研究一共记录了 44 个：13 个出自考古发掘，31 个是居民偶然挖到的。</p>
+    <p><b>第二层：年代。</b>一般埋在地下约 <b>20 厘米</b>。碳十四测年把最老那个定在 <b>1215–1435 年</b>之间；另外五个样本显示，这个传统一直延续到 <b>20 世纪</b>。注意：44 个里只有 6 个做过测年。</p>
+    <p><b>第三层：配方与工艺。</b>不用小麦大麦，用的是木薯、mairá 马铃薯、玉米、辣椒、棕榈，可能还有番薯和山药——配方各不相同。<b>mairá 马铃薯含着有害成分，必须反复水洗才能吃</b>，用它是植物学知识的证据。面团里还检出<b>均匀分布的黏土矿物与石英</b>，研究者怀疑是故意加土增加耐久；外壳很硬，可能低温慢烤或烟熏。</p>
+    <p><b>第四层：意义。</b>已知最古老的面包出现在约 14,400 年前的今约旦、9,000 年前的 Çatalhöyük，都和谷物农业、定居社会绑在一起。亚马逊这一例说明：<b>面包可以不靠谷物农业和城市化，自己长出来</b>。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是看“三条腿的凳子”怎么站住。</b>淀粉粒、脂肪残留、显微结构——三样证据彼此独立，却指向同一个结论，这才叫证据链；只有一条腿的，是“看起来像”。<b>二是看知识怎么被认回来。</b>当地人叫它面包，科学界叫它真菌，最后是当地人对了。这件事和中文语境里的“土办法”“老师傅经验”是一回事：<b>命名的权力，也是一种权力</b>。<b>三是句子本身好用。</b>of which 插在主谓之间、find + 过去分词、rather than 排除竞争解释、could 表可能性——四个句式，正好是做“证据 → 结论”写作的四颗螺丝。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>44 个面包里只有 6 个做过年代测定，报道却说“至少 750 年”。哪一部分是测出来的，哪一部分是推出来的？</li>
+        <li>一种东西被当地人说成“面包”、被科学家说成“真菌”，半个世纪后才改口——差的到底是技术，还是“谁的话算数”？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Archaeologists researching in Brazil’s Amazon rainforest have uncovered an unusual technology developed by indigenous peoples to preserve their food for long periods. Five loaves of bread found buried in the ground at the Padaria do Punaenã archaeological site in April 2026, the largest of which exceeded 80 kilograms, required the help of four people to be moved.</p>
+      <div class="zh-trans" id="zh-p1" hidden>在巴西的亚马逊雨林做研究的考古学家，发现了一项由原住民发展出来、用来长期保存食物的独特技术。2026 年 4 月，在 Padaria do Punaenã 考古遗址，人们发现了五个<b>埋在地下的面包</b>；其中最大的一个超过 <b>80 公斤</b>，搬动时需要四个人帮忙。</div>
+      <div class="notes"><span class="note"><b>Five loaves of bread found buried in the ground</b> 埋在地下的五个面包（found 修饰 bread，buried 又修饰被找到的面包：两层过去分词压在一起）</span><span class="note"><b>the largest of which exceeded 80 kilograms</b> 其中最大的一个超过 80 公斤（of which 引导非限定定语从句，插在主语和谓语之间）</span><span class="note"><b>required the help of four people to be moved</b> 需要四个人帮忙才搬得动（真正的谓语在这里，前面隔了 30 多个词）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Known in Portuguese as pães-de-índio, these loaves are generally found about 20 centimeters below the soil. The light-colored dough, surrounded by a thin, dark crust, retains its softness when removed from the ground but hardens over time as it loses water. Radiocarbon analysis dated the oldest sample, found at the ABC Manacapuru archaeological site, to between 1215 and 1435 AD.</p>
+      <div class="zh-trans" id="zh-p2" hidden>这些面包在葡萄牙语里叫 pães-de-índio（“印第安面包”），一般埋在<b>地下约 20 厘米</b>处。浅色的<b>面团</b>外裹一层薄薄的深色<b>硬壳</b>，出土时还是软的，但随着水分流失会慢慢变硬。碳十四测年把最老的那个样本（发现于 ABC Manacapuru 遗址）定在<b>公元 1215 到 1435 年</b>之间。</div>
+      <div class="notes"><span class="note"><b>Known in Portuguese as pães-de-índio</b> 在葡萄牙语里称作“印第安面包”（Known 是过去分词作状语，等于 which are known）</span><span class="note"><b>retains its softness when removed from the ground</b> 出土时仍保持柔软（when + 过去分词，省略 it is；retain 比 keep 正式）</span><span class="note"><b>Radiocarbon analysis dated the oldest sample</b> 碳十四分析给最老的样本定了年（date sth to… 是固定搭配：把……定年在）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Instead of wheat or barley, indigenous peoples of the Amazon utilized the forest’s plant diversity to produce bread. Microscopic analyses of 11 loaves identified starch granules belonging to cassava, mairá potato, corn, pepper, palm, and likely sweet potato and yam. The use of the mairá potato is significant as it demonstrates the Amazonian peoples’ botanical knowledge. To be safely consumed, the harmful components of this plant must be removed through repeated washing processes.</p>
+      <div class="zh-trans" id="zh-p3" hidden>亚马逊的原住民<b>不用小麦或大麦</b>，而是利用森林里的植物多样性来做面包。对 11 个面包的显微分析，识别出了属于<b>木薯</b>、mairá 马铃薯、玉米、辣椒、棕榈，以及“可能是”番薯和山药的<b>淀粉颗粒</b>。用 mairá 马铃薯这件事很关键，因为它体现了亚马逊人的<b>植物学知识</b>：这种植物的有害成分必须通过反复水洗才能去除，之后才能安全食用。</div>
+      <div class="notes"><span class="note"><b>Instead of wheat or barley</b> 而不是小麦或大麦（Instead of 置于句首，先把“他们没用什么”立起来）</span><span class="note"><b>identified starch granules belonging to cassava</b> 识别出属于木薯的淀粉颗粒（belonging to 现在分词作后置定语）</span><span class="note"><b>must be removed through repeated washing processes</b> 必须通过反复水洗去除（must be + 过去分词，情态动词的被动式；through 表手段）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Researchers found clay minerals and quartz particles evenly distributed throughout the dough, rather than just on its outer surface. They are considering the possibility that clay-rich soil was intentionally added to the bread. Such a practice may have increased the physical durability of the dough, helping it to be stored for long periods.</p>
+      <div class="zh-trans" id="zh-p4" hidden>研究者发现，黏土矿物与石英颗粒<b>均匀分布</b>在整个面团里，而不只是停留在外表面。他们正在考虑一种可能：富含黏土的土壤是被<b>有意</b>加进面包里的。这样的做法也许提高了面团的物理<b>耐久性</b>，让它能存放很久。</div>
+      <div class="notes"><span class="note"><b>evenly distributed throughout the dough, rather than just on its outer surface</b> 均匀分布在整个面团里，而不只是在外表面（rather than 引出被排除的对照项，是本文最关键的一条证据）</span><span class="note"><b>are considering the possibility that clay-rich soil was intentionally added</b> 正在考虑“富黏土被有意加入”这一可能（possibility that… 同位语从句；intentionally 与“偶然混入”对立）</span><span class="note"><b>may have increased the physical durability of the dough</b> 也许提高了面团的物理耐久性（may have done 表示对过去的推测，作者没有把话说死）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">In contrast, the scientific community associated these formations with a species of fungus for decades. Starch, fat residue, and microscopic structural analyses conducted in the new research confirm that these were plant-based foods prepared by humans. The world’s oldest known breads appeared approximately 14,400 years ago in present-day Jordan and 9,000 years ago at Çatalhöyük in Anatolia. The findings in the Amazon show that bread production could develop independently of grain agriculture and urbanization.</p>
+      <div class="zh-trans" id="zh-p5" hidden>与此相对，科学界几十年来把这些“土块”与一种<b>真菌</b>联系在一起。而这项新研究做的淀粉、脂肪<b>残留物</b>与显微结构分析确认：它们是<b>人做的、以植物为原料的食物</b>。已知世界上最古老的面包，出现在约 <b>14,400 年前</b>的今约旦一带，以及 <b>9,000 年前</b>安纳托利亚的 Çatalhöyük。亚马逊的这些发现说明：面包生产<b>可以独立于谷物农业与城市化</b>而发展出来。</div>
+      <div class="notes"><span class="note"><b>associated these formations with a species of fungus for decades</b> 几十年来把这些“生成物”与一种真菌联系起来（associate A with B：把 A 和 B 挂钩；formations 在此指这些土块）</span><span class="note"><b>confirm that these were plant-based foods prepared by humans</b> 确认这是人做的植物性食物（confirm that 宾语从句；prepared 过去分词后置）</span><span class="note"><b>could develop independently of grain agriculture and urbanization</b> 可以独立于谷物农业和城市化发展（could 在此表“可能性”，不是过去时）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">archaeologist</td><td class="ph">/ˌɑːkiˈɒlədʒɪst/</td><td class="pos">n.</td><td>考古学家</td><td class="ex">Archaeologists researching in Brazil’s Amazon rainforest have uncovered</td></tr>
+        <tr><td class="vw">indigenous</td><td class="ph">/ɪnˈdɪdʒənəs/</td><td class="pos">adj.</td><td>原住民的；本土固有的</td><td class="ex">indigenous peoples of the Amazon utilized the forest’s plant diversity</td></tr>
+        <tr><td class="vw">preserve</td><td class="ph">/prɪˈzɜːv/</td><td class="pos">v.</td><td>保存，防腐（使长期不变质）</td><td class="ex">developed by indigenous peoples to preserve their food for long periods</td></tr>
+        <tr><td class="vw">excavation</td><td class="ph">/ˌekskəˈveɪʃn/</td><td class="pos">n.</td><td>发掘，挖掘（考古用语）</td><td class="ex">obtained 13 of the 44 documented loaves from archaeological excavations</td></tr>
+        <tr><td class="vw">dough</td><td class="ph">/dəʊ/</td><td class="pos">n.</td><td>面团（揉好待烤的生面）</td><td class="ex">The light-colored dough, surrounded by a thin, dark crust</td></tr>
+        <tr><td class="vw">crust</td><td class="ph">/krʌst/</td><td class="pos">n.</td><td>硬壳，外皮（面包、土地的表层）</td><td class="ex">surrounded by a thin, dark crust, retains its softness</td></tr>
+        <tr><td class="vw">radiocarbon</td><td class="ph">/ˌreɪdiəʊˈkɑːbən/</td><td class="pos">n.</td><td>放射性碳（碳十四定年用）</td><td class="ex">Radiocarbon analysis dated the oldest sample</td></tr>
+        <tr><td class="vw">starch</td><td class="ph">/stɑːtʃ/</td><td class="pos">n.</td><td>淀粉</td><td class="ex">identified starch granules belonging to cassava</td></tr>
+        <tr><td class="vw">granule</td><td class="ph">/ˈɡrænjuːl/</td><td class="pos">n.</td><td>小颗粒（显微镜下可见的粒状物）</td><td class="ex">starch granules belonging to cassava, mairá potato</td></tr>
+        <tr><td class="vw">cassava</td><td class="ph">/kəˈsɑːvə/</td><td class="pos">n.</td><td>木薯（热带块根作物）</td><td class="ex">belonging to cassava, mairá potato, corn, pepper, palm</td></tr>
+        <tr><td class="vw">quartz</td><td class="ph">/kwɔːts/</td><td class="pos">n.</td><td>石英（沙土里的常见矿物）</td><td class="ex">clay minerals and quartz particles evenly distributed</td></tr>
+        <tr><td class="vw">ferment</td><td class="ph">/fəˈment/</td><td class="pos">v.</td><td>（使）发酵</td><td class="ex">detected traces of fermentation in some loaves</td></tr>
+        <tr><td class="vw">durability</td><td class="ph">/ˌdjʊərəˈbɪləti/</td><td class="pos">n.</td><td>耐久性，耐用程度</td><td class="ex">may have increased the physical durability of the dough</td></tr>
+        <tr><td class="vw">residue</td><td class="ph">/ˈrezɪdjuː/</td><td class="pos">n.</td><td>残留物（化验时检出的痕迹）</td><td class="ex">Starch, fat residue, and microscopic structural analyses</td></tr>
+        <tr><td class="vw">colonization</td><td class="ph">/ˌkɒlənaɪˈzeɪʃn/</td><td class="pos">n.</td><td>殖民（化）；拓殖</td><td class="ex">the tradition continued after European colonization</td></tr>
+        <tr><td class="vw">urbanization</td><td class="ph">/ˌɜːbənaɪˈzeɪʃn/</td><td class="pos">n.</td><td>城市化</td><td class="ex">independently of grain agriculture and urbanization</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Five loaves of bread</span> <span class="hl">found buried</span> in the ground at the Padaria do Punaenã archaeological site in April 2026, <span class="hl">the largest of which</span> exceeded 80 kilograms, <span class="hl">required</span> the help of four people to be moved.</p>
+      <p class="break"><b>结构：</b>全篇最典型的<b>主谓被拆开</b>句：主语 Five loaves of bread 一出场，后面连塞两大块，真正的谓语 required 被推到 30 多个词之后。① <b>found buried</b>：两层过去分词叠在一起——found 修饰 bread（= which were found），buried 又说明“被发现时是什么状态”（= buried in the ground）；② <b>the largest of which exceeded 80 kilograms</b>：of which 引导<b>非限定性定语从句</b>，which 指 loaves，逗号夹在中间，删掉不影响主句成立；③ 主语一旦带这么多零件，读的人容易在后面找不到动词——<b>先扫一遍句子，看哪个词带 -ed 却有明确主语</b>，required 就是答案。写作时这种“主语 + 一大堆修饰 + 谓语”的句子能用，但一处就够，不要连用。</p>
+      <p class="tr"><b>译文：</b>2026 年 4 月，在 Padaria do Punaenã 考古遗址发现了五个埋在地下的面包，其中最大的一个超过 80 公斤，搬动时需要四个人帮忙。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Starch</span>, fat residue, and microscopic structural <span class="hl">analyses conducted</span> in the new research <span class="hl">confirm that</span> these were <span class="hl">plant-based foods prepared</span> by humans.</p>
+      <p class="break"><b>结构：</b>一句话交代“什么证据 → 什么结论”，是学术写作的骨架句。① 主语是<b>三项并列</b>：Starch, fat residue, and microscopic structural analyses——注意三项共用后面的 conducted in the new research（<b>过去分词后置定语</b>，修饰 analyses，不是三个都有定语）；② 谓语 confirm 后面跟 <b>that 宾语从句</b>，从句里 these were plant-based foods 是主系表，prepared by humans 又是<b>过去分词后置定语</b>（= which were prepared）。③ <b>plant-based</b> 是个好用的构词：名词 + based 表示“以……为基础的”，如 evidence-based（循证的）、grain-based（谷物为基的）。这句可以直接当模板：<b>A, B, and C conducted in X confirm that Y</b>，写实验报告、写复盘都用得上。</p>
+      <p class="tr"><b>译文：</b>这项新研究做的淀粉、脂肪残留与显微结构分析确认：这些是人做的、以植物为原料的食物。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Researchers <span class="hl">found</span> clay minerals and quartz particles <span class="hl">evenly distributed</span> throughout the dough, <span class="hl">rather than</span> just on its outer surface.</p>
+      <p class="break"><b>结构：</b>句型 <b>find + 宾语 + 过去分词</b>（宾补），表示“发现某物处于某种状态”。这里宾语是 clay minerals and quartz particles，evenly distributed throughout the dough 说明它们的分布状态——<b>evenly</b> 是关键副词，因为“均匀分布在整个面团里”与“只沾在外表面”是两个完全不同的结论：前者指向<b>人为揉进面团</b>，后者只是埋土时沾上的。所以后半句用 <b>rather than</b>（而不是）把那个更省事的解释排除掉，再用下一句 they are considering the possibility… 才敢提“有意加土”。<b>读法提示</b>：rather than 后面跟的往往就是作者要你放弃的那个想法，看到它就把前一句再读一遍。</p>
+      <p class="tr"><b>译文：</b>研究者发现，黏土矿物和石英颗粒均匀分布在整个面团里，而不只是停留在外表面。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The findings in the Amazon <span class="hl">show that</span> bread production <span class="hl">could develop</span> independently <span class="hl">of</span> grain agriculture <span class="hl">and</span> urbanization.</p>
+      <p class="break"><b>结构：</b>全文的<b>理论收口</b>，短但有两处容易读错。① <b>could</b> 在这里不是过去时，而是<b>表可能性</b>（“有可能独立发展出来”）——科普文常用 could / may 给结论留余地，一读成“过去能够”就把语气弄硬了；② <b>independently of</b> 是固定搭配（不依赖、独立于），后面接<b>两个并列名词</b> grain agriculture 和 urbanization，共用这一个 of，别读成“独立于农业，以及城市化”。③ 这句话之所以重要，是因为它把“面包”从“农业 + 城市”的因果链里摘了出来：已知最古老的面包都出现在有谷物农业的定居社会，亚马逊这一例说明技术可以有别的来路。</p>
+      <p class="tr"><b>译文：</b>亚马逊的这些发现表明，面包生产可以独立于谷物农业和城市化而发展。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>翻案：</b>被当成“一种真菌”几十年的土块，实际是人做的植物性面包。三类证据同时成立——淀粉粒、脂肪残留、显微结构——才推得动这个结论。</li>
+        <li><b>规模与年代：</b>共记录 44 个（13 个发掘出土、31 个居民挖到），一般埋在地下 20 厘米；最老一个定年在 <b>1215–1435 年</b>，其余样本显示传统延续到 20 世纪。<b>只有 6 个做过测年</b>，这是全篇最该记住的分寸。</li>
+        <li><b>技术含量：</b>不用谷物，用木薯、mairá 马铃薯、玉米、辣椒、棕榈（可能还有番薯、山药）；mairá 必须反复水洗去毒；面团里黏土与石英均匀分布，疑似有意加土增耐久；外壳硬，可能低温慢烤或烟熏。</li>
+        <li><b>为什么重要：</b>已知最古老的面包（约 14,400 年前约旦、9,000 年前 Çatalhöyük）都伴随谷物农业与定居；亚马逊这例说明面包生产<b>可以独立于谷物农业与城市化</b>。</li>
+        <li><b>没说满的地方：</b>80 公斤那个 4 月才出土、<b>还没进论文</b>，年代未知；番薯山药只是 likely；论文在 Science 有付费墙。读二手报道时，先分清哪句是摘要里的、哪句是新闻稿里的。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Archaeologists have uncovered a technology developed by <input type="text" data-ans="indigenous" data-alt="native|local|aboriginal|tribal|original" data-hint="原住民的"> peoples to preserve their food.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The light-colored <input type="text" data-ans="dough" data-alt="mixture|paste|batter|mass|flour" data-hint="面团">, surrounded by a thin dark crust, hardens as it loses water.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Microscopic analyses identified <input type="text" data-ans="starch" data-alt="sugar|flour|protein|grain|cell" data-hint="淀粉"> granules belonging to cassava and corn.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Clay soil may have increased the physical <input type="text" data-ans="durability" data-alt="strength|firmness|toughness|stability|resistance" data-hint="耐久性"> of the dough, helping it to be stored.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The tradition of burying bread may have been suppressed during <input type="text" data-ans="colonization" data-alt="settlement|invasion|occupation|expansion|migration" data-hint="殖民">.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>“把面包认成真菌”这件事，为什么值得放进标题？科学界错在哪，又是怎么改口的？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为这不是一次普通的分类修正，而是<b>把“人造物”认回了“人造物”</b>。原文那句 in contrast 是全文的转折点：几十年来，科学界把这些土块<b>与一种真菌联系在一起</b>（associated these formations with a species of fungus）——也就是说，它们被当成自然长出来的东西，而不是人做的东西。而当地人一直叫它们 pães-de-índio，“印第安面包”，有的还说挖出来还能吃。<b>改口的凭据是三样东西</b>：淀粉颗粒（只有植物才有）、脂肪残留（处理食物才会留下）、显微结构（面筋状/纤维状的内部组织）。三样各自独立，指向同一个结论，这才叫证据链，而不是“看起来像”。<b>读法提示</b>：注意作者写的是 associated…with（挂钩），不是 identified…as（认定为）——措辞本身就在说“这只是当时的一种联系，没被证实”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究者凭什么说这些是“面包”，而不是随便一种埋起来的食物？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">四条线同时成立才算“面包”。① <b>原料</b>：淀粉颗粒来自木薯、mairá 马铃薯、玉米、辣椒、棕榈，还有“可能”的番薯和山药——都是富含淀粉、能成团的植物；② <b>工艺</b>：外壳硬（可能低温慢烤或烟熏）、内部有密实型与海绵型两种结构、部分样品检出<b>发酵痕迹</b>，但没有小麦面包那种圆形气孔——说明发酵可能只用在部分原料上；③ <b>行为</b>：统一埋在地下约 20 厘米（不是随手一扔），可长期存放，还混入了均匀分布的黏土与石英；④ <b>民族志</b>：当地居民、河岸社区与原住民一直知道这些东西、并且有“还能吃”的说法。<b>注意分寸</b>：原文对番薯、山药用的是 likely（可能），对加土用的是 are considering the possibility（正在考虑）——一个严格的报道，会把“看见了”和“猜到了”分开写。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这项发现的意义有多大？它自己又承认了哪些边界？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">意义在两处。<b>一是技术的独立性</b>：已知最古老的面包出现在约 14,400 年前的今约旦，以及 9,000 年前安纳托利亚的 Çatalhöyük——都在有谷物农业的定居社会里；亚马逊这一例说明，面包生产<b>可以独立于谷物农业与城市化</b>发展，用的是森林里的块根与棕榈，不是小麦大麦。<b>二是知识归属</b>：当地人的名字（印第安面包）比科学界的名字（一种真菌）更接近事实，这提醒我们“谁的知识被记录”本身就是个问题。<b>边界也很实在</b>：① 44 个面包里只有 6 个做过碳十四测年，最老那个区间是 1215–1435 年，跨度 220 年；② 那个 80 公斤的巨型面包是 2026 年 4 月才出土的，<b>还没写进论文</b>，年代未知；③ 番薯与山药只是“可能”；④ 论文发在 Science，正文有付费墙，二手报道能核到的只有摘要与新闻稿口径。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先说它长期被当成什么 → 再说新证据推翻了什么 → 最后说它其实是什么</b>”的三步骨架，写 3–4 句，说一件你工作或生活里“一直归类错了”的事：<br>
+      <b>______ has long been classified as ______. However, ______ analyses confirm that ______. Instead of ______, these findings suggest that ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>A recurring open-circuit failure at the via has long been classified as a drilling defect. However, cross-section and SEM analyses confirm that the barrel is intact and the crack sits inside the plating layer. Instead of a drill problem, these findings suggest that the panel was damaged during handling after plating.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Arkeonews（2026-12-12，作者 Oguz Buyukyildirim）：<br><a href="https://arkeonews.net/ancient-amazonian-bread-weighing-over-80-kilograms-reveals-a-lost-food-preservation-technology/" target="_blank" rel="noopener">arkeonews.net · Ancient Amazonian Bread Weighing Over 80 Kilograms…</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>研究论文（<i>Science</i> 394, 1220–1225，2026；第一作者 Laura Pereira Furquim 等）：<br><a href="https://doi.org/10.1126/science.aee9865" target="_blank" rel="noopener">doi.org/10.1126/science.aee9865</a><br>
+      对照：本期五段均为原文节选（356 词 / 全文 733 词），按原文顺序合并相邻段落，未改动任何词；其余内容（13/31 的构成、五段配方差异、殖民时期的影响等）只在中文导读与总结里转述，不作为英文引文。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>“等谓语”</b>：Five loaves of bread 之后要沉住气，found buried… 一带而过，the largest of which… 略提，真正用力的是 <b>required</b>。再读 PARA 04，三个句子是“证据—推测—保留”的节奏：第一句平，第二句 are considering 放慢，第三句 may have 收轻，别把推测读成断定。最后读 PARA 05，那句 The findings… could develop independently of… 是全篇落点，<b>independently of</b> 后面两个名词要连读，不要在 and 处断开。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“科学家凭什么改口”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>pães-de-índio</b>：葡萄牙语“印第安人的面包”，当地居民、河岸社区与原住民都用这个名字，有的还说挖出来仍可食用。<b>为什么会被当成真菌</b>：外层的深色硬壳与圆饼形状，很像某些大型真菌的子实体；1980 年代以来的植物学、真菌学研究把它归入 Pachyphyma 属。<b>mairá 马铃薯</b>：雨林块根，含需水洗去除的有害成分，处理它需要成体系的经验。<b>为什么埋起来</b>：研究者的推测是——远距离出行、森林资源管理、以及食物保障；埋藏还能隔氧、隔虫、控温。<b>Çatalhöyük</b>：安纳托利亚新石器时代聚落，以最早的城镇与早期面包残留闻名。<b>碳十四定年</b>：靠有机物中碳十四的衰变量推算年代，误差通常以几十年计，所以“1215–1435 年”是一个区间而不是一个点。</span></div>
+      <div class="tags">
+        <span class="tag">food preservation 食物保存</span>
+        <span class="tag">radiocarbon dating 碳十四定年</span>
+        <span class="tag">starch granule 淀粉粒</span>
+        <span class="tag">indigenous knowledge 原住民知识</span>
+        <span class="tag">fermentation 发酵</span>
+        <span class="tag">archaeology 考古学</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Arkeonews 2026-12-12 的报道，按原文顺序合并相邻段落，未改动任何词；省略了其余段落与图片说明。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Arkeonews 与作者所有，研究数据以 <i>Science</i> 论文（doi:10.1126/science.aee9865）为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-12-月亮的引力在拨你的生物钟.html">← 上一期 · 第 27 期《月亮的引力在拨你的生物钟》</a>
+    <a class="pg" href="2026-12-14-没有GPS也认得路.html">下一期 · 第 29 期《关掉 GPS，也认得路》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://arkeonews.net/ancient-amazonian-bread-weighing-over-80-kilograms-reveals-a-lost-food-preservation-technology/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 28 期 · 2026-12-13 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Arkeonews 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

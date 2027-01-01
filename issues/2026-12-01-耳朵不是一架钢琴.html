@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第15期 · 你的耳朵，根本不是一架钢琴 | 每日外刊精读</title>
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 科普</span>
+          <span class="badge no">第 15 期</span>
+          <span class="badge">2026-12-01 周二</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Scientists Challenge a Nobel Prize-Winning Theory of How We Hear
+          <span class="zh">你的耳朵，根本不是一架钢琴</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b>（俄勒冈健康与科学大学 OHSU 供稿）<br>
+          发表日期：<b>2026 年 11 月 30 日</b> · 论文见 <i>Science Advances</i><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/11/261130004227.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛、贝壳与声波插画">
+        <ellipse cx="170" cy="216" rx="158" ry="58" fill="#255f6b"/>
+        <ellipse cx="170" cy="208" rx="144" ry="48" fill="#31737f"/>
+        <polygon points="96,196 154,146 216,198" fill="#2f6a78"/>
+        <polygon points="154,146 184,180 154,198" fill="#4a8b98"/>
+        <polygon points="198,200 256,156 298,214" fill="#3f7d8c"/>
+        <polygon points="256,156 282,188 256,206" fill="#5a9aa6"/>
+        <polygon points="52,212 118,194 194,198 268,214 254,226 66,228" fill="#d7c6a8"/>
+        <polygon points="66,228 254,226 246,242 78,246" fill="#8d7f66"/>
+        <polygon points="176,190 198,174 222,194 198,212" fill="#b0512c"/>
+        <polygon points="182,191 198,179 212,193 198,205" fill="#c96b3c"/>
+        <polygon points="188,192 198,184 208,192 198,202" fill="#e0804c"/>
+        <polygon points="192,193 198,187 203,193 198,199" fill="#f3b183"/>
+        <polygon points="120,200 132,190 146,202 134,212" fill="#f6f2e9"/>
+        <polygon points="126,186 128,158 132,186" fill="#2b3f3e"/>
+        <polygon points="118,164 148,156 160,168" fill="#2b3f3e"/>
+        <circle cx="62" cy="72" r="21" fill="#e0804c"/>
+        <path d="M30 60 A34 34 0 0 1 94 60" fill="none" stroke="#5a9aa6" stroke-width="5" opacity="0.55"/>
+        <path d="M17 56 A48 48 0 0 1 107 56" fill="none" stroke="#5a9aa6" stroke-width="4.5" opacity="0.38"/>
+        <path d="M5 51 A62 62 0 0 1 119 51" fill="none" stroke="#5a9aa6" stroke-width="4" opacity="0.22"/>
+        <polygon points="140,258 250,252 228,258 148,262" fill="#5a9aa6" opacity="0.45"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <h3 class="sub">背景</h3>
+    <p>我们每天都在干一件极其复杂的事：在嘈杂的饭馆里挑出对面那个人说话的声音，从一段和弦里听出低音，靠一句“你在哪”判断声源在左边还是右边。教科书给的解释漂亮得像一张工程图纸——<b>耳蜗像一架钢琴键盘</b>：不同频率落在不同位置的键上，高音靠近一端，低音靠近另一端，大脑只要看“哪几个键亮了”，就知道频率是多少。这套“位置编码”（place code）理论由匈牙利裔物理学家贝凯西（Georg von Békésy）在 1961 年拿到诺贝尔生理学或医学奖，全世界的人工耳蜗也是照这张图纸造的。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p>美国俄勒冈健康与科学大学（OHSU）领衔、瑞典林雪平大学等参与的团队，在豚鼠的耳蜗里做了一件过去很难做的事：把低频声音引起的振动<b>逐点测出来</b>。他们借用的工具有点意外——不是声学仪器，而是眼科做检查用的 OCT（光学相干断层扫描），再配上一套新写的去噪算法。结果和“键盘”对不上：低频声一来，耳蜗上好几个相隔很远的部位几乎同时动起来，而且动得同步，并不是只有某个点单独响应。作者很克制，没有说贝凯西错了，只说“位置编码”对低频可能不够用，而这对人工耳蜗下一步怎么刺激电极，是有实际意义的。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p>三个理由。<b>一是分寸感</b>：一篇“挑战诺奖”的报道，通篇没有一个“推翻”（overturn），用的全是 may not fully capture、more sophisticated than、does not invalidate 这类留有余地的说法——考研阅读问“作者态度”，答案常常就藏在这种动词和情态里。<b>二是能解释一个日常体验</b>：为什么在人多的地方听不清别人说话，而低频噪声又格外讨厌？原文说得很直白：低频正是言语识别的难点，也是现有耳蜗植入者的短板。<b>三是词汇高频</b>：implication、reproduce、subtle、obscure、stimulate，六级和考研里反复出现，而且这里都是在真实语境里用的。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>回想一次经历：隔壁房间传来鼓点（低频），你很难判断它到底从哪个方向来；但手机铃声（高频）一响，你几乎立刻能转向它。如果耳朵真是一架“键盘”，这两种声音的定位难度为什么差这么多？</li>
+        <li>如果一篇报道要写“某研究挑战了一项诺奖成果”，你期待作者怎么措辞？是“推翻了”，还是别的？先给出你自己的判断，读完再回来对一对。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第一段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">For decades, scientists have understood the cochlea, the spiral-shaped structure in the inner ear responsible for hearing, to work somewhat like a piano keyboard. Different sound frequencies stimulate microscopic sensory hair cells in different locations. Higher frequencies activate cells near one end of the cochlear membrane, while lower frequencies stimulate cells toward the opposite end. This arrangement allows mammals to distinguish sound frequencies that exceed the rate at which individual neurons can fire.</p>
+      <div class="notes">
+        <span class="note"><b>cochlea</b> n. 耳蜗</span>
+        <span class="note"><b>membrane</b> n. 膜，薄膜</span>
+        <span class="note"><b>fire</b> v. （神经元）发放冲动，放电</span>
+      </div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第二段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">In experiments involving guinea pigs, researchers discovered that low-frequency sounds produced vibrations in multiple, widely separated regions of the cochlea at nearly the same time, rather than generating a response confined to a particular location. The discovery could have important implications for the design of cochlear implants. By more closely reproducing the complex patterns of vibration that the brain interprets as sound, future implants could potentially provide users with a richer hearing experience.</p>
+      <div class="notes">
+        <span class="note"><b>confined</b> adj. 局限于……的</span>
+        <span class="note"><b>implication</b> n. 影响，可能的后果</span>
+        <span class="note"><b>reproduce</b> v. 再现，复制</span>
+      </div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第三段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">"Cochlear implants are geared to take advantage of a place code," said lead author George Burwood, Ph.D., research instructor in the Oregon Hearing Research Center at OHSU. "Our study suggests the optimal pattern of stimulation by electrodes in a cochlear implant may be more complex than just where and how intensely it's being stimulated."</p>
+      <div class="notes">
+        <span class="note"><b>geared</b> adj. 为……而设计（be geared to）</span>
+        <span class="note"><b>stimulation</b> n. 刺激</span>
+        <span class="note"><b>intensely</b> adv. 强烈地，高强度地</span>
+      </div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第四段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">In 1961, Georg von Békésy received the Nobel Prize in Physiology or Medicine for his work showing that sounds of different frequencies stimulate different locations along the spiral-shaped membrane of the cochlea.</p>
+      <div class="notes">
+        <span class="note"><b>physiology</b> n. 生理学</span>
+        <span class="note"><b>stimulate</b> v. 刺激</span>
+        <span class="note"><b>spiral-shaped</b> adj. 螺旋形的</span>
+      </div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第五段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">The researchers uncovered these unexpected vibrations using optical coherence tomography, or OCT, a biomedical imaging technique co-invented by OHSU physician-scientist David Huang. The technology is widely used in routine eye examinations and relies on light to produce highly detailed measurements of biological tissues. By combining OCT with a novel approach to processing the collected data, the team filtered out unwanted noise that would otherwise obscure the subtle vibrations produced by low-frequency sounds.</p>
+      <div class="notes">
+        <span class="note"><b>tissue</b> n. （生物的）组织</span>
+        <span class="note"><b>obscure</b> v. 遮蔽，使难以看清</span>
+        <span class="note"><b>subtle</b> adj. 细微的，不易察觉的</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">cochlea</td><td class="ph">/ˈkəʊkliə/</td><td class="pos">n.</td><td>耳蜗</td><td class="ex">scientists have understood the cochlea, the spiral-shaped structure in the inner ear</td></tr>
+        <tr><td class="vw">membrane</td><td class="ph">/ˈmembreɪn/</td><td class="pos">n.</td><td>膜，薄膜</td><td class="ex">Higher frequencies activate cells near one end of the cochlear membrane</td></tr>
+        <tr><td class="vw">fire</td><td class="ph">/ˈfaɪə(r)/</td><td class="pos">v.</td><td>（神经元）发放冲动，放电</td><td class="ex">the rate at which individual neurons can fire</td></tr>
+        <tr><td class="vw">sensory</td><td class="ph">/ˈsensəri/</td><td class="pos">adj.</td><td>感觉的，感官的</td><td class="ex">stimulate microscopic sensory hair cells in different locations</td></tr>
+        <tr><td class="vw">microscopic</td><td class="ph">/ˌmaɪkrəˈskɒpɪk/</td><td class="pos">adj.</td><td>极小的，显微镜下的</td><td class="ex">microscopic sensory hair cells in different locations</td></tr>
+        <tr><td class="vw">confined</td><td class="ph">/kənˈfaɪnd/</td><td class="pos">adj.</td><td>局限于……的</td><td class="ex">rather than generating a response confined to a particular location</td></tr>
+        <tr><td class="vw">implication</td><td class="ph">/ˌɪmplɪˈkeɪʃn/</td><td class="pos">n.</td><td>影响，可能的后果</td><td class="ex">The discovery could have important implications for the design of cochlear implants</td></tr>
+        <tr><td class="vw">reproduce</td><td class="ph">/ˌriːprəˈdjuːs/</td><td class="pos">v.</td><td>再现，复制</td><td class="ex">By more closely reproducing the complex patterns of vibration</td></tr>
+        <tr><td class="vw">geared</td><td class="ph">/ɡɪəd/</td><td class="pos">adj.</td><td>为……而设计的（be geared to）</td><td class="ex">Cochlear implants are geared to take advantage of a place code</td></tr>
+        <tr><td class="vw">stimulation</td><td class="ph">/ˌstɪmjuˈleɪʃn/</td><td class="pos">n.</td><td>刺激</td><td class="ex">the optimal pattern of stimulation by electrodes in a cochlear implant</td></tr>
+        <tr><td class="vw">intensely</td><td class="ph">/ɪnˈtensli/</td><td class="pos">adv.</td><td>强烈地，高强度地</td><td class="ex">may be more complex than just where and how intensely it's being stimulated</td></tr>
+        <tr><td class="vw">physiology</td><td class="ph">/ˌfɪziˈɒlədʒi/</td><td class="pos">n.</td><td>生理学</td><td class="ex">the Nobel Prize in Physiology or Medicine</td></tr>
+        <tr><td class="vw">stimulate</td><td class="ph">/ˈstɪmjuleɪt/</td><td class="pos">v.</td><td>刺激</td><td class="ex">sounds of different frequencies stimulate different locations</td></tr>
+        <tr><td class="vw">tissue</td><td class="ph">/ˈtɪʃuː/</td><td class="pos">n.</td><td>（生物的）组织</td><td class="ex">highly detailed measurements of biological tissues</td></tr>
+        <tr><td class="vw">obscure</td><td class="ph">/əbˈskjʊə(r)/</td><td class="pos">v.</td><td>遮蔽，使难以看清</td><td class="ex">unwanted noise that would otherwise obscure the subtle vibrations</td></tr>
+        <tr><td class="vw">subtle</td><td class="ph">/ˈsʌtl/</td><td class="pos">adj.</td><td>细微的，不易察觉的</td><td class="ex">the subtle vibrations produced by low-frequency sounds</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">This arrangement <span class="hl">allows mammals to distinguish</span> sound frequencies <span class="hl">that exceed the rate at which</span> individual neurons can fire.</p>
+      <p class="break"><b>结构：</b>主句是 allow sb to do 的复合宾语结构，arrangement 作主语。sound frequencies 后面挂了一个 that 定语从句，从句里又套了一层 <b>at which</b> 引导的定语从句——先行词是 rate，介词 at 是从 fire at a rate 里提前的，不能换成 which 或 that。整句的物理含义是：神经元每秒能“放电”的次数有上限，而声音频率可以高得多，所以机体会改用“位置”来编码，而不是让神经跟着频率同步放电。这正是为什么后文会说位置编码有必要、也有局限。</p>
+      <p class="tr"><b>译文：</b>正是这种布局，让哺乳动物能够分辨出那些高于单个神经元发放速率的声频。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig">The results suggest <span class="hl">that</span> the traditional "place code" model, <span class="hl">in which</span> sound frequency is represented by the location of activity within the cochlea, <span class="hl">may not fully capture</span> the complexity of hearing.</p>
+      <p class="break"><b>结构：</b>难点是主谓被切断。suggest 后面接 that 宾语从句，从句主语是 model，谓语 may not fully capture 却隔着一段 in which 引导的非限制性定语从句（解释什么叫 place code）。读的时候要先把插入成分括起来，再回头把 model 和 may not capture 接上。注意 suggest 在这里是“表明、提示”，不是“建议”，后面用陈述语气，不用 should。</p>
+      <p class="tr"><b>译文：</b>这些结果提示，传统的“位置编码”模型——即声频由耳蜗内活动发生的位置来代表——可能并未完全涵盖听觉的复杂性。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Instead, it suggests that the mechanisms <span class="hl">through which</span> the inner ear and brain work together to distinguish sounds <span class="hl">are more sophisticated than</span> a simple spatial map can explain, particularly for lower frequencies.</p>
+      <p class="break"><b>结构：</b>that 从句的主语是 mechanisms，谓语在后面（are more sophisticated），中间夹着 through which 引导的定语从句——介词 through 提前，指“通过这些机制”。sophisticated 后面是比较结构 more … than，than 引导的是比较状语从句，can explain 后面省略了宾语 the mechanisms。最后 particularly for lower frequencies 是补充限定，范围从“整个听觉”缩到“低频”，这类句末限定语常常是命题点。</p>
+      <p class="tr"><b>译文：</b>相反，它提示：内耳与大脑协同分辨声音所依托的机制，比一张简单的空间地图所能解释的要复杂得多，对低频尤其如此。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">By combining</span> OCT with a novel approach to processing the collected data, the team filtered out unwanted noise <span class="hl">that would otherwise obscure</span> the subtle vibrations produced by low-frequency sounds.</p>
+      <p class="break"><b>结构：</b>By + 动名词短语作方式状语，逻辑主语必须与主句一致（是 team 把两者结合，不是 OCT）。注意 approach to <b>doing</b>，to 是介词，后面只能跟动名词。noise 后面是 that 定语从句，would otherwise 是虚拟语气里的常见搭配——“若不是这样，本来会……”，暗示不做去噪就根本测不到。句末 produced by … 是过去分词短语作后置定语，修饰 vibrations。</p>
+      <p class="tr"><b>译文：</b>团队把 OCT 与一种处理所采集数据的新方法结合起来，滤掉了那些原本会掩盖低频声音所产生的细微振动的干扰噪声。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li>教科书模型：耳蜗像钢琴键盘，高频在膜的一端、低频在另一端，<b>位置即频率</b>；这套“位置编码”由贝凯西在 1961 年以诺奖级工作奠定，也是人工耳蜗的设计前提。</li>
+        <li>新证据：在豚鼠实验中，低频声引起的振动出现在耳蜗多个<b>相隔很远</b>的部位，而且几乎同时、常常同步——不是只有一个点单独响应。</li>
+        <li>分寸感：作者没有说诺奖工作错了，而是说“位置编码”<b>可能不足以</b>解释低频；用的是 may not fully capture、more sophisticated than、does not invalidate 这类留有余地的表达。</li>
+        <li>为什么重要：人工耳蜗按位置编码设计，而低频恰恰是言语识别的难点，也是植入者在嘈杂环境里最吃力的一环；未来电极“在哪儿、多强”之外，可能还要考虑<b>多个部位如何配合</b>。</li>
+        <li>方法上的启示：突破来自工具迁移——把眼科常规检查的 OCT 加上自研去噪算法，才第一次“看见”微米级的耳蜗振动。跨领域借工具，往往比在原有路线上硬推更有效。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Every sound we hear is sorted out inside the <input type="text" data-ans="cochlea" data-alt="ear|inner ear" data-hint="耳蜗">, a spiral-shaped cavity of the inner ear.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The movements were so <input type="text" data-ans="subtle" data-alt="slight|faint|tiny|delicate" data-hint="细微的、不易察觉的"> that even a high-speed camera struggled to record them.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Breathing and heartbeat create noise that can <input type="text" data-ans="obscure" data-alt="hide|mask|blur|conceal" data-hint="遮蔽、使难以看清"> the very signal the researchers are trying to measure.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Future implants may be able to <input type="text" data-ans="reproduce" data-alt="recreate|mimic|copy|simulate" data-hint="再现、复制"> more of the vibration patterns that the brain expects to receive.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>In the old model, each frequency was <input type="text" data-ans="confined" data-alt="limited|restricted|localized" data-hint="局限于……的"> to a single spot on the membrane.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>“钢琴键盘”模型为什么对低频不够用？新研究拿出的证据是什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">键盘模型的前提是“一个频率对应一个位置”。但低频声在豚鼠耳蜗里引起的振动，出现在<b>多个相隔很远的部位</b>，几乎同时发生，而且常常同步——这就不像“只有一个键被按下”。另外，低频在实验中一直最难研究：振动幅度小、位置深、容易被心跳和呼吸的噪声盖住，所以过去没人看清，模型也就一直没被检验。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究其实没有推翻诺奖成果，作者是靠哪些措辞守住这个分寸的？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">至少四处：<b>may not fully capture</b>（可能没有完全涵盖，不是“错误”）；<b>more sophisticated than a simple spatial map can explain</b>（更复杂，而非相反）；<b>does not invalidate that discovery</b>（明确否认“作废”）；<b>at least in respect to low frequencies</b> / particularly for lower frequencies（把结论限定在低频）。再加上 suggest、could have 这类弱化动词。读外刊时，这类词就是“作者态度题”的路标：<b>越强的结论，措辞越强；措辞一软，结论一定被限定了范围</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>给眼睛做检查的技术，为什么能用来“看”耳朵？它解决了什么难题？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">OCT 靠光而不是声波，能在不接触组织的情况下测出极小的位移，分辨率足够高；它本来就在眼科天天用，成熟、稳定。难题在于<b>信噪比</b>：低频引起的振动幅度极小，而心跳、呼吸、设备本身的抖动都在同一个量级上，直接测等于在噪声里找针。团队的做法是<b>拿耳蜗骨壁当参照</b>——同一列像素上的骨与组织受同样的干扰，相减就能把噪声抵掉，剩下的才是真正的振动。这是典型的“硬件借来、算法补足”。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“先立常识、再温和修正”的句型，写一段话，说明某个你熟悉的常识模型其实不够用：<br>
+      <b>For decades, X has been understood to work somewhat like Y. However, new findings suggest that this familiar explanation may be incomplete.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>For decades, memory has been understood to work somewhat like a camera, storing what happened and replaying it later, frame by frame. However, new findings suggest that this familiar explanation may be incomplete: what we retrieve is rebuilt each time, coloured by the mood we are in at the moment of recall, so two people can remember the same evening and both be partly right.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily（俄勒冈健康与科学大学供稿，2026-11-30）：<br><a href="https://www.sciencedaily.com/releases/2026/11/261130004227.htm" target="_blank" rel="noopener">sciencedaily.com · Scientists challenge a Nobel Prize-winning theory of how we hear</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文 <i>Denoised vibrometry reveals noncanonical filtering at the apex of the cochlea</i>，<i>Science Advances</i> 12(47)，2026-11-20 在线发表；<i>News-Medical</i> 11-23 的同一稿件可交叉比对表述。<br><a href="https://doi.org/10.1126/sciadv.aei4634" target="_blank" rel="noopener">doi.org/10.1126/sciadv.aei4634</a></span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先放 PARA 01 两遍，只抓主干（the cochlea works somewhat like a piano keyboard）；再跟读 PARA 03 的引语，注意 where and how intensely 的停顿；最后影子跟读 PARA 05，OCT 的全称 optical coherence tomography 刻意放慢，其余连读。<b>三遍法</b>：一遍只听、一遍看文本跟、一遍脱稿复述要点。</span></div>
+      <div class="frow"><span class="fi">背景</span><span>贝凯西（Georg von Békésy）用显微观察和模型实验提出“行波理论”，1961 年获诺贝尔生理学或医学奖；人工耳蜗把电极按频率排布植入耳蜗，正是这一理论最成功的工程化应用之一。豚鼠（guinea pig）因为耳蜗结构与人接近、易于取用，长期是听觉研究的标准实验动物。</span></div>
+      <div class="tags">
+        <span class="tag">Békésy 贝凯西</span>
+        <span class="tag">place code 位置编码</span>
+        <span class="tag">cochlear implant 人工耳蜗</span>
+        <span class="tag">OCT 光学相干断层扫描</span>
+        <span class="tag">guinea pig 豚鼠</span>
+        <span class="tag">hearing loss 听力损失</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 报道；其中 PARA 02、PARA 05 各由原文相邻两段合并而成（未增删任何词），并省略了研究者名单、资助信息与既往研究回顾等段落。中文导读、注释与总结为本页编写，非原文翻译。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-11-30-为什么要把石头带回家.html">← 上一期 · 第 14 期《五十万年前，人类就开始捡石头带回家了》</a>
+    <span class="pg disabled">下一期尚未更新（明早 7:30 自动生成）</span>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/11/261130004227.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 15 期 · 2026-12-01 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 ScienceDaily / Oregon Health &amp; Science University 所有</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+</script>
+</body>
+</html>

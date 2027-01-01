@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第24期 · 翻盖机治得了手机瘾吗 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 数字生活与复古硬件</span>
+          <span class="badge no">第 24 期</span>
+          <span class="badge type" title="媒体独立评测，署名记者，非厂商自述">媒体稿 · WIRED 评测</span>
+          <span class="badge">2026-12-09 周三</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Commodore Callback 8020 Review: Nostalgic Charm, Real Friction
+          <span class="zh">翻盖机治得了手机瘾吗</span>
+        </h1>
+        <div class="meta">
+          来源：<b>WIRED</b>（Julian Chokkattu，Senior Editor, Gear）<br>
+          发表日期：<b>2026 年 12 月 8 日</b><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.wired.com/review/commodore-callback-8020/" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上一部半透明蓝色的复古翻盖手机、一个被划掉的应用图标，以及一块快没电的电池">
+        <ellipse cx="170" cy="248" rx="150" ry="42" fill="#255f6b"/>
+        <ellipse cx="170" cy="240" rx="130" ry="32" fill="#31737f"/>
+        <polygon points="104,232 236,232 226,220 114,220" fill="#d7c6a8" opacity="0.45"/>
+        <circle cx="56" cy="58" r="15" fill="#f7c99a"/>
+        <circle cx="56" cy="58" r="28" fill="#f7c99a" opacity="0.14"/>
+        <circle cx="56" cy="58" r="42" fill="#f7c99a" opacity="0.06"/>
+        <path d="M96 60q9-10 20-4M124 76q7-7 15-2" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.4"/>
+        <rect x="204" y="92" width="6" height="14" rx="3" fill="#5c8d9c"/>
+        <rect x="134" y="100" width="72" height="68" rx="9" fill="#8fc3d2"/>
+        <polygon points="134,110 206,102 206,126 134,136" fill="#a9d5e2" opacity="0.9"/>
+        <rect x="142" y="110" width="52" height="40" rx="5" fill="#123038"/>
+        <rect x="149" y="118" width="26" height="3" rx="1.5" fill="#cfe3e2" opacity="0.65"/>
+        <rect x="149" y="126" width="34" height="3" rx="1.5" fill="#cfe3e2" opacity="0.4"/>
+        <circle cx="188" cy="142" r="3.4" fill="#e0804c"/>
+        <rect x="156" y="103" width="28" height="3" rx="1.5" fill="#123038" opacity="0.45"/>
+        <rect x="130" y="170" width="80" height="10" rx="5" fill="#5c8d9c"/>
+        <rect x="134" y="180" width="72" height="54" rx="9" fill="#a9d5e2"/>
+        <polygon points="134,180 206,180 206,192 134,192" fill="#bfe0ea" opacity="0.9"/>
+        <g fill="#123038" opacity="0.6">
+          <rect x="142" y="197" width="14" height="8" rx="2"/><rect x="161" y="197" width="14" height="8" rx="2"/><rect x="180" y="197" width="14" height="8" rx="2"/>
+          <rect x="142" y="209" width="14" height="8" rx="2"/><rect x="161" y="209" width="14" height="8" rx="2"/><rect x="180" y="209" width="14" height="8" rx="2"/>
+          <rect x="151" y="221" width="38" height="8" rx="2"/>
+        </g>
+        <circle cx="96" cy="128" r="19" fill="#e0804c" opacity="0.95"/>
+        <rect x="87" y="119" width="18" height="18" rx="4" fill="none" stroke="#fff6ea" stroke-width="2.4"/>
+        <path d="M83 115l26 26" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/>
+        <rect x="232" y="198" width="52" height="22" rx="4" fill="none" stroke="#cfe3e2" stroke-width="2.4"/>
+        <rect x="284" y="204" width="5" height="10" rx="2" fill="#cfe3e2"/>
+        <rect x="236" y="202" width="9" height="14" rx="2" fill="#e0804c"/>
+        <path d="M262 201l-7 9h5l-4 9 10-11h-5l3-7z" fill="#f7c99a"/>
+        <path d="M96 206l3-6 3 6 6 3-6 3-3 6-3-6-6-3z" fill="#f7c99a" opacity="0.55"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>“哑机”（dumb phone）这几年在欧美回潮：只能打电话、发短信，不能刷社交、不能装几十个 App。理由很朴素——<b>手机太顺滑了</b>，顺滑到一打开就停不下来。于是有人干脆把“顺滑”拆掉，用一部难用的手机逼自己少看屏幕。</p>
+    <p>但现实很别扭：<b>真把智能手机换成砖头机，很多人一周就投降</b>。要扫码、要打车、要收两步验证码、要听歌——这些事砖头机干不了。于是出现了一类折中产品：<b>能装你要的 App，但装不了让你上瘾的 App</b>。这期评测的 Commodore Callback 8020 就是其中之一，售价 399 美元起。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层是“有意的摩擦”。</b>作者开篇先问：你希望生活里有多少摩擦？Callback 8020 的答案是——<b>足够多</b>。它跑芬兰 Jolla 的 Sailfish 系统，靠 Aurora 商店装安卓 App，靠 MicroG 补上 Google 服务；同时<b>屏蔽社交应用、让人分心的游戏和浏览器</b>。作者试装 Instagram，手机回了句玩笑话：“社交不联网，欢迎来到断网世界”。</p>
+    <p><b>第二层是“好看”。</b>Starlight 版是<b>半透明蓝壳</b>，效仿千禧年前的 iMac，能看见里面的电路；开合翻盖的手感被形容为“极其满足”。别忘了它姓 Commodore——那台 Commodore 64 是史上最畅销的个人电脑之一。 nostalgia 是这台机器最硬的卖点。</p>
+    <p><b>第三层是“代价”。</b>续航糟糕：<b>勉强两天</b>，待机时间 atrocious，听歌下 App 半天掉 60%。软件不统一：有的地方能点、有的不能；导通讯录要绕一大圈；YouTube Music 放不出声。价格也不便宜，作者的解释很干脆：<b>小批量生产、没有规模经济</b>。最后一句是全篇的定调：<b>它是我离“扔掉智能手机”最近的一次，但用起来也像一场练习挫败感的过程。</b></p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是评测文的标准骨架。</b>先给场景（你为什么要买），再给方案（它怎么做的），再给细节证据（具体到百分比、具体到哪个 App 出错），最后给判决（值不值、适合谁）。这套“<b>场景—方案—证据—判决</b>”你写产品体验、读书报告、方案汇报都能直接套。<b>二是观点词的分寸。</b>作者不说 terrible，而说 a little strange、a good middle ground、an exercise in frustration——<b>批评可以很重，但语气可以很轻</b>，这是英文评论最值得模仿的地方。<b>三是可迁移的问题意识。</b>读完不妨问自己：我到底需要“更聪明的工具”，还是“更难用的工具”？限制是设计出来的，还是自己练出来的？</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果给你一部“能听歌打车、但不能刷社交”的手机，你觉得一周后自己会感谢它，还是把它扔进抽屉？为什么？</li>
+        <li>一件产品“故意做得难用”，什么时候是设计，什么时候只是缺陷？判断标准是什么？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">How much friction do you want in your life? That’s the game you often play when you switch to a dumb phone to curb your screen time and escape the modern world’s noisy notifications. Most people can’t just buy a cheap feature phone and go cold turkey—they still need access to Spotify, Uber, and login authenticators.</p>
+      <div class="zh-trans" id="zh-p1" hidden>你希望生活里有多少“摩擦”？这正是你换用哑机（功能机）、想管住屏幕时间、躲开这个时代吵人的通知时，常常要权衡的东西。但大多数人没法买了一部便宜功能机就彻底戒断——他们还需要 Spotify、Uber，以及各种登录验证器。</div>
+      <div class="notes"><span class="note"><b>curb your screen time</b> 管住你的屏幕时间</span><span class="note"><b>go cold turkey</b> 突然彻底戒断（习语）</span><span class="note"><b>login authenticators</b> 登录验证器（如身份验证 App）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Commodore bans social media apps, distracting games, and browsers. I tried to download Instagram, and the phone gave me a note: “Guru Mindfulness Error #8020: Social Notworking. Welcome to The Internot.” It feels like a good middle ground—access to apps you’re familiar with but with intentional limits that keep other apps from seeking your attention.</p>
+      <div class="zh-trans" id="zh-p2" hidden>Commodore 屏蔽了社交媒体应用、让人分心的游戏和浏览器。我试着下载 Instagram，手机回了一句话：“Guru Mindfulness 错误 #8020：社交不联网。欢迎来到断网世界。”——是的，那些“拼错的词”是故意的。这感觉像是一个不错的折中：你能用上熟悉的 App，但有意设置了限制，让别的 App 没法来抢你的注意力。</div>
+      <div class="notes"><span class="note"><b>distracting games</b> 让人分心的游戏</span><span class="note"><b>seeking your attention</b> 争夺你的注意力</span><span class="note"><b>middle ground</b> 折中方案</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">It’s all a little strange coming from the brand known for creating one of the best-selling personal computers of all time, the Commodore 64. I picked the Starlight Edition, which has a translucent blue shell à la the pre-millennium iMac that lets you peer into the inner electronics. It’s a gorgeous, well-built handset and immensely satisfying to flip open and close shut.</p>
+      <div class="zh-trans" id="zh-p3" hidden>这一切出自那个造出史上最畅销个人电脑之一 Commodore 64 的品牌，多少有点奇怪。我选的是 Starlight 版，外壳是半透明的蓝色，效仿千禧年前后的 iMac，能看进里面的电子元件。这是一部漂亮、做工扎实的手机，开合翻盖的手感极其满足。</div>
+      <div class="notes"><span class="note"><b>the brand known for creating</b> 以打造……而闻名的品牌</span><span class="note"><b>translucent blue shell</b> 半透明蓝色外壳</span><span class="note"><b>immensely satisfying</b> 极其令人满足的</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Unfortunately, that brings us to one of the Commodore Callback 8020’s worst aspects: battery life. Unlike your Nokia brick from two decades ago, this thing won’t last a week—it barely lasts two days. Standby time is atrocious. I went from 100 to 40 percent in half a day of listening to some music and downloading some apps.</p>
+      <div class="zh-trans" id="zh-p4" hidden>可惜，这就说到 Callback 8020 最糟糕的地方之一：续航。它不像二十年前那部诺基亚“砖头”能撑一周——它勉强撑两天。待机时间糟透了。我听了点音乐、下了几个 App，半天时间电量就从 100% 掉到 40%。</div>
+      <div class="notes"><span class="note"><b>worst aspects</b> 最糟糕的方面</span><span class="note"><b>Standby time is atrocious</b> 待机时间糟透了</span><span class="note"><b>in half a day</b> 在半天之内</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The Callback 8020 also costs $399. You can find dumb phones for less, though some cost way more—the Light Phone III starts at $899. These companies are making phones in small batches and can’t enjoy economies of scale, which is why the devices cost far more than you’d expect. This gadget is the closest I’ve felt to ditching my smartphone for a weekend, but using it also feels like an exercise in frustration.</p>
+      <div class="zh-trans" id="zh-p5" hidden>Callback 8020 的售价是 399 美元。市面上有更便宜的哑机，不过也有贵得多的——Light Phone III 起价 899 美元。这些公司都是小批量生产，享受不到规模经济，所以价格远高于你的预期。这个小玩意是我离“周末扔掉智能手机”最近的一次，但用起来也像一场练习挫败感的过程。</div>
+      <div class="notes"><span class="note"><b>economies of scale</b> 规模经济</span><span class="note"><b>ditching my smartphone</b> 扔掉我的智能手机</span><span class="note"><b>an exercise in frustration</b> 一场徒劳、令人挫败的经历</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">friction</td><td class="ph">/ˈfrɪkʃn/</td><td class="pos">n.</td><td>摩擦；阻力（这里指使用上的不便）</td><td class="ex">How much friction do you want in your life?</td></tr>
+        <tr><td class="vw">curb</td><td class="ph">/kɜːb/</td><td class="pos">v.</td><td>抑制，控制</td><td class="ex">to curb your screen time</td></tr>
+        <tr><td class="vw">notification</td><td class="ph">/ˌnəʊtɪfɪˈkeɪʃn/</td><td class="pos">n.</td><td>（手机）通知，提示</td><td class="ex">escape the modern world’s noisy notifications</td></tr>
+        <tr><td class="vw">authenticator</td><td class="ph">/ɔːˈθentɪkeɪtə/</td><td class="pos">n.</td><td>身份验证器（生成登录验证码的工具）</td><td class="ex">they still need access to Spotify, Uber, and login authenticators</td></tr>
+        <tr><td class="vw">feature phone</td><td class="ph">/ˈfiːtʃə fəʊn/</td><td class="pos">n.</td><td>功能机（只能打电话发短信的老式手机）</td><td class="ex">Most people can’t just buy a cheap feature phone</td></tr>
+        <tr><td class="vw">middle ground</td><td class="ph">/ˌmɪdl ˈɡraʊnd/</td><td class="pos">n.</td><td>折中方案，中间地带</td><td class="ex">It feels like a good middle ground</td></tr>
+        <tr><td class="vw">intentional</td><td class="ph">/ɪnˈtenʃənl/</td><td class="pos">adj.</td><td>有意的，刻意的</td><td class="ex">but with intentional limits</td></tr>
+        <tr><td class="vw">translucent</td><td class="ph">/trænzˈluːsnt/</td><td class="pos">adj.</td><td>半透明的</td><td class="ex">has a translucent blue shell à la the pre-millennium iMac</td></tr>
+        <tr><td class="vw">quirky</td><td class="ph">/ˈkwɜːki/</td><td class="pos">adj.</td><td>古怪有趣的，别致的</td><td class="ex">misses the colorful, quirky tech of the ’90s</td></tr>
+        <tr><td class="vw">immensely</td><td class="ph">/ɪˈmensli/</td><td class="pos">adv.</td><td>极其，非常</td><td class="ex">immensely satisfying to flip open and close shut</td></tr>
+        <tr><td class="vw">standby</td><td class="ph">/ˈstændbaɪ/</td><td class="pos">n.</td><td>待机（状态）</td><td class="ex">Standby time is atrocious.</td></tr>
+        <tr><td class="vw">atrocious</td><td class="ph">/əˈtrəʊʃəs/</td><td class="pos">adj.</td><td>糟透的，极差的</td><td class="ex">Standby time is atrocious.</td></tr>
+        <tr><td class="vw">detox</td><td class="ph">/ˈdiːtɒks/</td><td class="pos">n.</td><td>戒断，排毒（此处指数字戒断）</td><td class="ex">Commodore is now leaning into the digital-detox trend</td></tr>
+        <tr><td class="vw">economies of scale</td><td class="ph">/ɪˈkɒnəmiz əv skeɪl/</td><td class="pos">n.</td><td>规模经济</td><td class="ex">can’t enjoy economies of scale</td></tr>
+        <tr><td class="vw">ditch</td><td class="ph">/dɪtʃ/</td><td class="pos">v.</td><td>抛弃，扔掉</td><td class="ex">the closest I’ve felt to ditching my smartphone</td></tr>
+        <tr><td class="vw">clunky</td><td class="ph">/ˈklʌŋki/</td><td class="pos">adj.</td><td>笨重难用的（软件/设备）</td><td class="ex">Clunky software with lots of quirks.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Most people can’t just buy a cheap feature phone and <span class="hl">go cold turkey</span>—they <span class="hl">still need</span> access to Spotify, Uber, and login authenticators.</p>
+      <p class="break"><b>结构：</b>主干是否定谓语：Most people can’t buy... and go...（can’t 管住两个并列动词）。go cold turkey 是习语，字面“吃冷火鸡肉”，实际意思是<b>突然彻底戒掉某个习惯</b>，不能按字面理解成“吃冷火鸡”。破折号后面是<b>补充解释</b>：为什么做不到？因为 still need（“依然需要”）后面接了三个并列宾语，最后一项 login authenticators 最容易漏看——它是“验证器”，很多人换机后才发现两步验证收不到码。读懂这句的关键是先认出破折号=解释，再把 can’t 的否定范围扩大到两个动作。</p>
+      <p class="tr"><b>译文：</b>大多数人没法买一部便宜的功能机就彻底戒断——他们依然要用 Spotify、Uber，还有各种登录验证器。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">It’s all a little strange <span class="hl">coming from</span> the brand <span class="hl">known for creating</span> one of the best-selling personal computers of all time, <span class="hl">the Commodore 64</span>.</p>
+      <p class="break"><b>结构：</b>主干只有三个词：It’s strange。all a little 是口语化的弱化，意思是“多少有点”。coming from... 是<b>现在分词短语作状语</b>，修饰整个主句——不是“它从品牌那里来”，而是“这件事从一个……的品牌那里出现，挺奇怪”。known for creating 是<b>过去分词短语后置定语</b>，修饰 the brand，等于 which is known for...。最后一个逗号后的 the Commodore 64 是<b>同位语</b>，指的就是前面 one of the best-selling personal computers of all time 里的那一台。这类“主干极短、后置成分极长”的句子，六级翻译最容易把修饰语误当谓语。</p>
+      <p class="tr"><b>译文：</b>这一切出自那个造出史上最畅销个人电脑之一 Commodore 64 的品牌，多少有点奇怪。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">These companies are making phones in small batches and can’t enjoy economies of scale, <span class="hl">which is why</span> the devices <span class="hl">cost far more than</span> you’d expect.</p>
+      <p class="break"><b>结构：</b>and 连接两个谓语：are making... 与 can’t enjoy...。逗号后的 which 引导<b>非限制性定语从句</b>，先行词不是 economies of scale，而是<b>前面整件事</b>（小批量生产、享受不到规模经济）——判断依据：which 后面是 is why，只有“整件事”才能作“原因”。is why 后面是<b>表语从句</b>，说明结果。far more than you’d expect 是比较结构，you’d expect 用<b>虚拟语气</b>（would），表示“你会以为的价格”，并不是事实。翻译时中文习惯先说原因再说结果，正好顺着这句的顺序。</p>
+      <p class="tr"><b>译文：</b>这些公司都是小批量生产，享受不到规模经济，所以价格远高于你的预期。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">This gadget is the closest <span class="hl">I’ve felt</span> to <span class="hl">ditching</span> my smartphone for a weekend, but using it also feels like <span class="hl">an exercise in frustration</span>.</p>
+      <p class="break"><b>结构：</b>the closest 后面省略了关系代词 that，I’ve felt 是<b>定语从句</b>修饰 closest：the closest (that) I’ve felt to...。注意介词 to 后面接<b>动名词</b> ditching，因为 to 在这里是介词而不是不定式符号——这是六级高频陷阱。but 之后换主语：using it（动名词作主语）feels like...，与前面的 is 形成“评价对立”。an exercise in frustration 是<b>名词化</b>表达，字面“一场关于挫败的练习”，实际意思是“一件徒劳、越做越挫败的事”，比直接说 very frustrating 更有味道，也更像英文评论的笔法。</p>
+      <p class="tr"><b>译文：</b>这个小玩意是我离“周末扔掉智能手机”最近的一次，但用起来也像一场练习挫败感的过程。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>需求：</b>哑机回潮，是因为智能手机“太顺滑”。但多数人没法彻底戒断——<b>还要用 Spotify、Uber、登录验证器</b>，于是出现“能装你要的、装不了让你上瘾的”这类折中产品。</li>
+        <li><b>方案：</b>Callback 8020 用芬兰 Jolla 的 <b>Sailfish OS</b>，经 <b>Aurora</b> 商店装安卓应用、用 <b>MicroG</b> 补 Google 服务；同时<b>屏蔽社交应用、分心游戏和浏览器</b>。作者认为它是一个 a good middle ground。</li>
+        <li><b>卖点：</b>Starlight 版的<b>半透明蓝壳</b>致敬千禧年前的 iMac，开合翻盖手感“极其满足”；Commodore 这个品牌本身就是一台 90 年代的怀旧机器（Commodore 64）。</li>
+        <li><b>代价：</b>续航<b>勉强两天</b>、待机 atrocious；软件<b>交互不统一</b>（有的能点有的不能）、导通讯录与定位都出过问题、YouTube Music 有 bug；<b>399 美元起</b>，因为小批量、没有规模经济，价格降不下来。</li>
+        <li><b>判决：</b>它把“摩擦”做成了产品——<b>限制是刻意的，不是没做好</b>；但它也确实让人挫败。适合“想少看屏幕、又离不开几个必要 App”的人；想要纯粹省心，买台便宜安卓机自己设限制更划算。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>How much <input type="text" data-ans="friction" data-alt="resistance|effort|trouble|hassle" data-hint="摩擦；阻力"> do you want in your life?
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>People switch to a dumb phone to <input type="text" data-ans="curb" data-alt="limit|reduce|cut|restrict|control" data-hint="抑制，控制"> their screen time.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The reviewer called the battery life <input type="text" data-ans="atrocious" data-alt="terrible|awful|dreadful|horrible|abysmal" data-hint="糟透的">: it barely lasts two days.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Because they build in small batches, they can’t enjoy <input type="text" data-ans="economies" data-alt="benefits|advantages|savings|gains" data-hint="规模经济（复数名词）"> of scale.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>After a week of testing, she was close to <input type="text" data-ans="ditching" data-alt="quitting|abandoning|dropping|dumping" data-hint="抛弃"> her smartphone for good.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这款手机想解决什么问题？它和普通“戒网手机”有什么不同？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">它解决的是<b>“想少看手机、但又不能真戒网”</b>这个矛盾：多数人没法买部便宜功能机就彻底断掉，因为还要用 <b>Spotify、Uber、登录验证器</b>。普通哑机的做法是“什么都没有”，Callback 8020 的做法是<b>“熟悉的 App 都在，但被有意设限”</b>——它跑 <b>Sailfish OS</b>（芬兰 Jolla 开发的 Linux 系统），通过 <b>Aurora</b> 第三方商店装安卓应用，用 <b>MicroG</b> 让依赖 Google 服务的 App 跑起来；同时<b>屏蔽社交应用、让人分心的游戏和浏览器</b>。作者把它概括为 a good middle ground（一个不错的折中）。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>作者为什么能同时说它“可爱”又说它“令人挫败”？各举两处具体证据。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>可爱的一面</b>：Starlight 版的<b>半透明蓝壳</b>效仿千禧年前的 iMac，能看见内部元件；开合翻盖的手感“极其满足”（immensely satisfying）；保留了 <b>3.5mm 耳机孔</b>和 microSD 卡槽；还有致敬 90 年代的<b>摄像机模式</b>。<b>挫败的一面</b>：<b>续航</b>——不像二十年前的诺基亚能撑一周，它勉强两天，待机时间 atrocious，听歌下 App 半天就从 100% 掉到 40%；<b>软件一致性差</b>——同一个界面里有的地方能点、有的不能点，导通讯录要绕一大圈设置；还有 <b>YouTube Music 放不出声音的 bug</b>、GPS 定位偏了五个街区。这就是标题里 real friction 的意思：<b>摩擦是设计出来的，也是要付代价的</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>如果你是这个产品的负责人，会先改哪一项？用文章里的证据说明取舍。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">参考思路（不是唯一答案）：<b>先修电池</b>。理由：文章里它是“最糟糕的方面之一”，且与产品定位直接冲突——这类设备的价值就是“少充电、少操心”，两天续航反而增加焦虑；成本上属于工程优化，不动产品哲学。<b>其次统一交互</b>（哪些能点、哪些不能点），因为作者反复提到“混淆”“要钻进设置里”，这属于体验债。<b>价格和 NFC 要慎重</b>：$399 起、比很多哑机贵，是<b>小批量、无规模经济</b>造成的结构性问题，短期难降；而 NFC 是官方<b>有意拿掉</b>的（减少“便利性诱惑”），改它等于改定位。答题时把“<b>能改的</b>”和“<b>故意不改的</b>”分开，就是这篇文章最值得学的判断方式。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先承认亮点、再给出判决</b>”的评论句型，写 2–3 句，评价一个你用过的工具或功能（可以是 App、耳机、笔记本、某个网站功能）：<br>
+      <b>______ is the closest I’ve come to ______, but using it also feels like ______. At ______, it only makes sense if ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>This note-taking app is the closest I’ve come to thinking on paper, but using it also feels like an exercise in formatting: every heading has to be chosen from a menu before I can write a single word. At $8 a month, it only makes sense if you already outline everything by hand and simply want prettier output.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>WIRED 评测（2026-12-08）：<br><a href="https://www.wired.com/review/commodore-callback-8020/" target="_blank" rel="noopener">wired.com · Commodore Callback 8020 Review: Nostalgic Charm, Real Friction</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>厂商官方产品页：<br><a href="https://www.commodore.net/" target="_blank" rel="noopener">commodore.net · “Less Scroll More Soul”，标价 From $399</a><br>
+      对照项：Light Phone（另一派哑机，第三代起价 899 美元）、Jolla 的 Sailfish OS 官网</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>两个问句的节奏</b>：How much friction... 要停顿，把问题抛给听众；go cold turkey 是习语，连读成一块，别一个词一个词念。再读 PARA 03，注意 <b>translucent blue shell à la the pre-millennium iMac</b> 这串外来语与连字符，速度放慢、重音落在 translucent 与 iMac 上。最后读 PARA 05，<b>economies of scale</b> 的重音在 -nom-，倒数第二句用平调铺垫，最后一句 but using it also feels like... 先扬后抑，frustration 收住。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用中文说出“它想解决什么、怎么做的、代价是什么”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Commodore 64</b> 是 1982 年的家用电脑，被吉尼斯认证为史上最畅销的个人电脑型号之一，是 80 年代家用计算的文化符号；给它做“复古新机”的公司几经转手，现在靠怀旧品牌做硬件。<b>“数字戒断”（digital detox）</b>是 2010 年代兴起的说法，指主动减少屏幕与社交媒体的使用；围绕它长出了一整条产品线，从 Light Phone 到各种“锁机盒”。<b>Sailfish OS</b> 是芬兰 Jolla 公司基于 Linux 的移动系统，是少数非 iOS/安卓的选择，市场份额很小，但常被这类“反主流”设备采用。<b>规模经济（economies of scale）</b>解释了一个反直觉现象：越小众、越“手工”的电子产品，往往越贵。</span></div>
+      <div class="tags">
+        <span class="tag">dumb phone 哑机</span>
+        <span class="tag">digital detox 数字戒断</span>
+        <span class="tag">Commodore 64 复古电脑</span>
+        <span class="tag">Sailfish OS 芬兰系统</span>
+        <span class="tag">translucent design 半透明设计</span>
+        <span class="tag">economies of scale 规模经济</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 WIRED 2026-12-08 评测（记者 Julian Chokkattu），未改动任何词；省略了具体跑分、相机样张、资费细节与购买链接。价格信息（$399 起、Light Phone III $899）来自该文，并已与厂商官网“From $399”核对。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料，不构成任何购买建议；原文版权归 WIRED / Condé Nast 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-08-生酮饮食的瘦身假象.html">← 上一期 · 第 23 期《生酮饮食的瘦身假象》</a>
+    <a class="pg" href="2026-12-10-等了六十年的新蛇.html">下一期 · 第 25 期《等了六十年的新蛇》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.wired.com/review/commodore-callback-8020/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 24 期 · 2026-12-09 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 WIRED / Condé Nast 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第41期 · 孩子为什么爱冒险：明知可能落空，也要拆开看看 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 心理与成长</span>
+          <span class="badge no">第 41 期</span>
+          <span class="badge type" title="大学、研究机构新闻室自行发布的研究报道（机构稿），与记者采写编辑的媒体稿相对">机构稿 · UC Berkeley News（加州大学伯克利分校新闻室）</span>
+          <span class="badge">2026-12-26 周六</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Children keep exploring, even when their curiosity costs them
+          <span class="zh">孩子为什么爱冒险：明知可能落空，也要拆开看看</span>
+        </h1>
+        <div class="meta">
+          来源：<b>UC Berkeley News</b>（加州大学伯克利分校新闻室，作者 Jason Pohl）<br>
+          发表日期：<b>2026 年 12 月 21 日</b> · 体裁：大学新闻室研究报道（机构稿，含研究者直接引语）<br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://news.berkeley.edu/2026/12/21/children-keep-exploring-even-when-their-curiosity-costs-them/" target="_blank" rel="noopener">
+          阅读英文原文（UC Berkeley News）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形好奇小岛：木桌上四个纸巾盒两两成对，一个孩子伸手去开可能藏着贴纸的盒子，旁边的大人拿着记录板；秋树、太阳、问号、放大镜与星星贴纸点缀其间">
+        <circle cx="170" cy="120" r="78" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="120" r="46" fill="#f7c99a" opacity="0.06"/>
+        <path d="M22 50l1.6-3.8 1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6z" fill="#cfe3e2" opacity="0.36"/>
+        <path d="M198 30l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.26"/>
+        <path d="M304 56l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.22"/>
+        <path d="M44 112l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.2"/>
+        <!-- 太阳（低多边形） -->
+        <polygon points="64,34 84,42 92,62 84,82 64,90 44,82 36,62 44,42" fill="#e0804c" opacity="0.9"/>
+        <polygon points="64,42 78,48 84,62 78,76 64,82 50,76 44,62 50,48" fill="#f0a068" opacity="0.85"/>
+        <polygon points="64,34 84,42 64,54 44,42" fill="#f7c99a" opacity="0.75"/>
+        <!-- 云与飞鸟 -->
+        <polygon points="104,62 120,52 142,54 154,62 140,68 116,68" fill="#cfe3e2" opacity="0.16"/>
+        <g stroke="#cfe3e2" stroke-width="1.6" fill="none" opacity="0.45" stroke-linecap="round">
+          <path d="M176 62 q5-5 10 0 q5-5 10 0"/>
+          <path d="M204 48 q4-4 8 0 q4-4 8 0"/>
+        </g>
+        <!-- 水面 -->
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="278" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <!-- 小岛 -->
+        <polygon points="28,238 92,200 170,190 248,202 312,238 250,284 90,284" fill="#8a6845"/>
+        <polygon points="28,238 92,200 170,190 170,284 90,284" fill="#9d7a52"/>
+        <polygon points="170,190 248,202 312,238 250,284 170,284" fill="#73543a"/>
+        <polygon points="28,238 92,200 170,190 248,202 312,238 170,250" fill="#5f9a84"/>
+        <polygon points="28,238 92,200 170,190 170,250" fill="#79b199"/>
+        <polygon points="170,190 248,202 312,238 170,250" fill="#4f8672"/>
+        <path d="M28 238 92 200 170 190 248 202 312 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.45"/>
+        <!-- 小径 / 空地 -->
+        <polygon points="108,240 190,228 252,232 306,250 324,270 292,282 234,264 176,248 112,246" fill="#e3d4b4" opacity="0.92"/>
+        <polygon points="140,242 198,236 244,240 290,260 282,270 232,254 180,246" fill="#f0e4c8" opacity="0.7"/>
+        <!-- 左侧秋树 -->
+        <polygon points="54,222 64,176 82,176 90,222" fill="#73543a"/>
+        <polygon points="64,176 73,176 75,222 54,222" fill="#8a6845"/>
+        <polygon points="48,228 58,216 70,219 62,229" fill="#5a3f2b" opacity="0.8"/>
+        <polygon points="30,154 50,116 88,106 110,132 100,166 70,180 40,172" fill="#e0804c"/>
+        <polygon points="30,154 50,116 72,138 54,170" fill="#c96a3a"/>
+        <polygon points="50,116 88,106 110,132 78,144" fill="#f0a068"/>
+        <polygon points="78,144 110,132 100,166 70,180" fill="#d2723f"/>
+        <polygon points="40,172 54,170 72,138 70,180" fill="#b85f34"/>
+        <polygon points="56,124 66,114 74,128 64,138" fill="#f7c99a" opacity="0.55"/>
+        <!-- 放大镜（斜靠在树下） -->
+        <g transform="rotate(-24 78 224)">
+          <line x1="78" y1="224" x2="96" y2="242" stroke="#5a3f2b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="68" cy="214" r="15" fill="#cfe3e2" opacity="0.28"/>
+          <circle cx="68" cy="214" r="15" fill="none" stroke="#e0804c" stroke-width="4.5"/>
+          <path d="M58 208 q5-6 12-6" fill="none" stroke="#f6f2e9" stroke-width="2" opacity="0.8" stroke-linecap="round"/>
+        </g>
+        <!-- 木桌（桌面与桌腿） -->
+        <g>
+          <polygon points="126,212 286,204 302,216 140,226" fill="#c79a6b"/>
+          <polygon points="126,212 140,226 140,234 126,220" fill="#9a724b"/>
+          <polygon points="140,226 302,216 302,224 140,234" fill="#a9774c"/>
+          <polygon points="150,233 157,233 157,258 150,258" fill="#5a3f2b"/>
+          <polygon points="278,224 285,224 285,252 278,252" fill="#5a3f2b"/>
+          <polygon points="150,233 157,233 155,236 150,235" fill="#7d5a3a"/>
+        </g>
+        <!-- 四个纸巾盒：左一对“确定组”，右一对“探索组” -->
+        <!-- A1 确定有贴纸 -->
+        <g>
+          <polygon points="146,196 164,193 170,198 152,201" fill="#fdf8ef"/>
+          <polygon points="146,196 152,201 152,219 146,214" fill="#e7dcc7"/>
+          <polygon points="152,201 170,198 170,216 152,219" fill="#f6f2e9"/>
+          <polygon points="155,196 159,190 163,194 160,197" fill="#ffffff" opacity="0.95"/>
+          <polygon points="160,204 161.5,208 165.5,208 162.2,210.5 163.5,214.5 160,212 156.5,214.5 157.8,210.5 154.5,208 158.5,208" fill="#d9a021"/>
+        </g>
+        <!-- A2 确定是空的 -->
+        <g>
+          <polygon points="178,193 196,190 202,195 184,198" fill="#fdf8ef"/>
+          <polygon points="178,193 184,198 184,216 178,211" fill="#e7dcc7"/>
+          <polygon points="184,198 202,195 202,213 184,216" fill="#f6f2e9"/>
+          <line x1="188" y1="204" x2="198" y2="202.5" stroke="#c9b89a" stroke-width="1.6"/>
+          <line x1="188" y1="209" x2="198" y2="207.5" stroke="#c9b89a" stroke-width="1.6"/>
+        </g>
+        <!-- B1 探索组：可能藏着贴纸 -->
+        <g>
+          <polygon points="216,190 234,187 240,192 222,195" fill="#fdf8ef"/>
+          <polygon points="216,190 222,195 222,213 216,208" fill="#e7dcc7"/>
+          <polygon points="222,195 240,192 240,210 222,213" fill="#fff8e3"/>
+          <polygon points="224,190 228,184 232,188 229,191" fill="#ffffff" opacity="0.95"/>
+          <text x="226" y="208" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c1572f">?</text>
+        </g>
+        <!-- B2 探索组：另一个盒子 -->
+        <g>
+          <polygon points="248,187 266,184 272,189 254,192" fill="#fdf8ef"/>
+          <polygon points="248,187 254,192 254,210 248,205" fill="#e7dcc7"/>
+          <polygon points="254,192 272,189 272,207 254,210" fill="#fff8e3"/>
+          <polygon points="256,187 260,181 264,185 261,188" fill="#ffffff" opacity="0.95"/>
+          <text x="258" y="205" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#c1572f">?</text>
+        </g>
+        <!-- 大问号：探索组的悬念 -->
+        <text x="236" y="172" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#f7c99a" opacity="0.95">?</text>
+        <text x="256" y="160" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#e0804c" opacity="0.8">?</text>
+        <!-- 孩子（左，伸手向探索盒） -->
+        <g>
+          <circle cx="124" cy="177" r="10" fill="#5a3f2b"/>
+          <circle cx="126" cy="180" r="8" fill="#f1c9a5"/>
+          <polygon points="115,173 126,168 137,174 133,180 121,178" fill="#5a3f2b"/>
+          <polygon points="113,190 137,189 141,220 109,220" fill="#e0804c"/>
+          <polygon points="118,191 130,191 134,206 122,201" fill="#f0a068" opacity="0.85"/>
+          <polygon points="120,214 137,214 140,244 132,244 129,224 127,244 119,244" fill="#2f7a88"/>
+          <polygon points="119,244 128,244 132,250 119,250" fill="#123038"/>
+          <polygon points="131,244 140,244 146,250 131,250" fill="#123038"/>
+          <!-- 伸向探索盒的手臂 -->
+          <polygon points="135,193 172,196 174,201 136,201" fill="#f0a068"/>
+          <polygon points="137,194 170,197 170,199 137,197" fill="#e0804c" opacity="0.8"/>
+          <circle cx="176" cy="199" r="3.2" fill="#f1c9a5"/>
+        </g>
+        <!-- 大人（右，拿记录板） -->
+        <g>
+          <circle cx="300" cy="168" r="6" fill="#3b4a48"/>
+          <circle cx="299" cy="171" r="6.4" fill="#f1c9a5"/>
+          <polygon points="290,181 310,181 313,212 287,212" fill="#3f7d8c"/>
+          <polygon points="294,182 305,182 307,196 296,193" fill="#5fa0ad" opacity="0.75"/>
+          <polygon points="291,208 304,208 307,242 299,242" fill="#2b5b68"/>
+          <polygon points="306,208 316,208 321,240 314,240" fill="#123038"/>
+          <polygon points="298,242 308,242 314,248 298,248" fill="#5a3f2b"/>
+          <polygon points="313,240 322,240 328,246 313,246" fill="#5a3f2b"/>
+          <!-- 记录板 -->
+          <polygon points="268,188 292,184 298,208 274,212" fill="#f6f2e9"/>
+          <polygon points="268,188 292,184 293,187 269,191" fill="#a9774c"/>
+          <line x1="276" y1="196" x2="290" y2="194" stroke="#c9b89a" stroke-width="1.6"/>
+          <line x1="277" y1="201" x2="291" y2="199" stroke="#c9b89a" stroke-width="1.6"/>
+          <line x1="278" y1="206" x2="288" y2="204.5" stroke="#c9b89a" stroke-width="1.6"/>
+          <polygon points="286,190 294,196 292,204 284,200" fill="#3f7d8c" opacity="0.6"/>
+          <circle cx="281" cy="197" r="2.8" fill="#f1c9a5"/>
+        </g>
+        <!-- 星星贴纸（飘在空中） -->
+        <g>
+          <polygon points="292,100 295,108 303,109 297,114 299,122 292,117.5 285,122 287,114 281,109 289,108" fill="#f7c99a"/>
+          <polygon points="312,126 314,131 319,132 315,135 316,140 312,137.5 308,140 309,135 305,132 310,131" fill="#f0a068" opacity="0.9"/>
+          <polygon points="168,142 170,146 174,147 171,149.5 172,153 168,151 164,153 165,149.5 162,147 166,146" fill="#d9a021" opacity="0.85"/>
+          <polygon points="270,142 272,146 276,147 273,149.5 274,153 270,151 266,153 267,149.5 264,147 268,146" fill="#f6f2e9" opacity="0.75"/>
+        </g>
+        <!-- 草丛与小花 -->
+        <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round">
+          <path d="M70 248 C68 240 66 236 64 228"/>
+          <path d="M76 248 C77 240 78 236 80 228"/>
+          <path d="M82 249 C84 242 86 238 89 231"/>
+          <path d="M214 252 C216 246 218 242 221 238"/>
+          <path d="M220 253 C221 248 222 245 224 241"/>
+        </g>
+        <circle cx="63" cy="226" r="2.4" fill="#f7c99a"/>
+        <circle cx="81" cy="225" r="2.2" fill="#e0804c"/>
+        <circle cx="222" cy="236" r="2.2" fill="#f7c99a"/>
+        <circle cx="92" cy="242" r="1.8" fill="#f6f2e9" opacity="0.8"/>
+        <!-- 水面波纹 -->
+        <g>
+          <path d="M42 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.55"/>
+          <path d="M270 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M92 291 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>孩子为什么总爱“拆开看看”？给他两个盒子，一个肯定有贴纸，另一个可能有、也可能空着，大人多半会选稳拿奖励的那个；孩子却常常愿意赌一把。心理学家把这种取舍叫作 <b>“探索—利用权衡”（explore-exploit tradeoff）</b>：是去尝试不确定的新选项、获得更多信息，还是留在熟悉、有保障的选项上把奖励拿到手。</p>
+    <p>12 月 21 日，加州大学伯克利分校新闻室（<b>UC Berkeley News</b>）刊出记者 <b>Jason Pohl</b> 的报道，介绍伯克利心理学家 <b>Alison Gopnik</b> 与杜克大学（Duke University）的 <b>Dorsa Amir</b> 团队同日在《美国国家科学院院刊》（<b>PNAS</b>）发表的研究《<b>Costly curiosity: Children and adults resolve explore–exploit conflicts differently</b>》（代价高昂的好奇心：儿童与成人如何解决探索—利用冲突）。第一作者是 <b>Annya Dahmani</b>。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一个孩子都懂的选择题。</b>研究者摆出四个木制纸巾盒，两两成对。一对是“确定组”：孩子亲眼看着贴纸被放进其中一个盒子，另一个是空的；另一对是“探索组”：同样数量的贴纸被悄悄藏进两个盒子中的一个，孩子不知道是哪一个。结果，孩子几乎从不选那个空盒子——说明他们听懂了；但他们选择“可能有贴纸”的盒子的概率，居然和选择“肯定有贴纸”的盒子一样大。</p>
+    <p><b>第二层：六组实验、402 名参与者。</b>团队招募了 <b>247 名 3—8 岁儿童</b>和 <b>155 名成人</b>，做了六组预注册实验，改变探索的代价、目标说法（“多学东西”还是“多拿贴纸”）、奖励归自己还是归别人、信息价值是否点明等条件。结果很稳：孩子在所有条件下探索率都显著高于成人，而且对代价不敏感；成人则相反——一旦探索会让奖励有风险，就迅速转向确定的选项。还有对照条件：当所有结果都确定时，孩子不选空盒，成人几乎总选最优，排除了“没听懂”的解释。</p>
+    <p><b>第三层：不是“更笨”，是另一种聪明。</b>Gopnik 说：“如果是在‘你能发现什么’和‘你能得到什么’之间选，孩子会选‘能发现什么’那一边；大人会选‘能得到什么’那一边。”研究者猜想，对孩子来说，发现新东西的机会本身可能就是一种奖励，哪怕几乎没有物质好处。项目提示：人生的不同阶段以不同种类的智慧为特征——童年是广泛的、寻求信息的<b>探索（exploration）</b>，成年是高效的、以奖励为中心的<b>利用（exploitation）</b>。</p>
+    <p><b>第四层：为什么人类童年这么长？</b>报道还提到一个更大的解释：人类童年异常漫长，照料者像安全网一样兜底，孩子才“付得起”冒险和暂时放弃奖励的代价，从而把周围世界摸清楚；长大以后更依靠自己，策略才转向高效利用。研究者认为，探索与利用之间的平衡，也许正有助于解释人类非凡的学习与创新能力。Gopnik 也点出两难：“智慧之间也会互相冲突，你不可能有一套策略，既把世界了解得尽可能多，又把奖励拿得尽可能多。”</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一、每个家长、每个老师都能代入。</b>孩子走神、爱拆东西、把玩具玩坏，到底是不专心还是好奇心？这篇文章给了一个不一样的角度：那些看起来“低效”的行为，可能是一种广泛搜集信息的策略。</p>
+    <p><b>二、六级/考研的高频话题。</b>儿童发展、教育方式、好奇心与创新、心理学实验——都是阅读和写作常见主题；文章“现象 → 实验设计 → 结果 → 解释 → 边界”的结构，也可以直接当实验类阅读的模板。</p>
+    <p><b>三、实验设计写得很清楚。</b>两组盒子、50% 概率、对照条件、预注册研究（preregistered studies）、期望值（expected value）……读完之后，你不仅能复述结论，还能学会用英文描述一个实验怎么控制变量、怎么排除替代解释。</p>
+    <p><b>四、词汇很实用。</b>windfall、counterintuitively、recruit、guarantee、invisibly、maximize、scenario、variation、establish、suspect、exploitation，以及 explore-exploit tradeoff、expected value、be marked by、from…to… 等表达；词根 cresc-/vis-/max-/vari-/spect- 还能串起一大串考试词。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果你是三岁孩子的家长，桌上有一个“肯定有糖”的盒子和一个“可能有两颗糖、也可能空的”盒子，你猜孩子会选哪个？你自己会选哪个？为什么？</li>
+        <li>成年人是不是永远应该选“最稳妥、回报最高”的那个？什么时候“打开看看”比“稳拿奖励”更值得？想一想学习新技术、换工作或尝试新菜式的时候。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">But suppose you give a child a choice between opening a box that they know is full of stickers and one that might have the same number of stickers or might be empty. Would they take the easy windfall? It turns out children are surprisingly — and counterintuitively — willing to take their chances, according to a new study from UC Berkeley. Adults, in contrast, sensibly choose the box that they know will be rewarding.</p>
+      <div class="zh-trans" id="zh-p1" hidden>但假设你让孩子做一道选择题：一个盒子确知装满贴纸，另一个盒子可能有同样多的贴纸，也可能是空的，选哪个？他们会顺手拿走这份稳稳的好处吗？一项来自加州大学伯克利分校（UC Berkeley）的新研究显示，孩子们出人意料——而且反直觉地——愿意碰碰运气。相反，成年人会明智地选择那个确知有奖励的盒子。</div>
+      <div class="notes"><span class="note"><b>take the easy windfall</b> 顺手拿走稳稳的好处（easy 轻松的、不用冒险的；windfall 意外之财、意外收获，原指被风吹落的果子）</span><span class="note"><b>surprisingly — and counterintuitively — willing to take their chances</b> 出人意料地——而且反直觉地——愿意碰碰运气（counterintuitively 反直觉地；take one's chances 碰运气、冒险一试）</span><span class="note"><b>in contrast, sensibly choose the box that they know will be rewarding</b> 相反，明智地选择那个他们知道会有回报的盒子（in contrast 相比之下、相反；sensibly 明智地；rewarding 有回报的）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">The team recruited 247 kids ages 3 to 8 and 155 adults for the series of tests. In the children's version, researchers presented four wooden tissue boxes arranged in two pairs. In one pair, participants watched as researchers put stickers inside one box, guaranteeing a reward if they chose it. In the other, the same number of stickers was invisibly hidden in one of the two boxes, so children had a 50% chance of getting the stickers and a 50% chance of getting nothing. Then the experimenters told the children they could open just one box and keep what was inside.</p>
+      <div class="zh-trans" id="zh-p2" hidden>研究团队为这一系列测试招募了 247 名 3 至 8 岁的儿童和 155 名成年人。在儿童版实验中，研究人员摆出四个木制纸巾盒，两两成对。在一对盒子里，孩子看着研究人员把贴纸放进其中一个盒子，只要选它就能保证得到奖励。在另一对盒子里，同样数量的贴纸被悄悄藏进两个盒子中的一个，孩子有 50% 的机会拿到贴纸，也有 50% 的机会什么也得不到。随后，实验者告诉孩子：只能打开一个盒子，里面的东西归你。</div>
+      <div class="notes"><span class="note"><b>recruited 247 kids ages 3 to 8 and 155 adults</b> 招募了 247 名 3 至 8 岁的儿童和 155 名成年人（recruit 招募、招收；ages 3 to 8 3 至 8 岁）</span><span class="note"><b>four wooden tissue boxes arranged in two pairs</b> 四个木制纸巾盒，两两成对摆放（tissue box 纸巾盒；arranged in pairs 成对排列）</span><span class="note"><b>the same number of stickers was invisibly hidden in one of the two boxes</b> 同样数量的贴纸被悄悄藏在两个盒子中的一个里（invisibly 看不见地、无形地；one of the two boxes 两个盒子中的一个）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Children almost never chose the box with nothing in it. But they were just as likely to choose a box that might have stickers as one that definitely did.</p>
+      <div class="zh-trans" id="zh-p3" hidden>孩子们几乎从不选那个空盒子。但他们选择“可能有贴纸”的盒子的可能性，和选择“肯定有贴纸”的盒子一样大。</div>
+      <div class="notes"><span class="note"><b>Children almost never chose the box with nothing in it</b> 孩子们几乎从不选那个空盒子（almost never 几乎从不；with nothing in it 里面什么也没有）</span><span class="note"><b>were just as likely to choose a box that might have stickers</b> 同样可能选择“可能有贴纸”的盒子（just as likely to do sth 同样可能做某事；might have 可能有）</span><span class="note"><b>one that definitely did</b> 一个肯定有贴纸的盒子（one 代指 box；did 代替前文的 had stickers，避免重复）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Across all of the trials, children explored significantly more than adults and substantially more than would be predicted if they were trying to maximize rewards based on expected value. Children took chances, even as the potential costs of exploration increased and the scenarios changed — from increased sticker counts to variations in whether participants were collecting rewards for themselves or someone else. Adults, meanwhile, became less likely to explore when it would risk their reward.</p>
+      <div class="zh-trans" id="zh-p4" hidden>在所有试验中，孩子们探索的比例都显著高于成年人，也大大高于“他们若想按期望值最大化奖励”所能预测的水平。即使探索的潜在成本增加、实验情境变化——从贴纸数量增加到“奖励是给自己还是给别人”——孩子们仍然愿意冒险。与此同时，成年人一旦探索会危及自己的奖励，就变得更不愿意探索。</div>
+      <div class="notes"><span class="note"><b>Across all of the trials</b> 在所有试验中（trial 试验、测试；也可指审判）</span><span class="note"><b>substantially more than would be predicted if they were trying to maximize rewards based on expected value</b> 大大高于“他们若按期望值最大化奖励”所能预测的水平（substantially 大幅地、大大地；be predicted 被预测；maximize 使最大化；expected value 期望值）</span><span class="note"><b>even as the potential costs of exploration increased and the scenarios changed</b> 即使探索的潜在成本上升、实验情境发生变化（even as 即使当……；potential costs 潜在成本；scenario 情境、场景）</span><span class="note"><b>became less likely to explore when it would risk their reward</b> 当探索会让奖励有风险时，成年人变得更不愿意探索（less likely to do sth 更不可能做某事；risk 此处作动词“使……冒风险”）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The findings don't establish exactly what drove the children's choices, but the researchers suspect that, for children, the chance to discover something new may itself be rewarding, even when there is little material benefit. The team said the project suggests different stages of life are marked by different kinds of intelligence, from broad, information-seeking exploration in childhood to efficient, reward-focused exploitation in adulthood.</p>
+      <div class="zh-trans" id="zh-p5" hidden>这些发现并没有确切查明孩子们为什么会这样选；但研究者猜想，对孩子来说，发现新事物的机会本身可能就是一种奖励，哪怕几乎没有物质上的好处。团队表示，这一项目提示：人生的不同阶段对应着不同种类的智慧——童年是广泛的、寻求信息的探索，成年则是高效的、以奖励为导向的利用。</div>
+      <div class="notes"><span class="note"><b>The findings don't establish exactly what drove the children's choices</b> 这些发现并未确切查明是什么驱动了孩子的选择（finding 研究结果；establish 确定、证实；drive 驱动、促使）</span><span class="note"><b>the chance to discover something new may itself be rewarding</b> 发现新事物的机会本身可能就是一种奖励（chance 机会；discover 发现；itself 本身；rewarding 有回报的、令人满足的）</span><span class="note"><b>even when there is little material benefit</b> 即使几乎没有什么物质上的好处（material 物质的、实物的；benefit 好处、利益）</span><span class="note"><b>information-seeking exploration in childhood to efficient, reward-focused exploitation in adulthood</b> 童年时期寻求信息的探索，到成年时期高效的、以奖励为中心的利用（information-seeking 寻求信息的；reward-focused 以奖励为中心的；exploitation 利用、开发；也可指剥削）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">windfall</td><td class="ph">/ˈwɪndfɔːl/</td><td class="pos">n.</td><td>意外之财；意外收获</td><td class="ex">Would they take the easy windfall?</td></tr>
+        <tr><td class="vw">counterintuitively</td><td class="ph">/ˌkaʊntərɪnˈtjuːɪtɪvli/</td><td class="pos">adv.</td><td>反直觉地；出人意料地</td><td class="ex">children are surprisingly — and counterintuitively — willing to take their chances</td></tr>
+        <tr><td class="vw">rewarding</td><td class="ph">/rɪˈwɔːdɪŋ/</td><td class="pos">adj.</td><td>有回报的；值得的；令人满足的</td><td class="ex">sensibly choose the box that they know will be rewarding.</td></tr>
+        <tr><td class="vw">recruit</td><td class="ph">/rɪˈkruːt/</td><td class="pos">v. / n.</td><td>招募；招收；新成员</td><td class="ex">The team recruited 247 kids ages 3 to 8 and 155 adults for the series of tests.</td></tr>
+        <tr><td class="vw">tissue</td><td class="ph">/ˈtɪʃuː/</td><td class="pos">n.</td><td>纸巾；薄纸；（生物）组织</td><td class="ex">researchers presented four wooden tissue boxes arranged in two pairs.</td></tr>
+        <tr><td class="vw">guarantee</td><td class="ph">/ˌɡærənˈtiː/</td><td class="pos">v. / n.</td><td>保证；确保；担保</td><td class="ex">guaranteeing a reward if they chose it.</td></tr>
+        <tr><td class="vw">invisibly</td><td class="ph">/ɪnˈvɪzəbli/</td><td class="pos">adv.</td><td>看不见地；无形地；暗中地</td><td class="ex">the same number of stickers was invisibly hidden in one of the two boxes</td></tr>
+        <tr><td class="vw">trial</td><td class="ph">/ˈtraɪəl/</td><td class="pos">n.</td><td>试验；测试；审判</td><td class="ex">Across all of the trials, children explored significantly more than adults</td></tr>
+        <tr><td class="vw">significantly</td><td class="ph">/sɪɡˈnɪfɪkəntli/</td><td class="pos">adv.</td><td>显著地；明显地；重大地</td><td class="ex">children explored significantly more than adults</td></tr>
+        <tr><td class="vw">substantially</td><td class="ph">/səbˈstænʃəli/</td><td class="pos">adv.</td><td>大幅地；大大地；实质上</td><td class="ex">and substantially more than would be predicted if they were trying to maximize rewards</td></tr>
+        <tr><td class="vw">maximize</td><td class="ph">/ˈmæksɪmaɪz/</td><td class="pos">v.</td><td>使最大化；最大限度地利用</td><td class="ex">if they were trying to maximize rewards based on expected value.</td></tr>
+        <tr><td class="vw">scenario</td><td class="ph">/səˈnɑːriəʊ/</td><td class="pos">n.</td><td>情境；设想；场景</td><td class="ex">even as the potential costs of exploration increased and the scenarios changed</td></tr>
+        <tr><td class="vw">variation</td><td class="ph">/ˌveəriˈeɪʃn/</td><td class="pos">n.</td><td>变化；差异；变体</td><td class="ex">from increased sticker counts to variations in whether participants were collecting rewards for themselves or someone else.</td></tr>
+        <tr><td class="vw">establish</td><td class="ph">/ɪˈstæblɪʃ/</td><td class="pos">v.</td><td>确定；证实；建立；设立</td><td class="ex">The findings don't establish exactly what drove the children's choices</td></tr>
+        <tr><td class="vw">suspect</td><td class="ph">/səˈspekt/</td><td class="pos">v. / n. / adj.</td><td>猜想；怀疑；嫌疑人；可疑的</td><td class="ex">the researchers suspect that, for children, the chance to discover something new may itself be rewarding</td></tr>
+        <tr><td class="vw">exploitation</td><td class="ph">/ˌeksplɔɪˈteɪʃn/</td><td class="pos">n.</td><td>利用；开发；剥削</td><td class="ex">efficient, reward-focused exploitation in adulthood.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-recruit">
+    <h3 class="fw-h"><span class="fw-w">1. recruit</span><span class="fw-ph">/rɪˈkruːt/</span><span class="fw-pos">v. / n.</span><span class="fw-zh">招募；招收；新成员</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">re-</span>（再、重新）＋ <span class="k-rt">cruit</span>（生长；拉丁 crescere“生长、增加”的词干）。字面义：重新长出、补充新血 → 招募新兵、新成员；作名词指“新兵；新成员”。</p><div class="wt"><div class="wt-root"><b>拉丁 crescere · 生长、增加 ｜ 词干 cresc- / cret- / cruit-</b><span>grow —— 队伍缺口了，再“长”出新成员，就是 recruit</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>cruit- · 再长出来 → 招募</b><span>re- 再 · -ment 名词 · -er 人 · -ing 进行</span></div>
+<div class="wt-card hi"><div class="wt-cw">recruit <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">cruit</span>（生长）</div><div class="wt-m">招募；招收；n. 新兵；新成员（原文 The team recruited 247 kids…）</div></div>
+<div class="wt-card"><div class="wt-cw">recruitment</div><div class="wt-bd"><span class="k-rt">recruit</span> ＋ <span class="k-suf">-ment</span>（名词）</div><div class="wt-m">招募；招聘；征兵（recruitment of participants 受试者招募）</div></div>
+<div class="wt-card"><div class="wt-cw">recruiter</div><div class="wt-bd"><span class="k-rt">recruit</span> ＋ <span class="k-suf">-er</span>（做……的人）</div><div class="wt-m">招聘人员；征兵官</div></div>
+<div class="wt-card"><div class="wt-cw">recruiting</div><div class="wt-bd"><span class="k-rt">recruit</span> ＋ <span class="k-suf">-ing</span>（动名词/现在分词）</div><div class="wt-m">招聘；招募（recruiting poster 招募海报）</div></div>
+<div class="wt-note"><b>搭配</b><span>recruit participants / volunteers 招募参与者/志愿者（原文 recruit 247 kids）</span><span>a new recruit 新兵；新成员</span><span>recruit sb to do sth 招募某人做某事</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>cresc- / cret- · 长多 / 长少</b><span>in- 向里 · de- 向下 · -ment 结果 · ac- 向</span></div>
+<div class="wt-card"><div class="wt-cw">increase</div><div class="wt-bd"><span class="k-pre">in-</span>（向里、加强）＋ <span class="k-rt">crease</span>（生长）</div><div class="wt-m">往里长 → 增加；增长；n. 增加</div></div>
+<div class="wt-card"><div class="wt-cw">decrease</div><div class="wt-bd"><span class="k-pre">de-</span>（向下）＋ <span class="k-rt">crease</span>（生长）</div><div class="wt-m">往下长 → 减少；下降；n. 减少</div></div>
+<div class="wt-card"><div class="wt-cw">increment</div><div class="wt-bd"><span class="k-pre">in-</span>（加强）＋ <span class="k-rt">cre</span>（生长）＋ <span class="k-suf">-ment</span>（结果）</div><div class="wt-m">长出来的那一截 → 增量；增长；加薪</div></div>
+<div class="wt-card"><div class="wt-cw">accrue</div><div class="wt-bd"><span class="k-pre">ac-</span>（向，ad- 的同化）＋ <span class="k-rt">crue</span>（生长）</div><div class="wt-m">越长越多 → （利息、利益）累积；自然增长</div></div>
+<div class="wt-note"><b>词根画面</b><span>in- 往里长 → increase 增加；de- 往下长 → decrease 减少</span><span>increment 是“多出来的那一小截” → 增量（increment of 3% 增长 3%）</span><span>accrue 多用于利息、收益、权利：Interest accrues daily. 利息按日累积。</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>cresc- / cret- · 长成的样子</b><span>cresc- 生长 · -ent …的 · con- 一起 · -endo 逐渐</span></div>
+<div class="wt-card"><div class="wt-cw">crescent</div><div class="wt-bd"><span class="k-rt">cresc</span>（生长）＋ <span class="k-suf">-ent</span>（……的）</div><div class="wt-m">正在“长大”的月亮 → 新月；月牙；新月形</div></div>
+<div class="wt-card"><div class="wt-cw">concrete</div><div class="wt-bd"><span class="k-pre">con-</span>（一起）＋ <span class="k-rt">cret</span>（生长）＋ <span class="k-suf">-e</span></div><div class="wt-m">长在一起 → 具体的；实在的；n. 混凝土</div></div>
+<div class="wt-card"><div class="wt-cw">crescendo</div><div class="wt-bd"><span class="k-rt">cresc</span>（生长）＋ <span class="k-suf">-endo</span>（逐渐）</div><div class="wt-m">声音逐渐“长大” → （音乐）渐强；高潮</div></div>
+<div class="wt-card"><div class="wt-cw">accretion</div><div class="wt-bd"><span class="k-pre">ac-</span>（向）＋ <span class="k-rt">cret</span>（生长）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">越长越多 → 积累；增长（an accretion of wealth 财富积累）</div></div>
+<div class="wt-note"><b>科学/文化彩蛋</b><span>crescent moon 新月/蛾眉月：月亮“长胖”过程中的一弯</span><span>crescendo 是乐谱里的“渐强”，后来泛指“越来越响/越来越强”</span><span>concrete 本义“长在一起”，所以既指“混凝土”（凝固在一起），也指“具体的”（有形的）</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · grow（生长）与 increase（增加）。</b>它们和 recruit 共享拉丁语 crescere“生长、增加”。拉丁语里 crescere 的过去分词是 cretum，法语里又演化出 recrue“新长出来的东西、新补充的人员”。</p><p><b>历史演变。</b>recruit 最初是 16 世纪的军事词：一支军团缺员，就“再长出”一批新兵，法语叫 recrue；英语借来作名词“新兵”，17 世纪又作动词“征募、补充人员”，19 世纪扩展到任何组织“招收新成员”。原文 <b>The team recruited 247 kids ages 3 to 8 and 155 adults</b> 用的是现代科研语境：为了做实验“招募”受试者。同根词里藏着许多“生长”的画面：<b>crescent</b> 是“正在长大的月亮”→ 新月；<b>concrete</b> 是“长在一起”→ 混凝土、具体的；<b>crescendo</b> 是音乐里“声音逐渐长大”→ 渐强；<b>increase / decrease</b> 是往里长/往下长。一个易错点：recruit 里的 re- 不是“重新喊人”，cruit 也不是 cry（喊）；它的核心画面是“生长、补充”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>v. to enlist people for military service or for an organization, team, or study; n. a person who has recently joined the armed forces or an organization.</p><p><b>基本义 → 衍生义。</b>基本义：再长出来、补充人员 → ① 军事：征募新兵；n. 新兵（a new recruit）；② 组织/企业：招聘员工、吸纳成员（recruit staff / members）；③ 科研：招募受试者、参与者（recruit participants / patients，原文用法）；④ 体育：招收运动员；⑤ 派生 recruitment、recruiter、recruiting；常见搭配 recruit sb to do sth、recruit for。</p><ul class="fw-ex"><li>The team recruited 247 kids ages 3 to 8 and 155 adults for the series of tests.<span>原文：研究团队为这一系列测试招募了 247 名 3 至 8 岁的儿童和 155 名成年人。</span></li><li>The lab hopes to recruit more young volunteers for its sleep study.<span>实验室希望为睡眠研究招募更多年轻志愿者。</span></li><li>After the factory expanded, it recruited over 200 local workers.<span>工厂扩建后，在当地招收了 200 多名工人。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>enlist（征募入伍；争取支持，语气偏军事或奔走呼吁）；hire（雇人，强调付工资的雇佣关系）；enroll（注册、录取，偏学生入学）；draft / conscript（征兵，带强制性）；engage（聘请，正式）。</p><p><b>反义 · </b>dismiss（解雇；遣散）；fire（开除）；lay off（裁员）；discharge（允许退伍；解职）；reject（拒绝接收）。</p><p><b>形近 · </b>recruit /rɪˈkruːt/（招募）vs. <b>recount</b>（叙述；重新计数）vs. <b>resort</b>（度假胜地；诉诸）vs. <b>recourse</b>（求助；依靠）vs. <b>recruitment</b>（招聘，名词）。tip：re-（再）＋ cruit（长，同 crescere）→ 再长出新人；重音在后 /kruːt/，别读成 /ˈrekruːt/。</p></div>
+  </article>
+
+  <article class="fw" id="fw-invisibly">
+    <h3 class="fw-h"><span class="fw-w">2. invisibly</span><span class="fw-ph">/ɪnˈvɪzəbli/</span><span class="fw-pos">adv.</span><span class="fw-zh">看不见地；无形地；暗中地</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">in-</span>（不）＋ <span class="k-rt">vis</span>（看，拉丁 videre“看”）＋ <span class="k-suf">-ible</span>（能……的）＋ <span class="k-suf">-ly</span>（副词后缀）。字面义：不能被看见地 → 看不见地；无形地；暗中地。原形形容词是 invisible“看不见的、隐形的”。</p><div class="wt"><div class="wt-root"><b>拉丁 videre / visus · 看 ｜ 词干 vid- / vis-</b><span>see —— 肉眼看不见的是 invisible；多看一眼是 visit</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>vis- · 看 / 看不看得见</b><span>in- 不 · -ible 能…的 · -ion 名词 · -ly 副词</span></div>
+<div class="wt-card hi"><div class="wt-cw">invisibly <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">in-</span>（不）＋ <span class="k-rt">vis</span>（看）＋ <span class="k-suf">-ible</span>（能…的）＋ <span class="k-suf">-ly</span>（副词）</div><div class="wt-m">看不见地；无形地；暗中地（原文 was invisibly hidden）</div></div>
+<div class="wt-card"><div class="wt-cw">invisible</div><div class="wt-bd"><span class="k-pre">in-</span>（不）＋ <span class="k-rt">vis</span>（看）＋ <span class="k-suf">-ible</span>（能…的）</div><div class="wt-m">看不见的；隐形的；被忽视的</div></div>
+<div class="wt-card"><div class="wt-cw">visible</div><div class="wt-bd"><span class="k-rt">vis</span>（看）＋ <span class="k-suf">-ible</span>（能…的）</div><div class="wt-m">看得见的；可见的；明显的</div></div>
+<div class="wt-card"><div class="wt-cw">vision</div><div class="wt-bd"><span class="k-rt">vis</span>（看）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">视力；视野；远见；愿景</div></div>
+<div class="wt-note"><b>搭配</b><span>invisible to the naked eye 肉眼看不见的</span><span>invisible ink 隐形墨水；invisible disability 隐性残障</span><span>be invisibly hidden 被无形地藏着 → 暗中藏着（原文）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>vis- · 换个方向看</b><span>re- 再 · super- 在上 · pro- 向前 · -it 去</span></div>
+<div class="wt-card"><div class="wt-cw">revise</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">vis</span>（看）＋ <span class="k-suf">-e</span></div><div class="wt-m">再看一遍 → 修订；修改；复习</div></div>
+<div class="wt-card"><div class="wt-cw">supervise</div><div class="wt-bd"><span class="k-pre">super-</span>（在上）＋ <span class="k-rt">vis</span>（看）＋ <span class="k-suf">-e</span></div><div class="wt-m">从上面看着 → 监督；管理；指导</div></div>
+<div class="wt-card"><div class="wt-cw">provision</div><div class="wt-bd"><span class="k-pre">pro-</span>（预先）＋ <span class="k-rt">vis</span>（看）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">预先看到并准备 → 供应；准备；条款</div></div>
+<div class="wt-card"><div class="wt-cw">visit</div><div class="wt-bd"><span class="k-rt">vis</span>（看）＋ <span class="k-suf">-it</span>（去）</div><div class="wt-m">去看 → 拜访；参观；访问</div></div>
+<div class="wt-note"><b>词根画面</b><span>supervise 原义“从上方看着” → 监督；supervisor 主管</span><span>provision 是“提前看到需要” → 准备物资；法律文本里的“条款”也是预先写明的内容</span><span>revise：把稿子“再看一遍” → 修订；考前“再看一遍” → 复习</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>vid- · 一眼看出来</b><span>e- 向外 · pro- 预先 · -ent …的 · -ence 名词</span></div>
+<div class="wt-card"><div class="wt-cw">evident</div><div class="wt-bd"><span class="k-pre">e-</span>（向外）＋ <span class="k-rt">vid</span>（看）＋ <span class="k-suf">-ent</span>（……的）</div><div class="wt-m">向外显露、一眼看出 → 明显的；显然的</div></div>
+<div class="wt-card"><div class="wt-cw">evidence</div><div class="wt-bd"><span class="k-pre">e-</span>（向外）＋ <span class="k-rt">vid</span>（看）＋ <span class="k-suf">-ence</span>（名词）</div><div class="wt-m">摆出来让人看见的东西 → 证据；迹象</div></div>
+<div class="wt-card"><div class="wt-cw">provide</div><div class="wt-bd"><span class="k-pre">pro-</span>（预先）＋ <span class="k-rt">vid</span>（看）＋ <span class="k-suf">-e</span></div><div class="wt-m">预先看到需求并准备 → 提供；供应</div></div>
+<div class="wt-card"><div class="wt-cw">view</div><div class="wt-bd">古法语 veue“看见” ← 拉丁 <span class="k-rt">videre</span>（看）</div><div class="wt-m">视野；景色；观点；v. 看待；观看</div></div>
+<div class="wt-note"><b>科学/文化彩蛋</b><span>可见光 visible light 之外，还有 infrared / ultraviolet 等“不可见光”</span><span>亚当·斯密《国富论》里的“看不见的手” invisible hand</span><span>invisible work 隐形劳动：家务、照护等不被计入薪水的付出</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · see（看见）与 visit（去看）。</b>它们和 invisibly 共享拉丁语 videre“看”，它的过去分词是 visus。in-（不）＋ visus（看见）＋ -ible（能……的）→ invisible“能被看见的反面 → 看不见的”，再加 -ly 成为副词 invisibly。</p><p><b>历史演变。</b>invisible 在 14 世纪经古法语进入英语，最初只表示“肉眼看不见的”；后来引申为“隐蔽的、不引人注意的”，20 世纪又出现“被社会忽视的”这一层含义（invisible worker / invisible disability）；副词 invisibly 在 15—16 世纪已有使用。原文 <b>the same number of stickers was invisibly hidden in one of the two boxes</b> 里，invisibly 修饰 hidden，字面是“被看不见地藏着”，实际意思就是“悄悄藏起来、不让孩子知道在哪个盒子”。科学彩蛋：人眼能看到的可见光只是电磁波谱的一小段，红外线、紫外线都是“invisible light”；经济学里亚当·斯密用 <b>the invisible hand</b>（看不见的手）比喻市场价格的调节作用。拼写提醒：in- 是否定前缀，不是介词 in；词根是 vis“看”，不是 vice（恶习）或 vice-（副的）。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>in a way that cannot be seen or noticed; without being visible or apparent.</p><p><b>基本义 → 衍生义。</b>基本义：看不见地 → ① 视觉上：看不见地、无形地（Air is invisibly present around us.）；② 行为上：暗中地、不露痕迹地（She invisibly slipped the note into his bag.）；③ 形容词 invisible：看不见的、隐形的（invisible ink / invisible to the naked eye）；④ 比喻：被忽视的、不被看见的（invisible labor / feel invisible）；⑤ 派生 invisibility“隐形；被忽视”。</p><ul class="fw-ex"><li>In the other, the same number of stickers was invisibly hidden in one of the two boxes.<span>原文：在另一对盒子里，同样数量的贴纸被悄悄藏进两个盒子中的一个。</span></li><li>Microplastics can be invisibly present in water that looks perfectly clear.<span>微塑料可能无形地存在于看起来清澈见底的水中。</span></li><li>Much of a mother’s daily work remains invisibly unpaid.<span>母亲每天的许多劳动仍然是无形的、无偿的。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>unseen（未被看见的，强调结果）；hidden（隐藏的，强调被藏起来）；concealed（隐蔽的，偏故意遮掩）；imperceptibly（难以察觉地，程度更轻）；unnoticed（未被注意地）；secretly（秘密地，偏人的行为）。</p><p><b>反义 · </b>visibly（明显地；看得见地）；obviously（显然地）；openly（公开地）；conspicuously（显眼地）；perceptibly（可察觉地）。</p><p><b>形近 · </b>invisibly（看不见地）vs. <b>invisible</b>（看不见的，形容词）vs. <b>invisibility</b>（隐形，名词）vs. <b>invincible</b>（不可战胜的，vinc- 征服）vs. <b>invaluable</b>（极宝贵的，val- 价值）vs. <b>evidently</b>（明显地）。tip：vis- = 看（vision, visit, visible）；vinc- = 征服（invincible）；val- = 价值（invaluable）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-maximize">
+    <h3 class="fw-h"><span class="fw-w">3. maximize</span><span class="fw-ph">/ˈmæksɪmaɪz/</span><span class="fw-pos">v.</span><span class="fw-zh">使最大化；最大限度地利用</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">maxim</span>（最大的；拉丁 maximus“最大的”，magnus“大”的最高级）＋ <span class="k-suf">-ize</span>（使……化，动词后缀）。字面义：使达到最大 → 使最大化；最大限度地利用。</p><div class="wt"><div class="wt-root"><b>拉丁 magnus / maximus · 大、最大 ｜ 词干 magn- / max- / maj-</b><span>great —— 把奖励、收益、机会拉到最大，就是 maximize</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>maxim- · 最大</b><span>-ize 使…化 · -um 名词 · -al 形容词 · -ation 名词</span></div>
+<div class="wt-card hi"><div class="wt-cw">maximize <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">maxim</span>（最大的）＋ <span class="k-suf">-ize</span>（使……化）</div><div class="wt-m">使最大化；最大限度地利用（原文 trying to maximize rewards）</div></div>
+<div class="wt-card"><div class="wt-cw">maximum</div><div class="wt-bd"><span class="k-rt">maxim</span>（最大的）＋ <span class="k-suf">-um</span>（名词）</div><div class="wt-m">最大值；最大限度；adj. 最大的；最高的</div></div>
+<div class="wt-card"><div class="wt-cw">maximal</div><div class="wt-bd"><span class="k-rt">maxim</span>（最大的）＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">最大的；最高的；最大限度的</div></div>
+<div class="wt-card"><div class="wt-cw">maximization</div><div class="wt-bd"><span class="k-rt">maxim</span> ＋ <span class="k-suf">-ize</span> ＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">最大化（profit maximization 利润最大化）</div></div>
+<div class="wt-note"><b>搭配</b><span>maximize rewards / profits / efficiency 最大化奖励/利润/效率（原文 maximize rewards）</span><span>to the maximum 到最大限度；maximum capacity 最大容量</span><span>maximize the chances of success 最大限度提高成功机会</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>magn- · 大</b><span>magn- 大 · -ify 使… · -itude 性质 · -ific 做…的</span></div>
+<div class="wt-card"><div class="wt-cw">magnify</div><div class="wt-bd"><span class="k-rt">magn</span>（大）＋ <span class="k-suf">-ify</span>（使……）</div><div class="wt-m">使变大 → 放大；扩大；夸大</div></div>
+<div class="wt-card"><div class="wt-cw">magnificent</div><div class="wt-bd"><span class="k-rt">magn</span>（大）＋ <span class="k-suf">-ific</span>（做……的）＋ <span class="k-suf">-ent</span>（……的）</div><div class="wt-m">做得很大 → 宏伟的；壮丽的；极好的</div></div>
+<div class="wt-card"><div class="wt-cw">magnitude</div><div class="wt-bd"><span class="k-rt">magn</span>（大）＋ <span class="k-suf">-itude</span>（性质、程度）</div><div class="wt-m">大的程度 → 大小；量级；（地震）震级</div></div>
+<div class="wt-card"><div class="wt-cw">magnate</div><div class="wt-bd"><span class="k-rt">magn</span>（大）＋ <span class="k-suf">-ate</span>（人）</div><div class="wt-m">大人物 → 巨头；大亨（a steel magnate 钢铁巨头）</div></div>
+<div class="wt-note"><b>科学彩蛋</b><span>地震 magnitude 是“震级”，不是“magnitude 大小”那么简单</span><span>magnify 是动词“放大”，magnifier 是名词“放大镜”</span><span>magnitude 还指恒星的“星等”：the magnitude of a star</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>maj- / magistr- · 从“更大”到“更高”</b><span>major 更大的 · master 主人 · -ate 职位</span></div>
+<div class="wt-card"><div class="wt-cw">major</div><div class="wt-bd"><span class="k-rt">maj</span>（更大）＋ <span class="k-suf">-or</span>（比较级）</div><div class="wt-m">更大的；主要的；n. 专业；少校；v. 主修</div></div>
+<div class="wt-card"><div class="wt-cw">majority</div><div class="wt-bd"><span class="k-rt">major</span>（更大的）＋ <span class="k-suf">-ity</span>（名词）</div><div class="wt-m">多数；大多数；多数票</div></div>
+<div class="wt-card"><div class="wt-cw">master</div><div class="wt-bd">拉丁 magister“首领、教师” → 英语 master</div><div class="wt-m">主人；大师；硕士；v. 掌握；精通</div></div>
+<div class="wt-card"><div class="wt-cw">magistrate</div><div class="wt-bd">拉丁 magistratus“长官” ← magister</div><div class="wt-m">地方法官；治安官</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>magnus“大” → 比较级 major“更大” → 最高级 maximus“最大”</span><span>magister“头儿” → master“大师、主人”；magistrate“长官”</span><span>majority 是“占多数”；a majority of students 大多数学生</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · big（大）与 more（更多）。</b>它们和 maximize 共享拉丁语 magnus“大的”：比较级是 major“更大的”，最高级是 maximus“最大的”。maximum 就是“最大的量”，加上动词后缀 -ize（使……化），变成 maximize“使达到最大”。</p><p><b>历史演变。</b>maximize 是 19 世纪（约 1840 年代）在英语里由 maximum + -ize 构成的新词，最初用于数学和工程语境“使（量）达到最大值”，后来进入经济学、管理学和日常英语：maximize profit、maximize efficiency、maximize the window（把电脑窗口最大化）。原文 <b>if they were trying to maximize rewards based on expected value</b> 是决策论的标准表达：预期收益最大化。文化彩蛋：拉丁文 maximus 还留下 <b>maxim</b>（格言）——原意是“最大的命题、最核心的准则”；<b>magnum opus</b> 是“巨著”；<b>magnitude</b> 既指“大小、量级”，也指地震“震级”和星星“星等”。词根地图：max- / maxim- = 最大；magn- = 大；maj- / magistr- = 更大、首领。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to make or become as large, great, or high as possible; to make the best or fullest use of.</p><p><b>基本义 → 衍生义。</b>基本义：使达到最大 → ① 经济/决策：使利润、收益、效用最大化（maximize rewards / profits，原文用法）；② 使机会、效率、效果最大化（maximize efficiency / the chances of success）；③ 计算机：最大化（窗口）；④ 数学：使函数取最大值（maximize a function）；⑤ 派生 maximum、maximal、maximization、max（口语缩写）。</p><ul class="fw-ex"><li>…substantially more than would be predicted if they were trying to maximize rewards based on expected value.<span>原文（节选）：……大大超过“如果他们试图根据期望值最大化奖励”所会被预测的水平。</span></li><li>The new scheduling system helps the workshop maximize its machine time.<span>新的排程系统帮助车间最大限度地利用机台时间。</span></li><li>To maximize your chances of passing, review the mistakes in your last three quizzes.<span>要想最大限度提高通过机会，先复习前三次小测里的错题。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>optimize（最优化：在约束条件下找最佳平衡，不一定把所有精力压在一个指标上）；increase（增加，不强调“到最大”）；boost（提升、助推，语气更口语）；make the most of（充分利用）；amp up（非正式，加大、增强）。</p><p><b>反义 · </b>minimize（使最小化；把……降到最低）；reduce（减少）；cut（削减）；lower（降低）；curtail（缩减）。</p><p><b>形近 · </b>maximize vs. <b>optimize</b>（最大化 ≠ 最优化：企业要在成本、质量、时间之间找平衡时用 optimize）；<b>maximum</b>（n./adj. 最大值/最大的）vs. <b>maxim</b>（格言）vs. <b>max</b>（口语缩写）；<b>magnify</b>（放大）vs. <b>maximize</b>（最大化）；<b>minimize</b>（反义）。tip：max- = 最大；magn- = 大；maj- = 更大；-ize = 使……化。</p></div>
+  </article>
+
+  <article class="fw" id="fw-variation">
+    <h3 class="fw-h"><span class="fw-w">4. variation</span><span class="fw-ph">/ˌveəriˈeɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">变化；差异；变体；变奏</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">vari</span>（变化、多样，拉丁 variare“改变”，varius“多样的”）＋ <span class="k-suf">-ation</span>（名词后缀）。字面义：变化的状态或结果 → 变化；差异；变体；变奏。动词是 vary“变化；不同”。</p><div class="wt"><div class="wt-root"><b>拉丁 varius · 多样的、变化的 ｜ 词干 vari-</b><span>vary —— 有高有低、有同有异，就有了 variation</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>vari- · 变 / 多样</b><span>vari 变化 · -ation 名词 · -ed …的 · -ety 名词</span></div>
+<div class="wt-card hi"><div class="wt-cw">variation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">变化；差异；变体；变奏（原文 variations in whether…）</div></div>
+<div class="wt-card"><div class="wt-cw">vary</div><div class="wt-bd">拉丁 <span class="k-rt">variare</span>（改变）→ vary</div><div class="wt-m">v. 变化；不同；改变（vary from…to… 从……到……不等）</div></div>
+<div class="wt-card"><div class="wt-cw">varied</div><div class="wt-bd"><span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-ed</span>（……的）</div><div class="wt-m">多样的；各式各样的；多变的</div></div>
+<div class="wt-card"><div class="wt-cw">variety</div><div class="wt-bd"><span class="k-rt">vari</span>（多样）＋ <span class="k-suf">-ety</span>（名词）</div><div class="wt-m">多样性；种类；品种（a variety of 各种各样的）</div></div>
+<div class="wt-note"><b>搭配</b><span>variation in / among 在……方面的差异（原文 variations in whether participants were collecting rewards…）</span><span>a variation on a theme 主题变奏；某事物的变体</span><span>a wide variety of 各种各样的（注意：这里用 variety，不用 variation）</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>vari- · 能变还是不能变</b><span>-able 能…的 · in- 不 · -ity 性质 · -ant …的/…物</span></div>
+<div class="wt-card"><div class="wt-cw">variable</div><div class="wt-bd"><span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-able</span>（能……的）</div><div class="wt-m">可变的；多变的；n. 变量（数学/实验）</div></div>
+<div class="wt-card"><div class="wt-cw">invariable</div><div class="wt-bd"><span class="k-pre">in-</span>（不）＋ <span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-able</span>（能……的）</div><div class="wt-m">不变的；恒定的；始终如一的</div></div>
+<div class="wt-card"><div class="wt-cw">variability</div><div class="wt-bd"><span class="k-rt">vari</span> ＋ <span class="k-suf">-able</span> ＋ <span class="k-suf">-ity</span>（性质）</div><div class="wt-m">可变性；变异性；波动性</div></div>
+<div class="wt-card"><div class="wt-cw">variant</div><div class="wt-bd"><span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-ant</span>（……的/物）</div><div class="wt-m">变体；变种；变异株；adj. 不同的</div></div>
+<div class="wt-note"><b>科学/疫情用语</b><span>a new variant of the virus 病毒新变异株</span><span>independent variable 自变量；dependent variable 因变量</span><span>invariable 是“不变”；variability 是“变化的程度”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>vari- · 更多派生</b><span>various 各种 · variance 差异 · -ly 副词 · variegated 杂色</span></div>
+<div class="wt-card"><div class="wt-cw">various</div><div class="wt-bd"><span class="k-rt">vari</span>（多样）＋ <span class="k-suf">-ous</span>（……的）</div><div class="wt-m">各种各样的；不同的（various reasons 种种原因）</div></div>
+<div class="wt-card"><div class="wt-cw">variance</div><div class="wt-bd"><span class="k-rt">vari</span>（变化）＋ <span class="k-suf">-ance</span>（名词）</div><div class="wt-m">差异；分歧；（统计）方差（at variance with 与……不一致）</div></div>
+<div class="wt-card"><div class="wt-cw">variously</div><div class="wt-bd"><span class="k-rt">vari</span> ＋ <span class="k-suf">-ous</span> ＋ <span class="k-suf">-ly</span>（副词）</div><div class="wt-m">以各种不同方式；各处不同地</div></div>
+<div class="wt-card"><div class="wt-cw">variegated</div><div class="wt-bd"><span class="k-rt">vari</span>（多样）＋ <span class="k-suf">eg</span>（做、带）＋ <span class="k-suf">-ated</span></div><div class="wt-m">杂色的；斑驳的；丰富多彩的</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>谚语：Variety is the spice of life. 多样性是生活的调味品。</span><span>达尔文《物种起源》里的 variation 指同一物种内的“个体变异”</span><span>音乐里的 theme and variations 是“主题与变奏”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · vary（变化）与 variety（多样）。</b>它们和 variation 共享拉丁语 variare“改变”，源头是 varius“多样的、不同的”。vary 是动词“变化、不同”；variation 是“变化的状态、差异或变体”。</p><p><b>历史演变。</b>variation 经古法语进入英语，14 世纪时表示“差异、多样性”；18 世纪后，随着科学和统计学的发展，它开始指“数量或程度上的变化幅度”（seasonal variation 季节性变化）；生物学用 variation 表示同一物种内的个体差异（达尔文）；音乐里 variation 指“变奏”——把同一主题换一种方式再写一遍。原文 <b>from increased sticker counts to variations in whether participants were collecting rewards for themselves or someone else</b>：variations 用的是复数，指“各种不同的变化/条件”：奖励归自己还是归别人，是研究者变动的一个因素。辨析时记住：<b>variation</b> 是“变、差异、变体”；<b>variety</b> 是“种类多、各式各样”；<b>variance</b> 更正式，常指“差异、分歧”，统计里是“方差”。谚语 <b>Variety is the spice of life</b> 说的是“生活因多样才有滋味”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a change or difference in condition, amount, or level, typically with certain limits; a different form or version of something; a piece of music based on a theme.</p><p><b>基本义 → 衍生义。</b>基本义：变化、差异 → ① 数量/程度上的差异或变化（wide variation in prices; seasonal variation）；② 变体、改版（a variation on the design; robot variations）；③ 音乐：变奏曲（variations on a theme）；④ 生物：变异、个体差异（genetic variation）；⑤ 派生 vary / various / variety / variable / variant；常见搭配 variation in / among / between。</p><ul class="fw-ex"><li>Children took chances, even as the scenarios changed — from increased sticker counts to variations in whether participants were collecting rewards for themselves or someone else.<span>原文（节选）：即使实验情境变化——从贴纸数量增加到“奖励是归自己还是归别人”的各种差异——孩子们仍然愿意冒险。</span></li><li>There is wide variation in how long passengers wait at this station.<span>乘客在这个车站等车的时间差异很大。</span></li><li>The composer wrote a set of variations on a simple folk tune.<span>作曲家根据一首简单的民歌写了一组变奏曲。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>difference（差异，最通用）；fluctuation（波动，强调上下起伏）；deviation（偏离，偏离标准）；diversity（多样性）；variant（变体；变异株）；version（版本，偏人为修改的版本）。</p><p><b>反义 · </b>uniformity（一致性；千篇一律）；sameness（相同）；consistency（一贯性）；invariance（不变性）；standardization（标准化）。</p><p><b>形近 · </b>variation（变化；差异；变体）vs. <b>variety</b>（多样；种类）vs. <b>variance</b>（差异；方差；分歧）vs. <b>variable</b>（变量；多变的）vs. <b>variant</b>（变体；变异株）vs. <b>varied</b>（多样的）vs. <b>various</b>（各种各样的）。tip：-ation 是“变化/差异”；-ety 是“种类多”；in/on + variation 是常用搭配。</p></div>
+  </article>
+
+  <article class="fw" id="fw-suspect">
+    <h3 class="fw-h"><span class="fw-w">5. suspect</span><span class="fw-ph">/səˈspekt/ v. · /ˈsʌspekt/ n./adj.</span><span class="fw-pos">v. / n. / adj.</span><span class="fw-zh">猜想；怀疑；嫌疑人；可疑的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">sus-</span>（在下，sub- 在 s 前的同化）＋ <span class="k-rt">spect</span>（看，拉丁 specere“看”）。字面义：从下面偷偷打量 → 起疑心 → 怀疑；猜想。作名词指“嫌疑人”，作形容词指“可疑的”。</p><div class="wt"><div class="wt-root"><b>拉丁 specere / spectus · 看 ｜ 词干 spect- / spic-</b><span>look —— 在下面偷看是 suspect，回头再看是 respect</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>spect- · 看</b><span>sus- 在下 · -ion 名词 · -ious 形容词 · in- 向内</span></div>
+<div class="wt-card hi"><div class="wt-cw">suspect <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">sus-</span>（在下）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">在下面打量 → v. 怀疑；猜想；n. 嫌疑人；adj. 可疑的（原文 researchers suspect that…）</div></div>
+<div class="wt-card"><div class="wt-cw">suspicion</div><div class="wt-bd"><span class="k-pre">sus-</span>（在下）＋ <span class="k-rt">spic</span>（看）＋ <span class="k-suf">-ion</span>（名词）</div><div class="wt-m">怀疑；猜疑；嫌疑（under suspicion 受到怀疑）</div></div>
+<div class="wt-card"><div class="wt-cw">suspicious</div><div class="wt-bd"><span class="k-pre">sus-</span>（在下）＋ <span class="k-rt">spic</span>（看）＋ <span class="k-suf">-ious</span>（……的）</div><div class="wt-m">多疑的；怀疑的；可疑的；令人起疑的</div></div>
+<div class="wt-card"><div class="wt-cw">inspect</div><div class="wt-bd"><span class="k-pre">in-</span>（向内）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">往里看 → 检查；视察；审视</div></div>
+<div class="wt-note"><b>搭配</b><span>suspect sb of (doing) sth 怀疑某人做了某事</span><span>suspect that… 猜想/觉得……（原文 researchers suspect that…）</span><span>a suspect package 可疑包裹；the prime suspect 头号嫌疑人</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>前缀决定怎么看</b><span>re- 回/再 · per- 穿过 · pro- 向前 · -ator 人</span></div>
+<div class="wt-card"><div class="wt-cw">respect</div><div class="wt-bd"><span class="k-pre">re-</span>（回、再）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">再看一眼 → 看重 → 尊重；敬意；方面</div></div>
+<div class="wt-card"><div class="wt-cw">spectator</div><div class="wt-bd"><span class="k-rt">spect</span>（看）＋ <span class="k-suf">-ator</span>（做……的人）</div><div class="wt-m">观看的人 → 观众；旁观者</div></div>
+<div class="wt-card"><div class="wt-cw">perspective</div><div class="wt-bd"><span class="k-pre">per-</span>（穿过）＋ <span class="k-rt">spect</span>（看）＋ <span class="k-suf">-ive</span>（名词）</div><div class="wt-m">看透的角度 → 视角；观点；透视</div></div>
+<div class="wt-card"><div class="wt-cw">prospect</div><div class="wt-bd"><span class="k-pre">pro-</span>（向前）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">往前看 → 前景；展望；可能性</div></div>
+<div class="wt-note"><b>用法提示</b><span>in this respect 在这方面；with respect to 关于</span><span>from my perspective 在我看来；perspective 也指绘画“透视法”</span><span>job prospects 就业前景；prospect of success 成功的可能</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>更多“看”法</b><span>a- 向 · ex- 向外 · -rum 名词 · -ate 动词</span></div>
+<div class="wt-card"><div class="wt-cw">aspect</div><div class="wt-bd"><span class="k-pre">a-</span>（向）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">看过去的一面 → 方面；外观；朝向</div></div>
+<div class="wt-card"><div class="wt-cw">expect</div><div class="wt-bd"><span class="k-pre">ex-</span>（向外）＋ <span class="k-rt">spect</span>（看）</div><div class="wt-m">向外看、等着看 → 期待；预计；要求</div></div>
+<div class="wt-card"><div class="wt-cw">spectrum</div><div class="wt-bd"><span class="k-rt">spect</span>（看）＋ <span class="k-suf">-rum</span>（名词）</div><div class="wt-m">看见的样子 → 光谱；范围；谱系</div></div>
+<div class="wt-card"><div class="wt-cw">speculate</div><div class="wt-bd"><span class="k-rt">spec</span>（看）＋ <span class="k-suf">-ula</span>（瞭望台）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">从瞭望台张望 → 推测；猜测；投机</div></div>
+<div class="wt-note"><b>词源彩蛋</b><span>inspect 检查、respect 尊重、perspective 视角、prospect 前景、aspect 方面、expect 期待，全都由“看”生出</span><span>speculate 原义“从瞭望塔上观察”，所以既指“推测”，也指“投机（看行情）”</span><span>spectator 是“看的人” → 观众；spectacle 是“看到的景象” → 奇观</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · look（看）与 see（看见）。</b>它们和 suspect 共享拉丁语 specere“看、观察”，名词词干是 spect-。sus-（在下面）＋ spect（看）→ 从下面偷偷打量、起疑心 → 怀疑。</p><p><b>历史演变。</b>拉丁语 suspicere 由 sub-“从下往上”＋ specere“看”构成，原义是“抬头偷看、暗中观察”，于是引申为“猜疑、不信任”；经古法语进入英语后，suspect 先是动词“怀疑”，16 世纪后期出现名词“嫌疑人”和形容词“可疑的”。原文 <b>the researchers suspect that, for children, the chance to discover something new may itself be rewarding</b> 里的 suspect 不是“怀疑孩子有问题”，而是“推测、猜想（很可能如此）”：研究者根据结果做出的解释。词根家族很整齐：inspect 往里看→检查；respect 再看一眼→尊重；perspective 看透→视角；prospect 往前看→前景；aspect 看过去的一面→方面；expect 往外看→期待；spectator 看的人→观众；speculate 从瞭望台看→推测、投机。读音提醒：动词 suspect 重音在后 /səˈspekt/；名词、形容词 suspect 重音在前 /ˈsʌspekt/。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>v. to believe that something is probably true, especially something bad; to believe that someone is guilty of a crime; n. a person believed to be guilty; adj. not reliable or trustworthy; possibly dangerous.</p><p><b>基本义 → 衍生义。</b>基本义：暗中打量 → 起疑 → ① 动词：猜想、觉得（某事很可能）：suspect that…（原文 researchers suspect that… = 研究者猜想）；② 动词：怀疑某人有错/有罪：suspect sb of sth；③ 名词：嫌疑人（the prime suspect）；④ 形容词：可疑的（a suspect package; suspect motives）；⑤ 派生 suspicion / suspicious / suspiciously；注意 suspect 和 doubt 的方向差别。</p><ul class="fw-ex"><li>The findings don’t establish exactly what drove the children’s choices, but the researchers suspect that, for children, the chance to discover something new may itself be rewarding.<span>原文（节选）：这些发现并未确切查明是什么驱动了孩子的选择，但研究者猜想，对孩子来说，发现新事物的机会本身可能就是一种奖励。</span></li><li>We suspect that the delay was caused by a damaged connector.<span>我们猜想这次延误是连接器损坏造成的。</span></li><li>The guard became suspicious when he saw the same van parked outside the gate three nights in a row.<span>保安看到同一辆面包车连续三晚停在门外，起了疑心。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>think（认为）；suppose（认为；假定）；guess（猜测）；assume（假定；想当然）；imagine（料想）；distrust（不信任）。</p><p><b>反义 · </b>trust（信任）；believe（相信）；verify（核实）；confirm（证实）；clear（洗清嫌疑）。</p><p><b>形近 / 易混 · </b><b>suspect vs. doubt：</b>suspect 是“觉得某事很可能是真的/某人有罪”（倾向于相信）；doubt 是“怀疑某事不是真的/不确定”（倾向于不相信）。I suspect he is lying.（我觉得他在撒谎）vs. I doubt he is telling the truth.（我怀疑他没说实话）。<b>suspicious</b>（感到怀疑的；可疑的）vs. <b>doubtful</b>（不确定的；不大可能的）；<b>respect</b>（re- 回 → 尊重）vs. <b>suspect</b>（sus- 在下 → 怀疑）vs. <b>aspect</b>（a- 向 → 方面）。tip：sus- = sub- 下，spect = 看；从下往上看人 → 起疑。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>To compare children and adults, the team ______ 247 kids aged 3 to 8 and 155 adults for the six experiments.</li>
+<li>In the explore set, the same number of stickers was ______ hidden in one of the two boxes.</li>
+<li>Adults reduced their exploration when trying to ______ their rewards based on expected value.</li>
+<li>The scenarios changed from different sticker counts to ______ in whether participants were collecting rewards for themselves or someone else.</li>
+<li>The researchers ______ that, for children, discovering something new may itself be rewarding.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>recruited</b> — 招募；recruit 的过去式。</li>
+<li><b>invisibly</b> — 看不见地；暗中地（invisibly hidden）。</li>
+<li><b>maximize</b> — 使最大化（maximize rewards）。</li>
+<li><b>variations</b> — 变化；差异（variations in…，常用复数）。</li>
+<li><b>suspect</b> — 猜想；推测（suspect that…）。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">It turns out children are surprisingly — and counterintuitively — willing to take their chances, according to a new study from UC Berkeley.</span> <span class="hl">Adults, in contrast, sensibly choose the box that they know will be rewarding.</span></p>
+      <p class="break"><b>结构：</b>① 第一句主干是 <b>It turns out (that) children are willing to take their chances</b>：It turns out (that)… 是固定句型“结果是/原来……”，that 可省略，后面跟完整陈述句；<b>surprisingly — and counterintuitively —</b> 是两个插入的副词，用破折号夹在 are 和 willing 之间，不影响句子骨架；<b>be willing to do sth</b>“愿意做某事”；<b>take one's chances</b>“碰碰运气、冒一冒险”。<b>according to a new study from UC Berkeley</b> 是介词短语作状语，说明消息来源，翻译时可提到句首。<br>② 第二句 <b>Adults, in contrast, sensibly choose the box…</b>：<b>in contrast</b> 是插入语“相反、相比之下”，把成人和孩子对照；sensibly 是副词，修饰 choose。<br>③ 句末 <b>that they know will be rewarding</b> 是修饰 the box 的<b>定语从句</b>，里面又插入 <b>they know</b>：that 在从句中作 will be rewarding 的主语，不是 know 的宾语；可以还原为 they know (that) the box will be rewarding。理解时先抓“盒子——他们知道——会有奖励”。<br>④ 读法：第一句抓“It turns out + 孩子愿意碰运气”，破折号里的副词读轻一点；第二句在 in contrast 后稍停，把 adults 与 children 的对照读出来。</p>
+      <p class="tr"><b>译文：</b>原来，一项来自加州大学伯克利分校的新研究显示，孩子们出人意料——而且反直觉地——愿意碰碰运气。相反，成年人会明智地选择那个他们知道会有回报的盒子。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">In the other, the same number of stickers was invisibly hidden in one of the two boxes, so children had a 50% chance of getting the stickers and a 50% chance of getting nothing.</span></p>
+      <p class="break"><b>结构：</b>① 句首 <b>In the other</b> 是省略说法，完整是 In the other pair（在另一对盒子里），承前文的 two pairs。<br>② 主句是被动语态 <b>the same number of stickers was invisibly hidden in one of the two boxes</b>：主语中心词是 the number（数量，单数），真正被藏的是 stickers，所以谓语用 <b>was</b>；invisibly 副词修饰 was hidden；in one of the two boxes 是地点状语“在两个盒子中的一个里”。对比：a number of stickers 作主语时谓语才用复数；这里 the number of… 的中心词是 number。<br>③ <b>so</b> 引导结果状语从句“因此”，后面用 <b>and</b> 连接两个并列的 50% chance：had a 50% chance of getting the stickers 和 (had) a 50% chance of getting nothing；第二个 had 省略。of 是介词，后面接动名词 getting。<br>④ 读法：先抓“同样数量的贴纸被藏起来”，在 so 处停一下，读出“一半对一半”的对比。</p>
+      <p class="tr"><b>译文：</b>在另一对盒子里，同样数量的贴纸被悄悄藏进两个盒子中的一个，因此孩子们有 50% 的机会拿到贴纸，也有 50% 的机会什么也拿不到。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Across all of the trials, children explored significantly more than adults and substantially more than would be predicted if they were trying to maximize rewards based on expected value.</span></p>
+      <p class="break"><b>结构：</b>① 句首 <b>Across all of the trials</b> 是介词短语作状语“在所有试验中”，across 有“遍及、贯穿所有”的意味。<br>② 主干是 <b>children explored significantly more than adults</b>：explore 此处是不及物动词“探索”；significantly 修饰 more，表示“显著地更多”；than adults 是比较对象（than adults explored 的省略）。<br>③ and 连接第二个比较结构 <b>substantially more than would be predicted…</b>：than 后面省略了主语 children，完整可理解为 than children would be predicted to explore；<b>be predicted</b> 被动“被预测”；if they were trying to maximize rewards… 是虚拟条件句“如果他们试图……”，were trying 表示与事实相反的假设。<br>④ <b>based on expected value</b> 是过去分词短语作状语，修饰 maximize rewards：“基于期望值来最大化奖励”。expected value 是概率论/经济学术语“期望值”：每种结果的收益乘以发生概率再相加。全句有两层对比：孩子比成人探索得多；孩子也比“理性求奖励最大”的模型预测得多。<br>⑤ 读法：在 and 处断开，两个 more than 平行；if 条件句读轻并稍快，落在 expected value。</p>
+      <p class="tr"><b>译文：</b>在所有试验中，孩子们探索得显著多于成年人，也大大超过“如果他们试图根据期望值最大化奖励”所会被预测的水平。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">The team said the project suggests different stages of life are marked by different kinds of intelligence, from broad, information-seeking exploration in childhood to efficient, reward-focused exploitation in adulthood.</span></p>
+      <p class="break"><b>结构：</b>① 主句 <b>The team said</b> 后接宾语从句，省略了连词 that；从句主干是 <b>the project suggests…</b>，suggests 后也省略了 that，再接一个宾语从句 <b>different stages of life are marked by different kinds of intelligence</b>。<br>② <b>be marked by</b>“以……为特征、带有……的印记”：stages of life 人生阶段，are marked by different kinds of intelligence 以不同种类的智慧为特征。<br>③ 后面的 <b>from A to B</b> 结构具体展开这两种智慧：A = broad, information-seeking exploration in childhood（童年时期广泛的、寻求信息的探索）；B = efficient, reward-focused exploitation in adulthood（成年时期高效的、以奖励为中心的利用）。information-seeking 和 reward-focused 都是“名词 + 分词”构成的复合形容词。<br>④ exploitation 在一般语境里常带贬义“剥削”，但在这里是中性学术用法，与 exploration 相对，指“对已知资源的利用、开发”，可译为“利用”而非“剥削”。<br>⑤ 读法：The team said → the project suggests → 核心判断，三层宾语从句要一层层降调；from A to B 读出对照。</p>
+      <p class="tr"><b>译文：</b>团队表示，这一项目提示：人生的不同阶段以不同种类的智慧为特征——从童年时期广泛的、寻求信息的探索，到成年时期高效的、以奖励为中心的利用。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>一个孩子都懂的两难：</b>桌上四个纸巾盒，两两成对；一对里有一个“肯定有贴纸”的盒子和一个空盒，另一对里同样数量的贴纸被悄悄藏在其中一个盒子里。孩子几乎从不选空盒，却和“肯定有贴纸”时一样，愿意选那个“可能有贴纸”的盒子。</li>
+        <li><b>六组实验、402 人：</b>UC Berkeley 的 Alison Gopnik 与杜克大学的 Dorsa Amir 团队招募 <b>247 名 3—8 岁儿童</b>和 <b>155 名成人</b>，做了六组预注册实验；改变探索代价、目标表述、奖励归属和信息价值后，孩子始终比成人探索得更多，且对代价不敏感；成人一旦探索会危及奖励，就迅速减少探索。</li>
+        <li><b>不是听不懂，也不是乱来：</b>在结果全都确定的对照条件下，孩子几乎不选空盒、成人几乎总选最优，说明双方都理解任务；差别在于动机——研究者猜想，孩子把“发现新东西”本身当作奖励，哪怕物质收益很少。</li>
+        <li><b>两种智慧，而非高低：</b>团队认为，人生不同阶段以不同种类的智慧为特征：童年是广泛的、寻求信息的探索（exploration），成年是高效的、以奖励为中心的利用（exploitation）。人类童年特别长、有照料者兜底，可能正是为了让这种“广泛搜索”得以进行。</li>
+        <li><b>边界与启示：</b>研究没有确定孩子选择背后的确切机制，只是“研究者猜想”；它也不是说“走神一定好”。对成人来说，面对陌生、代价低的新事物，不妨给自己留一点“探索预算”；面对熟悉、代价高的任务，则用高效的“利用”策略。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Would they take the easy <input type="text" data-ans="windfall" data-alt="windfall|gain|prize|reward|bonus|jackpot|bargain|luck|fortune|gift|boon|profit|benefit" data-hint="意外之财；意外收获">? Children are surprisingly willing to take their chances.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span><input type="text" data-ans="Counterintuitively" data-alt="counterintuitively|surprisingly|unexpectedly|oddly|paradoxically|ironically|astonishingly|remarkably|curiously|strangely" data-hint="反直觉地">, children were just as likely to choose a box that might have stickers as one that definitely did.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>In one pair, participants watched as researchers put stickers inside one box, <input type="text" data-ans="guaranteeing" data-alt="guaranteeing|ensuring|promising|securing|offering|providing|assuring|confirming|giving|delivering" data-hint="保证；确保"> a reward if they chose it.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Across all of the trials, children explored <input type="text" data-ans="significantly" data-alt="significantly|much|far|considerably|markedly|noticeably|greatly|substantially|vastly|clearly|decidedly|notably" data-hint="显著地；明显地"> more than adults.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The findings don’t <input type="text" data-ans="establish" data-alt="establish|determine|prove|confirm|show|identify|explain|reveal|settle|demonstrate|tell|verify" data-hint="确定；证实"> exactly what drove the children’s choices.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>实验里孩子和成人分别面对什么选择？为什么说孩子“明知可能输”还愿意选？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>四只纸巾盒：</b>研究人员摆出四个木制纸巾盒，两两成对。<b>确定组（safe set）</b>：其中一个盒子当着孩子的面放进贴纸，另一个是空的——孩子知道选哪个一定有奖励，选它也不会得到新信息。<b>探索组（explore set）</b>：同样数量的贴纸被悄悄藏进两个盒子中的一个，孩子不知道是哪一个——选它有一半机会拿到贴纸，一半机会落空。<br><br><b>结果：</b>孩子几乎从不选那个空盒子（说明他们听懂了规则），但他们选择“可能有贴纸”的盒子的可能性，和选择“肯定有贴纸”的盒子一样大。换句话说，他们愿意用一半的概率，去换“打开看看”的机会。<br><br><b>为什么说“明知可能输”：</b>不是因为他们不懂概率，而是因为他们似乎把“发现新东西”本身也当成一种奖励；在后续六组实验里，即使探索的潜在成本上升、奖励归自己还是归别人发生变化，孩子仍然保持高探索率。成人在另一版线上实验里用现金代替贴纸，当探索会危及奖励时，他们明显减少了探索。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>六组实验怎样排除“孩子只是没听懂或太冲动”？研究者如何解释这个年龄差异？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>设计：</b>研究团队招募了 247 名 3—8 岁儿童和 155 名成人，共做六组预注册实验（preregistered studies），系统改变探索的期望值成本、目标表述（“多学东西”还是“多拿贴纸”）、社交情境（奖励给自己还是给别人）和信息价值。<br><br><b>排除“没听懂”：</b>当所有盒子的结果都确定时（对照条件），孩子几乎不选空盒子，成人也几乎总选最优选项，说明两组都理解了任务。成人在成本上升时会大幅减少探索，也说明任务能测出“理性取舍”。<br><br><b>核心发现：</b>孩子在所有条件下探索率都显著高于成人，且对成本、社交情境不敏感；成人则随成本上升迅速转向“确定奖励”。研究者因此推测：孩子可能把探索本身当作内在奖励（intrinsically rewarding），愿意放弃一些物质收益来换取信息；成人更偏向以奖励最大化为目标的利用（exploitation）。团队把这两种取向称为不同种类的智慧（different kinds of intelligence），而不是“孩子更笨/更冲动”。<br><br><b>保留：</b>文章明确说，研究并没有确定孩子选择背后的确切机制，只是“研究者猜想”；这是实验室里的贴纸/现金任务，不能简单推成“孩子做任何决定都不计代价”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>这项研究对“孩子注意力短、爱走神、爱拆东西”有什么新看法？对我们自己的学习有什么启发？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>换一个视角：</b>文章把童年里看似“低效”的行为——注意力容易飘、冲动、爱试来试去——重新理解为一种<b>广泛搜集信息</b>的策略。它不是“还没长成大人”的缺陷，而是适应“要把陌生世界摸清楚”的另一种智慧。研究者认为，人类童年特别长，靠照料者提供安全网，孩子才可以冒风险、放弃眼前奖励去探索；长大以后更依赖自己，策略才转向高效利用已知资源。<br><br><b>学习启发：</b>① 对儿童：在安全范围内，允许他们“拆开看看”“换个盒子”，别急着用成人效率标准评判；② 对成人：我们已经很会“利用”，但面对新工具、新方法时，也需要故意留出一点“探索预算”（试一个新做法、读一个陌生领域），否则容易被已有经验锁死；③ 两种模式会互相冲突——Gopnik 说，你不可能同时拥有一套“把世界了解得尽可能多”和“把奖励拿得尽可能多”的策略，所以关键是<b>分场景切换</b>：熟悉且代价高的任务用利用，陌生且代价低的任务用探索。<br><br><b>边界：</b>这是对实验结果的解释，不是“走神一定好”或“成人不该追求效率”；文章也承认机制尚未确定。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>A recent experiment captures a striking contrast: ____. What looks like ____ in children may actually reflect ____. In the study, ____. The findings matter because they suggest ____. Still, the researchers caution that ____.</b>”的骨架，写 3–5 句，描述一个你观察到的“探索 vs. 利用”差别（比如：孩子拆玩具 vs. 大人照说明书；新手反复试新方法 vs. 老师傅按熟办法；面对新软件，有人先乱点、有人只看教程），按“<b>现象 → 表面看起来 → 实际可能是什么 → 研究/例子 → 意义 → 边界</b>”的顺序写。</p>
+      <textarea placeholder="在这里写你的句子（3–5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>（写家庭：）A recent afternoon in my living room captures a striking contrast: my six-year-old nephew spent an hour pressing every button on a new toy car, while his father read the manual from cover to cover. What looks like careless play in children may actually reflect a drive to explore. In the study, children chose a box that might hold stickers, while adults chose the box they knew would reward them. The findings matter because they suggest that exploring is rewarding in itself for young learners. Still, the researchers caution that they cannot yet prove exactly what motivates children’s choices.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写车间：）A recent week on our test line captures a striking contrast: the new engineer tried three ways to fix a false-fail alarm, while the senior technician went straight to the setting that had worked for years. What looks like wasted time in a newcomer may actually reflect an exploration strategy. In the study, children explored far more than adults, even when it cost them stickers. The findings matter because they suggest that broad exploration helps people map an unfamiliar world. Still, the researchers caution that the balance shifts with age and that neither mode suits every situation.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>UC Berkeley News（2026-12-21，作者 Jason Pohl）：<br><a href="https://news.berkeley.edu/2026/12/21/children-keep-exploring-even-when-their-curiosity-costs-them/" target="_blank" rel="noopener">Children keep exploring, even when their curiosity costs them</a><br>
+      加州大学伯克利分校新闻室发布的<b>研究报道</b>，属<b>机构稿</b>（与上一期 NPR 的媒体稿相反）。文章含研究者 Alison Gopnik、Dorsa Amir 的直接引语，第一作者 Annya Dahmani，以及六组实验的设计、结果和“不同种类的智慧”这一解释。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>① <a href="https://www.pnas.org/doi/10.1073/pnas.2521804123" target="_blank" rel="noopener">Costly curiosity: Children and adults resolve explore–exploit conflicts differently</a>（Annya Dahmani, Justine Krieger, Grace Keene, … Alison Gopnik &amp; Dorsa Amir，<i>PNAS</i>，Vol. 123，No. 52，e2521804123，2026-12-21 在线发表，DOI: 10.1073/pnas.2521804123）：六个预注册研究，使用简化的“纸巾盒任务”比较儿童与成人的探索—利用取舍；摘要指出儿童探索率显著高于成人，成人随成本上升大幅减少探索，儿童可能把探索当作内在奖励。<br>
+      ② 论文数据与材料：PNAS 页面注明数据存放于 OSF（<code>osf.io/kx6q4</code>，view-only 链接），供开放核查；本期未下载原始数据，仅核对论文摘要与新闻稿。<br>
+      ③ 全文转载互校：<a href="https://www.miragenews.com/children-keep-exploring-despite-cost-of-1798617/" target="_blank" rel="noopener">Mirage News 转载页</a>（2026-12-22，curl 返回 200）：用于提取 15 段 794 词正文缓存；与 UC Berkeley 原文页逐句比对一致（仅链接处空格与引号样式不同）。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>云主机 curl 直连 news.berkeley.edu 返回 <b>403</b>（Cloudflare 挑战页），改用 <code>web_fetch</code> 读取原文（返回完整正文，标题、作者、日期一致）；Mirage News 全文转载页 curl 返回 <b>200</b>，去导航和图片说明后为 <b>15 段 794 词</b>，作逐段断言基准。本期五段取清洗后第 <b>2、6、7、11、13</b> 段（1 起算），合计 <b>343 词 / 全文 794 词 = 43.2%</b>。未选入的段落：第 1 段（贴纸开场）、第 3—5 段（Gopnik 引语与 explore-exploit 定义）、第 8—10 段（Dorsa Amir 的观察、成人线上现金版）、第 12 段（对“内在奖励”的猜想与“不同种类的智慧”）、第 14—15 段（童年为何漫长、Gopnik 结尾引语）——只在中文导读、问答与总结里转述。<br>
+      <b>论文信息核对：</b>PNAS 页面（<code>web_fetch</code>）显示标题《Costly curiosity: Children and adults resolve explore–exploit conflicts differently》、栏目 Psychological and Cognitive Sciences、作者 Annya Dahmani、Justine Krieger、Grace Keene 等、Alison Gopnik、Dorsa Amir，<b>2026-12-21</b> 在线发表，卷 123、第 52 期、e2521804123，DOI 10.1073/pnas.2521804123；摘要确认“六项预注册研究”“儿童探索率显著高于成人”“成人随成本上升减少探索”等结论。论文印刷期日期为 2026-12-29，与 UC Berkeley 报道的“published today (Dec. 21)”不矛盾（在线发表日）。<br>
+      <b>数字与口径：</b>UC Berkeley 报道的 247 名儿童（3—8 岁）、155 名成人、四个木制纸巾盒、50% 概率、六组实验、400 余名参与者等均来自该报道与论文摘要；摘要未逐项列样本量，本页按报道口径标注。PNAS 页面显示作者名单在 Grace Keene 后还有“+1”作者，本页不逐一展开。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“悬念 + 对照”的节奏：But suppose you give a child a choice… 像讲故事，稍慢；surprisingly — and counterintuitively — 两个破折号之间稍作停顿；Adults, in contrast, sensibly choose… 把“成人”和“孩子”的对照读清楚。<b>再读 <b>PARA 02</b>，练客观描述实验：数字 247、3 to 8、155 读稳；In the other… was invisibly hidden 用被动语态的平静语气；so… 50%… and 50%… 读出“一半对一半”的对称。<b>最后读 <b>PARA 04</b>，练比较结构：significantly more than… 与 substantially more than… 两个 more 重读，if they were trying to maximize… 读快一点，落在 expected value。<br>难词先拆开念：UC Berkeley（/ˌjuː siː ˈbɜːrkli/）、Alison Gopnik（/ˈælɪsən ˈɡɒpnɪk/）、Dorsa Amir（/ˈdɔːrsə əˈmɪr/）、Annya Dahmani（AHN-yah DAH-mah-nee 近似；以作者本人读法为准）、counterintuitively（/ˌkaʊntərɪnˈtjuːɪtɪvli/）、invisibly（/ɪnˈvɪzəbli/）、substantially（/səbˈstænʃəli/）、scenario（/səˈnɑːriəʊ/）、variation（/ˌveəriˈeɪʃn/）、exploitation（/ˌeksplɔɪˈteɪʃn/）。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“实验怎么做、孩子和成人差在哪、研究者怎么解释”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Explore-exploit tradeoff（探索—利用权衡）</b>：在“尝试不确定的新选项、获得信息”与“选择确定但有保障的选项、拿到奖励”之间取舍；强化学习（reinforcement learning）、心理学、经济学校和人工智能都会研究它。<b>Expected value（期望值）</b>：把每种可能结果的收益乘以它的概率再相加得到的平均值；例如 50% 拿到 3 张贴纸、50% 拿不到，期望值是 1.5 张。<b>Preregistered studies（预注册研究）</b>：在研究开始前，先在公开平台登记研究设计、假设和分析方案，减少“事后挑结果”的偏差；本文为六项预注册研究。<b>Information-seeking vs. reward-focused（寻求信息 vs. 奖励导向）</b>：前者把“知道更多、弄明白”当作目标，后者把“拿到更多奖励”当作目标；文章认为童年更偏前者，成年更偏后者。<b>Diverse intelligences（多元智能/不同种类的智慧）</b>：这里的“智慧”不是智商测验里的分数，而是不同人生阶段为不同目标而组织的认知策略。<b>Long childhood（漫长童年）</b>：人类幼年期特别长；文章的解释是，照料者提供安全网，孩子可以在这段时间广泛探索、试错，为日后积累关于世界的信息。<b>Stickers as rewards（贴纸作为奖励）</b>：发展心理学实验常用贴纸、小玩具等儿童熟悉的奖励；成人版则用现金，方便做等价比较。<b>Exploitation 的两张面孔</b>：日常英语里 exploitation 常指“剥削”，但在决策/学习语境里它是中性词，指“利用、开发已有资源”，与 exploration 相对。</span></div>
+      <div class="tags">
+        <span class="tag">explore-exploit tradeoff 探索—利用权衡</span>
+        <span class="tag">windfall 意外之财</span>
+        <span class="tag">counterintuitively 反直觉地</span>
+        <span class="tag">maximize 最大化</span>
+        <span class="tag">variation 变体</span>
+        <span class="tag">suspect 猜想</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 UC Berkeley News 2026-12-21 刊出的文章《Children keep exploring, even when their curiosity costs them》（作者 Jason Pohl），按原文顺序摘录清洗后第 2、6、7、11、13 段，未改动任何词句（引号、破折号按原文样式呈现）。中文导读、注释、长难句、总结、四步法为本页编写，非原文全篇翻译。本页仅作语言学习材料；原文版权归 UC Berkeley News 与作者 Jason Pohl 所有；论文信息与结论请以 PNAS 原文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-25-祖母越来越晚.html">← 上一期 · 第 40 期《当上祖母，越来越晚：一个家庭的新时差》</a>
+    <a class="pg" href="2026-12-27-灰浆里的血.html">下一期 · 第 42 期《灰浆里的血：古建筑为什么更防水？》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.berkeley.edu/2026/12/21/children-keep-exploring-even-when-their-curiosity-costs-them/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 41 期 · 2026-12-26 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 UC Berkeley News 与作者 Jason Pohl 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

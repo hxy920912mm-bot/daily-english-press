@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第23期 · 生酮饮食的瘦身假象 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 饮食与代谢</span>
+          <span class="badge no">第 23 期</span>
+          <span class="badge type" title="大学新闻稿，机构自述，非媒体独立采写">机构稿 · 大学新闻稿</span>
+          <span class="badge">2026-12-08 周二</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Keto diets may trigger weight loss for all the wrong reasons
+          <span class="zh">生酮饮食的瘦身假象</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Rockefeller University</b>（大学新闻稿，经 ScienceDaily 转载）<br>
+          发表日期：<b>2026 年 11 月 18 日</b> · 论文同期发表于 <i>Cell Metabolism</i><br>
+          转载时间：<b>2026 年 12 月 6 日</b> · 英文标题取自转载稿<br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/12/261201200718.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上的一盘黄油与奶酪、一台体重秤，以及一颗发炎的肝脏">
+        <ellipse cx="170" cy="240" rx="150" ry="42" fill="#255f6b"/>
+        <ellipse cx="170" cy="232" rx="132" ry="34" fill="#31737f"/>
+        <circle cx="56" cy="62" r="16" fill="#f7c99a"/>
+        <circle cx="56" cy="62" r="28" fill="#f7c99a" opacity="0.15"/>
+        <circle cx="56" cy="62" r="40" fill="#f7c99a" opacity="0.06"/>
+        <path d="M92 74q10-11 22-4M126 88q8-8 17-2" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <polygon points="86,206 254,206 272,224 68,224" fill="#d7c6a8"/>
+        <polygon points="68,224 272,224 262,240 78,240" fill="#8d7f66"/>
+        <ellipse cx="150" cy="196" rx="64" ry="17" fill="#f6f2e9"/>
+        <ellipse cx="150" cy="194" rx="50" ry="12" fill="#e8e0cd"/>
+        <polygon points="116,190 166,190 166,158" fill="#f2c56d"/>
+        <polygon points="166,158 166,190 176,185 174,163" fill="#e0b158"/>
+        <circle cx="132" cy="182" r="3.2" fill="#d9a84e"/>
+        <circle cx="148" cy="172" r="2.6" fill="#d9a84e"/>
+        <circle cx="144" cy="186" r="2.2" fill="#d9a84e"/>
+        <rect x="168" y="178" width="26" height="12" rx="3" fill="#f7dd9a"/>
+        <rect x="168" y="178" width="26" height="4" rx="2" fill="#fff0c4"/>
+        <polygon points="214,74 252,68 278,86 274,110 250,120 226,112 210,96" fill="#c96b3c"/>
+        <polygon points="248,74 274,78 280,96 258,104" fill="#d98a5f" opacity="0.8"/>
+        <circle cx="232" cy="92" r="4.2" fill="#e0804c" opacity="0.9"/>
+        <circle cx="245" cy="83" r="3.2" fill="#e0804c" opacity="0.7"/>
+        <circle cx="238" cy="103" r="2.6" fill="#e0804c" opacity="0.6"/>
+        <path d="M222,116q-20,38-42,72" stroke="#cfe3e2" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity="0.65"/>
+        <rect x="196" y="198" width="66" height="16" rx="6" fill="#123038"/>
+        <circle cx="229" cy="206" r="5.4" fill="#cfe3e2"/>
+        <path d="M229 206l4-3" stroke="#123038" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>生酮饮食（ketogenic diet）这几年很火：几乎不吃碳水，用高脂肪供能，让身体进入“酮症”，靠酮体而不是葡萄糖运转。它的卖点是减重，还有血糖、血脂方面的改善传闻。</p>
+    <p>但真正做过研究的人都知道一个尴尬的事实：<b>结果互相打架</b>。有的研究说代谢指标大幅改善，有的说几乎没效果。常见的解释是“坚持程度不同”“受试者依从性差”。这篇洛克菲勒大学的新闻稿给出了另一种解释：<b>可能差在蛋白质比例和基因上</b>。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层是一个“微调”实验。</b>研究者只动了一个变量：把生酮饮食的蛋白质从 5% 调到 10%，脂肪几乎不变，喂给同一品系小鼠四周。<b>5% 组</b>少吃约 40%、变瘦；<b>10% 组</b>吃得更多、变胖。两组都产生了酮体——也就是说，“瘦”不能全记在酮体头上。</p>
+    <p><b>第二层是一次意外。</b>他们原本要验证 GDF15 假说，结果实验“失灵”了，连对照组都不瘦了。追查发现：这批小鼠是 <b>C57Bl/6N 亚品系</b>，与先前的 <b>C57Bl/6J</b> 基因组 <b>99.9% 相同</b>，反应却完全相反。顺着这条线，找到了 <b>NNT</b>（抗氧化应激）和 <b>NLRP12</b>（调控炎症）两个基因。机制是：极低蛋白饮食让易感小鼠的<b>肝脏应激、发炎</b>，释放 GDF15 与 LCN2，作用于大脑，<b>把食欲压下去</b>。</p>
+    <p><b>第三层是代价。</b>瘦是瘦了，糖耐量也改善了，但小鼠出现了<b>脂肪肝</b>，而且掉的重里很大一部分是<b>肌肉（瘦体重）</b>。作者的结论因此很克制也很重：<b>体重更低、血糖更稳，不等于代谢更健康</b>。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是机构稿的写法。</b>大学新闻稿有一套固定顺序：先抛结论，再复盘实验路径，最后主动交代限制（小鼠实验、5% 蛋白远低于人体试验）。读多了你会发现，<b>“限制条件”往往比“结论”更值得抄下来</b>。<b>二是因果词的层次。</b>triggered、driven by、associated with、necessarily reflects——科研写作里，“导致”“驱动”“相关”“必然反映”是四个强度完全不同的词，六级和考研阅读常在这里设干扰项。<b>三是可迁移的判断力。</b>下次看到“某方法让人瘦了 10 斤”“某补剂降血糖”，你会先问：掉的是脂肪还是肌肉？代价是什么？样本是小鼠还是人？</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果两项研究对同一种饮食给出相反结论，除了比较“谁更权威”，你会先看哪些实验条件？</li>
+        <li>假设体重下降了、血糖也变好了，你还会看哪些指标，才敢说“我变健康了”？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Ketogenic diets have become enormously popular for their potential health benefits, especially weight loss. Yet research into these high-fat, low-carbohydrate eating plans has yielded surprisingly inconsistent results. While some studies report significant improvements in metabolic health, others have found few meaningful benefits.</p>
+      <div class="zh-trans" id="zh-p1" hidden>生酮饮食因为潜在的健康益处而变得极受欢迎，尤其是在减重方面。然而，针对这类高脂、低碳水化合物饮食方案的研究，得出的结果却出奇地不一致：一些研究报告代谢健康有显著改善，另一些则发现几乎没有实质益处。</div>
+      <div class="notes"><span class="note"><b>high-fat, low-carbohydrate eating plans</b> 高脂、低碳水的饮食方案</span><span class="note"><b>yielded surprisingly inconsistent results</b> 得出的结果出奇地不一致</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">New research published in Cell Metabolism suggests that two frequently overlooked factors, dietary composition and genetics, may help explain these conflicting findings. In experiments with mice, researchers also uncovered a surprising mechanism that may drive weight loss. Among genetically susceptible animals, a ketogenic diet containing extremely little protein triggered stress and inflammation in the liver, generating signals that suppressed appetite.</p>
+      <div class="zh-trans" id="zh-p2" hidden>发表在《细胞代谢》上的一项新研究提出：两个常被忽视的因素——饮食构成与遗传背景——或许能解释这些相互矛盾的发现。在小鼠实验中，研究者还揭示了一个可能驱动体重下降的意外机制：在有遗传易感性的动物身上，蛋白质含量极低的生酮饮食在肝脏引发了应激与炎症，产生的信号抑制了食欲。</div>
+      <div class="notes"><span class="note"><b>two frequently overlooked factors</b> 两个常被忽视的因素</span><span class="note"><b>genetically susceptible animals</b> 有遗传易感性的动物</span><span class="note"><b>triggered stress and inflammation in the liver</b> 在肝脏引发了应激与炎症</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The results were remarkably different. After four weeks on a ketogenic diet containing only 5 percent protein, C57Bl/6J mice (the most commonly used strain) were eating approximately 40 percent less food and had lost weight. In contrast, mice consuming a nearly identical diet with 10 percent protein ate more and gained weight. Both groups produced ketones, molecules that the body generates when it relies heavily on fat for energy. The fact that the mice experienced opposite changes in body weight despite both entering ketosis indicated that something beyond ketone production was driving the results.</p>
+      <div class="zh-trans" id="zh-p3" hidden>结果差别极大。吃含 5% 蛋白质生酮饮食四周后，C57Bl/6J 小鼠（最常用的品系）进食量减少约 40%，体重也下降了。相比之下，吃几乎相同、但蛋白质为 10% 的饮食的小鼠，反而吃得更多、体重增加。两组都产生了酮体——身体大量靠脂肪供能时生成的分子。两组都进入了酮症，体重变化却完全相反，这说明真正驱动结果的是酮体生成之外的东西。</div>
+      <div class="notes"><span class="note"><b>were eating approximately 40 percent less food</b> 少吃了约 40% 的食物</span><span class="note"><b>a nearly identical diet with 10 percent protein</b> 蛋白质为 10% 的几乎相同饮食</span><span class="note"><b>something beyond ketone production</b> 酮体生成之外的因素</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">After reviewing the experimental details, Zhang discovered a subtle but potentially critical difference. The mice lacking the GDF15 gene belonged to the C57Bl/6N substrain, whose genome is approximately 99.9 percent identical to that of the C57Bl/6J mice used in the earlier experiments. Despite this remarkable genetic similarity, the animals responded very differently to the same diet. The discovery suggested that genetic makeup, along with dietary protein content, could play a major role in determining how the body responds to a ketogenic diet.</p>
+      <div class="zh-trans" id="zh-p4" hidden>复核实验细节后，张（Zhang）发现了一处细微但可能关键的差别：缺少 GDF15 基因的小鼠属于 C57Bl/6N 亚品系，其基因组与早先实验用的 C57Bl/6J 小鼠约 99.9% 相同。尽管基因如此相似，这些动物对同样的饮食反应却大不相同。这一发现提示：遗传构成连同饮食中的蛋白质含量，可能在决定身体如何回应生酮饮食上起主要作用。</div>
+      <div class="notes"><span class="note"><b>a subtle but potentially critical difference</b> 一个细微但可能关键的差别</span><span class="note"><b>genome is approximately 99.9 percent identical</b> 基因组约 99.9% 相同</span><span class="note"><b>play a major role in determining</b> 在决定……上起主要作用</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">Perhaps the most concerning discovery was that the apparent metabolic benefits of the diet came with significant drawbacks. Although the susceptible mice consuming the 5 percent protein diet lost weight and demonstrated improved glucose tolerance, they also developed fatty liver. Furthermore, much of the weight they lost came from lean tissue, including muscle. These findings challenge the assumption that a lower body weight or an improved ability to regulate blood sugar necessarily reflects a healthier metabolism.</p>
+      <div class="zh-trans" id="zh-p5" hidden>也许最令人担忧的发现是：这种饮食表面上带来的代谢益处，是有明显代价的。易感小鼠虽然靠 5% 蛋白质饮食瘦了下来、糖耐量也有所改善，但同时出现了脂肪肝。更进一步说，它们减掉的体重里，很大一部分来自瘦体重，包括肌肉。这些发现挑战了一个假设：体重更低、或调节血糖的能力更好，就必然意味着代谢更健康。</div>
+      <div class="notes"><span class="note"><b>came with significant drawbacks</b> 伴随明显的代价</span><span class="note"><b>much of the weight they lost came from lean tissue</b> 减掉的体重很大一部分来自瘦体重</span><span class="note"><b>necessarily reflects a healthier metabolism</b> 必然反映更健康的代谢</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">ketogenic</td><td class="ph">/ˌkiːtəˈdʒenɪk/</td><td class="pos">adj.</td><td>生酮的（高脂低碳、促使机体产生酮体）</td><td class="ex">Ketogenic diets have become enormously popular</td></tr>
+        <tr><td class="vw">yield</td><td class="ph">/jiːld/</td><td class="pos">v.</td><td>产生，得出（结果）</td><td class="ex">has yielded surprisingly inconsistent results</td></tr>
+        <tr><td class="vw">inconsistent</td><td class="ph">/ˌɪnkənˈsɪstənt/</td><td class="pos">adj.</td><td>不一致的，前后矛盾的</td><td class="ex">surprisingly inconsistent results</td></tr>
+        <tr><td class="vw">metabolic</td><td class="ph">/ˌmetəˈbɒlɪk/</td><td class="pos">adj.</td><td>代谢的，新陈代谢的</td><td class="ex">some studies report significant improvements in metabolic health</td></tr>
+        <tr><td class="vw">composition</td><td class="ph">/ˌkɒmpəˈzɪʃn/</td><td class="pos">n.</td><td>组成，构成</td><td class="ex">dietary composition and genetics</td></tr>
+        <tr><td class="vw">susceptible</td><td class="ph">/səˈseptəbl/</td><td class="pos">adj.</td><td>易感的，易受影响的</td><td class="ex">Among genetically susceptible animals</td></tr>
+        <tr><td class="vw">inflammation</td><td class="ph">/ˌɪnfləˈmeɪʃn/</td><td class="pos">n.</td><td>炎症</td><td class="ex">triggered stress and inflammation in the liver</td></tr>
+        <tr><td class="vw">suppress</td><td class="ph">/səˈpres/</td><td class="pos">v.</td><td>抑制，压制</td><td class="ex">generating signals that suppressed appetite</td></tr>
+        <tr><td class="vw">strain</td><td class="ph">/streɪn/</td><td class="pos">n.</td><td>（动植物的）品系，株</td><td class="ex">the most commonly used strain</td></tr>
+        <tr><td class="vw">ketone</td><td class="ph">/ˈkiːtəʊn/</td><td class="pos">n.</td><td>酮体</td><td class="ex">Both groups produced ketones</td></tr>
+        <tr><td class="vw">ketosis</td><td class="ph">/kiːˈtəʊsɪs/</td><td class="pos">n.</td><td>酮症（体内酮体升高的状态）</td><td class="ex">despite both entering ketosis</td></tr>
+        <tr><td class="vw">substrain</td><td class="ph">/ˈsʌbstreɪn/</td><td class="pos">n.</td><td>亚品系</td><td class="ex">belonged to the C57Bl/6N substrain</td></tr>
+        <tr><td class="vw">genome</td><td class="ph">/ˈdʒiːnəʊm/</td><td class="pos">n.</td><td>基因组</td><td class="ex">whose genome is approximately 99.9 percent identical</td></tr>
+        <tr><td class="vw">tolerance</td><td class="ph">/ˈtɒlərəns/</td><td class="pos">n.</td><td>耐受（性）</td><td class="ex">demonstrated improved glucose tolerance</td></tr>
+        <tr><td class="vw">lean tissue</td><td class="ph">/liːn ˈtɪʃuː/</td><td class="pos">n.</td><td>瘦体重（肌肉等非脂肪组织）</td><td class="ex">much of the weight they lost came from lean tissue</td></tr>
+        <tr><td class="vw">drawback</td><td class="ph">/ˈdrɔːbæk/</td><td class="pos">n.</td><td>缺点，不利之处</td><td class="ex">came with significant drawbacks</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">New research <span class="hl">published</span> in Cell Metabolism <span class="hl">suggests that</span> two frequently overlooked factors, dietary composition and genetics, <span class="hl">may help explain</span> these conflicting findings.</p>
+      <p class="break"><b>结构：</b>主语是 New research，published in Cell Metabolism 是过去分词短语作后置定语（“发表在《细胞代谢》上的”），别误当成谓语。真正的谓语是 suggests，后面接 that 引导的宾语从句。从句主语 two frequently overlooked factors 之后，dietary composition and genetics 是<b>同位语</b>，用来具体说明这两个因素是什么——它俩不是并列的新主语，所以从句谓语仍是复数 may help explain，宾语是 these conflicting findings。一句话记牢：过去分词只修饰、不谓述；同位语只解释、不新增。</p>
+      <p class="tr"><b>译文：</b>发表在《细胞代谢》上的一项新研究提出：两个常被忽视的因素——饮食构成与遗传背景——或许能解释这些相互矛盾的发现。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The fact <span class="hl">that</span> the mice experienced opposite changes in body weight <span class="hl">despite</span> both entering ketosis <span class="hl">indicated that</span> something beyond ketone production <span class="hl">was driving</span> the results.</p>
+      <p class="break"><b>结构：</b>句子有两层 that。第一个 that 引导<b>同位语从句</b>，解释 The fact 的内容（不是定语从句，因为从句意思完整、that 不作成分）；这个从句内部又嵌了 despite both entering ketosis 这个介词短语表让步——“尽管两组都进入了酮症”。主句谓语是 indicated，第二个 that 引导<b>宾语从句</b>，从句主语 something beyond ketone production（“酮体生成之外的东西”），谓语用过去进行时 was driving。切开后就是：事实（……）表明（另有一个因素在起作用）。</p>
+      <p class="tr"><b>译文：</b>两组都进入了酮症，体重变化却完全相反，这一事实说明真正驱动结果的是酮体生成之外的因素。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The mice <span class="hl">lacking</span> the GDF15 gene belonged to the C57Bl/6N substrain, <span class="hl">whose</span> genome is approximately 99.9 percent identical to <span class="hl">that of</span> the C57Bl/6J mice <span class="hl">used</span> in the earlier experiments.</p>
+      <p class="break"><b>结构：</b>主干极短：The mice belonged to the C57Bl/6N substrain。lacking the GDF15 gene 是现在分词短语作后置定语，等于 which lacked...。逗号后 whose genome... 是<b>非限制性定语从句</b>，whose 指代 substrain（这个亚品系的基因组）。比较结构 be identical to 后面用 that of 替代 the genome of，避免重复，这是六级阅读里高频的“替代词”考点。最后的 used in the earlier experiments 又是过去分词修饰 the C57Bl/6J mice。</p>
+      <p class="tr"><b>译文：</b>缺少 GDF15 基因的小鼠属于 C57Bl/6N 亚品系，其基因组与早先实验用的 C57Bl/6J 小鼠约 99.9% 相同。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">These findings <span class="hl">challenge</span> the assumption <span class="hl">that</span> a lower body weight or an improved ability to regulate blood sugar <span class="hl">necessarily reflects</span> a healthier metabolism.</p>
+      <p class="break"><b>结构：</b>主语 These findings，谓语 challenge，宾语 the assumption。that 引导<b>同位语从句</b>，说明这个“假设”的具体内容：从句主语由 or 连接两部分——a lower body weight 与 an improved ability to regulate blood sugar（不定式 to regulate 修饰 ability）。谓语 reflects 用单数，因为 or 连接的两个主语表达的是同一类“单一指标”，作者把它们当作一个整体；necessarily 是副词，意思是“必然地”，它的存在正是这句话要反驳的点：指标变好，未必等于更健康。</p>
+      <p class="tr"><b>译文：</b>这些发现挑战了一个假设：体重更低、或调节血糖的能力更好，就必然意味着代谢更健康。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>问题：</b>生酮饮食的研究结论长期互相矛盾。洛克菲勒大学 Friedman 实验室在《细胞代谢》（2026-11-18）提出：差异可能来自两个常被忽略的变量——<b>饮食中的蛋白质比例</b>与<b>个体的遗传背景</b>。</li>
+        <li><b>实验：</b>同一品系小鼠，只把生酮饮食的蛋白质从 5% 调到 10%，四周后结果相反：5% 组少吃约 40%、变瘦；10% 组吃得更多、变胖。<b>两组都进入酮症</b>，说明体重变化背后另有推手。</li>
+        <li><b>机制：</b>极低蛋白饮食让有遗传易感性的 B6J 小鼠肝脏激活应激与炎症通路，释放 <b>GDF15</b> 与 <b>LCN2</b>，经大脑压低食欲。恢复 NNT 功能、敲除 NNT/NLRP12、或用抗氧化剂 NAC，都能让这一反应减弱或复制，正反向验证了这条链路。</li>
+        <li><b>代价：</b>5% 蛋白组的易感小鼠虽然变瘦、糖耐量改善，却出现<b>脂肪肝</b>，且减重很大一部分来自<b>瘦体重（含肌肉）</b>。作者因此强调：<b>体重更低、血糖更稳，并不必然等于代谢更健康</b>。</li>
+        <li><b>边界：</b>这是<b>小鼠</b>实验；5% 蛋白远低于人体临床试验中的生酮饮食。<b>不可直接外推到人</b>，但提示未来人体研究应同时记录蛋白质摄入与遗传差异，并把评估指标从“体重/血糖”扩展到肝功能与体成分。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Ketogenic diets have yielded surprisingly <input type="text" data-ans="inconsistent" data-alt="conflicting|mixed|varied|contradictory" data-hint="不一致的"> results across studies.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Among genetically <input type="text" data-ans="susceptible" data-alt="vulnerable|prone|sensitive|predisposed" data-hint="易感的"> animals, an extremely low-protein diet triggered liver stress.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The liver signals <input type="text" data-ans="suppressed" data-alt="reduced|curbed|lowered|blunted" data-hint="抑制了"> appetite, so the mice ate far less than before.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Both groups produced ketones, but their body weight moved in <input type="text" data-ans="opposite" data-alt="different|reverse|contrary" data-hint="相反"> directions.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The mice lost weight, yet much of it came from <input type="text" data-ans="lean" data-alt="muscle|muscular|body" data-hint="瘦的（非脂肪的）"> tissue rather than fat.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这项研究做了什么？为什么同样是生酮饮食，两组小鼠的体重会朝相反方向走？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">洛克菲勒大学 Friedman 实验室把生酮饮食的<b>蛋白质比例</b>做了微调：一组 5%、一组 10%，脂肪几乎不变，喂同一品系小鼠四周。<b>5% 组</b>进食量减少约 40%、体重下降；<b>10% 组</b>反而吃得更多、体重上升。关键在于：<b>两组都产生了酮体、都进入了酮症</b>，所以“瘦”不能简单归因于酮体。真正的推手是<b>肝脏应激与炎症</b>：极低蛋白饮食让有遗传易感性的小鼠肝脏激活应激与炎症通路，释放 GDF15（细胞应激时产生）与 LCN2（与炎症相关）两个蛋白，它们作用于大脑、压低食欲。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究者是怎么找到“基因”这条线索的？为什么说这是一个“意外”？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">原本他们想验证的是 GDF15 假说，于是用<b>敲掉 GDF15 基因</b>的小鼠做实验——结果连<b>对照组</b>都不再变瘦，实验“失灵”了。复查细节后发现：这批小鼠属于 <b>C57Bl/6N 亚品系</b>，与先前用的 <b>C57Bl/6J</b> 基因组约 <b>99.9% 相同</b>，但对同样的饮食反应完全相反。顺着这条线，他们锁定 <b>NNT</b>（抗氧化应激）与 <b>NLRP12</b>（调控炎症）两个基因：易感的 B6J 小鼠在这两个基因上都带突变。<b>反向验证</b>也做了：给 B6J 恢复 NNT 功能，小鼠吃得更多、瘦得更少；在抗性的 B6NJ 里敲掉这两个基因，小鼠开始变瘦；用抗氧化剂 <b>N-乙酰半胱氨酸（NAC）</b>处理，GDF15 与 LCN2 下降、进食增加、减重减少。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>“瘦了、血糖也更稳了”，为什么作者反而更担心？这项研究能直接套到人身上吗？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为代价被藏在了指标背后：5% 蛋白组的易感小鼠虽然体重下降、糖耐量改善，却出现了<b>脂肪肝</b>；而且减掉的体重里很大一部分是<b>瘦体重（含肌肉）</b>。所以作者的核心提醒是：<b>体重更低、血糖调节更好，并不必然等于代谢更健康</b>——有些“变好”可能伴随不想要的生理变化。<b>外推要谨慎</b>：这是<b>小鼠</b>实验；而且 5% 蛋白比人体临床试验里常见的生酮饮食<b>低得多</b>。张（Zhang）的建议是：未来的人体试验应当同时关注<b>蛋白质摄入量</b>与<b>受试者的遗传差异</b>，评估时不要只盯着体重和血糖。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“承认表面效果、但指出代价或边界”的句型，写 2–3 句，评论一个你见过的“指标变好但未必更健康”的做法：<br>
+      <b>Although ______ lost ______ and showed ______, they also ______. These findings challenge the assumption that ______ necessarily reflects ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Although the participants on the 16-hour fasting plan lost four kilos and showed better fasting glucose, they also reported poorer sleep and a drop in grip strength, a rough proxy for muscle mass. These findings challenge the assumption that a lower number on the scale necessarily reflects a healthier body, especially when the weight comes off quickly and without resistance training.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily 转载（2026-12-06）：<br><a href="https://www.sciencedaily.com/releases/2026/12/261201200718.htm" target="_blank" rel="noopener">sciencedaily.com · Keto diets may trigger weight loss for all the wrong reasons</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>洛克菲勒大学新闻稿（2026-11-18）：<br><a href="https://www.rockefeller.edu/news/40940-fat-ketogenic-diet-weight-loss/" target="_blank" rel="noopener">rockefeller.edu · The connection between high-fat ketogenic diets and weight loss</a><br>
+      论文：Zhang et al., <i>Cell Metabolism</i>（2026-11-18），<i>Macronutrient composition and genetic background determine the response to a ketogenic diet in mice</i>，DOI 10.1016/j.cmet.2026.10.017</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 03，练<b>数字与对比的节奏</b>：5 percent / 10 percent、40 percent less 这些数字要重读，In contrast 处停半拍，让“相反”落地。再读 PARA 04，注意 <b>99.9 percent identical</b> 与 responded very differently 之间的反差，语气上先平后扬。最后读 PARA 05，Although... 从句用降调，“they also developed fatty liver” 才是重点，读到 lean tissue, including muscle 时放慢。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用中文说出“实验怎么做的、发现了什么、代价是什么”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span>生酮饮食原本是<b>癫痫</b>的辅助疗法（1920 年代起用于难治性儿童癫痫），后来被减肥文化改造。它对癫痫有效的机制与“酮体供能”有关，但用于减重时，效果高度依赖<b>蛋白质比例、脂肪种类、坚持时长与个体基因</b>。洛克菲勒大学是美国的生物医学重镇，Jeffrey Friedman 以发现<b>瘦素（leptin）</b>闻名——他实验室长期研究“体重由什么调控”，这篇论文延续的正是那条线：<b>体重不是一个数字问题，而是器官之间互相发信号的系统问题</b>。</span></div>
+      <div class="tags">
+        <span class="tag">ketogenic diet 生酮饮食</span>
+        <span class="tag">ketosis 酮症</span>
+        <span class="tag">GDF15 生长分化因子15</span>
+        <span class="tag">liver stress 肝脏应激</span>
+        <span class="tag">lean mass 瘦体重</span>
+        <span class="tag">gene–diet interaction 基因-饮食交互</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 2026-12-06 转载的洛克菲勒大学新闻稿（原稿 2026-11-18），未改动任何词；省略了实验细节中的给药剂量、统计方法与作者名单。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料，不构成任何饮食或医疗建议。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-07-AI玩具正在退场.html">← 上一期 · 第 22 期《这个圣诞，AI 玩具正在退场》</a>
+    <a class="pg" href="2026-12-09-翻盖机治得了手机瘾吗.html">下一期 · 第 24 期《翻盖机治得了手机瘾吗》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/12/261201200718.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 23 期 · 2026-12-08 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Rockefeller University 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

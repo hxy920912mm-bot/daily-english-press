@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13期 · 一滴颜料都不用：颜色从结构里长出来 | 每日外刊精读</title>
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 材料</span>
+          <span class="badge no">第 13 期</span>
+          <span class="badge">2026-11-29 周日</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Scientists Create Stunning, Non-Fading Paint Without a Single Pigment
+          <span class="zh">一滴颜料都不用：颜色从结构里长出来</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b>（Kobe University 供稿）<br>
+          发表日期：<b>2026 年 11 月 28 日</b> · 论文见 <i>Small Structures</i><br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/11/261127203630.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛插画">
+        <ellipse cx="170" cy="214" rx="158" ry="58" fill="#255f6b"/>
+        <ellipse cx="170" cy="206" rx="144" ry="48" fill="#31737f"/>
+        <polygon points="92,192 152,140 214,196" fill="#2f6a78"/>
+        <polygon points="152,140 182,176 152,196" fill="#4a8b98"/>
+        <polygon points="196,198 258,152 300,212" fill="#3f7d8c"/>
+        <polygon points="258,152 284,186 258,204" fill="#5a9aa6"/>
+        <polygon points="48,208 116,190 194,194 268,210 254,222 62,224" fill="#d7c6a8"/>
+        <polygon points="62,224 254,222 246,238 74,242" fill="#8d7f66"/>
+        <polygon points="226,192 240,178 254,192" fill="#e0804c"/>
+        <polygon points="230,192 250,192 250,208 230,208" fill="#f6f2e9"/>
+        <polygon points="132,200 136,164 140,200" fill="#2b3f3e"/>
+        <polygon points="118,168 136,160 154,170" fill="#2b3f3e"/>
+        <polygon points="130,156 140,168 126,174" fill="#2b3f3e"/>
+        <circle cx="64" cy="74" r="21" fill="#e0804c"/>
+        <polygon points="140,254 250,248 228,254 148,258" fill="#5a9aa6" opacity="0.45"/>
+        <polygon points="176,86 186,90 176,94" fill="#f4efe4" opacity="0.5"/>
+        <polygon points="196,74 204,78 196,82" fill="#f4efe4" opacity="0.4"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <h3 class="sub">背景</h3>
+    <p>车漆是件很矛盾的事：你要它鲜艳、要它有光泽、要它十年不褪色，可它偏偏是一层厚厚的化学颜料。颜料吸收一部分光、反射另一部分，颜色是“吃剩下的光”；晒久了，有机颜料会分解，红色最先遭殃。而自然界早就给出了另一种方案——孔雀尾巴、闪蝶翅膀、甲虫外壳，这些颜色不来自任何色素，而来自<b>微米级的结构如何与光打交道</b>，学界叫它“结构色”（structural color）。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p>日本神户大学的材料学家 Hiroshi Sugimoto 团队把结构色做成了一层可以真正上车的“漆”：把直径约四分之一微米（约一根头发百分之一）的硅纳米球，外面包一层二氧化硅壳，让它们自动排成整齐的单层。这一步同时解决了结构色的三个老毛病——换个角度看颜色就变、必须精密排布、加不了保护层。代价低到离谱：<b>涂满一整架宽体客机，颜色层可能只有几百克，比一盒牛奶还轻</b>，而常规涂料要往上压几百公斤。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p>它是一篇很好的“科学怎么讲”的范文：先给一个看得见的画面（车的亮漆、孔雀的尾巴），再讲限制，再讲破解办法，最后用一个反直觉的数字收尾（一架飞机的漆比一盒牛奶轻）。语言上，它把因果关系写得很克制（however、yet、making it possible），正好练<b>转折与并列</b>。另外，记一个能用的概念：<b>颜色可以来自结构，而不是材料</b>——这背后是整个“仿生材料”的思路。</p>
+
+    <div class="qbox">
+      <b>读前想一想</b>
+      <ol>
+        <li>孔雀羽毛的颜色会不会像旧海报一样褪掉？如果不会，说明它的颜色是怎么来的？</li>
+        <li>一架飞机的涂装如果轻了几百公斤，一年能省下什么？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第一段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Researchers at Kobe University have developed a coating that produces the rich colors and glossy finish of automotive paint without relying on pigments. The breakthrough overcomes several major limitations of structural color, making it possible to apply colors that resist fading to large, complex surfaces, maintain a consistent hue from different viewing angles, and add protective coatings.</p>
+      <div class="notes">
+        <span class="note"><b>pigment</b> n. 颜料，色素</span>
+        <span class="note"><b>glossy</b> adj. 有光泽的</span>
+        <span class="note"><b>hue</b> n. 色调，色相</span>
+      </div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第二段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">“Color coatings are expected to provide vivid color, brightness, gloss, and long-term durability, yet no existing technology satisfies all of these requirements simultaneously,” says Kobe University materials engineer Hiroshi Sugimoto.</p>
+      <div class="notes">
+        <span class="note"><b>vivid</b> adj. 鲜艳的，强烈的</span>
+        <span class="note"><b>durability</b> n. 耐久性</span>
+        <span class="note"><b>simultaneously</b> adv. 同时地</span>
+      </div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第三段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Traditional paints typically require relatively thick layers of pigments, which add considerable weight and can fade over time. Structural color, a phenomenon responsible for the brilliant appearance of peacock feathers, offers an alternative that avoids the fading caused by light exposure in organic pigments. However, conventional approaches to structural color require precisely arranged microscopic structures, often produce different colors depending on the viewing angle, and are incompatible with protective coatings.</p>
+      <div class="notes">
+        <span class="note"><b>fade</b> v. 褪色，变淡</span>
+        <span class="note"><b>microscopic</b> adj. 微观的</span>
+        <span class="note"><b>incompatible</b> adj. 不相容的</span>
+      </div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第四段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Sugimoto explains, “Packing the nanospheres in silica shells not only protects the particles but also controls their spacing and should improve self-assembly into neat arrays.” Arranging the particles more uniformly reduces the scattering of reflected light, allowing the coating to develop a glossy appearance.</p>
+      <div class="notes">
+        <span class="note"><b>nanosphere</b> n. 纳米球</span>
+        <span class="note"><b>spacing</b> n. 间距</span>
+        <span class="note"><b>self-assembly</b> n. 自组装</span>
+      </div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第五段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">A single layer of silicon nanospheres is sufficient to produce bright colors with high opacity, effectively concealing the underlying surface. The potential weight savings are particularly striking for aviation. Conventional coatings on wide-body airliners currently add several hundred kilograms to the aircraft’s weight. The researchers estimate that a color coating based on their technology could weigh only several hundred grams, less than a carton of milk for an entire airplane.</p>
+      <div class="notes">
+        <span class="note"><b>opacity</b> n. 不透明度，遮盖力</span>
+        <span class="note"><b>conceal</b> v. 遮盖，隐藏</span>
+        <span class="note"><b>airliner</b> n. 大型客机</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇 · 16 词</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">pigment</td><td class="ph">/ˈpɪɡmənt/</td><td class="pos">n.</td><td>颜料，色素</td><td class="ex">without relying on pigments</td></tr>
+        <tr><td class="vw">glossy</td><td class="ph">/ˈɡlɒsi/</td><td class="pos">adj.</td><td>有光泽的</td><td class="ex">the rich colors and glossy finish of automotive paint</td></tr>
+        <tr><td class="vw">hue</td><td class="ph">/hjuː/</td><td class="pos">n.</td><td>色调，色相</td><td class="ex">maintain a consistent hue from different viewing angles</td></tr>
+        <tr><td class="vw">vivid</td><td class="ph">/ˈvɪvɪd/</td><td class="pos">adj.</td><td>鲜艳的，强烈的</td><td class="ex">expected to provide vivid color, brightness, gloss</td></tr>
+        <tr><td class="vw">durability</td><td class="ph">/ˌdjʊərəˈbɪləti/</td><td class="pos">n.</td><td>耐久性，耐用度</td><td class="ex">brightness, gloss, and long-term durability</td></tr>
+        <tr><td class="vw">simultaneously</td><td class="ph">/ˌsɪmlˈteɪniəsli/</td><td class="pos">adv.</td><td>同时地</td><td class="ex">satisfies all of these requirements simultaneously</td></tr>
+        <tr><td class="vw">fade</td><td class="ph">/feɪd/</td><td class="pos">v.</td><td>褪色，变淡</td><td class="ex">which add considerable weight and can fade over time</td></tr>
+        <tr><td class="vw">phenomenon</td><td class="ph">/fəˈnɒmɪnən/</td><td class="pos">n.</td><td>现象（复数 phenomena）</td><td class="ex">a phenomenon responsible for the brilliant appearance of peacock feathers</td></tr>
+        <tr><td class="vw">microscopic</td><td class="ph">/ˌmaɪkrəˈskɒpɪk/</td><td class="pos">adj.</td><td>微观的，极小的</td><td class="ex">require precisely arranged microscopic structures</td></tr>
+        <tr><td class="vw">incompatible</td><td class="ph">/ˌɪnkəmˈpætəbl/</td><td class="pos">adj.</td><td>不相容的，无法兼容的</td><td class="ex">are incompatible with protective coatings</td></tr>
+        <tr><td class="vw">nanosphere</td><td class="ph">/ˈnænəʊsfɪə/</td><td class="pos">n.</td><td>纳米球</td><td class="ex">Packing the nanospheres in silica shells</td></tr>
+        <tr><td class="vw">silica</td><td class="ph">/ˈsɪlɪkə/</td><td class="pos">n.</td><td>二氧化硅</td><td class="ex">Packing the nanospheres in silica shells</td></tr>
+        <tr><td class="vw">spacing</td><td class="ph">/ˈspeɪsɪŋ/</td><td class="pos">n.</td><td>间距，间隔</td><td class="ex">controls their spacing</td></tr>
+        <tr><td class="vw">scattering</td><td class="ph">/ˈskætərɪŋ/</td><td class="pos">n.</td><td>散射</td><td class="ex">reduces the scattering of reflected light</td></tr>
+        <tr><td class="vw">opacity</td><td class="ph">/əʊˈpæsəti/</td><td class="pos">n.</td><td>不透明度，遮盖力</td><td class="ex">produce bright colors with high opacity</td></tr>
+        <tr><td class="vw">airliner</td><td class="ph">/ˈeəlaɪnə/</td><td class="pos">n.</td><td>大型客机</td><td class="ex">Conventional coatings on wide-body airliners</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Researchers at Kobe University have developed a coating <span class="hl">that produces the rich colors and glossy finish of automotive paint</span> <span class="hl">without relying on pigments.</span></p>
+      <p class="break"><b>结构：</b>主干 have developed a coating。that 引导定语从句修饰 coating，从句动词 produces 带两个并列宾语（colors / finish）；句末 without relying on pigments 是介词短语作状语，修饰 produces——说的是“产色的方式”，不是“研发的方式”。这类句尾状语归属，是六级阅读最爱考的点。</p>
+      <p class="tr"><b>译文：</b>神户大学的研究者开发出一种涂层，它能做出汽车漆那种浓郁的颜色和亮泽的表面，却不依赖任何颜料。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig">“Color coatings are expected to provide vivid color, brightness, gloss, and long-term durability, <span class="hl">yet no existing technology satisfies all of these requirements simultaneously</span>,” says Kobe University materials engineer Hiroshi Sugimoto.</p>
+      <p class="break"><b>结构：</b>引语内部用 yet 连接两个分句，前面是“人们期待它做到四件事”（四个并列宾语），后面是“现存技术一件也做不到同时满足”。注意 all … simultaneously 的合力：不是做不到其中一项，而是做不到“同时全做到”。引语后倒装归属：says + 人名 + 同位语（身份），said 的主语放在后面。</p>
+      <p class="tr"><b>译文：</b>“人们期待彩色涂层能同时给出鲜艳的颜色、亮度、光泽和长期耐久性，可现存没有任何一种技术能同时满足这全部要求，”神户大学的材料工程师杉本浩（Hiroshi Sugimoto）说。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">However,</span> conventional approaches to structural color <span class="hl">require precisely arranged microscopic structures, often produce different colors depending on the viewing angle, and are incompatible with protective coatings.</span></p>
+      <p class="break"><b>结构：</b>主语 conventional approaches to structural color（to 是“针对……的”），后面三个动词短语并列：require …、often produce …、are incompatible with …。depending on the viewing angle 是 -ing 短语作状语，修饰 produce，意思是“颜色随视角而变”。三个并列谓语各自否定一件事，是最省字的“三段式列举”。</p>
+      <p class="tr"><b>译文：</b>然而，传统的结构色方案需要精密排布的微观结构，颜色常常随观察角度变化，而且无法与保护涂层兼容。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Packing the nanospheres in silica shells</span> <span class="hl">not only protects the particles but also controls their spacing and should improve self-assembly into neat arrays.</span></p>
+      <p class="break"><b>结构：</b>主语是动名词短语 Packing the nanospheres in silica shells（“把纳米球装进二氧化硅壳里”这件事）；谓语用 not only … but also … 连接，but also 后面又带了两个并列动词：controls their spacing、should improve self-assembly。也就是说，“包壳”这一个动作，同时办了三件事：保护、控距、促整齐。</p>
+      <p class="tr"><b>译文：</b>把纳米球包在二氧化硅外壳里，不仅保护了这些颗粒，还控制了它们之间的间距，并且应当能让它们更好地自组装成整齐的阵列。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">一句话抓重点</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li>核心原理一句话：<b>颜色可以来自结构，而不是来自色素</b>。孔雀羽毛、闪蝶翅膀的蓝，都是光在微米级结构上被“安排”出来的，所以它不会像颜料那样被晒褪。</li>
+        <li>结构色一直有三个死结：必须精密排布、颜色随视角漂移、加不了保护层。这篇的解法是把硅纳米球包上二氧化硅壳——一个动作同时解决三件事（保护、控距、促整齐）。</li>
+        <li>结果是单层就够用：颜色亮、遮盖力高、有光泽，再刷一层保护漆也不变色。这是它从实验室走向车间的关键一步。</li>
+        <li>最冲击的数字是重量：宽体客机常规涂装要几百公斤，这套方案的颜色层只要几百克——“一架飞机的漆比一盒牛奶轻”。在航空业，减重就是省油。</li>
+        <li>材料侧也干净：硅无毒、可来自半导体产业，二氧化硅在地壳里到处都是；工艺还能对接喷涂、狭缝涂布、卷对卷。团队已在筹备公司做量产。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空（用本期词表里的词）</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Unlike ordinary auto paint, this coating contains no <input type="text" data-ans="pigment" data-alt="dye|colorant" data-hint="颜料、色素"> of any kind.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The <input type="text" data-ans="hue" data-alt="shade|tone|color" data-hint="色调、色相"> stays the same whether you look at the panel head-on or from the side.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Early structural colors were <input type="text" data-ans="incompatible" data-alt="unworkable|unsuitable" data-hint="不相容的、无法兼容的"> with clear protective layers.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>A single layer still gives high <input type="text" data-ans="opacity" data-alt="opaqueness" data-hint="不透明度、遮盖力"> — you cannot see the metal underneath.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>The paint on a wide-body <input type="text" data-ans="airliner" data-alt="plane|jet|aircraft" data-hint="大型客机"> can weigh several hundred kilograms.
+      <span class="fb"></span>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>结构色为什么不会像颜料那样褪色？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为它的颜色不来自化学物质对光的吸收，而来自物理结构对光的<b>散射与干涉</b>。颜料会因光照发生化学降解（原文说 organic pigments 被 light exposure 破坏），而结构的尺寸不会因为晒太阳而改变——除非结构本身被磨坏。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>包一层二氧化硅外壳，到底解决了哪两个问题？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">一是<b>保护</b>颗粒本身；二是<b>控制间距</b>，让纳米球自组装得更整齐。排列越整齐，反射光的散射越少、越集中，表面才会出现“光泽”——之前的版本颜色对了，但光是乱散的，看起来是哑的。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>为什么这项技术对航空特别有意义？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为航空对重量极其敏感：宽体客机常规涂装要几百公斤，而颜色层只需几百克。飞机每一公斤重量都要用燃油去抬，减重几百万个飞行小时累加起来，就是实打实的油耗和排放。原文用“一盒牛奶”这个日常参照物，把量级差说清楚了。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写（先写，再看示例）</h3>
+    <div class="write">
+      <p>用下面这个句型解释一项“向自然偷师”的技术，主题限定为“荷叶片不沾水”或“鲨鱼皮泳衣”：<br>
+      <b>X, a phenomenon responsible for Y, offers an alternative that …</b></p>
+      <textarea placeholder="在这里写你的句子（1–2 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>The lotus leaf, a phenomenon responsible for the self-cleaning effect seen after rain, offers an alternative that keeps surfaces dry without any chemical coating: water simply rolls off the microscopic bumps and carries the dust away.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily（Kobe University 供稿，2026-11-28）：<br><a href="https://www.sciencedaily.com/releases/2026/11/261127203630.htm" target="_blank" rel="noopener">sciencedaily.com · Scientists create stunning, non-fading paint…</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文 Glossy yet Noniridescent Conformal Structural Color Coating of Three-Dimensional Objects，<i>Small Structures</i> 7(9)，DOI 10.1002/sstr.70600（2026 年 9 月在线发表，ScienceDaily 11-28 报道）。<br><a href="https://doi.org/10.1002/sstr.70600" target="_blank" rel="noopener">doi.org/10.1002/sstr.70600</a></span></div>
+      <div class="frow"><span class="fi">备注</span><span>“几百克 / 几百公斤”出自 ScienceDaily 原文；球径“约四分之一微米（约一根细发的百分之一）”出自同一份神户大学新闻稿的 SciTechDaily 版本。报道未给出量产成本与耐用年限，这两点尚未验证。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>跟读这三句：第一句练并列节奏——“vivid color, brightness, gloss, and long-term durability”，四个词逐个加重、and 前停顿；第二句练否定重心——“no existing technology satisfies all of these requirements simultaneously”，重音落在 no 和 simultaneously；第三句练数字对比——“several hundred kilograms … only several hundred grams”，两个 hundred 要拉开，gram 收得轻。</span></div>
+      <div class="tags">
+        <span class="tag">structural color 结构色</span>
+        <span class="tag">biomimicry 仿生</span>
+        <span class="tag">silicon nanosphere 硅纳米球</span>
+        <span class="tag">Mie scattering 米氏散射</span>
+        <span class="tag">weight penalty 重量代价</span>
+        <span class="tag">roll-to-roll 卷对卷工艺</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-11-28-AI替你砍价.html">← 上一期 · 第 12 期《AI 助手替你砍价》</a>
+    <span class="pg disabled">下一期尚未更新（明早 7:30 自动生成）</span>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/11/261127203630.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 13 期 · 2026-11-29 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 ScienceDaily / Kobe University 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+</script>
+</body>
+</html>

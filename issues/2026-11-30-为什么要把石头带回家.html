@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第14期 · 五十万年前，人类就开始捡石头带回家了 | 每日外刊精读</title>
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">文化 · 人类学</span>
+          <span class="badge no">第 14 期</span>
+          <span class="badge">2026-11-30 周一</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Ancient Humans Collected Stones as Souvenirs 500,000 Years Ago
+          <span class="zh">五十万年前，人类就开始捡石头带回家了</span>
+        </h1>
+        <div class="meta">
+          来源：<b>The Jerusalem Post</b>（特拉维夫大学供稿）<br>
+          发表日期：<b>2026 年 11 月 28 日</b> · 论文见 <i>Evolutionary Anthropology</i><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.jpost.com/archaeology/article-916206" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛与石头插画">
+        <ellipse cx="170" cy="214" rx="158" ry="58" fill="#255f6b"/>
+        <ellipse cx="170" cy="206" rx="144" ry="48" fill="#31737f"/>
+        <polygon points="92,192 152,140 214,196" fill="#2f6a78"/>
+        <polygon points="152,140 182,176 152,196" fill="#4a8b98"/>
+        <polygon points="196,198 258,152 300,212" fill="#3f7d8c"/>
+        <polygon points="258,152 284,186 258,204" fill="#5a9aa6"/>
+        <polygon points="48,208 116,190 194,194 268,210 254,222 62,224" fill="#d7c6a8"/>
+        <polygon points="62,224 254,222 246,238 74,242" fill="#8d7f66"/>
+        <polygon points="150,198 166,184 184,196 172,210 154,208" fill="#b98b5e"/>
+        <polygon points="166,184 178,192 172,210" fill="#cfa273"/>
+        <polygon points="188,206 198,198 208,208 200,216 190,214" fill="#e0804c"/>
+        <polygon points="198,198 204,204 200,216" fill="#ef9f74"/>
+        <polygon points="120,206 128,200 138,208 130,214" fill="#f6f2e9"/>
+        <polygon points="132,200 136,164 140,200" fill="#2b3f3e"/>
+        <polygon points="118,168 136,160 154,170" fill="#2b3f3e"/>
+        <polygon points="130,156 140,168 126,174" fill="#2b3f3e"/>
+        <circle cx="64" cy="74" r="21" fill="#e0804c"/>
+        <polygon points="140,254 250,248 228,254 148,258" fill="#5a9aa6" opacity="0.45"/>
+        <polygon points="176,86 186,90 176,94" fill="#f4efe4" opacity="0.5"/>
+        <polygon points="196,74 204,78 196,82" fill="#f4efe4" opacity="0.4"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <h3 class="sub">背景</h3>
+    <p>海边捡一枚贝壳、山里揣一块圆石头、旅行回来把车票夹进书里——这类行为太日常，日常到我们从不觉得它是一种“能力”。可它其实很奢侈：<b>它要求大脑能把一段经历存下来，再被某个具体的东西重新调出来</b>。考古学界一直有个空白：这样的人类行为，最早能追到什么时候？</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p>特拉维夫大学与牛津大学的跨学科团队（考古学 + 演化理论 + 认知神经科学 + 心理学）翻出了以色列几处旧石器时代遗址里的“不对劲”：卡西姆洞穴（Qesem Cave）里有从远处带回来的彩色小石子，没有任何实用痕迹；萨赫宁谷地的燧石手斧里嵌着化石，制作者<b>刻意没把那块“瑕疵”削掉</b>，而是留在正中间，让人看得见、摸得着；还有一批石器，是古人捡回来的“二手货”——表面早已风化发亮，旧的打制痕迹被小心保留。他们把这类物件称为 keepsake（纪念品/信物），并推断这种行为可以追溯到约 <b>50 万年前</b>，还反过来给“自传体记忆”施加了演化压力。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p>这是一篇标准的“软科学推理”：证据是石头，结论是心智，中间靠的是一条条可检验的假设链——物件是线索、线索帮人分清“亲历”与“听说”、分清之后叙述才可信、可信才能合作。语言上，它把<b>推测</b>写得非常讲究（may have、could have、hypothesize），最后还主动交代“这只是 educated guess”。这种“分寸感”正是六级、考研阅读里判断作者态度的关键。另外记一个能用的概念：<b>记忆可以不只装在脑子里，也可以装在一个物件上</b>。</p>
+
+    <div class="qbox">
+      <b>读前想一想</b>
+      <ol>
+        <li>你家里有没有一件“不值钱但绝对不扔”的东西？它唤起的是一段经历，还是一个人？</li>
+        <li>如果一块石头只能“好看”，为什么研究者敢说它是“纪念品”，而不是随手捡的原料？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第一段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Even among people who would never call themselves collectors, most of us have felt the sudden urge to pick up a seashell from the beach, pocket an acorn in the woods, or keep a smooth stone from a memorable hiking trip. The object itself may be unremarkable and hold zero monetary value, yet to the person who takes it home, it acts as a tangible reminder of a particular person, time, or place. But is this a trait inherited from early humans who wanted to remember significant events or places from their lives?</p>
+      <div class="notes">
+        <span class="note"><b>urge</b> n. 冲动，强烈的欲望</span>
+        <span class="note"><b>unremarkable</b> adj. 不起眼的，平平无奇的</span>
+        <span class="note"><b>tangible</b> adj. 可触知的，有形的</span>
+      </div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第二段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Small, colorful pebbles brought in from various distant locations were uncovered in Qesem Cave, situated in the western mountain ridge between the Samaria Hills and the coastal plain. Further north, in the Sakhnin Valley, researchers discovered handaxes crafted from pieces of flint containing embedded fossils or unusual geological formations. Rather than flaking those irregularities away, the toolmakers carefully preserved these distinctive features right in the center of the stone, where they could easily be seen and touched.</p>
+      <div class="notes">
+        <span class="note"><b>pebble</b> n. 小卵石</span>
+        <span class="note"><b>flint</b> n. 燧石</span>
+        <span class="note"><b>flake</b> v. 削剥（石片）</span>
+      </div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第三段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">The researchers hypothesize that an object carried back from a specific landscape could have acted as a physical cue, triggering a vivid memory of a personal experience. It not only jogged a memory; its distinct color, shape, and texture may also have helped its owner differentiate between an event they had experienced firsthand and a story they had merely heard from others or imagined, a cognitive process known as source monitoring.</p>
+      <div class="notes">
+        <span class="note"><b>hypothesize</b> v. 假设，提出假说</span>
+        <span class="note"><b>cue</b> n. 提示，触发线索</span>
+        <span class="note"><b>firsthand</b> adv. 亲身地，直接地</span>
+      </div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第四段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Because a keepsake is private and portable, it can be carried from camp to camp and shown to companions. In this way, it may also have strengthened the credibility of a personal account. In early human groups, accurately remembering encounters, alliances, gifts, mutual obligations, and rights associated with specific territories was essential for survival. Reliable personal memory encourages cooperation, helps maintain long-term social relationships, and establishes trust within a community, they said.</p>
+      <div class="notes">
+        <span class="note"><b>portable</b> adj. 便携的，易于携带的</span>
+        <span class="note"><b>credibility</b> n. 可信度</span>
+        <span class="note"><b>obligation</b> n. 义务，责任</span>
+      </div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第五段">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+      </div>
+      <p class="en">Ram noted that “when early humans brought a colorful stone or an old tool they had found back to their cave, that object may have helped them remember a significant event or encounter for the rest of their lives. In this way, keepsakes may have become a kind of ‘external memory device,’ supporting the evolution of brain mechanisms responsible for autobiographical memory, which is so characteristic of us as humans and so important in shaping our identity.”</p>
+      <div class="notes">
+        <span class="note"><b>external</b> adj. 外部的</span>
+        <span class="note"><b>autobiographical</b> adj. 自传体的（关于个人经历的）</span>
+        <span class="note"><b>characteristic</b> adj. 特有的，典型的</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇 · 16 词</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">keepsake</td><td class="ph">/ˈkiːpseɪk/</td><td class="pos">n.</td><td>纪念品，信物</td><td class="ex">Because a keepsake is private and portable, it can be carried from camp to camp</td></tr>
+        <tr><td class="vw">tangible</td><td class="ph">/ˈtændʒəbl/</td><td class="pos">adj.</td><td>可触知的，有形的</td><td class="ex">it acts as a tangible reminder of a particular person, time, or place</td></tr>
+        <tr><td class="vw">unremarkable</td><td class="ph">/ˌʌnrɪˈmɑːkəbl/</td><td class="pos">adj.</td><td>不起眼的，平凡的</td><td class="ex">The object itself may be unremarkable and hold zero monetary value</td></tr>
+        <tr><td class="vw">inherit</td><td class="ph">/ɪnˈherɪt/</td><td class="pos">v.</td><td>继承；沿袭</td><td class="ex">But is this a trait inherited from early humans</td></tr>
+        <tr><td class="vw">pebble</td><td class="ph">/ˈpebl/</td><td class="pos">n.</td><td>小卵石，小石子</td><td class="ex">Small, colorful pebbles brought in from various distant locations</td></tr>
+        <tr><td class="vw">ridge</td><td class="ph">/rɪdʒ/</td><td class="pos">n.</td><td>山脊，山脉</td><td class="ex">situated in the western mountain ridge between the Samaria Hills and the coastal plain</td></tr>
+        <tr><td class="vw">flint</td><td class="ph">/flɪnt/</td><td class="pos">n.</td><td>燧石，打火石</td><td class="ex">handaxes crafted from pieces of flint</td></tr>
+        <tr><td class="vw">embedded</td><td class="ph">/ɪmˈbedɪd/</td><td class="pos">adj.</td><td>嵌入的，嵌在里面的</td><td class="ex">flint containing embedded fossils or unusual geological formations</td></tr>
+        <tr><td class="vw">flake</td><td class="ph">/fleɪk/</td><td class="pos">v.</td><td>削剥（石片），打成薄片</td><td class="ex">Rather than flaking those irregularities away</td></tr>
+        <tr><td class="vw">hypothesize</td><td class="ph">/haɪˈpɒθəsaɪz/</td><td class="pos">v.</td><td>假设，提出假说</td><td class="ex">The researchers hypothesize that an object carried back from a specific landscape</td></tr>
+        <tr><td class="vw">cue</td><td class="ph">/kjuː/</td><td class="pos">n.</td><td>提示，线索，触发物</td><td class="ex">could have acted as a physical cue, triggering a vivid memory</td></tr>
+        <tr><td class="vw">vivid</td><td class="ph">/ˈvɪvɪd/</td><td class="pos">adj.</td><td>生动的，鲜明的</td><td class="ex">triggering a vivid memory of a personal experience</td></tr>
+        <tr><td class="vw">firsthand</td><td class="ph">/ˌfɜːstˈhænd/</td><td class="pos">adv.</td><td>亲身地，直接地</td><td class="ex">an event they had experienced firsthand</td></tr>
+        <tr><td class="vw">credibility</td><td class="ph">/ˌkredəˈbɪləti/</td><td class="pos">n.</td><td>可信度</td><td class="ex">it may also have strengthened the credibility of a personal account</td></tr>
+        <tr><td class="vw">obligation</td><td class="ph">/ˌɒblɪˈɡeɪʃn/</td><td class="pos">n.</td><td>义务，责任</td><td class="ex">encounters, alliances, gifts, mutual obligations, and rights</td></tr>
+        <tr><td class="vw">autobiographical</td><td class="ph">/ˌɔːtəbaɪəˈɡræfɪkl/</td><td class="pos">adj.</td><td>自传体的，关于个人经历的</td><td class="ex">brain mechanisms responsible for autobiographical memory</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">The object itself may be unremarkable and hold zero monetary value, <span class="hl">yet</span> to the person who takes it home, it acts as a tangible reminder of a particular person, time, or place.</p>
+      <p class="break"><b>结构：</b>前半句两个并列谓语（may be / may hold），<b>yet</b> 一转，真正的观点在后半句。后半句里 to the person who takes it home 是状语前置，“对把它带回家的那个人来说”；who 引导定语从句修饰 person；主句 it acts as a reminder，of 后面三个并列名词用逗号而非 and 分隔，读起来更像列举。翻译时“yet”不能省，它决定了整句的重心。</p>
+      <p class="tr"><b>译文：</b>这件东西本身也许平平无奇、一文不值，但对把它带回家的人来说，它就是一个实实在在的信物，指向某个特定的人、某段时光或某个地方。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Rather than flaking those irregularities away</span>, the toolmakers carefully preserved these distinctive features right in the center of the stone, <span class="hl">where they could easily be seen and touched</span>.</p>
+      <p class="break"><b>结构：</b>Rather than + 动名词置于句首，作“而不是……”的状语，逻辑主语必须和主句主语一致——是 toolmakers 没有削掉，不是石头没有削掉。主句谓语 preserved 带宾语 features 和地点状语 in the center of the stone；逗号后 where 引导非限制性定语从句，修饰 center，说明“留在中间”的目的（能看见、能摸到）。<b>Rather than 放在句首时，真正的动作在后面</b>，这是六级常设的干扰点。</p>
+      <p class="tr"><b>译文：</b>制作者并没有把这些不规则的地方削掉，而是特意把它们留在石头的正中央——在那儿，人们既看得见，也摸得着。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig">It <span class="hl">not only</span> jogged a memory; its distinct color, shape, and texture may <span class="hl">also</span> have helped its owner differentiate between an event they had experienced firsthand and a story they had merely heard from others or imagined, <span class="hl">a cognitive process known as source monitoring</span>.</p>
+      <p class="break"><b>结构：</b>分号连接两个并列分句，not only … also 跨分号呼应，是“不仅……而且……”的加强版。第二分句谓语是 may have helped，helped sb. do sth.；do 的部分是 differentiate between A and B，A 是 an event (they had experienced firsthand)，B 是 a story (they had merely heard … or imagined)——两个定语从句都省了关系词。句末逗号后的名词短语是<b>同位语</b>，回指前面“区分亲历与传闻”这件事，等于给整句术语命名。</p>
+      <p class="tr"><b>译文：</b>它不只是勾起一段回忆；它独特的颜色、形状和质地，或许还帮主人区分开“自己亲身经历的事”和“只是听别人说过、或自己想象出来的故事”——这个认知过程叫做“记忆源监控”。</p>
+    </div>
+
+    <div class="hard">
+      <p class="orig">In this way, keepsakes <span class="hl">may have become</span> a kind of “external memory device,” <span class="hl">supporting</span> the evolution of brain mechanisms responsible for autobiographical memory, <span class="hl">which</span> is so characteristic of us as humans and so important in shaping our identity.</p>
+      <p class="break"><b>结构：</b>may have become 是“对过去的推测”，语气比 became 弱得多，正合科学假说的分寸。supporting 引导现在分词短语作结果/伴随状语；mechanisms 后面 responsible for autobiographical memory 是形容词短语后置定语；最后的 which 引导非限制性定语从句，修饰 autobiographical memory，从句内两个 so…and so… 并列，是典型的“程度叠加”写法。</p>
+      <p class="tr"><b>译文：</b>这样一来，纪念品或许就成了一种“外部记忆装置”，支撑着负责自传体记忆的脑机制不断演化——这种记忆是我们人类特有的，也深刻塑造了我们的自我认同。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">一句话抓重点</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li>现象：捡贝壳、揣石子、留车票——这种“给记忆找个实物”的行为，现代人几乎人人都有，研究者的追问是：它最早从哪儿来？</li>
+        <li>证据在石头里：卡西姆洞穴的彩色小石子是从别处带回来的，没有实用痕迹；萨赫宁谷地的手斧嵌着化石，制作者刻意不削掉、留在正中；还有一批是捡回来的“旧石器”，风化表面和旧打制痕迹被小心保住。</li>
+        <li>机制的关键不是“想起”，而是“分得清”：实物当线索（cue），既唤起记忆，也帮人区分亲历与传闻——术语叫记忆源监控（source monitoring）。因为可以随身带、可以拿给人看，它还替主人的叙述增加了可信度。</li>
+        <li>演化上的回路：记住盟友、馈赠、义务和地盘权利，是生存必需；记忆可靠才有合作与信任；于是“评估记忆来源与可靠性”的脑机制承受了选择压力，物质文化与神经生物学互相塑造，最终指向自传体记忆与自我感。</li>
+        <li>作者的分寸：他们自己强调这只是 hypothesis、是“educated guess”，不是定论。但 Barkai 那句话很动人——<b>五十万年前有人捡起的一块小石头，也许就是今天摆在某人桌上的那颗卵石的史前版本</b>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空（用本期词表里的词）</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>He still keeps the ticket stub from that concert — a cheap <input type="text" data-ans="keepsake" data-alt="souvenir|memento|token" data-hint="纪念品、信物"> that means nothing to anyone else.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>For the family, the old wooden boat is a <input type="text" data-ans="tangible" data-alt="physical|concrete|visible" data-hint="可触知的、有形的"> link to three generations of fishermen.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>The smell of cut grass acted as a <input type="text" data-ans="cue" data-alt="clue|signal|trigger|prompt|hint|reminder" data-hint="提示、触发线索">, and suddenly she was nine years old again, in her grandfather's garden.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Witnesses who saw the accident <input type="text" data-ans="firsthand" data-alt="first-hand|personally|directly" data-hint="亲身地、直接地"> tend to recall the details with far greater confidence.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Being able to show the actual stone lent <input type="text" data-ans="credibility" data-alt="believability|trustworthiness|weight" data-hint="可信度"> to a story that would otherwise have sounded invented.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>研究者凭什么说这些石头是“纪念品”，而不是工具或备用原料？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">靠三条排除：<b>没有实用痕迹</b>（彩色小石子是从远处带来的，找不到任何使用功能）；<b>刻意保留无用特征</b>（手斧里的化石本该被削掉才锋利，制作者却把它留在正中，方便看和摸）；<b>捡的是“旧”东西</b>（表面已风化的石器被捡回来，旧的打制痕迹还被有意保住）。三条都指向“这件东西的价值在它承载的信息，而不在它能干什么”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>什么叫 source monitoring？纪念品在这里起什么作用？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">source monitoring（记忆源监控）是大脑判断“这条记忆从哪儿来”的过程——是我亲眼见的，还是听人说的、自己想的。纪念品的作用是提供一个<b>只在现场才拿到</b>的物理凭证：颜色、形状、质地这些细节，恰好是口头转述最容易丢掉、也最难凭空编出来的部分。所以它既帮人回忆，也帮人确认“这真的发生过”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>作者为什么反复强调这只是 hypothesis？这种措辞对读科普有什么用？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为证据链缺了关键一环：石头留下来了，<b>当时人的想法留不下来</b>，所以结论只能是“最合理的解释”，不是“唯一可能的解释”。原文用了 hypothesize、may have、could have、an “educated guess” 这一整套弱化表达。读外刊时要能分辨两种句子：报告事实的（researchers discovered / found）和提出解释的（suggest / propose / hypothesize）——考试里问“作者态度”，答案往往就藏在这类动词里。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个递进句型，说明“手写笔记”比打字多出来的那点东西：<br>
+      <b>It not only …; it may also have …</b></p>
+      <textarea placeholder="在这里写你的句子（1–2 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Writing notes by hand not only slows you down enough to decide what matters; it may also have left a physical trace of that decision — the crossed-out word, the arrow, the margin — which later works as a cue, telling you not just what you thought but how you got there.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>The Jerusalem Post（Judy Siegel-Itzkovich，2026-11-28）：<br><a href="https://www.jpost.com/archaeology/article-916206" target="_blank" rel="noopener">jpost.com · Ancient humans collected stones as souvenirs 500,000 years ago</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文 <i>Homo memorabiliaxis: Souvenirs and the Evolution of Autobiographical Memory and Self</i>，<i>Evolutionary Anthropology</i> 35(4)，DOI 10.1002/evan.70051；同期特拉维夫大学新闻稿有同一批段落，可交叉比对。<br><a href="https://doi.org/10.1002/evan.70051" target="_blank" rel="noopener">doi.org/10.1002/evan.70051</a> · <a href="https://english.tau.ac.il/news" target="_blank" rel="noopener">english.tau.ac.il</a></span></div>
+      <div class="frow"><span class="fi">备注</span><span>五段英文均逐字节选自 JPost 原文，为了让篇幅集中，省略了部分段落（包括研究者对当代收藏行为、以及石头在宗教与地域文化中含义的延伸讨论），本页未收录这部分内容。中文导读与总结为本页编写，非原文翻译。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>跟读这三句：第一句练“列举后收束”——pick up a seashell / pocket an acorn / keep a smooth stone，三个动词短语同一节奏，逗号处轻停、or 前稍长；第二句练分号与 not only…also 的跨句呼应，分号处停半拍，also 要重读；第三句练长定语的自然换气——differentiate between an event they had experienced firsthand / and a story they had merely heard from others or imagined，斜线处换气，别在 between 后断。</span></div>
+      <div class="tags">
+        <span class="tag">keepsake 信物文化</span>
+        <span class="tag">source monitoring 记忆源监控</span>
+        <span class="tag">autobiographical memory 自传体记忆</span>
+        <span class="tag">Qesem Cave 卡西姆洞穴</span>
+        <span class="tag">Homo erectus 直立人</span>
+        <span class="tag">mnemonic device 记忆装置</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-11-29-不用颜料的漆.html">← 上一期 · 第 13 期《一滴颜料都不用》</a>
+    <span class="pg disabled">下一期尚未更新（明早 7:30 自动生成）</span>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.jpost.com/archaeology/article-916206" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 14 期 · 2026-11-30 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 The Jerusalem Post / Tel Aviv University 所有</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+</script>
+</body>
+</html>

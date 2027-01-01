@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="102" fill="#123038"/>
-  <polygon points="330,0 512,0 512,512 220,512" fill="#3f7d8c" opacity="0.28"/>
-  <circle cx="358" cy="154" r="66" fill="#e0804c"/>
-  <polygon points="92,307 420,307 256,440" fill="#d4c6ae"/>
-  <polygon points="256,307 420,307 256,440" fill="#a4947c"/>
-  <polygon points="92,307 236,174 297,307" fill="#f6f2e9"/>
-  <polygon points="236,174 348,225 297,307" fill="#dfd6c3"/>
-  <polygon points="276,307 348,225 420,307" fill="#3f7d8c"/>
-  <line x1="124" y1="458" x2="388" y2="458" stroke="#f6f2e9" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+<rect width="512" height="512" rx="108" fill="#123038"/>
+<ellipse cx="256" cy="398" rx="150" ry="26" fill="#0c2127"/>
+<polygon points="120,392 214,236 308,392" fill="#3f7d8c"/>
+<polygon points="246,392 330,214 446,392" fill="#e0804c"/>
+<polygon points="150,392 232,286 314,392" fill="#7aa7a1"/>
+<polygon points="86,392 452,392 256,352" fill="#123038"/>
+<circle cx="392" cy="140" r="34" fill="#f7c99a"/>
 </svg>

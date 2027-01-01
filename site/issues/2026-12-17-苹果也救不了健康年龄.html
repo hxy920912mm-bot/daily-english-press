@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第32期 · 苹果也救不了“健康年龄” | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 健康与可穿戴</span>
+          <span class="badge no">第 32 期</span>
+          <span class="badge type" title="科技媒体由专职记者、评测人撰写的报道与评论">媒体稿 · The Verge（科技媒体 · 专栏 Optimizer）</span>
+          <span class="badge">2026-12-17 周四</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Even Apple can’t make ‘health age’ a good idea
+          <span class="zh">苹果也救不了“健康年龄”</span>
+        </h1>
+        <div class="meta">
+          来源：<b>The Verge</b>（科技媒体，作者 Victoria Song，高级评测员 · 可穿戴条线）<br>
+          发表日期：<b>2026 年 12 月 16 日</b><br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：岛中央立着一部手机，屏幕上是“健康年龄”的圆环表盘，读数是 −3.9；右侧一头小猪，背上印着一枚口红唇印，旁边插着一支口红">
+        <circle cx="170" cy="62" r="60" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="62" r="32" fill="#f7c99a" opacity="0.08"/>
+        <path d="M34 58l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M306 74l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M30 132l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 244,282 96,282" fill="#8a6845"/>
+        <polygon points="38,236 104,205 170,196 170,282 96,282" fill="#9d7a52"/>
+        <polygon points="170,196 240,207 300,238 244,282 170,282" fill="#73543a"/>
+        <path d="M56 248 156 240 284 250M64 260 158 252 274 262M76 272 160 264 262 274" stroke="#6b4d33" stroke-width="1.3" opacity="0.5"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 170,247" fill="#5f8f6a"/>
+        <polygon points="38,236 104,205 170,196 170,247" fill="#6f9f78"/>
+        <polygon points="170,196 240,207 300,238 170,247" fill="#517f5e"/>
+        <polygon points="104,205 170,196 240,207 170,220" fill="#4e8263" opacity="0.55"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <ellipse cx="126" cy="246" rx="44" ry="6" fill="#123038" opacity="0.24"/>
+          <rect x="86" y="126" width="80" height="120" rx="13" fill="#123038"/>
+          <rect x="91" y="132" width="70" height="108" rx="8" fill="#f6f2e9"/>
+          <rect x="116" y="136" width="20" height="3.4" rx="1.7" fill="#123038" opacity="0.5"/>
+          <circle cx="126" cy="186" r="26" fill="none" stroke="#e6dccb" stroke-width="7"/>
+          <path d="M126 160 A26 26 0 1 1 104 202" fill="none" stroke="#e0804c" stroke-width="7" stroke-linecap="round"/>
+          <path d="M104 202 A26 26 0 0 1 126 160" fill="none" stroke="#3f7d8c" stroke-width="7" stroke-linecap="round"/>
+          <text x="126" y="191" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#123038">-3.9</text>
+          <text x="126" y="226" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="7" letter-spacing="0.6" fill="#3b4a48">HEALTH AGE</text>
+        </g>
+        <g>
+          <ellipse cx="246" cy="246" rx="44" ry="6" fill="#123038" opacity="0.24"/>
+          <rect x="212" y="228" width="9" height="16" rx="2" fill="#e79c98"/>
+          <rect x="226" y="232" width="9" height="13" rx="2" fill="#d98c88"/>
+          <rect x="264" y="230" width="9" height="15" rx="2" fill="#e79c98"/>
+          <rect x="276" y="228" width="9" height="17" rx="2" fill="#d98c88"/>
+          <ellipse cx="248" cy="210" rx="40" ry="27" fill="#f3b8b0"/>
+          <polygon points="216,196 248,186 282,197 248,206" fill="#f9cfc9" opacity="0.65"/>
+          <circle cx="291" cy="203" r="17" fill="#f7c1ba"/>
+          <polygon points="280,191 285,176 294,190" fill="#f3b8b0"/>
+          <polygon points="297,190 305,177 309,193" fill="#f3b8b0"/>
+          <ellipse cx="301" cy="210" rx="9" ry="7" fill="#e79c98"/>
+          <circle cx="298" cy="210" r="1.8" fill="#123038"/>
+          <circle cx="304" cy="210" r="1.8" fill="#123038"/>
+          <circle cx="287" cy="198" r="2.2" fill="#123038"/>
+          <path d="M232 204 q10 -10 20 0 q-10 9 -20 0z" fill="#d9534f"/>
+          <path d="M236 204 q6 -5 12 0" stroke="#f6f2e9" stroke-width="1.4" fill="none" opacity="0.7"/>
+        </g>
+        <g>
+          <g transform="rotate(20 204 176)">
+            <rect x="196" y="170" width="13" height="24" rx="2.4" fill="#123038"/>
+            <rect x="198.5" y="160" width="8" height="9" fill="#e9e1d2"/>
+            <polygon points="198.5,160 206.5,160 206.5,147 198.5,154" fill="#e0804c"/>
+          </g>
+        </g>
+        <g>
+          <path d="M62 236 q-3-14 2-20" stroke="#5c4030" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <polygon points="64,200 51,218 77,218" fill="#6f9f78"/>
+          <polygon points="64,194 56,208 72,208" fill="#7fae86" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>2026 年 12 月 14 日，苹果推送 iOS 27.3，把 iPhone 的<b>健康 App</b>（Apple Health）整个重做了一遍：新增 <b>Insights</b>（用 Apple Intelligence 把心率、睡眠、恢复度等数据写成一句话摘要）和 <b>Longevity</b>（长寿）两个页签，还推出了一个叫 <b>Health Age（健康年龄）</b> 的分数——把 Apple Watch 测到的最大摄氧量、静息心率、睡眠、心率变异性，加上你手动导入的化验单（比如 LDL 胆固醇、糖化血红蛋白），揉成一个“你的身体相当于几岁”。苹果新闻室说，这套算法基于“苹果心脏与运动研究”（Apple Heart and Movement Study）20 多万名参与者的数据。</p>
+    <p>两天后，科技媒体 <b>The Verge</b> 的专栏《Optimizer》发了一篇评论，作者是高级评测员 Victoria Song（跑可穿戴设备的条线）。她花了几个月在开发者测试版里试这个 App——喜欢的地方真心夸，不喜欢的也一点不留情。</p>
+    <p>文章由一个“引子”开门：上周，同事给她转了一张 X 上流传的 <b>Meta 专利</b>图——用智能家居传感器、腕带、智能眼镜和<b>智能冰箱</b>，配上一群 AI 代理（AI agents），替你管饮食、运动、睡眠。图里的 AI 对盯着冰箱的人说：“根据检测到的视线方向，你今天的活动量已经足够吃你正盯着的那块曲奇了。”</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：先骂专利。</b>作者说这套东西“让猪穿上了 AI 做的口红”：把强大的技术砸到一个坏点子上，不等于问题解决了。专利申请多数不会变成产品，但它代表硅谷一种特定的“脑回路”。</p>
+    <p><b>第二层：再夸苹果。</b>新版 Health 确实有用心之处：上传化验单后有真医生出镜的短视频解读（她的 LDL 被解读为“好”，还附了多吃纤维、吃健康脂肪、饭后散步的建议）；有一批用 iPhone 摄像头做的体态/体能自评；AI 给的恢复建议也算靠谱——她写作那晚只睡了 4 小时 26 分，睡眠得分 34、恢复度 3，AI 建议她“在单位附近安静歇会儿，做几组低强度的站姿自重动作”。</p>
+    <p><b>第三层：矛头对准“健康年龄”。</b>这类卖点被叫做 health age、biological age、death clock（死亡钟），在“生物黑客”（biohackers）和健身网红里极火：只要做某种生活方式干预，就能延年益寿。但作者指出两点：几乎没有来自金标准研究的证据说这些分数真能带来更好的健康结果；而且这种专有算法分数无视你的基因，也无视生活里大量<b>根本没法量化</b>的东西。</p>
+    <p><b>第四层：苹果已经做到最好，可它仍是个坏点子。</b>苹果的版本有拆解、有科普、有免责声明（写清“不是对你寿命的估计”）；可作者认为，多数人最后只会记住一句“苹果说我比实际年龄小 10 岁，那我肯定很健康！”从商业上她理解苹果为什么做；作为评测人，她的结论是：这是坏主意里<b>最用心的那一版</b>。</p>
+    <p><b>第五层：收在“AI 还没超越人类智慧”。</b>AI 可以是最聪明的“信息处理器”，却仍缺读懂细微差别的辨别力；指标也讲不了一个人健康的全部。她举了个例子：至今没有哪个 AI 健康功能能看出某人已经在<b>强迫式追踪</b>的边缘打晃，最好把健身追踪整个停掉。她预言 2027 年还会有更多这类半生不熟的点子。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，这是一篇标准的观点文（op-ed）范本。</b>立场鲜明，却不靠喊：先给靶子（专利），再给让步（苹果做得不错），再收网（健康年龄站不住），最后升华。你可以直接把这套“<b>靶子 → 让步 → 转折 → 重申</b>”的走法学进考研作文。</p>
+    <p><b>二，口语与书面语混得漂亮。</b>lipstick on a pig、at the end of the day、pace yourself、hype cycle、half-baked，都是母语者日常在用的；gold-standard、proprietary、longevity、disclaimer、discernment、teeter 则是六级、考研阅读里的常客。</p>
+    <p><b>三，主题与你我有关。</b>手环、手表、睡眠得分、健康年龄——越来越多人每天都在看这些数字。读完之后，你也许会多问一句：<b>这个分数到底在量什么，又量漏了什么？</b></p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一款 App 告诉你“你的身体比实际年龄年轻 10 岁”，你会更安心，还是更焦虑？这类分数把哪些没法量化的东西排除在外了？</li>
+        <li>文中说，把“吃不吃这块曲奇”交给 AI 来批，可能滑向饮食失调。技术帮我们省掉的判断，哪些省对了，哪些省错了？结合你工作或生活里的一个例子说说。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Just because you threw powerful technology at a pernicious, even dangerous, idea doesn’t mean you’ve solved the problem. You have put AI-generated lipstick on a pig. You have optimized a bad idea, but at the end of the day, it’s still a bad idea.</p>
+      <div class="zh-trans" id="zh-p1" hidden>把一项强大的技术砸到某个<b>有害、甚至危险</b>的点子上，并不能说明你解决了问题。你只是给一头猪涂上了 <b>AI 生成的口红</b>。你<b>优化</b>了一个烂点子，可<b>说到底</b>，它还是个烂点子。</div>
+      <div class="notes"><span class="note"><b>a pernicious, even dangerous, idea</b> 一个有害、甚至危险的点子（pernicious 音 /pəˈnɪʃəs/，adj. 有害的、恶性的，常指坏得隐蔽而持久；even 插进来给 pernicious 加码：不只是坏，还危险）</span><span class="note"><b>put AI-generated lipstick on a pig</b> 给猪涂上 AI 生成的口红——习语 lipstick on a pig：把糟糕的东西装扮得光鲜，本质不变（AI-generated 也是反讽：连“化妆”都是 AI 做的）</span><span class="note"><b>at the end of the day</b> 说到底，归根结底（口语里的收尾语，用来把前面的花哨全部剥掉）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">I’ve even gotten a handful of AI-powered insights based on my holistic health that I’ve found generally helpful. As I write this, I’ve had a pretty terrible night’s sleep. My sleep score is a 34 based on four hours and 26 minutes of not-so-great rest. My readiness score is a dismal 3 — a “pace yourself” day. My personalized AI suggestion says that if my schedule allows a “quiet break near your workplace, consider trying a few low-intensity standing bodyweight movements.” These are all common-sense recommendations that someone needing a little extra guidance could make good use of.</p>
+      <div class="zh-trans" id="zh-p2" hidden>我甚至收到过几条基于我<b>整体健康</b>状况、由 AI 生成的建议，普遍来说还挺有用。写这篇稿子的时候，我前一晚睡得很糟：只睡了 4 小时 26 分，睡眠得分 34。我的“恢复度”得分更是<b>惨淡的 3 分</b>——一个“<b>悠着点</b>”的日子。我的个性化 AI 建议说：如果日程允许，不妨“在单位附近安静歇一会儿，试着做几组<b>低强度的站姿自重动作</b>”。这些都是<b>常识性</b>的建议，对那些正需要一点额外指引的人来说，确实用得着。</div>
+      <div class="notes"><span class="note"><b>AI-powered insights based on my holistic health</b> 基于我整体健康状况、由 AI 生成的洞察/建议（AI-powered 由 AI 驱动的；holistic 音 /həʊˈlɪstɪk/，adj. 整体的、全面的——不是只盯某一项指标）</span><span class="note"><b>My readiness score is a dismal 3 — a “pace yourself” day</b> 我的“恢复度”得分是惨淡的 3 分——一个“悠着点过”的日子（readiness score：身体今天准备好了没有的分数；dismal 惨淡的；pace yourself 控制节奏、别透支）</span><span class="note"><b>low-intensity standing bodyweight movements</b> 低强度的站立自重动作（low-intensity 低强度的；bodyweight 以自身体重作阻力，如深蹲、提踵；standing 站姿的）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">And then there’s Apple’s take on the health age metric. I wrote earlier this year that I find these metrics employ misleading and flawed framing. In general, these proprietary “health ages” (sometimes called biological age or a “death clock”) posit that if you take certain lifestyle interventions, you can improve your longevity and slow your aging. There are numerous takes on this concept. Some pull in blood work, while others heavily weight data based on nutrition, sleep, activity levels, and metrics like heart rate variability. In recent years, it’s become an extremely popular notion among biohackers as well as fitness influencers. Never mind that there’s little to no evidence from gold-standard studies that these readiness and health age metrics lead to better health outcomes. At a basic level, these proprietary algorithmic scores ignore your genetics and the fact that life is messy in unquantifiable ways.</p>
+      <div class="zh-trans" id="zh-p3" hidden>再说苹果对“健康年龄”这个指标的处理。今年早些时候我就写过：我觉得这类指标用的是<b>误导性的、有毛病的框架</b>。总的来说，这些<b>专有的</b>“健康年龄”（有时也叫<b>生理年龄</b>或“<b>死亡钟</b>”）都<b>假定</b>：只要你做某些生活方式干预，就能<b>延年益寿</b>、延缓衰老。这一概念有很多版本：有的把化验数据拉进来，有的则给营养、睡眠、活动量，以及<b>心率变异性</b>这类指标很大权重。近几年，它在“<b>生物黑客</b>”和健身网红圈子里火得不行。<br><br>且不说根本没有来自<b>金标准</b>研究的证据表明，这些“恢复度”和“健康年龄”指标能带来更好的健康结果。从根上说，这些专有的<b>算法</b>分数无视了你的基因，也无视了一个事实：<b>生活在一堆无法量化的方面本来就是乱糟糟的</b>。</div>
+      <div class="notes"><span class="note"><b>these proprietary “health ages”</b> 这些专有的“健康年龄”（proprietary 音 /prəˈpraɪətri/，adj. 专有的、私人拥有的——这里指算法不公开、由公司自己定）</span><span class="note"><b>improve your longevity and slow your aging</b> 延年益寿、延缓衰老（longevity 音 /lɒnˈdʒevəti/，n. 长寿、持久；slow 这里作动词“放慢”）</span><span class="note"><b>an extremely popular notion among biohackers</b> 在“生物黑客”圈子里极其流行的一种观念（notion 观念、说法；biohacker 生物黑客：靠各种手段“改造”自己身体数据的人）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">I understand why this feature exists from a business perspective. But as a health tech reporter and wearables reviewer, this is simply the most thoughtful version of a bad idea. The technical prowess is there. Apple’s customary thoughtful design is there. There’s been a clear attempt to ground as much of this redesign as possible in science. But even with the clear disclaimers, I think you’ll get plenty of people who falsely think, “Well, if Apple says I’m 10 years younger than my biological age, I must be healthy!” All this effort, and the takeaway for the average person will likely be the same.</p>
+      <div class="zh-trans" id="zh-p4" hidden>从商业角度看，我理解这个功能为什么存在。但作为一名健康科技记者、可穿戴设备评测人，我的看法很简单：这不过是“一个坏点子”<b>最用心的那个版本</b>。<b>技术实力</b>有了，苹果一贯的用心设计有了，也很明显在努力让这次改版<b>尽可能建立在科学之上</b>。可就算<b>免责声明</b>写得清清楚楚，我相信还是会有不少人误以为：“既然苹果说我比实际年龄年轻 10 岁，那我肯定很健康！”费了这么大劲，普通人最后带走的<b>结论</b>，多半还是一样。</div>
+      <div class="notes"><span class="note"><b>The technical prowess is there</b> 技术实力是有的（prowess 音 /ˈpraʊəs/，n. 高超的本领、非凡技艺）</span><span class="note"><b>ground as much of this redesign as possible in science</b> 让这次改版尽可能建立在科学之上（ground A in B：把 A 建立在 B 的基础上；as … as possible 尽可能）</span><span class="note"><b>even with the clear disclaimers</b> 就算有清清楚楚的免责声明（disclaimer 音 /dɪsˈkleɪmə(r)/，n. 免责声明——先声明“这不是医疗建议、不代表寿命”）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">All I can say is, artificial intelligence has yet to surpass human wisdom. You can be the smartest AI capable of processing a ton of information, but still lack the discernment to understand nuances. Metrics can’t always tell the whole story of a person’s health. For example, I’ve yet to meet an AI-powered health feature that can tell when someone is teetering on obsessive behavior and would be better off taking a break from fitness tracking altogether. (That would undermine the wearable hype cycle.) And until Silicon Valley can digest that, I foresee more half-baked ideas on the horizon.</p>
+      <div class="zh-trans" id="zh-p5" hidden>我能说的只有一句：人工智能<b>至今还没能超越</b>人类的智慧。你可以是最聪明、能处理海量信息的 AI，却依然缺乏读懂<b>细微差别</b>的<b>辨别力</b>。指标永远讲不了一个人健康状况的全部。比如，我至今没遇到哪个 AI 健康功能能看出：某人正<b>在强迫行为的边缘打晃</b>，最好干脆把健身追踪整个停一停。（那会砸了可穿戴设备的<b>兴头</b>。）在硅谷<b>消化</b>这一点之前，我预测<b>还会有更多半生不熟的点子冒出来</b>。</div>
+      <div class="notes"><span class="note"><b>has yet to surpass human wisdom</b> 至今还没有超越人类的智慧（have yet to do 尚未……；surpass 超过、胜过）</span><span class="note"><b>lack the discernment to understand nuances</b> 缺乏读懂细微差别的辨别力（discernment 音 /dɪˈsɜːnmənt/，n. 洞察力、辨别力；nuance /ˈnjuːɑːns/ 细微差别）</span><span class="note"><b>teetering on obsessive behavior</b> 在强迫行为的边缘打晃（teeter 音 /ˈtiːtə(r)/，v. 摇摇欲坠、在边缘徘徊；obsessive 强迫性的、着魔的）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">pernicious</td><td class="ph">/pəˈnɪʃəs/</td><td class="pos">adj.</td><td>有害的，恶性的（坏得隐蔽而持久）</td><td class="ex">a pernicious, even dangerous, idea</td></tr>
+        <tr><td class="vw">optimize</td><td class="ph">/ˈɒptɪmaɪz/</td><td class="pos">v.</td><td>优化，把……调到最好</td><td class="ex">You have optimized a bad idea</td></tr>
+        <tr><td class="vw">holistic</td><td class="ph">/həʊˈlɪstɪk/</td><td class="pos">adj.</td><td>整体的，全面的（把身体当一整张网看）</td><td class="ex">AI-powered insights based on my holistic health</td></tr>
+        <tr><td class="vw">dismal</td><td class="ph">/ˈdɪzməl/</td><td class="pos">adj.</td><td>惨淡的，糟糕透顶的；阴沉的</td><td class="ex">a dismal 3 — a “pace yourself” day</td></tr>
+        <tr><td class="vw">misleading</td><td class="ph">/ˌmɪsˈliːdɪŋ/</td><td class="pos">adj.</td><td>误导性的，让人想歪的</td><td class="ex">these metrics employ misleading and flawed framing</td></tr>
+        <tr><td class="vw">proprietary</td><td class="ph">/prəˈpraɪətri/</td><td class="pos">adj.</td><td>专有的，私人拥有的；有专利/商标保护的</td><td class="ex">these proprietary “health ages”</td></tr>
+        <tr><td class="vw">longevity</td><td class="ph">/lɒnˈdʒevəti/</td><td class="pos">n.</td><td>长寿，持久</td><td class="ex">you can improve your longevity and slow your aging</td></tr>
+        <tr><td class="vw">biohacker</td><td class="ph">/ˈbaɪəʊhækə(r)/</td><td class="pos">n.</td><td>生物黑客（靠各种手段“改造”自己身体数据的人）</td><td class="ex">an extremely popular notion among biohackers</td></tr>
+        <tr><td class="vw">gold-standard</td><td class="ph">/ˌɡəʊld ˈstændəd/</td><td class="pos">adj.</td><td>金标准的，公认最高标准的</td><td class="ex">there’s little to no evidence from gold-standard studies</td></tr>
+        <tr><td class="vw">algorithmic</td><td class="ph">/ˌælɡəˈrɪðmɪk/</td><td class="pos">adj.</td><td>算法的；由算法算出来的</td><td class="ex">these proprietary algorithmic scores</td></tr>
+        <tr><td class="vw">unquantifiable</td><td class="ph">/ʌnˈkwɒntɪfaɪəbl/</td><td class="pos">adj.</td><td>无法量化的，不能折算成数字的</td><td class="ex">the fact that life is messy in unquantifiable ways</td></tr>
+        <tr><td class="vw">prowess</td><td class="ph">/ˈpraʊəs/</td><td class="pos">n.</td><td>高超的本领，非凡的技艺</td><td class="ex">The technical prowess is there.</td></tr>
+        <tr><td class="vw">disclaimer</td><td class="ph">/dɪsˈkleɪmə(r)/</td><td class="pos">n.</td><td>免责声明（先说清“这不算数、别当真”）</td><td class="ex">But even with the clear disclaimers</td></tr>
+        <tr><td class="vw">discernment</td><td class="ph">/dɪˈsɜːnmənt/</td><td class="pos">n.</td><td>辨别力，洞察力（能看出细微差别）</td><td class="ex">still lack the discernment to understand nuances</td></tr>
+        <tr><td class="vw">teeter</td><td class="ph">/ˈtiːtə(r)/</td><td class="pos">v.</td><td>摇摇晃晃；在……的边缘打晃（濒临某种状态）</td><td class="ex">teetering on obsessive behavior</td></tr>
+        <tr><td class="vw">half-baked</td><td class="ph">/ˌhɑːf ˈbeɪkt/</td><td class="pos">adj.</td><td>半生不熟的，考虑不周的</td><td class="ex">more half-baked ideas on the horizon</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Just because</span> you threw powerful technology at a pernicious, even dangerous, idea <span class="hl">doesn’t mean</span> you’ve solved the problem.</p>
+      <p class="break"><b>结构：</b>先拎出句型：<b>Just because A doesn’t mean B</b>（不能因为 A 就说明 B）。① Just because 后面原本是从句，但整个 “Just because …” 在口语和新闻里常被直接当成主语用，后面接 doesn’t mean；更书面的写法是 Just because A, <u>it</u> doesn’t mean B。② means 后面省了连词 that：doesn’t mean (that) you’ve solved the problem。③ <b>even dangerous</b> 是插在 a pernicious 和 idea 之间的插入语：“逗号 + even + 形容词”给前一个词加码（有害，甚至危险），读的时候两头各顿一下。④ <b>throw sth at sth</b>：把……砸向……——作者借它讽刺“拿技术当锤子，看什么都是钉子”。</p>
+      <p class="tr"><b>译文：</b>把一项强大的技术砸到一个有害、甚至危险的点子上，并不能说明你解决了问题。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">In general, these proprietary “health ages”</span> (sometimes called biological age or a “death clock”) <span class="hl">posit that</span> if you take certain lifestyle interventions, you can improve your longevity and slow your aging.</p>
+      <p class="break"><b>结构：</b>先找主干：<b>these proprietary “health ages” posit that…</b>（这些专有的“健康年龄”假定……）。① 主语和谓语之间被一个带括号的同位语隔开了：<b>(sometimes called biological age or a “death clock”)</b>——括号里是过去分词短语作后置定语，解释它们还叫什么；划掉它，主干就接上了。② <b>posit</b> 是书面词“假定、设定（作为前提）”，后接 that 宾语从句。③ 从句内部是三段式：<b>if you take certain lifestyle interventions</b>（条件）→ <b>you can improve your longevity and slow your aging</b>（结果；两个动词并列）。④ <b>take an intervention</b> 是搭配“接受某种干预”，lifestyle interventions 指控制饮食、多运动、戒烟这类生活方式干预。</p>
+      <p class="tr"><b>译文：</b>总的来说，这些专有的“健康年龄”（有时也叫生理年龄或“死亡钟”）都有一个前提：只要你做某些生活方式上的干预，就能延年益寿、延缓衰老。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Never mind that</span> there’s little to no evidence from gold-standard studies <span class="hl">that</span> these readiness and health age metrics lead to better health outcomes.</p>
+      <p class="break"><b>结构：</b>这句的考点是<b>同位语从句</b>和<b>否定叠加</b>。① <b>Never mind that…</b> 是口语里的“别管……、且不说……”——作者用它把官方的漂亮话先搁到一边，语气略带不耐（never mind 后面跟的是句子，不是名词）。② 从句里主语是 <b>little to no evidence</b>：little 本身带否定“几乎没有”，to 连接 little 和 no，是“从很少到没有”的递进说法。③ <b>evidence from gold-standard studies that…</b> 中那个 that 从句说明的是 evidence 的内容（什么样的证据：这些指标能带来更好结果的证据），只是被 from gold-standard studies 隔开了一段——这是标准的<b>同位语从句</b>，that 在从句里不作成分，也不能换成 which。④ <b>gold-standard</b> 由“金本位/黄金标准”引申为形容词“公认最高标准的”（如随机对照试验那一级）。</p>
+      <p class="tr"><b>译文：</b>且不说根本没有来自金标准研究的证据表明，这些“恢复度”和“健康年龄”指标能带来更好的健康结果。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">For example, <span class="hl">I’ve yet to meet</span> an AI-powered health feature <span class="hl">that can tell</span> when someone is teetering on obsessive behavior and <span class="hl">would be better off</span> taking a break from fitness tracking altogether.</p>
+      <p class="break"><b>结构：</b>① 主干是 <b>I’ve yet to meet an AI-powered health feature</b>：<b>have yet to do</b> 是书面语“尚未做过某事”（= have not yet done），比直说 haven’t met 更强调“到现在还没遇到”。② <b>that can tell…</b> 是定语从句修饰 feature；tell 在这里不是“告诉”，而是“看得出来、分辨得出”。③ tell 后面接 <b>when someone is teetering on…</b> 作宾语从句；在这个 when 从句里，主语 someone 带两个并列谓语：<b>is teetering on obsessive behavior</b> 和 <b>would be better off taking a break…</b>（不是和 can tell 并列）。④ <b>be better off doing sth</b>：最好还是做某事；<b>teeter</b> 是“摇摇欲坠、在边缘打晃”，teeter on obsessive behavior 即“已经在强迫行为的边缘打晃”；<b>altogether</b> 是“完全、整个”。</p>
+      <p class="tr"><b>译文：</b>比如，我至今还没遇到哪个 AI 健康功能能看出来：某人已经在强迫式追踪的边缘打晃，最好干脆把健身追踪整个停一阵子。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>引子：</b>一张 Meta 专利图——智能家居传感器、腕带、智能眼镜加智能冰箱，配 AI 代理替你管饮食运动；AI 说“看你的眼神，活动量够了，可以吃那块曲奇”。作者斥之为“给猪涂 AI 口红”：技术再强，点子歪还是歪。</li>
+        <li><b>让步：</b>新版 Apple Health（iOS 27.3，12 月 14 日上线）确有不少好东西：化验单配医生短视频解读（她 LDL 达标，附多吃纤维、饭后散步等建议）、iPhone 摄像头做 12 类体态自评、AI 建议也算常识（睡 4 小时 26 分 → 睡眠 34、恢复度 3 → “在单位附近安静歇会儿，做几组低强度站姿自重动作”）。</li>
+        <li><b>质疑：</b>“健康年龄”（Health Age，也叫生理年龄、死亡钟）声称做点生活方式干预就能延寿，在生物黑客和健身网红里很火；可几乎没有金标准研究证明这类分数带来看得见的健康改善，专有算法还无视你的基因和生活里无法量化的部分。</li>
+        <li><b>定论：</b>苹果已经做了拆解、科普和免责声明（“不是对你寿命的估计”），但仍挡不住被误读成“苹果说我年轻 10 岁，我一定很健康”；作者的判断：这是坏点子<b>最用心的版本</b>，从商业看也不难理解——潮流这么旺，为什么不收进自己的平台？</li>
+        <li><b>结语与边界：</b>AI 至今还没超越人类智慧——能处理海量信息，却缺读懂细微差别的辨别力，看不出一个人正被追踪数据拖向强迫；她预测 2027 年还会有更多半生不熟的点子。提醒：App 上线与功能细节有 Apple 新闻室与多家媒体佐证；但“是不是好点子”“会不会被误读”“金标准证据不足”属作者判断与评论，读观点文要把事实和观点分开。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>You have put AI-generated lipstick on a pig. You have <input type="text" data-ans="optimized" data-alt="improved|polished|refined|upgraded|sharpened|perfected" data-hint="优化"> a bad idea, but at the end of the day, it’s still a bad idea.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>My readiness score is a <input type="text" data-ans="dismal" data-alt="bleak|grim|sorry|terrible|awful|poor|pathetic|miserable" data-hint="惨淡的"> 3 — a “pace yourself” day.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>In general, these <input type="text" data-ans="proprietary" data-alt="exclusive|patented|private|branded|commercial" data-hint="专有的"> “health ages” (sometimes called biological age or a “death clock”) posit that if you take certain lifestyle interventions, you can improve your longevity and slow your aging.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>But even with the clear <input type="text" data-ans="disclaimers" data-alt="warnings|caveats|notices|statements" data-hint="免责声明">, I think you’ll get plenty of people who falsely think, “Well, if Apple says I’m 10 years younger than my biological age, I must be healthy!”
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>For example, I’ve yet to meet an AI-powered health feature that can tell when someone is <input type="text" data-ans="teetering" data-alt="hovering|wobbling|balancing|lingering|bordering|verging" data-hint="在边缘打晃"> on obsessive behavior and would be better off taking a break from fitness tracking altogether.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>作者用“给猪涂口红”（lipstick on a pig）骂的是什么事？她为什么说“技术再强也没解决问题”？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">骂的是<b>拿 AI 把坏点子打扮得好看</b>。原文的因果很清楚：<b>Just because you threw powerful technology at a pernicious, even dangerous, idea doesn’t mean you’ve solved the problem. You have put AI-generated lipstick on a pig. You have optimized a bad idea, but at the end of the day, it’s still a bad idea.</b>（把强大的技术砸到坏点子上 ≠ 解决了问题；你只是给猪涂了口红；你把烂点子优化了，可它还是烂点子。）<br>引子是那张在 X 上流传的 <b>Meta 专利</b>图：用智能家居传感器、腕带、智能眼镜和<b>智能冰箱</b>，加上一群 AI 代理（AI agents），替你把饮食、运动、睡眠全管起来。其中一张图里，AI 对盯着冰箱的人说：“根据检测到的视线方向，你今天的活动量已经足够吃你正盯着的那块曲奇了。”作者认为这<b>像是在替人算“有没有资格吃”</b>：今年早些时候，美国全国饮食失调联盟（National Alliance for Eating Disorders）就撰文指出，这种“挣得吃一口的权利”的心态在健身和养生圈很常见，它让人不再相信“饿了、饱了、满足了”这些身体自己的信号——再把这种判断交给 AI 代劳，就可能是一条通向饮食失调的路。<br>她也没把专利当真：<b>专利申请常年一堆，绝大多数从不见天日</b>——但她说这“代表了硅谷一种特定的脑回路”。这正是她文章的靶子：<b>不是技术不够强，而是方向从根上就歪了</b>。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>苹果的“健康年龄”已经是同类里最克制、最用心的版本，作者为什么还是反对？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">先说她<b>承认的部分</b>：她拿来真机测了几个月（开发者测试版），iOS 27.3 公开后也继续用。她觉得新版 Apple Health 有不少好东西——上传化验单后，有真医生出镜的短片解读结果（她的 LDL 胆固醇“坏胆固醇”被解读为达标，还给了多吃纤维、吃健康脂肪、饭后散步之类的建议）；有一批健康自评测试，用 iPhone 摄像头测你的活动能力；她也确实收到过几条基于整体健康的 AI 建议，虽然只是常识。<br><br>再看她<b>反对的理由</b>，是一条三段论：<br>① <b>指标本身缺证据</b>：Never mind that there’s little to no evidence from gold-standard studies that these readiness and health age metrics lead to better health outcomes.（几乎没有金标准研究证明这类分数能带来更好的健康结果。）<br>② <b>算法天生看不见一半的人生</b>：these proprietary algorithmic scores ignore your genetics and the fact that life is messy in unquantifiable ways.（专有算法分数无视你的基因，也无视生活在一堆无法量化的方面本来就乱糟糟的。）<br>③ <b>再用心，结论还是会被误读</b>：苹果做了拆解、做了科普，还在免责声明里写清它 “not an estimate of your lifespan”（不是对你寿命的估计）；可作者判断，大多数人最后记住的只会是那句——“苹果说我比实际年龄年轻 10 岁，那我肯定很健康！”<br><br>所以她的定性是：<b>the most thoughtful version of a bad idea</b>（一个坏点子最用心的版本）。技术实力、苹果一贯的设计、尽量贴近科学的努力都在——但商业上为什么要做？因为这股养生潮流铺天盖地、需求正旺，“为什么不收进自己的健康平台里呢”。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>结尾说“人工智能至今没能超越人类智慧”，这里的“智慧”指什么？哪些是事实，哪些是她的判断？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>“智慧”指的是 discernment（辨别力）——读懂 nuance（细微差别）的能力。</b>原文的对照是：<b>You can be the smartest AI capable of processing a ton of information, but still lack the discernment to understand nuances.</b>（你可以是最聪明、能处理海量信息的 AI，却依然缺那份读懂细微差别的辨别力。）她举的例子很具体：她至今没遇到哪个 AI 健康功能看得出来，一个人正<b>在强迫式追踪的边缘打晃</b>（teetering on obsessive behavior），此刻最好把健身追踪整个停掉——但做这种事会砸了可穿戴设备的炒作（That would undermine the wearable hype cycle）。指标讲不了一个人健康状况的全部。<br><br><b>事实层面（可核对）：</b>iOS 27.3 与重做的 Health App 于 2026 年 12 月 14 日上线，含 Insights、Longevity、Health Age，可用 Apple Watch 的 VO2 max、静息心率、睡眠、HRV，加上化验单（糖化血红蛋白、LDL），算法基于 20 万+ 参与者的 Apple Heart and Movement Study（Apple 新闻室）；Meta 确有相关健康管理 AI 专利申请（Patentlyze 等专利报道）；“金标准研究证据不足”是作者与多位评论者的共同质疑，但文中没有点名某项研究。<br><br><b>判断层面（她的观点）：</b>“这是坏点子”“普通人一定会误读”“2027 年会有更多 half-baked ideas”“AI 尚未超越人类智慧”——都是评论，不是数据。读观点文，要把这两层分开看。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>Just because… doesn’t mean… → You have put … on a pig → 让步一句（……确实有）→ but at the end of the day, it’s still …</b>”的骨架，写 3–4 句，评一件“工具很先进、方向却跑偏”的事（工作或生活都可以）：<br>
+      <b>Just because you ______ doesn’t mean you’ve ______. You have put ______ on a pig. ______ is there, and there’s a clear attempt to ______. But at the end of the day, it’s still ______.</b></p>
+      <textarea placeholder="在这里写你的句子（3–4 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Just because you added an AI dashboard to the yield report doesn’t mean you’ve solved the quality problem. You have put AI-generated lipstick on a pig. The chart is faster and prettier, and there’s a clear attempt to ground every number in real data. But at the end of the day, it’s still a bad process: the root cause sits on the line, not on the screen.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>The Verge（2026-12-16，作者 Victoria Song，专栏 Optimizer）：<br><a href="https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app" target="_blank" rel="noopener">theverge.com · Even Apple can’t make ‘health age’ a good idea</a><br>
+      The Verge 是科技媒体，由专职记者与评测人采写，属<b>媒体稿</b>。作者今年早些时候还写过一篇批评健康年龄指标的专栏（原文 “I wrote earlier this year” 所指）：<a href="https://www.theverge.com/column/995939/optimizer-health-age-wearables-longevity" target="_blank" rel="noopener">theverge.com/column/995939 · Optimizer: health age wearables longevity</a></span></div>
+      <div class="frow"><span class="fi">一手源</span><span>Apple 新闻室（2026-12-14）：<a href="https://www.apple.com/hk/en/newsroom/2026/12/the-redesigned-apple-health-app-is-now-available/" target="_blank" rel="noopener">The redesigned Apple Health app is now available</a>——核对新版 Health App 上线日期、Insights / Longevity 页签、Health Age 可用指标（VO2 max、静息心率、睡眠、HRV，加化验单 HbA1c 与 LDL）、12 类体态自评与 Apple Heart and Movement Study（20 万+ 参与者）。<br>
+      Meta 健康管理 AI 专利的第三方解读：<a href="https://patentlyze.com/patent/meta-ai-agents-track-health-smart-home/" target="_blank" rel="noopener">patentlyze.com · Meta Patent: AI Agents Track Health Through Smart Home</a>——对照原文第一段提到的“智能冰箱 + 一群 AI 代理”。<br>
+      对照：本期五段为 The Verge 原文节选（490 词 / 全文 1251 词 = 39.2%），按原文顺序摘录原段落 5、8、9、10、13、15，整段合并（9+10），只删不改；未选入的段落包括作者形容 Meta 专利“fucking awful / dystopian as hell”的几句口语化粗口（不适合作为学习材料），以及 App 功能细节、结语前的行业建议。<b>注意：</b>苹果免责声明的原句 “not an estimate of your lifespan and doesn’t account for everything that may influence your overall health” 仅见于 The Verge 文章，Apple 新闻稿未逐字收录，属<b>单一来源</b>；文中“睡眠 34 分 / 恢复度 3 分 / 年轻 10 岁”等均为作者个人使用体验或举例，不是研究数据。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>三个短句的节奏</b>：Just because… 一口气推到 idea，doesn’t mean 后稍停，再重重落下“a bad idea”。<b>再读 PARA 03</b>，括号里的 (sometimes called biological age or a “death clock”) 要压低、放快，像随口补一句；回到 posit that 再提起来，if 从句轻、主句 you can improve… 放稳。<b>最后读 PARA 05</b>，Be the smartest AI… 前半句给足气，but still lack… 顿一下；teetering on obsessive behavior 读出“摇摇晃晃”的犹疑感，最后一句 half-baked ideas on the horizon 收得干脆。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“作者为什么说这是坏点子最用心的版本”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Health Age（健康年龄）</b>：用可穿戴设备与化验数据算出的“身体年龄”估算值，常见叫法还有 biological age（生理年龄）、metabolic age、“death clock”（死亡钟）。同类概念这几年在 biohacker（生物黑客：热衷用数据、补剂、仪器“优化”自己身体的人）和健身网红中非常流行。<b>HRV（心率变异性）</b>：两次心跳之间间隔的细微变化，通常被当作恢复程度和压力水平的参考。<b>gold-standard study</b>：金标准研究，一般指随机对照试验（RCT）这类证据等级最高的研究设计。<b>lipstick on a pig</b>：英语习语，字面“给猪涂口红”，意思是把糟糕的东西包装得好看，本质没变。<b>Optimizer</b>：The Verge 的周更专栏，专门拆解各种“号称能改变你生活”的新玩意儿；本文是该专栏 2026 年最后一期。<b>hype cycle</b>：炒作周期——一项技术或概念从被吹上天到热度退潮的循环。</span></div>
+      <div class="tags">
+        <span class="tag">Health Age 健康年龄</span>
+        <span class="tag">lipstick on a pig 给猪涂口红</span>
+        <span class="tag">biohacker 生物黑客</span>
+        <span class="tag">HRV 心率变异性</span>
+        <span class="tag">gold-standard 金标准</span>
+        <span class="tag">hype cycle 炒作周期</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 The Verge 2026-12-16 的专栏文章，按原文顺序摘录原段落（5、8、9+10、13、15），未改动任何词；未选入含粗口的段落与其他段落。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 The Verge 与作者 Victoria Song 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-16-当AI遇见苏格拉底.html">← 上一期 · 第 31 期《当 AI 遇见苏格拉底》</a>
+    <a class="pg" href="2026-12-18-冥想能进医保吗.html">下一期 · 第 33 期《冥想能进医保吗？》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 32 期 · 2026-12-17 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 The Verge 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

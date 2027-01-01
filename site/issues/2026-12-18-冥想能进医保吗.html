@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第33期 · 冥想能进医保吗？ | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 新增） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol{margin:6px 0 0;padding-left:22px}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 健康与身心</span>
+          <span class="badge no">第 33 期</span>
+          <span class="badge type" title="大学或科研机构新闻室自行采写发布的稿件，非商业媒体记者报道">机构稿 · Harvard Gazette（哈佛大学官方新闻室）</span>
+          <span class="badge">2026-12-18 周五</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          Meditation covered by Medicare? A new study could make the case.
+          <span class="zh">冥想能进医保吗？</span>
+        </h1>
+        <div class="meta">
+          来源：<b>Harvard Gazette</b>（哈佛大学官方新闻室，作者 Alvin Powell，Harvard Staff Writer）<br>
+          发表日期：<b>2026 年 12 月 17 日</b><br>
+          本期精读：节选 5 段 · 建议 22 分钟
+        </div>
+        <a class="btn-orig" href="https://news.harvard.edu/gazette/story/2026/12/meditation-covered-by-medicare-a-new-study-could-make-the-case/" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形小岛：岛中央一位盘腿打坐的人，身周有一圈圈呼吸的涟漪；左侧立着一张写着 MEDICARE 的医保卡，右侧一颗心带着心电线条">
+        <circle cx="170" cy="66" r="62" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="66" r="34" fill="#f7c99a" opacity="0.08"/>
+        <path d="M32 56l1.8-4.2 1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8z" fill="#cfe3e2" opacity="0.42"/>
+        <path d="M306 70l1.5-3.5 1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M300 128l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.22"/>
+        <ellipse cx="170" cy="282" rx="164" ry="20" fill="#1b4b55"/>
+        <ellipse cx="170" cy="277" rx="146" ry="13" fill="#2b6774" opacity="0.85"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 244,282 96,282" fill="#8a6845"/>
+        <polygon points="38,236 104,205 170,196 170,282 96,282" fill="#9d7a52"/>
+        <polygon points="170,196 240,207 300,238 244,282 170,282" fill="#73543a"/>
+        <path d="M56 248 156 240 284 250M64 260 158 252 274 262M76 272 160 264 262 274" stroke="#6b4d33" stroke-width="1.3" opacity="0.5"/>
+        <polygon points="38,236 104,205 170,196 240,207 300,238 170,247" fill="#5f8f6a"/>
+        <polygon points="38,236 104,205 170,196 170,247" fill="#6f9f78"/>
+        <polygon points="170,196 240,207 300,238 170,247" fill="#517f5e"/>
+        <polygon points="104,205 170,196 240,207 170,220" fill="#4e8263" opacity="0.55"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#4f8f9b" stroke-width="9" fill="none" stroke-linejoin="round"/>
+        <path d="M38 236 104 205 170 196 240 207 300 238" stroke="#3f7d8c" stroke-width="4.4" fill="none" stroke-linejoin="round"/>
+        <g>
+          <circle cx="170" cy="170" r="52" fill="none" stroke="#cfe3e2" stroke-width="1.6" stroke-dasharray="4 7" opacity="0.30"/>
+          <circle cx="170" cy="170" r="39" fill="none" stroke="#cfe3e2" stroke-width="1.8" stroke-dasharray="3 6" opacity="0.42"/>
+          <circle cx="170" cy="170" r="26" fill="#f7c99a" opacity="0.10"/>
+        </g>
+        <g>
+          <ellipse cx="170" cy="245" rx="56" ry="6.5" fill="#123038" opacity="0.24"/>
+          <polygon points="112,244 170,240 228,244 236,252 106,252" fill="#e0804c"/>
+          <polygon points="112,244 170,240 228,244 170,247" fill="#f09a66"/>
+          <polygon points="136,236 170,218 204,236 188,243 152,243" fill="#3f7d8c"/>
+          <polygon points="170,218 204,236 188,243 170,243" fill="#2f6a78" opacity="0.75"/>
+          <polygon points="152,238 158,180 182,180 188,238" fill="#3f7d8c"/>
+          <polygon points="170,180 182,180 188,238 170,238" fill="#32707e"/>
+          <polygon points="155,184 130,220 139,226 161,200" fill="#e0804c"/>
+          <polygon points="185,184 210,220 201,226 179,200" fill="#e0804c"/>
+          <circle cx="133" cy="224" r="4.6" fill="#f7c99a"/>
+          <circle cx="207" cy="224" r="4.6" fill="#f7c99a"/>
+          <circle cx="170" cy="164" r="14" fill="#f7c99a"/>
+          <path d="M157 160 q4-12 14-12 q10 0 14 12 q-13-6-28 0z" fill="#123038"/>
+          <path d="M164 176 q6 4 12 0" stroke="#123038" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.55"/>
+        </g>
+        <g transform="rotate(-7 70 214)">
+          <rect x="40" y="196" width="58" height="36" rx="5" fill="#f6f2e9"/>
+          <rect x="40" y="196" width="58" height="9" rx="5" fill="#3f7d8c"/>
+          <rect x="40" y="201" width="58" height="4" fill="#3f7d8c"/>
+          <text x="45" y="220" font-family="Georgia, 'Times New Roman', serif" font-size="8.6" letter-spacing="0.5" fill="#123038">MEDICARE</text>
+          <circle cx="86" cy="226" r="4" fill="#e0804c"/>
+          <path d="M84 226 l1.6 1.8 3-3.4" stroke="#f6f2e9" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g>
+          <path d="M262 196 q-10-10-20-2 q-9 8 20 32 q29-24 20-32 q-10-8-20 2z" fill="#e0804c"/>
+          <path d="M230 212 h14 l5-8 6 15 5-9 4 2 h12" stroke="#f6f2e9" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p><b>Medicare</b> 是美国联邦政府为 65 岁以上老年人等群体设立的医疗保险，覆盖约 <b>7,000 万人</b>。它报销看病、住院、部分药物，却<b>不报销</b>冥想、呼吸练习、瑜伽这类被研究者称为“古老身心练习”（ancient mind-body practices）的东西——在循证医学眼里，它们长期属于“证据还不够硬”的边缘地带。</p>
+    <p>故事的主角 <b>Jagpreet Chhatwal</b> 是个跨界的人：工程学博士出身，早年在威斯康星大学用人工智能做乳腺癌影像诊断；如今是哈佛医学院（Harvard Medical School）放射学副教授、麻省总医院（Massachusetts General Hospital）<b>健康技术评估中心</b>主任，用数学模型算医疗方案“值不值”。同时，他练了 20 多年冥想、呼吸与瑜伽，还是冥想与呼吸课的导师。</p>
+    <p>2026 年 11 月，他和同事的研究打动了监管 Medicare 的联邦官员：美国卫生与公众服务部（HHS）给了他们一笔<b>为期三年、330 万美元</b>的资助，用来检验呼吸练习和冥想能不能改善老年人的慢性病管理。12 月 17 日，哈佛大学官方新闻室 <b>Harvard Gazette</b> 刊出这篇人物兼项目报道（作者 Alvin Powell）。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：一个人的“静下来”。</b>文章从 Chhatwal 读博时第一次在校园工作坊练呼吸冥想写起：那段用 AI 做乳腺影像的研究很吃力，他一直没察觉自己的脑子有多“吵”——直到它停下来。“我的脑子静止了，完完全全地安静。”那种感觉他一直记得。</p>
+    <p><b>第二层：一笔冲着医保去的钱。</b>Medicare 不报销“古老身心练习”，但这些练习改善高血压、2 型糖尿病、代谢综合征等慢性病管理的<b>潜力</b>，让联邦官员动了心。研究取名 <b>BREATHE</b>（Breathing Regulation to Enhance Whole Person Health），是 450 份申请里拿到资助的 15 个项目之一，与“生活的艺术基金会”（Art of Living Foundation）和宾大医疗系统（Penn Medicine）合作。</p>
+    <p><b>第三层：研究怎么做、怎么解释。</b>2027 年起招募 <b>2,000 名</b>参与者，练 SKY Breath Meditation（Sudarshan Kriya Yoga）；用可穿戴设备和家用血压计，评估心血管健康、心率变异性、心理健康和睡眠，还算整体医疗费用。原文也借 Chhatwal 之口解释了“为什么呼吸能影响情绪”：呼吸练习是一种<b>补充性做法</b>，人主动调控呼吸；有节律的呼吸会<b>调动副交感神经系统</b>，让身体平静，心率、血压下降。</p>
+    <p><b>第四层：另一条线——FACCTS。</b>新项目启动之际，Chhatwal 在收尾另一项为期两年的随机对照试验 FACCTS：用 Oura 智能戒指，90 人练 SKY 呼吸冥想、90 人做对照，看呼吸与冥想能否缓解医护人员的压力与职业倦怠——疫情后，60% 的医护人员报告过至少一项倦怠症状。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一，它谈的是“身心练习能不能进医保”这个真问题。</b>冥想、呼吸法、瑜伽早就走出了瑜伽馆，进入医院、公司和医保谈判的议程。这篇报道把“个人的体验”和“政府的钱”放在同一条线里讲，是理解“补充医学”（complementary medicine）如何被科学检验的好入口。</p>
+    <p><b>二，它是标准的机构新闻稿，但句子并不简单。</b>长定语、what 宾语从句、非限制性定语从句、as 引导的时间状语、whether 宾语从句——六级、考研阅读里最常设题的结构，这篇 722 词的小文里几乎齐了。词汇上，chronic、hypertension、metabolic、grant、applicant、affiliated、complementary、manipulate、rhythmic、parasympathetic、soothing、burnout、randomized——医学与社会科学的交叉词，全是高频。</p>
+    <p><b>三，它教你怎么“带脑子读好消息”。</b>研究还没招募、结果还没出，报道用的是 could be、potential、could be important 这类词。读完之后，你会更清楚：哪些是已经发生的事实（谁拿了钱、研究怎么设计），哪些仅仅是可能性。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果医保愿意报销一项“古老的身心练习”，你认为它需要满足什么条件？是该看科学证据、看省钱，还是看病人的接受度？</li>
+        <li>作者第一次冥想时形容“脑子原来一直在不停地转”。你上一次感到脑子真正“静下来”是什么时候、在做什么？那是休息，还是另一种专注？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">The work was challenging, but he didn’t realize just how busy his churning mind had become until it stopped. “My mind was still and completely silent,” Chhatwal said of that first breathwork meditation experience at a campus workshop. “That’s when I realized it had been running all the time. It was a beautiful feeling that stuck with me.”</p>
+      <div class="zh-trans" id="zh-p1" hidden>那段研究很吃力，可他一直没察觉，自己那颗<b>不停翻搅的脑子</b>到底有多忙——直到它静了下来。<br><br>“我的脑子静止了，完完全全地安静，”Chhatwal 回忆那次在校园工作坊里<b>第一次做呼吸冥想</b>时说。“就在那一刻我才意识到，它原来一直在不停地转。那是一种很美的感觉，<b>一直留在我心里</b>。”</div>
+      <div class="notes"><span class="note"><b>his churning mind</b> 他那不停翻搅的脑子（churn 本义是搅拌、翻腾；churning mind 指念头一个接一个、停不下来）</span><span class="note"><b>breathwork meditation</b> 呼吸冥想（breathwork 统称“呼吸练习 / 调息法”：有意识地调整呼吸节奏来影响身心；第 4 段会再给定义）</span><span class="note"><b>a beautiful feeling that stuck with me</b> 一种留在我心里的美好感觉（stick with sb：长久留在某人的记忆里、挥之不去）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">In November, work by Chhatwal and his colleagues caught the eyes of federal administrators overseeing Medicare, the nation’s health insurance program for 70 million older Americans. Medicare doesn’t currently cover what Chhatwal calls “ancient mind-body practices,” but their potential to improve the management of chronic diseases such as hypertension, Type 2 diabetes, and metabolic syndrome attracted a recent three-year, $3.3 million grant from the U.S. Department of Health and Human Services.</p>
+      <div class="zh-trans" id="zh-p2" hidden>今年 11 月，Chhatwal 和同事们的工作引起了联邦官员的注意——他们负责监管<b>联邦医疗保险（Medicare）</b>，这是美国为 <b>7,000 万老年人</b>设立的医保项目。Medicare 目前<b>并不报销</b> Chhatwal 所说的“<b>古老的身心练习</b>”；但这些练习在改善<b>慢性病</b>管理方面的潜力——比如高血压、2 型糖尿病和<b>代谢综合征</b>——为研究团队争取到了美国卫生与公众服务部（HHS）一笔为期三年、<b>330 万美元的资助</b>。</div>
+      <div class="notes"><span class="note"><b>caught the eyes of federal administrators</b> 引起了联邦官员的注意（catch sb’s eye 字面“抓住某人的目光”，即吸引注意；administrator 官员、管理者；后面的 overseeing Medicare 是现在分词短语作后置定语，说明这些官员“负责监管 Medicare”）</span><span class="note"><b>ancient mind-body practices</b> 古老的身心练习（mind-body：身心；这里泛指冥想、呼吸法、瑜伽这类流传已久、却不在常规医保报销范围内的做法）</span><span class="note"><b>metabolic syndrome</b> 代谢综合征（metabolic 音 /ˌmetəˈbɒlɪk/，adj. 代谢的；syndrome 综合征，指一组常同时出现的症状或指标异常）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Called “BREATHE: Breathing Regulation to Enhance Whole Person Health,” the study was one of 15 to gain funding out of 450 applicants. It is being conducted in conjunction with the Art of Living Foundation and Penn Medicine, the healthcare system affiliated with the University of Pennsylvania Medical School, and it could be important in determining whether Medicare will one day cover breathwork, meditation, and related practices, Chhatwal said.</p>
+      <div class="zh-trans" id="zh-p3" hidden>这项研究名叫 <b>BREATHE</b>——全称 “Breathing Regulation to Enhance Whole Person Health”（调节呼吸，提升全人健康）——是 <b>450 份申请里拿到资助的 15 个项目之一</b>。它由 Chhatwal 与“生活的艺术基金会”（Art of Living Foundation）以及<b>宾大医疗系统</b>（Penn Medicine，<b>附属于</b>宾夕法尼亚大学医学院的医疗系统）<b>合作</b>开展。Chhatwal 说，对于“Medicare 未来某天是否会报销呼吸练习、冥想及相关做法”这个问题，这项研究<b>可能很重要</b>。</div>
+      <div class="notes"><span class="note"><b>one of 15 to gain funding out of 450 applicants</b> 450 份申请中拿到资助的 15 个项目之一（one of + 复数名词；to gain funding 不定式作后置定语；out of 从……之中）</span><span class="note"><b>in conjunction with</b> 与……联合、会同（conjunction 本义“结合、同时发生”；比 with 更正式，常见于项目、声明）</span><span class="note"><b>the healthcare system affiliated with the University of Pennsylvania Medical School</b> 附属于……的医疗系统（affiliate 音 /əˈfɪlieɪt/，v. 使隶属；affiliated with 是过去分词短语作后置定语，补充说明 Penn Medicine 与宾大医学院的关系）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Meditation and its ability to relieve stress and reduce depression and anxiety have received popular and scientific attention in recent years. Breathwork may be less familiar. Chhatwal described it as a complementary practice in which one actively manipulates one’s breathing to affect mood and emotions. On a deeper level, he said, the rhythmic breathing engages the parasympathetic nervous system, which calms the body, lowering heart rate and blood pressure.</p>
+      <div class="zh-trans" id="zh-p4" hidden>近年来，冥想以及它<b>缓解压力、减轻抑郁和焦虑</b>的能力，受到了大众和科学界的关注。<b>呼吸练习</b>（breathwork）可能还没那么为人熟悉。Chhatwal 把它形容为一种<b>补充性的做法</b>：人有意识地<b>调节自己的呼吸</b>，从而影响情绪和心境。他说，往深一层看，<b>有节律的呼吸</b>会<b>调动副交感神经系统</b>，让身体平静下来，心率和血压随之降低。</div>
+      <div class="notes"><span class="note"><b>a complementary practice</b> 一种补充性、辅助性的做法（complementary 音 /ˌkɒmplɪˈmentri/，adj. 互补的、补充的；注意与 complimentary“称赞的、免费赠送的”拼写区分）；complementary medicine 指和常规医学配合使用的补充医学，而非替代它</span><span class="note"><b>actively manipulates one’s breathing</b> 主动调控自己的呼吸（manipulate 本义“用手操作、熟练摆弄”，也可指“操纵”；在医学语境里是中性的“有意识地调节”）</span><span class="note"><b>engages the parasympathetic nervous system</b> 调动副交感神经系统（parasympathetic 音 /ˌpærəˌsɪmpəˈθetɪk/，adj.；交感神经主管“战或逃”，副交感神经主管“休息与消化”，像给身体踩刹车）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">“Breath has a direct connection with our emotions. It’s as simple as how our breath changes when we are stressed or when we are angry. When we’re relaxed our breath is very calm, soothing,” Chhatwal said. “Controlling our breath in certain rhythms has a direct impact on our emotions. This has been known for thousands of years.”</p>
+      <div class="zh-trans" id="zh-p5" hidden>“呼吸与我们的情绪直接相连。道理再简单不过：紧张的时候、发怒的时候，我们的呼吸会变；放松的时候，呼吸则非常平稳、舒缓，”Chhatwal 说。“按照一定的节律去控制呼吸，会直接影响我们的情绪。这一点，人们几千年前就知道了。”</div>
+      <div class="notes"><span class="note"><b>It’s as simple as how our breath changes</b> 道理就像“我们的呼吸怎么变”这么简单（as … as 像……一样；how 引导宾语从句，作 as 的宾语）</span><span class="note"><b>very calm, soothing</b> 非常平稳、舒缓（soothing 音 /ˈsuːðɪŋ/，adj. 抚慰的、令人平静的；动词 soothe 安慰、缓和）</span><span class="note"><b>in certain rhythms</b> 按照某种节律（rhythm 音 /ˈrɪðəm/，n. 节奏、节律；in … rhythm(s) 以……的节律）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">meditation</td><td class="ph">/ˌmedɪˈteɪʃn/</td><td class="pos">n.</td><td>冥想，打坐（把注意力收回来，让心静下来）</td><td class="ex">When Jagpreet Chhatwal tried meditation for the first time</td></tr>
+        <tr><td class="vw">breathwork</td><td class="ph">/ˈbreθwɜːk/</td><td class="pos">n.</td><td>呼吸练习，调息（有意识地调整呼吸节奏来影响身心）</td><td class="ex">Breathwork may be less familiar.</td></tr>
+        <tr><td class="vw">chronic</td><td class="ph">/ˈkrɒnɪk/</td><td class="pos">adj.</td><td>慢性的，长期的（病拖得久、反复发作；与 acute 急性相对）</td><td class="ex">chronic diseases such as hypertension</td></tr>
+        <tr><td class="vw">hypertension</td><td class="ph">/ˌhaɪpəˈtenʃn/</td><td class="pos">n.</td><td>高血压（hyper- 过高 + tension 压力、张力）</td><td class="ex">chronic diseases such as hypertension, Type 2 diabetes, and metabolic syndrome</td></tr>
+        <tr><td class="vw">metabolic</td><td class="ph">/ˌmetəˈbɒlɪk/</td><td class="pos">adj.</td><td>代谢（作用）的</td><td class="ex">Type 2 diabetes, and metabolic syndrome</td></tr>
+        <tr><td class="vw">grant</td><td class="ph">/ɡrɑːnt/</td><td class="pos">n.</td><td>拨款，资助金（政府或机构发给研究项目的钱）</td><td class="ex">a recent three-year, $3.3 million grant</td></tr>
+        <tr><td class="vw">applicant</td><td class="ph">/ˈæplɪkənt/</td><td class="pos">n.</td><td>申请人（apply → applicant）</td><td class="ex">one of 15 to gain funding out of 450 applicants</td></tr>
+        <tr><td class="vw">affiliated</td><td class="ph">/əˈfɪlieɪtɪd/</td><td class="pos">adj.</td><td>附属的，隶属的（affiliated with 附属于……）</td><td class="ex">the healthcare system affiliated with the University of Pennsylvania Medical School</td></tr>
+        <tr><td class="vw">complementary</td><td class="ph">/ˌkɒmplɪˈmentri/</td><td class="pos">adj.</td><td>补充的，辅助的（配合常规治疗；别和 complimentary“称赞的、免费的”混）</td><td class="ex">Chhatwal described it as a complementary practice</td></tr>
+        <tr><td class="vw">manipulate</td><td class="ph">/məˈnɪpjuleɪt/</td><td class="pos">v.</td><td>操作，调控；操纵（此处中性：有意识地调节）</td><td class="ex">one actively manipulates one’s breathing</td></tr>
+        <tr><td class="vw">rhythmic</td><td class="ph">/ˈrɪðmɪk/</td><td class="pos">adj.</td><td>有节律的，有节奏的</td><td class="ex">the rhythmic breathing engages the parasympathetic nervous system</td></tr>
+        <tr><td class="vw">parasympathetic</td><td class="ph">/ˌpærəˌsɪmpəˈθetɪk/</td><td class="pos">adj.</td><td>副交感（神经）的（让身体慢下来、休息与消化）</td><td class="ex">the rhythmic breathing engages the parasympathetic nervous system</td></tr>
+        <tr><td class="vw">soothing</td><td class="ph">/ˈsuːðɪŋ/</td><td class="pos">adj.</td><td>抚慰的，令人平静的</td><td class="ex">our breath is very calm, soothing</td></tr>
+        <tr><td class="vw">burnout</td><td class="ph">/ˈbɜːnaʊt/</td><td class="pos">n.</td><td>职业倦怠，身心耗尽（长期高压后油尽灯枯的状态）</td><td class="ex">at least one symptom of burnout</td></tr>
+        <tr><td class="vw">randomized</td><td class="ph">/ˈrændəmaɪzd/</td><td class="pos">adj.</td><td>随机（分组）的</td><td class="ex">a two-year, randomized control trial</td></tr>
+        <tr><td class="vw">initiation</td><td class="ph">/ɪˌnɪʃiˈeɪʃn/</td><td class="pos">n.</td><td>启动，开始（initiate v. 发起、启动）</td><td class="ex">The new study’s initiation comes as Chhatwal wraps up</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀。</p>
+
+  <article class="fw" id="fw-meditation">
+    <h3 class="fw-h"><span class="fw-w">1. meditation</span><span class="fw-ph">/ˌmedɪˈteɪʃn/</span><span class="fw-pos">n.</span><span class="fw-zh">冥想；沉思</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>【无前缀】＋ <span class="k-rt">med-</span>（思量、掂量，印欧语根 *med-“测量”）＋ <span class="k-suf">-it-</span>（反复动词后缀）＋ <span class="k-suf">-ation</span>（名词后缀，表行为）。字面义就是“反复掂量的行为”。</p><div class="wt"><div class="wt-root"><b>*med- · 测量、掂量、思量</b><span>measure / take counsel —— 反复掂量就是“想”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 meditari</b><span>反复思量 · to ponder ｜ 主干形态 med-</span></div>
+<div class="wt-card hi"><div class="wt-cw">meditation <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">med-</span>（思量）＋ <span class="k-suf">-it-</span>（反复）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">冥想；沉思（反复把注意力收回来）</div></div>
+<div class="wt-card"><div class="wt-cw">meditate</div><div class="wt-bd"><span class="k-rt">med-</span>（思量）＋ <span class="k-suf">-itate</span>（动词）</div><div class="wt-m">冥想；沉思；盘算</div></div>
+<div class="wt-note"><b>搭配与典故</b><span>meditation on sth 对……的沉思</span><span>古罗马《沉思录》原名就是 Meditations</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>拉丁 mederi</b><span>医治、照看 · to heal ｜ 同一词根的另一面</span></div>
+<div class="wt-card"><div class="wt-cw">medical</div><div class="wt-bd"><span class="k-rt">med-</span>（医治）＋ <span class="k-suf">-ic-</span> ＋ <span class="k-suf">-al</span></div><div class="wt-m">医学的；医疗的</div></div>
+<div class="wt-card"><div class="wt-cw">medicine</div><div class="wt-bd"><span class="k-rt">med-</span>（医治）＋ <span class="k-suf">-icine</span>（名词）</div><div class="wt-m">药；医学</div></div>
+<div class="wt-card"><div class="wt-cw">remedy</div><div class="wt-bd"><span class="k-pre">re-</span>（反复）＋ <span class="k-rt">med-</span>（调理）＋ <span class="k-suf">-y</span></div><div class="wt-m">治疗；补救办法</div></div>
+<div class="wt-note"><b>思想彩蛋 · 冥想与医学是“亲兄弟”</b><span>“反复掂量怎么治” → 医治（mederi）</span><span>所以 meditation 与 medicine 同一个根</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>拉丁 medius</b><span>中间的 · middle ｜ 主干形态 medi-</span></div>
+<div class="wt-card"><div class="wt-cw">medium</div><div class="wt-bd"><span class="k-rt">medi-</span>（中间）＋ <span class="k-suf">-um</span></div><div class="wt-m">媒介；中等的</div></div>
+<div class="wt-card"><div class="wt-cw">immediate</div><div class="wt-bd"><span class="k-pre">im-</span>（不、无）＋ <span class="k-rt">medi-</span>（中间）＋ <span class="k-suf">-ate</span></div><div class="wt-m">中间不隔人 → 立即的；直接的</div></div>
+<div class="wt-card"><div class="wt-cw">intermediate</div><div class="wt-bd"><span class="k-pre">inter-</span>（在……之间）＋ <span class="k-rt">medi-</span>（中间）＋ <span class="k-suf">-ate</span></div><div class="wt-m">中间的；中级的</div></div>
+<div class="wt-card"><div class="wt-cw">mediocre</div><div class="wt-bd"><span class="k-rt">medi-</span>（中间）＋ <span class="k-suf">-ocris</span>（程度）</div><div class="wt-m">只到中游 → 平庸的</div></div>
+</div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · immediate / medical。</b>im-（不）＋ medi（中间）＋ -ate ＝ 中间不隔人 → 立即的；medical 的 med- 出自拉丁 mederi“医治”。同一个根长出三副面孔：中间（medius）、思量（meditari）、医治（mederi）——所以 meditation 和 medicine 在源头处是“亲兄弟”。</p><p><b>历史演变。</b>拉丁 meditari“反复思量”→ 中世纪基督教 meditatio 指默想经文 → 17 世纪英语“深思”→ 20 世纪东方修行传入大众英语（transcendental meditation 超觉静坐）→ 今天坐上了医保谈判的桌子。彩蛋：马可·奥勒留《沉思录》英文名就是 Meditations。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the act of giving your attention to only one thing, either as a religious activity or as a way of becoming calm and relaxed.</p><p><b>基本义 → 衍生义。</b>基本义：反复掂量、沉思（偏智性）→ ① 宗教上的默想、观想；② 现代身心练习、静坐（guided meditation 引导冥想、breathwork meditation 呼吸冥想）；③ 常用复数，指“沉思录、随笔”。</p><ul class="fw-ex"><li>When Chhatwal tried meditation for the first time, his mind went completely silent.<span>他第一次冥想时，脑子彻底静了下来——像滚筒洗衣机的噪音突然被按了暂停。</span></li><li>Ten minutes of daily meditation helps me notice how busy my mind is.<span>每天十分钟冥想，让我在脑子乱跑之前先看见它有多忙。</span></li><li>“Meditations” is the Roman emperor’s private meditation on power, duty and death.<span>《沉思录》是这位罗马皇帝对权力、责任与死亡的私人沉思。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>contemplation（正式、偏哲思的“静观”，不一定要打坐）；mindfulness（正念，强调留心当下）；reflection（反省，偏回看过去）。</p><p><b>反义 · </b>distraction 分心；restlessness 坐立难安；rumination 反刍式胡思乱想（和冥想正好相反）。</p><p><b>形近 · </b>meditation 冥想 vs medication 药物（t＝take a seat 坐下来，c＝cure 吃药）；meditate 冥想 vs mediate 调解（mediate between the two sides）。</p></div>
+  </article>
+
+  <article class="fw" id="fw-complementary">
+    <h3 class="fw-h"><span class="fw-w">2. complementary</span><span class="fw-ph">/ˌkɒmplɪˈmentri/</span><span class="fw-pos">adj.</span><span class="fw-zh">互补的；补充的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">com-</span>（一起、完全）＋ <span class="k-rt">ple-</span>（填满 fill，拉丁 plere）＋ <span class="k-suf">-ment</span>（名词后缀，表结果）＋ <span class="k-suf">-ary</span>（形容词后缀）。字面义：能把空缺一起填满的。重音在 men。</p><div class="wt"><div class="wt-root"><b>PIE *ple- · 填满</b><span>fill —— 把缺的那一块填上，就叫“补”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 complere</b><span>com-（完全）＋ plere（填满）→ 填满</span></div>
+<div class="wt-card hi"><div class="wt-cw">complementary <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-ment+-ary</span></div><div class="wt-m">互补的；补充的（补上对方缺的那块）</div></div>
+<div class="wt-card"><div class="wt-cw">complete</div><div class="wt-bd"><span class="k-pre">com-</span>（完全）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-ete</span></div><div class="wt-m">填满了 → 完整的；完成</div></div>
+<div class="wt-card"><div class="wt-cw">comply</div><div class="wt-bd"><span class="k-pre">com-</span>（完全）＋ <span class="k-rt">ply</span>（← plere 满足）</div><div class="wt-m">满足要求 → 遵从，照办</div></div>
+<div class="wt-card"><div class="wt-cw">compliment</div><div class="wt-bd">意大利 complire（凑足礼数）← <span class="k-rt">complere</span></div><div class="wt-m">称赞；恭维（同源，后来分了家）</div></div>
+<div class="wt-note"><b>拼写坑 · 只差一个字母</b><span>complementary（e）＝ 补足的：complementary medicine</span><span>complimentary（i）＝ 称赞的、免费赠送的：complimentary ticket</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>拉丁 supplere</b><span>sub-（从下面）＋ plere（填满）→ 补足</span></div>
+<div class="wt-card"><div class="wt-cw">supplement</div><div class="wt-bd"><span class="k-pre">sup-</span>（= sub 从下）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-ment</span></div><div class="wt-m">补充物；补充剂；增补</div></div>
+<div class="wt-card"><div class="wt-cw">supply</div><div class="wt-bd"><span class="k-pre">sup-</span>（从下）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-y</span></div><div class="wt-m">从底下填上 → 供应，供给</div></div>
+<div class="wt-card"><div class="wt-cw">plentiful</div><div class="wt-bd"><span class="k-rt">plen-</span>（满）＋ <span class="k-suf">-ti-+-ful</span></div><div class="wt-m">充足的；丰富的</div></div>
+</div><div class="wt-b b2"><div class="wt-bh"><b>拉丁 plenus / de-</b><span>满 · full ｜ 反方向：把填上的拿掉</span></div>
+<div class="wt-card"><div class="wt-cw">plenty</div><div class="wt-bd"><span class="k-rt">plen-</span>（满）＋ <span class="k-suf">-ty</span>（名词）</div><div class="wt-m">充足；大量</div></div>
+<div class="wt-card"><div class="wt-cw">deplete</div><div class="wt-bd"><span class="k-pre">de-</span>（去掉）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-te</span></div><div class="wt-m">把填上的拿掉 → 耗尽，枯竭</div></div>
+<div class="wt-card"><div class="wt-cw">implement</div><div class="wt-bd"><span class="k-pre">im-</span>（进入）＋ <span class="k-rt">ple-</span>（填满）＋ <span class="k-suf">-ment</span></div><div class="wt-m">把工具填进活儿里 → 实施；工具</div></div>
+</div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · full / fill。</b>印欧语根 *pleh₁-“填满”→ 英语 full、fill → 拉丁 plenus（满，plenty）→ 拉丁 plere（complete、supply、supplement）。你张口就来的 full，和 complementary 是同一个老祖宗。</p><p><b>历史演变。</b>拉丁 complere“填满”→ complementum“补足之物”→ 14 世纪英语 complement → 17 世纪 complementary“互补的”。而 compliment 经意大利语 complimento“把礼节凑足”借来，后来专指“称赞”。医学语境里：complementary medicine 补充医学＝配合常规治疗用；alternative medicine 替代医学＝替换常规治疗，两者不能混。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>combining with something else in such a way that the two together form a complete and more effective whole.</p><p><b>基本义 → 衍生义。</b>基本义：补足的 → ① 事物、技能互为补充（complementary skills、complementary colours 互补色、complementary angles 余角）；② 医学：与常规治疗并用（原文 a complementary practice）；③ 商业：complementary goods 互补品（茶和糖）。</p><ul class="fw-ex"><li>Chhatwal described breathwork as a complementary practice — it sits alongside standard care, not in place of it.<span>呼吸练习是补充性的：站在常规治疗旁边，不取代它。</span></li><li>The two treatments are complementary: one eases the symptom, the other treats the cause.<span>两种疗法互补：一个缓解症状，一个处理病因。</span></li><li>Her eye for detail and his way with people are complementary strengths.<span>她对细节的敏锐和他与人打交道的本领，刚好互补。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>supplementary（额外的、增补的，强调“另加”，不强调互相咬合）；auxiliary（辅助的，多指设备、人员或动词）；supportive（起支持作用的，语气偏人际）。</p><p><b>反义 · </b>alternative（替代的——医疗语境里和 complementary 相对）；competing（相互竞争的）；conflicting（相冲突的）。</p><p><b>形近 · </b>compl<b>e</b>mentary（e）＝ 补足的，和 compl<b>e</b>te 一样；compl<b>i</b>mentary（i）＝ 称赞的、免费赠送的（complimentary ticket 赠票）。记法：有 I 就是在夸我。</p></div>
+  </article>
+
+  <article class="fw" id="fw-manipulate">
+    <h3 class="fw-h"><span class="fw-w">3. manipulate</span><span class="fw-ph">/məˈnɪpjuleɪt/</span><span class="fw-pos">v.</span><span class="fw-zh">操作；操纵；调节</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>【无前缀】＋ <span class="k-rt">man-</span>（手，拉丁 manus）＋ <span class="k-suf">-ipul-</span>（一小把，拉丁 manipulus“一束”）＋ <span class="k-suf">-ate</span>（动词后缀）。字面义：用手把弄一小把东西。</p><div class="wt"><div class="wt-root"><b>拉丁 manus · 手</b><span>hand —— 一切从“手里那一小把”开始</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 manipulus</b><span>manus（手）＋ -pulus（一把）→ 一小把、一束</span></div>
+<div class="wt-card hi"><div class="wt-cw">manipulate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">-ipul-</span>（一小把）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">用手摆弄 → 操作；操纵；调节</div></div>
+<div class="wt-card"><div class="wt-cw">manipulation</div><div class="wt-bd"><span class="k-rt">manipul-</span>（手）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">操作；操纵；手法</div></div>
+<div class="wt-note"><b>语感提醒</b><span>中性义：manipulate a tool / one’s breathing 操作工具、调节呼吸</span><span>贬义：manipulate people 摆布人心、操弄数据</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>拉丁 manus</b><span>手 · hand ｜ 直接带 man- 的一族</span></div>
+<div class="wt-card"><div class="wt-cw">manual</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">-ual</span>（……的）</div><div class="wt-m">手工的；手册（手边翻的东西）</div></div>
+<div class="wt-card"><div class="wt-cw">manufacture</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">facture</span>（制作）</div><div class="wt-m">用手做出来 → 制造（大生产）</div></div>
+<div class="wt-card"><div class="wt-cw">manuscript</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">script</span>（写）</div><div class="wt-m">手写的 → 手稿，原稿</div></div>
+<div class="wt-card"><div class="wt-cw">manage</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">-age</span>（动词）</div><div class="wt-m">原义“用手驭马” → 管理，应付</div></div>
+</div><div class="wt-b b2"><div class="wt-bh"><b>法语 main / manœuvre</b><span>main（手）＋ œuvre（活儿）</span></div>
+<div class="wt-card"><div class="wt-cw">maneuver</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">œuvre</span>（活儿）</div><div class="wt-m">手上的巧活 → 巧妙移动；策略</div></div>
+<div class="wt-card"><div class="wt-cw">maintain</div><div class="wt-bd"><span class="k-rt">main</span>（手）＋ <span class="k-suf">tenir</span>（握住）</div><div class="wt-m">用手握住 → 维持，维护</div></div>
+<div class="wt-card"><div class="wt-cw">manicure</div><div class="wt-bd"><span class="k-rt">man-</span>（手）＋ <span class="k-suf">cure</span>（护理）</div><div class="wt-m">护手 → 修指甲</div></div>
+</div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · manual。</b>man- 就是“手”。凡见 man- 起头，“手”多半藏在里面：manufacture 用手做、manuscript 手写稿、manage 原义“用手驭马”。manus 还给了法语 main（手），于是有了 maintain、manicure、maneuver。</p><p><b>历史演变。</b>拉丁 manipulus 本是“收割时的一把麦束”，罗马军团的小队也叫 manipulus（举着麦束当队旗）→ 中世纪拉丁 manipulare“用手处理”→ 17 世纪英语“灵巧地操作器具”→ 18—19 世纪开始指“用技巧影响、摆布人”，贬义定型。从捆麦子到操弄人心，一个词走完了。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to control or influence someone or something, often in a dishonest way so that they do not realize it; also, to use or control something with skill.</p><p><b>基本义 → 衍生义。</b>基本义：用手熟练摆弄 → ① 中性：操作仪器、调节身体——原文 actively manipulates one’s breathing 就是主动调节呼吸；② 半贬：处理数据（中性用 process data，说成 manipulate data 往往暗指做手脚）；③ 贬义：操纵舆论、操纵汇率、摆布人。</p><ul class="fw-ex"><li>In breathwork, one actively manipulates one’s breathing — slowing the exhale, lengthening the pause.<span>呼吸练习里，人有意识地调节呼吸：放慢呼气，拉长停顿。</span></li><li>Critics say the app manipulates users into sharing more than they intend.<span>批评者说，这款应用诱导用户分享超出本意的信息。</span></li><li>A puppeteer manipulates strings; a demagogue manipulates fears.<span>木偶师摆弄的是线，煽动者摆弄的是恐惧。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>handle（中性：拿在手里处理、处置）；operate（操作机器、系统，按规程来）；maneuver（巧妙的移动或谋划，偏全局策略）。</p><p><b>反义 · </b>mishandle（笨拙地弄坏、处置失当）；leave alone（不去动它）；release（松手、放开）。</p><p><b>同根辨析 · </b>manage 是“管好”（中性偏褒），manipulate 是“操弄”（常带贬义），maneuver 是“巧妙挪动”（车、兵、策略）。三兄弟都出自 man-，一个管理、一个摆布、一个移动。</p></div>
+  </article>
+
+  <article class="fw" id="fw-chronic">
+    <h3 class="fw-h"><span class="fw-w">4. chronic</span><span class="fw-ph">/ˈkrɒnɪk/</span><span class="fw-pos">adj.</span><span class="fw-zh">慢性的；长期的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p>【无前缀】＋ <span class="k-rt">chron-</span>（时间，希腊 khronos）＋ <span class="k-suf">-ic</span>（形容词后缀，……的）。字面义：与时间有关的。</p><div class="wt"><div class="wt-root"><b>希腊 khronos · 时间</b><span>time —— 时间之神 Khronos（别和泰坦 Cronus 混）</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>希腊 khronos</b><span>时间 · time ｜ 主干形态 chron-</span></div>
+<div class="wt-card hi"><div class="wt-cw">chronic <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-ic</span>（……的）</div><div class="wt-m">拖很久的 → 慢性的；长期的；积习难改的</div></div>
+<div class="wt-card"><div class="wt-cw">chronicle</div><div class="wt-bd"><span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-icle</span>（记录）</div><div class="wt-m">按时间排的记录 → 编年史</div></div>
+<div class="wt-card"><div class="wt-cw">chronology</div><div class="wt-bd"><span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-logy</span>（学科）</div><div class="wt-m">年代学；时间线，年表</div></div>
+<div class="wt-note"><b>搭配 · 医学反义词</b><span>chronic disease 慢性病 ↔ acute disease 急性病</span><span>a chronic shortage 长期短缺 · a chronic complainer 老爱抱怨的人</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>syn- ＋ khronos</b><span>syn-（同）＋ 时间 → 把表对到同一拍</span></div>
+<div class="wt-card"><div class="wt-cw">synchronize</div><div class="wt-bd"><span class="k-pre">syn-</span>（同）＋ <span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-ize</span></div><div class="wt-m">使同步；对表</div></div>
+<div class="wt-card"><div class="wt-cw">synchronous</div><div class="wt-bd"><span class="k-pre">syn-</span>（同）＋ <span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-ous</span></div><div class="wt-m">同时发生的；同步的</div></div>
+</div><div class="wt-b b2"><div class="wt-bh"><b>ana- ＋ khronos</b><span>ana-（错、反）＋ 时间 → 放错了年代</span></div>
+<div class="wt-card"><div class="wt-cw">anachronism</div><div class="wt-bd"><span class="k-pre">ana-</span>（错位）＋ <span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-ism</span></div><div class="wt-m">时代错位 → 不合时宜的人或物</div></div>
+<div class="wt-card"><div class="wt-cw">anachronistic</div><div class="wt-bd">anachronism ＋ <span class="k-suf">-ic</span>（……的）</div><div class="wt-m">时代错误的；过时的</div></div>
+<div class="wt-card"><div class="wt-cw">chronometer</div><div class="wt-bd"><span class="k-rt">chron-</span>（时间）＋ <span class="k-suf">-meter</span>（测量器）</div><div class="wt-m">精密计时器（航海定经度）</div></div>
+</div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · synchronize / chronicle。</b>syn-（同）＋ chron（时间）＝ 把表对到同一拍；chronicle 是按时间排的记录。chron- 就是“时间”。</p><p><b>历史演变。</b>希腊 khronos → 拉丁 chronicus → 14 世纪进入英语，最初只是“与时间相关的”→ 17 世纪医学固定搭配 chronic disease（慢性病），与 acute disease（急性病，拉丁 acutus“尖锐的”：急性像刀尖，慢性像长跑）成对出现 → 近代延伸到“长期短缺”“积习难改的人”。神话别混：时间之神是 Khronos（Χρόνος），被宙斯推翻的泰坦是 Cronus。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>(especially of a disease or something bad) continuing for a long time; difficult to cure or get rid of.</p><p><b>基本义 → 衍生义。</b>基本义：时间拖得久的 → ① 医学：慢性的（chronic pain, chronic disease）；② 社会问题：长期存在的（a chronic shortage of nurses）；③ 形容人、习惯：改不掉的（a chronic liar, a chronic complainer，常带责备或夸张口吻）；④ 英式口语：糟糕透顶的（the traffic was chronic）。</p><ul class="fw-ex"><li>…their potential to improve the management of chronic diseases such as hypertension, Type 2 diabetes, and metabolic syndrome.<span>改善慢性病管理的潜力，为他们赢得了那笔资助。</span></li><li>The hospital has a chronic shortage of nurses that no single policy can fix.<span>这家医院的护士长期短缺，不是一项政策能解决的。</span></li><li>My uncle is a chronic worrier: he worries when there’s nothing to worry about, then worries about that.<span>我叔叔是个常年犯愁的人：没事也愁，没事还愁自己怎么这么爱愁。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>persistent（持续的、反复的）；long-standing（长期存在的，最中性）；lingering（久拖不散的，多指症状、气味）。</p><p><b>反义 · </b>acute（急性的，医学里的正牌反义）；short-lived（短暂的）；transient（转瞬即逝的）。</p><p><b>形近 · </b>chronic（慢性的，形容词）vs chronicle（编年史，名词）vs chronological（按时间顺序的）；chronical 不是标准词。</p></div>
+  </article>
+
+  <article class="fw" id="fw-applicant">
+    <h3 class="fw-h"><span class="fw-w">5. applicant</span><span class="fw-ph">/ˈæplɪkənt/</span><span class="fw-pos">n.</span><span class="fw-zh">申请人</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">ap-</span>（= ad-“向”，被 p 同化）＋ <span class="k-rt">plic-</span>（折叠 fold；ply 是其变体）＋ <span class="k-suf">-ant</span>（名词后缀，表人）。字面义：把自己折过去、贴上去的人。</p><div class="wt"><div class="wt-root"><b>PIE *plek- · 折叠、编织</b><span>fold / weave —— 把东西叠起来、贴上去</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>拉丁 applicare</b><span>ad-（向）＋ plicare（折）→ 向……贴过去</span></div>
+<div class="wt-card hi"><div class="wt-cw">applicant <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">ap-</span>（= ad 向）＋ <span class="k-rt">plic-</span>（折）＋ <span class="k-suf">-ant</span>（人）</div><div class="wt-m">向机构贴过去的人 → 申请人</div></div>
+<div class="wt-card"><div class="wt-cw">apply</div><div class="wt-bd"><span class="k-pre">ap-</span>（向）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">贴上 → 申请；应用；涂敷</div></div>
+<div class="wt-card"><div class="wt-cw">application</div><div class="wt-bd"><span class="k-rt">applica-</span> ＋ <span class="k-suf">-tion</span>（名词）</div><div class="wt-m">申请（书）；应用；应用程序</div></div>
+<div class="wt-note"><b>本期原句</b><span>one of 15 to gain funding out of 450 applicants</span><span>450 份申请里拿到资助的 15 个项目之一</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>ex- 出 / im- 入 ＋ plicare</b><span>折出来 = 明说；折进去 = 暗含</span></div>
+<div class="wt-card"><div class="wt-cw">explicit</div><div class="wt-bd"><span class="k-pre">ex-</span>（出来）＋ <span class="k-rt">plic-</span>（折）＋ <span class="k-suf">-it</span></div><div class="wt-m">折出来的 → 明确说出的；清楚的</div></div>
+<div class="wt-card"><div class="wt-cw">implicit</div><div class="wt-bd"><span class="k-pre">im-</span>（里面）＋ <span class="k-rt">plic-</span>（折）＋ <span class="k-suf">-it</span></div><div class="wt-m">折在里面的 → 含蓄的；隐含的</div></div>
+<div class="wt-card"><div class="wt-cw">imply</div><div class="wt-bd"><span class="k-pre">im-</span>（里面）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折在里面 → 暗示，意味着</div></div>
+<div class="wt-card"><div class="wt-cw">complicate</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">plic-</span>（折）＋ <span class="k-suf">-ate</span></div><div class="wt-m">叠在一起 → 使复杂</div></div>
+</div><div class="wt-b b2"><div class="wt-bh"><b>re- 回 · du- 双 · multi- 多 ＋ plicare</b><span>折回去 = 回应；折两层 = 复制</span></div>
+<div class="wt-card"><div class="wt-cw">reply</div><div class="wt-bd"><span class="k-pre">re-</span>（回）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折回去 → 回答，回复</div></div>
+<div class="wt-card"><div class="wt-cw">duplicate</div><div class="wt-bd"><span class="k-pre">du-</span>（双）＋ <span class="k-rt">plic-</span>（折）＋ <span class="k-suf">-ate</span></div><div class="wt-m">折成两层 → 复制；副本</div></div>
+<div class="wt-card"><div class="wt-cw">multiply</div><div class="wt-bd"><span class="k-pre">multi-</span>（多）＋ <span class="k-rt">ply</span>（折）</div><div class="wt-m">折很多层 → 乘；繁殖</div></div>
+<div class="wt-card"><div class="wt-cw">complexity</div><div class="wt-bd"><span class="k-pre">com-</span>（一起）＋ <span class="k-rt">plex</span>（折）＋ <span class="k-suf">-ity</span></div><div class="wt-m">缠在一起 → 复杂性</div></div>
+<div class="wt-note"><b>辨析 · “申请人”三兄弟</b><span>applicant 提出申请的人（求职、入学、补助）</span><span>candidate 候选人 · subscriber 订阅者 / 用户</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · reply。</b>re-（回）＋ ply（折）＝ 把话折回去递给你——回复。ply 的拉丁原形 plicare 就是“折叠”，apply 本意是“把……贴上去”，后来才指“把申请表贴上去”。</p><p><b>历史演变。</b>拉丁 plicare“折”→ applicare“把……贴向”→ 古法语 aplier → 14 世纪英语 apply，先是“把自己贴在某事上”（apply oneself），16 世纪才表“提出申请”；applicant 是 19 世纪用 apply ＋ -ant 造出来的。同一条折纸根还折出 explicit（折出来 → 说清楚）、implicit（折在里面 → 隐含）、duplicate（折两层 → 复制）、complicated（叠在一起 → 复杂）。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>a person who formally requests something, especially a job, a place at a university, or a grant.</p><p><b>基本义 → 衍生义。</b>基本义：递交申请的人 → ① 求职申请者（job applicant）；② 入学、奖学金、资助申请人——原文 one of 15 to gain funding out of 450 applicants；③ 法律、保险里的申请人（更常用 claimant、petitioner）；④ 表格用语 signature of applicant 申请人签名。</p><ul class="fw-ex"><li>The study was one of only 15 to win funding out of 450 applicants.<span>450 份申请里，只有 15 个项目拿到资助。</span></li><li>Applicants should bring two forms of ID to the interview.<span>申请人面试时需带两种身份证件。</span></li><li>With thirty applicants for every place, the tutor reads essays long after midnight.<span>三十个人抢一个名额，导师过了午夜还在看文书。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>candidate（候选人，泛指入围者，未必递过申请）；claimant（索赔人、主张权利者）；petitioner（请愿人、诉状里的申请人）。</p><p><b>反义 · </b>角色上正对着的是 grantor / admissions officer / reviewer（发放方、审批方）。</p><p><b>形近 · </b>applicant（-ant，人）vs application（-ation，申请、表格、应用程序）vs applicator（-ator，涂抹器、施法器）：后缀记职业、记事物、记器具，各管一摊。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Medicare doesn’t cover it yet, but researchers hope the trial will show whether breathwork can help patients manage ______ diseases like hypertension and diabetes.</li>
+<li>She is not anti-medicine; she sees yoga as a ______ practice — something to do alongside her treatment, not instead of it.</li>
+<li>In breathwork, people learn to ______ their breathing: slow the exhale, lengthen the pause, and let the heart rate follow.</li>
+<li>There were 450 ______ for just 15 grants, so the news felt like a small miracle to the lab.</li>
+<li>After ten minutes of ______ in the campus workshop, Chhatwal was startled to find his mind completely silent.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>chronic</b> — chronic diseases 慢性病（下文 hypertension, diabetes 都是长期病）。</li>
+<li><b>complementary</b> — 与常规治疗“并排”而非“取代”，所以是 complementary（带 e，补足），不是 complimentary。</li>
+<li><b>manipulate</b> — 中性用法：有意识地调节呼吸。</li>
+<li><b>applicants</b> — 450 位申请人；注意复数 -s。</li>
+<li><b>meditation</b> — 冥想；after ten minutes of meditation。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Medicare doesn’t currently cover</span> what Chhatwal calls “ancient mind-body practices,” <span class="hl">but their potential to improve</span> the management of chronic diseases such as hypertension, Type 2 diabetes, and metabolic syndrome <span class="hl">attracted</span> a recent three-year, $3.3 million grant from the U.S. Department of Health and Human Services.</p>
+      <p class="break"><b>结构：</b>先看<b>并列结构</b>：整句由 but 连接两个分句。① but 之前：主语 Medicare，谓语 doesn’t cover，宾语是 <b>what Chhatwal calls “ancient mind-body practices”</b>——what 引导宾语从句，what 在从句里作 calls 的宾语（= the practices that Chhatwal calls…），意思是“Chhatwal 称之为‘古老身心练习’的那些东西”。② but 之后：主语是 <b>their potential</b>（their 指这些 practices），谓语是 <b>attracted</b>，宾语是 <b>a recent three-year, $3.3 million grant</b>。③ potential 后接不定式 <b>to improve the management of chronic diseases</b> 作后置定语——“改善慢性病管理”的潜力；<b>such as</b> 引出三个并列例子：hypertension、Type 2 diabetes、metabolic syndrome。④ 读的时候先跳过 such as 这一串，主干就是 <b>their potential … attracted a … grant</b>（潜力吸引来了资助）。</p>
+      <p class="tr"><b>译文：</b>Medicare 目前并不报销 Chhatwal 所说的“古老身心练习”，但它们在改善慢性病（如高血压、2 型糖尿病和代谢综合征）管理方面的潜力，为研究赢得了美国卫生与公众服务部一笔为期三年、330 万美元的资助。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Called</span> “BREATHE: Breathing Regulation to Enhance Whole Person Health,” the study was <span class="hl">one of 15 to gain</span> funding <span class="hl">out of</span> 450 applicants.</p>
+      <p class="break"><b>结构：</b>① 句首 <b>Called …</b> 是过去分词短语作状语，相当于 <i>(Which was) called …</i>：主语 the study 和 call 是被动关系，所以用过去分词；引号里是研究全名，BREATHE 是其中几个关键词的首字母。② 主干：<b>the study was one of 15</b>。one of + 数词，15 后面其实省略了名词（15 个项目 / studies）。③ <b>to gain funding</b> 是不定式作后置定语，修饰 15：450 份申请里“拿到资助的”15 个之一。④ <b>out of 450 applicants</b>：out of 表示“从……之中”，用来说明比例或来源。</p>
+      <p class="tr"><b>译文：</b>这项名为“BREATHE：调节呼吸，促进全人健康”的研究，是 450 份申请中 15 个获得资助的项目之一。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">On a deeper level, <span class="hl">he said</span>, the rhythmic breathing <span class="hl">engages</span> the parasympathetic nervous system, <span class="hl">which calms</span> the body, <span class="hl">lowering</span> heart rate and blood pressure.</p>
+      <p class="break"><b>结构：</b>① <b>he said</b> 是插入语，读时两头略顿；去掉它，句子照样完整。② 主干：<b>the rhythmic breathing engages the parasympathetic nervous system</b>（有节律的呼吸调动副交感神经系统）；engage 此处不是“订婚、雇用”，而是“调动、启动（某种机制）”。③ <b>, which calms the body</b> 是 which 引导的<b>非限制性定语从句</b>：逗号 + which 指代副交感神经系统（或“调动副交感神经”这件事），不能用 that 替换；它补充说明效果——“让身体平静下来”。④ 句尾 <b>lowering heart rate and blood pressure</b> 是现在分词短语作<b>结果状语</b>：calms 带来的连带结果，心率和血压跟着降低。</p>
+      <p class="tr"><b>译文：</b>他说，往更深的层面看，有节律的呼吸会调动副交感神经系统，让身体平静下来，心率与血压也随之降低。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The new study’s initiation comes <span class="hl">as</span> Chhatwal <span class="hl">wraps up</span> a two-year, randomized control trial <span class="hl">looking at whether</span> breathwork and meditation can help manage stress and burnout among healthcare workers.</p>
+      <p class="break"><b>结构：</b>① 主干是 <b>The new study’s initiation comes</b>（新研究的启动到来）——initiation 是名词“启动”，比 start 正式。② <b>as Chhatwal wraps up …</b> 是 as 引导的时间状语从句，“正当……之际 / 随着……”：一边新项目启动，一边旧项目收尾；<b>wrap up</b> 是“收尾、结束”的口语搭配。③ <b>a two-year, randomized control trial</b> 作 wraps up 的宾语；后面 <b>looking at …</b> 是现在分词短语作后置定语，修饰 trial（= that looks at…）。④ looking at 后接 <b>whether</b> 引导的宾语从句：呼吸练习与冥想“是否”能帮医护人员管理压力与倦怠。</p>
+      <p class="tr"><b>译文：</b>这项新研究启动之际，Chhatwal 正要为一期两年的随机对照试验收尾——该试验考察呼吸练习和冥想能否帮助医护人员应对压力与职业倦怠。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>人物：</b>Jagpreet Chhatwal 早年在威斯康星读博，用 AI 做乳腺癌影像诊断，第一次在校园工作坊练呼吸冥想，第一次感到“脑子彻底静下来”；此后 20 多年坚持冥想、呼吸和瑜伽，成了冥想与呼吸课导师。如今他是哈佛医学院放射学副教授、麻省总医院健康技术评估中心主任。</li>
+        <li><b>新闻由头：</b>11 月，他与同事的研究引起监管 Medicare 的联邦官员注意。Medicare（覆盖 7,000 万老年人的联邦医保）目前不报销“古老身心练习”，但它们在改善高血压、2 型糖尿病、代谢综合征等慢性病管理上的潜力，带来了美国卫生与公众服务部（HHS）三年 <b>330 万美元</b>资助。</li>
+        <li><b>研究设计：</b>研究叫 <b>BREATHE</b>（Breathing Regulation to Enhance Whole Person Health），是 450 份申请里拿到资助的 15 个项目之一，与 Art of Living Foundation 和 Penn Medicine 合作；2027 年起招募 <b>2,000 人</b>练 SKY Breath Meditation（Sudarshan Kriya Yoga），用可穿戴设备与家用血压计评估心血管健康、心率变异性、心理健康与睡眠，并监测整体医疗费用；可能影响 Medicare 未来是否报销这类练习。</li>
+        <li><b>机制与旁证：</b>breathwork 是一种补充性做法——有意识地调控呼吸来影响情绪；有节律的呼吸会调动<b>副交感神经系统</b>，让身体平静，心率与血压下降。另一条线 FACCTS 是两年随机对照试验（Oura 智能戒指，90 人练 SKY + 90 人对照），2027 年初结束，源于疫情后 60% 医护人员报告过倦怠症状。</li>
+        <li><b>边界：</b>这是一篇校方新闻室的人物 / 项目报道。“能否真的改善健康”“医保会不会报销”都还是待验证的预期——BREATHE 2027 年才招募，FACCTS 结果未出，原文用的是 could be、potential 这样的词；机制解释出自 Chhatwal 本人。读这类“好消息”，要把已发生的事实和尚未验证的预期分开看。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Medicare doesn’t currently cover what Chhatwal calls “ancient mind-body practices,” but their potential to improve the management of <input type="text" data-ans="chronic" data-alt="persistent|lingering|long-term|longstanding|recurring|recurrent" data-hint="慢性的"> diseases such as hypertension, Type 2 diabetes, and metabolic syndrome attracted a recent three-year, $3.3 million grant.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>Chhatwal described it as a <input type="text" data-ans="complementary" data-alt="supplementary|additional|supportive|auxiliary|adjunct" data-hint="补充的，辅助的"> practice in which one actively manipulates one’s breathing to affect mood and emotions.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Called “BREATHE: Breathing Regulation to Enhance Whole Person Health,” the study was one of 15 to gain funding out of 450 <input type="text" data-ans="applicants" data-alt="candidates|entrants|bidders|proposals|submissions" data-hint="申请人">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>It is being conducted in conjunction with the Art of Living Foundation and Penn Medicine, the healthcare system <input type="text" data-ans="affiliated" data-alt="linked|connected|associated|attached|tied" data-hint="隶属于"> with the University of Pennsylvania Medical School.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>It was conceived after the pandemic, when 60 percent of healthcare professionals reported at least one symptom of <input type="text" data-ans="burnout" data-alt="exhaustion|fatigue|stress|burn-out|burnout syndrome" data-hint="职业倦怠">.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>联邦医保（Medicare）为什么会对呼吸和冥想感兴趣？BREATHE 研究打算怎么验证？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>先看 Medicare 是什么。</b>原文的定义是：<b>Medicare, the nation’s health insurance program for 70 million older Americans</b>——美国为约 7,000 万老年人设立的联邦医疗保险。它目前<b>不报销</b> Chhatwal 所说的 “ancient mind-body practices”（古老的身心练习）；但这类练习在<b>慢性病管理</b>上的潜力——比如高血压、2 型糖尿病、代谢综合征——引起了监管 Medicare 的联邦官员的注意，为团队带来了 HHS 为期三年、330 万美元的资助（<b>one of 15 to gain funding out of 450 applicants</b>：450 份申请里 15 个获资助的项目之一）。<br><br><b>研究打算怎么验证（原文所写）：</b>2027 年开始招募 <b>2,000 名参与者</b>，练 <b>SKY Breath Meditation</b>（又称 Sudarshan Kriya Yoga）；参与者使用<b>可穿戴健康追踪设备</b>与<b>家用血压监测</b>，用来评估<b>心血管健康、心率变异性（heart rate variability）、心理健康和睡眠</b>的变化；研究还将监测<b>整体医疗费用</b>（overall healthcare costs）。研究由 Chhatwal 与 <b>Art of Living Foundation</b> 和 <b>Penn Medicine</b> 合作开展；Chhatwal 说，它可能对“Medicare 未来某天是否报销呼吸练习、冥想及相关做法”很重要。<br><br><b>外部交叉信息（不在 Harvard Gazette 原文里）：</b>Art of Living 的新闻稿及 Diya TV 2026-12-02 的报道补充：该研究隶属 CMS 的 MAHA ELEVATE 项目，15 个项目共获约 4,700 万美元；受试者为 65–80 岁、参加 Original Medicare、患有高血压 / 2 型糖尿病 / 代谢综合征的老年人，随机分为“常规医疗”组和为期 12 个月的线上综合组（SKY 呼吸冥想、瑜伽、营养教育、行为健康支持、社区参与）；总预算约 330 万美元，首笔拨付约 140 万美元。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>原文怎样解释呼吸练习对情绪的作用？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>分三层。</b><br>① <b>现状：</b>冥想（meditation）这些年在大众与科学界都受到关注——<b>its ability to relieve stress and reduce depression and anxiety have received popular and scientific attention</b>；而 <b>breathwork</b> 还没那么为人熟知。<br>② <b>定义：</b>Chhatwal 把它称为 <b>a complementary practice in which one actively manipulates one’s breathing to affect mood and emotions</b>——一种补充性做法：人有意识地调控自己的呼吸，从而影响情绪与心境。<br>③ <b>机制：</b>往深一层，<b>the rhythmic breathing engages the parasympathetic nervous system, which calms the body, lowering heart rate and blood pressure</b>——有节律的呼吸调动副交感神经系统，让身体平静，心率和血压下降。他还有一句大白话：<b>Breath has a direct connection with our emotions</b>——紧张、发怒时呼吸会变，放松时呼吸平缓舒缓；按一定节律控制呼吸会直接影响情绪，“这是几千年前人们就知道的事”。<br><br><b>注意：</b>这是 Chhatwal 作为研究者的解释，不是这项新研究得出的结论——BREATHE 2027 年才开始招募；文中另一项试验 FACCTS 也只用 “looking at whether” 的表述，结果尚未公布。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>读这篇报道，哪些是已经发生的事实，哪些还是“待验证的预期”？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>可核对的事实：</b>① Chhatwal 的身份——哈佛医学院（Harvard Medical School）放射学副教授、麻省总医院（Massachusetts General Hospital）健康技术评估中心主任（原文；MGB 相关页面写作 Mass General Brigham 同名中心，口径略有差异）；② 11 月，他与同事的工作获 HHS 三年 330 万美元资助；③ 450 份申请中 15 个获资助（CMS 项目，外部报道补充）；④ 研究 2027 年开始招募 2,000 名参与者；⑤ 另一项 FACCTS 是两年随机对照试验，用 Oura 智能戒指，90 人练 SKY + 90 人对照，2027 年初结束；⑥ “疫情后 60% 的医护人员报告至少一项倦怠症状”（原文如此表述）。<br><br><b>还只是预期的：</b>呼吸练习 / 冥想究竟能否改善心血管健康、HRV、心理状态、睡眠，能否降低医疗费用——BREATHE 尚未招募，FACCTS 结果未出；Medicare 会不会报销，原文用的也是 “could be important in determining whether…”（可能很重要），是可能性而非承诺；副交感神经的机制解释是学者观点；60% 那个数字是“疫情后的说法”，不是这项研究的新数据。<br><br><b>一条值得留意的背景（第三方信息）：</b>2026 年 8 月 Psychology Today 一篇客座文章的披露栏写明，Chhatwal 练习 SKY 等技法 20 多年，并以志愿者身份在 Art of Living Foundation 担任导师，但与基金会有<b>无财务关系或官方隶属</b>。这不构成不当，只是读者看研究时要顺手注意的利益相关披露。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>X doesn’t currently …, but its / their potential to … could be important in deciding whether …</b>”（目前不……，但……的潜力，可能对“是否……”很重要）的骨架写 2–3 句，谈一件“现在还没被制度接纳，却可能改变规则”的事（工作、生活、行业都可以）：<br>
+      <b>______ doesn’t currently ______, but ______’s potential to ______ could be important in deciding whether ______ will one day ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>Medicare doesn’t currently pay for a thirty-minute walk with a health coach, but its potential to prevent a stroke or a hospitalization could be important in deciding whether insurers will one day cover it. For now the evidence is thin and the cost is hard to calculate, so the honest answer is: maybe later.</p>
+        <p style="font-size:13px;color:#5b6b68">（另一版，写工厂里的事：）Our plant’s overtime sheet doesn’t currently record who checked the first board, but its potential to trace a four-wire open back to a specific shift could be important in deciding whether the QA team will one day make that signature mandatory.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>Harvard Gazette（2026-12-17，作者 Alvin Powell，栏目 Health）：<br><a href="https://news.harvard.edu/gazette/story/2026/12/meditation-covered-by-medicare-a-new-study-could-make-the-case/" target="_blank" rel="noopener">news.harvard.edu · Meditation covered by Medicare? A new study could make the case.</a><br>
+      哈佛大学官方新闻室自行采写，属<b>机构稿</b>。副题：MGH-led team wins $3.3M federal grant to explore the disease-fighting potential of breathwork。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>第三方报道：<a href="https://diyatvusa.com/jagpreet-chhatwal-to-lead-cms-funded-study-of-yoga-and-breathing-program-for-older-adults/" target="_blank" rel="noopener">Diya TV · Jagpreet Chhatwal to lead CMS-funded study of yoga and breathing program for older adults</a>（2026-12-02）——给出入选项目所属的 CMS 计划名、受试者年龄与分组方式（65–80 岁 Original Medicare 参保者，随机分为常规医疗组与 12 个月线上综合项目组）、首笔拨付约 140 万美元等补充信息；与原文不冲突，但页内正文与问答只把 Harvard Gazette 当准。<br>
+      对照：本期五段为 Harvard Gazette 原文节选（323 词 / 全文 722 词 = 44.7%），按原文顺序摘录原段落 2+3、7、8、10、11，整段合并（2+3），只删不改；未选入的段落包括 Chhatwal 的求学与职业经历、研究设计细节（SKY、2,000 人、可穿戴设备）、FACCTS 试验的设计与结果走向等。原文为 2026-12-17 20:00 UTC 上线（页面 article:published_time）。<br>
+      <b>注意：</b>“是否真的能改善健康结果”“Medicare 会不会报销”都还是未定（研究 2027 年才招募）；“60% 医护人员有倦怠症状”是疫情后的说法；Chhatwal 在 Art of Living 做志愿导师、与基金会有无财务关系的披露来自 2026 年 8 月 Psychology Today 的一篇客座文章，原文未提。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练<b>停顿与节奏</b>：The work was challenging, but he didn’t realize… 一气带到 had become，until it stopped 放慢、收住；引语 “My mind was still and completely silent” 每个词都轻、都慢，不要赶。<b>再读 PARA 03</b>，引号里的研究全名把重音放在 BREATHE，后面的 one of 15 to gain funding out of 450 applicants 连读成一串；<b>最后读 PARA 05</b>，把 “It’s as simple as how our breath changes…” 读得像在跟朋友解释，最后 “This has been known for thousands of years” 降调收尾。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“这项研究为什么可能和 Medicare 扯上关系”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Medicare（联邦医疗保险）</b>：美国联邦政府为 65 岁及以上人群、部分残障人士提供的医保计划，原文称覆盖约 7,000 万老年人；其是否覆盖某类服务，往往取决于“有没有证据 + 省不省钱”。<b>Breathwork（呼吸练习）</b>：通过有意识地调整呼吸节奏来影响自主神经系统的练习统称，本文提到的 SKY Breath Meditation（Sudarshan Kriya Yoga）是其中一种，由 Art of Living Foundation 推广。<b>交感 / 副交感神经（sympathetic vs. parasympathetic nervous system）</b>：自主神经的两支——前者像油门（战或逃，心跳加快），后者像刹车（休息与消化，心率血压下降）。<b>HRV（心率变异性）</b>：两次心跳间隔的细微变化，常被当作恢复程度与压力水平的参考。<b>Randomized control trial（RCT，随机对照试验）</b>：把受试者随机分到试验组和对照组，用来判断疗效的“金标准”研究设计；FACCTS 就是这一类。<b>Burnout（职业倦怠）</b>：长期高压后出现的筋疲力尽、疏离与效能感下降；世界卫生组织把它列为“职业现象”。<b>Harvard Gazette</b>：哈佛大学官方新闻室，由校方撰稿人采写，属机构稿。</span></div>
+      <div class="tags">
+        <span class="tag">Medicare 联邦医疗保险</span>
+        <span class="tag">breathwork 呼吸练习</span>
+        <span class="tag">parasympathetic 副交感神经</span>
+        <span class="tag">HRV 心率变异性</span>
+        <span class="tag">RCT 随机对照试验</span>
+        <span class="tag">burnout 职业倦怠</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 Harvard Gazette 2026-12-17 的报道，按原文顺序摘录原段落（2+3、7、8、10、11），未改动任何词；未选入其他段落。中文导读、注释、长难句、总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 Harvard Gazette、哈佛大学与作者 Alvin Powell 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-17-苹果也救不了健康年龄.html">← 上一期 · 第 32 期《苹果也救不了“健康年龄”》</a>
+    <a class="pg" href="2026-12-19-欧式冬天来了.html">下一期 · 第 34 期《滑雪服穿去公园？“欧式冬天”来了》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://news.harvard.edu/gazette/story/2026/12/meditation-covered-by-medicare-a-new-study-could-make-the-case/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 33 期 · 2026-12-18 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 Harvard Gazette 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

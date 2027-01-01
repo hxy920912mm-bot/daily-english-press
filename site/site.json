@@ -1,0 +1,281 @@
+{
+  "generated_at": "2027-01-01 19:27:52",
+  "title": "每日外刊精读",
+  "issues": 32,
+  "latest": 46,
+  "missing": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    16,
+    17,
+    20
+  ],
+  "precache_entries": 38,
+  "files": [
+    {
+      "no": 12,
+      "date": "2026-11-28",
+      "file": "2026-11-28-AI替你砍价.html",
+      "md5": "d1dc9b1b8e339ed7fba6636585b08304",
+      "vocab": 16,
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/11/27/shoppers-are-using-ai-agents-to-save-them-from-the-039annoyance-economy039"
+    },
+    {
+      "no": 13,
+      "date": "2026-11-29",
+      "file": "2026-11-29-不用颜料的漆.html",
+      "md5": "0c0ecd82e8bb59b9eb2fb3974ef7c02f",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/11/261127203630.htm"
+    },
+    {
+      "no": 14,
+      "date": "2026-11-30",
+      "file": "2026-11-30-为什么要把石头带回家.html",
+      "md5": "8d37d38b1bba3cf1add317d6f2bc563f",
+      "vocab": 16,
+      "url": "https://www.jpost.com/archaeology/article-916206"
+    },
+    {
+      "no": 15,
+      "date": "2026-12-01",
+      "file": "2026-12-01-耳朵不是一架钢琴.html",
+      "md5": "b35bb8f29bbf5d57357b004e169a24fe",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm"
+    },
+    {
+      "no": 18,
+      "date": "2026-12-04",
+      "file": "2026-12-04-活到一百岁的村子.html",
+      "md5": "42c43654f45147cd1c72b3543e50cc3b",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/11/261129061056.htm"
+    },
+    {
+      "no": 19,
+      "date": "2026-12-05",
+      "file": "2026-12-05-葛根能让人少喝酒吗.html",
+      "md5": "9ddab4ec916407d3f2461d5028bcbb7c",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/11/261130004228.htm"
+    },
+    {
+      "no": 21,
+      "date": "2026-12-06",
+      "file": "2026-12-06-用脑子打游戏.html",
+      "md5": "82c44960c9e70a9093632797fe879795",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128193140.htm"
+    },
+    {
+      "no": 22,
+      "date": "2026-12-07",
+      "file": "2026-12-07-AI玩具正在退场.html",
+      "md5": "4d28459507ba550fa379b55b528de4db",
+      "vocab": 16,
+      "url": "https://www.wired.com/story/ai-kids-toys-are-close-to-extinction-this-christmas/"
+    },
+    {
+      "no": 23,
+      "date": "2026-12-08",
+      "file": "2026-12-08-生酮饮食的瘦身假象.html",
+      "md5": "b520d163b3f1d5b7335989be058a9baf",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/12/261201200718.htm"
+    },
+    {
+      "no": 24,
+      "date": "2026-12-09",
+      "file": "2026-12-09-翻盖机治得了手机瘾吗.html",
+      "md5": "c49dae94d01a64a4ab0e484cfb5187fe",
+      "vocab": 16,
+      "url": "https://www.wired.com/review/commodore-callback-8020/"
+    },
+    {
+      "no": 25,
+      "date": "2026-12-10",
+      "file": "2026-12-10-等了六十年的新蛇.html",
+      "md5": "9b32c130524f886e163d33893aa81bed",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/12/261207182458.htm"
+    },
+    {
+      "no": 26,
+      "date": "2026-12-11",
+      "file": "2026-12-11-今年最好的菜谱书.html",
+      "md5": "2a7000e1c3053e972231ff3c25195793",
+      "vocab": 16,
+      "url": "https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026"
+    },
+    {
+      "no": 27,
+      "date": "2026-12-12",
+      "file": "2026-12-12-月亮的引力在拨你的生物钟.html",
+      "md5": "8170dddc8a2f180862fa8cec9bd47536",
+      "vocab": 16,
+      "url": "https://news.yale.edu/2026/12/09/goodnight-moon-lunar-gravity-may-be-affecting-your-sleep"
+    },
+    {
+      "no": 28,
+      "date": "2026-12-13",
+      "file": "2026-12-13-把面包埋进土里.html",
+      "md5": "d0eb6c657754b23c2a7d5c275d08fd66",
+      "vocab": 16,
+      "url": "https://arkeonews.net/ancient-amazonian-bread-weighing-over-80-kilograms-reveals-a-lost-food-preservation-technology/"
+    },
+    {
+      "no": 29,
+      "date": "2026-12-14",
+      "file": "2026-12-14-没有GPS也认得路.html",
+      "md5": "1508c08f2e10cf02bee028400a44d78c",
+      "vocab": 16,
+      "url": "https://news.mit.edu/2026/no-gps-no-problem-1210"
+    },
+    {
+      "no": 30,
+      "date": "2026-12-15",
+      "file": "2026-12-15-宇宙射线替土地称水.html",
+      "md5": "31398d15a48ab10529f961be33411470",
+      "vocab": 16,
+      "url": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors"
+    },
+    {
+      "no": 31,
+      "date": "2026-12-16",
+      "file": "2026-12-16-当AI遇见苏格拉底.html",
+      "md5": "8746cb54ec9753610540f7a3f44de5c2",
+      "vocab": 16,
+      "url": "https://news.harvard.edu/gazette/story/2026/12/claude-meet-socrates/"
+    },
+    {
+      "no": 32,
+      "date": "2026-12-17",
+      "file": "2026-12-17-苹果也救不了健康年龄.html",
+      "md5": "0d83d86fcd24e64b95b1546b8a9f9576",
+      "vocab": 16,
+      "url": "https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app"
+    },
+    {
+      "no": 33,
+      "date": "2026-12-18",
+      "file": "2026-12-18-冥想能进医保吗.html",
+      "md5": "7d5b31994242792667e5faa38581d187",
+      "vocab": 16,
+      "url": "https://news.harvard.edu/gazette/story/2026/12/meditation-covered-by-medicare-a-new-study-could-make-the-case/"
+    },
+    {
+      "no": 34,
+      "date": "2026-12-19",
+      "file": "2026-12-19-欧式冬天来了.html",
+      "md5": "88d3f3cb7f0847b53f0cee280f7a9dd2",
+      "vocab": 16,
+      "url": "https://www.skinnyguardian.xyz/ski-jacket-for-a-stroll-in-the-local-park-welcome-to-euro-winter.html"
+    },
+    {
+      "no": 35,
+      "date": "2026-12-20",
+      "file": "2026-12-20-基因疗法改写罕见脑病.html",
+      "md5": "61fdb1d49a1265ab74528949148b00b4",
+      "vocab": 16,
+      "url": "https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217"
+    },
+    {
+      "no": 36,
+      "date": "2026-12-21",
+      "file": "2026-12-21-母爱藏在哪里.html",
+      "md5": "8971a2b2d92908ead77b723d5544709e",
+      "vocab": 16,
+      "url": "https://www.livescience.com/health/neuroscience/embedded-deep-within-the-brainstem-how-maternal-love-reveals-the-power-and-dynamism-of-the-brains-most-primitive-region"
+    },
+    {
+      "no": 37,
+      "date": "2026-12-22",
+      "file": "2026-12-22-大脑知道自己何时听偏.html",
+      "md5": "a99cc53a0297eee599f7fe6f625dfa74",
+      "vocab": 16,
+      "url": "https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221"
+    },
+    {
+      "no": 38,
+      "date": "2026-12-23",
+      "file": "2026-12-23-圣诞树也会让人生病吗.html",
+      "md5": "2f06dbc26a5cd6e2e93be1ddfe3b6503",
+      "vocab": 16,
+      "url": "https://www.popsci.com/science/can-christmas-trees-make-you-sick/"
+    },
+    {
+      "no": 39,
+      "date": "2026-12-24",
+      "file": "2026-12-24-小鱼救援队.html",
+      "md5": "c54c2f0972646903ba53d5964558428b",
+      "vocab": 16,
+      "url": "https://newsroom.ucla.edu/releases/how-genomics-helped-save-a-small-endangered-fish-from-the-palisades-fire"
+    },
+    {
+      "no": 40,
+      "date": "2026-12-25",
+      "file": "2026-12-25-祖母越来越晚.html",
+      "md5": "fac1673fe58478481f9a2dbc2f0c9bc1",
+      "vocab": 16,
+      "url": "https://www.npr.org/2026/12/23/nx-s1-6060467/women-grandmothers-older-families-childcare"
+    },
+    {
+      "no": 41,
+      "date": "2026-12-26",
+      "file": "2026-12-26-孩子为什么爱冒险.html",
+      "md5": "5777805b1a0b81dd62532bc4410120dc",
+      "vocab": 16,
+      "url": "https://news.berkeley.edu/2026/12/21/children-keep-exploring-even-when-their-curiosity-costs-them/"
+    },
+    {
+      "no": 42,
+      "date": "2026-12-27",
+      "file": "2026-12-27-灰浆里的血.html",
+      "md5": "1237376b5abee5f74b53115ca1001eea",
+      "vocab": 16,
+      "url": "https://www.sciencealert.com/ancient-builders-mixed-blood-into-their-mortar-now-were-learning-why"
+    },
+    {
+      "no": 43,
+      "date": "2026-12-28",
+      "file": "2026-12-28-肠道里的黑匣子.html",
+      "md5": "b7a1845fd74c362876378ed5dc50e76f",
+      "vocab": 16,
+      "url": "https://www.miragenews.com/kaist-develops-gut-bacteria-that-record-1800349/"
+    },
+    {
+      "no": 44,
+      "date": "2026-12-29",
+      "file": "2026-12-29-长寿药还在半路.html",
+      "md5": "3ff85d851b1a22f625d6fa3db2f2fc5b",
+      "vocab": 16,
+      "url": "https://www.kaxe.org/news/2026-12-28/could-glp-1s-be-a-longevity-drug-or-is-the-hype-ahead-of-the-science"
+    },
+    {
+      "no": 45,
+      "date": "2026-12-30",
+      "file": "2026-12-30-蚂蚁死后还抓十个月.html",
+      "md5": "31b186ce93f1a5d1b0d18f60f94d861d",
+      "vocab": 16,
+      "url": "https://www.sciencedaily.com/releases/2026/12/261229020627.htm"
+    },
+    {
+      "no": 46,
+      "date": "2026-12-31",
+      "file": "2026-12-31-你一坚持AI就改口.html",
+      "md5": "f6232a80aef0e6392e2d143a7c1a77ee",
+      "vocab": 16,
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+    }
+  ]
+}

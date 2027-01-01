@@ -4,10 +4,15 @@ on:
   schedule:
     # 每天 UTC 22:30 = 北京时间 06:30 自动执行
     - cron: "30 22 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "site/**"
   workflow_dispatch:
     inputs:
-      demo_mode:
-        description: "使用演示样板数据运行（不调用 API）"
+      dry_run:
+        description: "仅演练取证、生成与校验（不写入仓库与上线）"
         required: false
         type: boolean
         default: false
@@ -26,6 +31,7 @@ permissions:
 
 jobs:
   generate:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -47,33 +53,35 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run daily generator
+      - name: Run daily v2 pipeline (evidence + verbatim + site build)
         run: |
-          if [ "${{ inputs.demo_mode }}" = "true" ]; then
-            python scripts/run_daily.py --demo
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/run_daily.py --dry-run --force-source-type "${{ inputs.force_source_type || 'auto' }}"
           else
             python scripts/run_daily.py --force-source-type "${{ inputs.force_source_type || 'auto' }}"
           fi
 
-      - name: Verify generated site & DOM contracts
-        run: python scripts/verify_issue.py --site
+      - name: Verify full site & ledger consistency
+        if: inputs.dry_run != 'true'
+        run: python tools/verify_site.py --site site --ledger data/ledger.csv
 
       - name: Commit and push updates
+        if: inputs.dry_run != 'true'
         run: |
           git config user.name "daily-press-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ledger.json site/
+          git add data/ issues/ site/
           if git diff --cached --quiet; then
             echo "No new changes to commit."
           else
-            git commit -m "chore: publish daily English press ($(date +%F))"
+            git commit -m "chore: publish daily English press v2 ($(date +%F))"
             git push
           fi
 
   deploy-pages:
-    # 可选：若在仓库 Variables 中设置 ENABLE_GH_PAGES=true，则同时发布到 GitHub Pages
-    if: vars.ENABLE_GH_PAGES == 'true'
-    needs: generate
+    needs: [generate]
+    # Run on push to site/** OR after successful non-dry-run generate
+    if: always() && vars.ENABLE_GH_PAGES == 'true' && (github.event_name == 'push' || (needs.generate.result == 'success' && inputs.dry_run != 'true'))
     runs-on: ubuntu-latest
     permissions:
       contents: read

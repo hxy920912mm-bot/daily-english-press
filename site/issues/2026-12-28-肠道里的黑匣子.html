@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第43期 · 肠道里的黑匣子：细菌把吃过的写进 DNA | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Cellipse cx='16' cy='19' rx='9' ry='5.5' fill='%23e0804c'/%3E%3Cpath d='M7 19h18' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+
+/* ---------- 词汇四步法（2026-12-19 起每期内置） ---------- */
+.fw-lead{font-size:14.2px;color:var(--muted);margin:0 0 4px}
+.fw{border-top:1px dashed var(--line);padding-top:24px;margin-top:26px}
+.fw:first-of-type{border-top:0;padding-top:2px;margin-top:6px}
+.fw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.fw-w{font-family:var(--serif);font-size:26px;font-weight:800;color:var(--deep);letter-spacing:.01em;margin:0}
+.fw-ph{font-size:13.5px;color:var(--muted)}
+.fw-pos{font-size:12px;color:var(--teal);border:1px solid currentColor;border-radius:6px;padding:0 6px}
+.fw-zh{font-size:14.5px;color:var(--ink)}
+.fw-step{margin:11px 0 0}
+.fw-tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:8px;padding:1px 10px;margin-bottom:4px;letter-spacing:.03em}
+.fw-step p{margin:5px 0;font-size:14.6px;line-height:1.72}
+.fw-step p b{color:var(--deep)}
+.fw-step .k-pre{color:#b4671f;font-weight:600}
+.fw-step .k-rt{color:#b23a2f;font-weight:700}
+.fw-step .k-suf{color:#6b4c9a;font-weight:600}
+.fw-ex{margin:6px 0 0;padding-left:20px;font-size:14.4px}
+.fw-ex li{margin:5px 0;line-height:1.6}
+.fw-ex li span{display:block;color:var(--muted);font-size:13.2px}
+.fw details{margin-top:8px;font-size:14px}
+.fw summary,.fw-quiz summary{cursor:pointer;color:var(--teal);font-weight:600}
+.fw details ol,.fw-quiz details ol{margin:6px 0 0;padding-left:22px}
+.fw-quiz{margin-top:24px;border-top:1px dashed var(--line);padding-top:18px}
+.fw-quiz ol{margin:6px 0 0;padding-left:22px;font-size:14.4px;line-height:1.7}
+/* word tree */
+.wt{margin:10px 0 2px}
+.wt-root{margin:0 auto;max-width:430px;text-align:center;background:var(--deep);color:#fff;border-radius:999px;padding:9px 18px}
+.wt-root b{display:block;font-size:16px;letter-spacing:.02em;line-height:1.4}
+.wt-root span{display:block;font-size:11.8px;opacity:.82;line-height:1.4}
+.wt-conn{display:block;width:100%;height:28px;margin:1px 0}
+.wt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.wt-b{border:1.5px solid var(--bc);border-radius:13px;background:#fff;padding:0 0 9px}
+.wt-bh{padding:8px 11px 7px;background:var(--bl);border-bottom:1px solid rgba(0,0,0,.05);border-radius:11px 11px 0 0}
+.wt-bh b{display:block;font-size:15.5px;color:var(--bc);line-height:1.35}
+.wt-bh span{display:block;font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px}
+.wt-card{margin:8px 8px 0;border:1px solid #e7dfcf;border-radius:9px;padding:7px 9px 8px;background:#fdfbf6}
+.wt-card.hi{background:#fff8e3;border:1.6px solid #d9a021}
+.wt-cw{display:flex;align-items:center;gap:6px;font-size:16.5px;font-weight:700;color:var(--deep);line-height:1.3;flex-wrap:wrap}
+.wt-bd{font-size:11.8px;color:#6e6858;margin-top:2px;line-height:1.6}
+.wt-bd .k-pre{color:#b4671f;font-weight:600}
+.wt-bd .k-rt{color:#b23a2f;font-weight:700}
+.wt-bd .k-suf{color:#6b4c9a;font-weight:600}
+.wt-m{font-size:13.2px;color:var(--ink);margin-top:1px;line-height:1.5}
+.wt-badge{font-size:10.5px;font-weight:700;color:#fff;background:#d9a021;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.wt-note{margin:8px 8px 0;border:1.2px dashed var(--bc);border-radius:9px;padding:7px 9px 8px;background:var(--bl)}
+.wt-note b{display:block;font-size:12px;color:var(--bc);margin-bottom:2px}
+.wt-note span{display:block;font-size:11.6px;color:#55524a;line-height:1.55}
+.wt-b.b0{--bc:#c1572f;--bl:#fbeee6}
+.wt-b.b1{--bc:#7a5aa0;--bl:#f2edf8}
+.wt-b.b2{--bc:#2f7a88;--bl:#eaf4f5}
+@media (max-width:760px){
+  .wt-conn{display:none}
+  .wt-cols{grid-template-columns:1fr}
+  .wt-root{margin-top:8px}
+  .fw-w{font-size:23px}
+}
+
+/* 扩展阅读：长链接/DOI/代码在窄屏可换行，避免把布局视口撑宽 */
+.frow > span:last-child{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.frow code{overflow-wrap:anywhere;word-break:break-word}
+.further a{overflow-wrap:anywhere;word-break:break-word}
+@media (max-width:560px){.frow{flex-direction:column;gap:6px}.fi{align-self:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 生命科学</span>
+          <span class="badge no">第 43 期</span>
+          <span class="badge type" title="大学/研究机构新闻室自行发布的研究进展稿（机构稿），与第 42 期 ScienceAlert 的媒体科普报道（媒体稿）相对">机构稿 · KAIST（韩国科学技术院）</span>
+          <span class="badge">2026-12-28 周一</span>
+          <span class="badge">难度 ★★★★☆</span>
+        </div>
+        <h1>
+          KAIST Develops Gut Bacteria That Record Environmental Changes in DNA
+          <span class="zh">肠道里的黑匣子：细菌把吃过的写进 DNA</span>
+        </h1>
+        <div class="meta">
+          来源：<b>KAIST</b>（韩国科学技术院官方新闻稿；Mirage News 公共稿全文转载）<br>
+          发表日期：<b>2026 年 12 月 27 日</b> · 体裁：机构新闻稿（大学官方发布研究进展）<br>
+          本期精读：节选 5 段 · 建议 18 分钟
+        </div>
+        <a class="btn-orig" href="https://www.miragenews.com/kaist-develops-gut-bacteria-that-record-1800349/" target="_blank" rel="noopener">
+          阅读英文原文（KAIST 新闻稿）
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形肠道小岛：绿色小岛上盘着一条橙色肠道带，几只带鞭毛的细菌沿肠道排列，其中一只吐出带彩色片段的DNA纸带；左下角一只小老鼠抬头看着记录，右上角日历写着100天，太阳、云朵和水波点缀">
+        <circle cx="170" cy="120" r="78" fill="#f7c99a" opacity="0.05"/>
+        <circle cx="170" cy="120" r="46" fill="#f7c99a" opacity="0.06"/>
+        <path d="M26 40l1.6-3.8 1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6z" fill="#cfe3e2" opacity="0.36"/>
+        <path d="M190 26l1.2-2.8 1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2z" fill="#cfe3e2" opacity="0.28"/>
+        <path d="M318 124l1-2.4 1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1z" fill="#cfe3e2" opacity="0.22"/>
+        <!-- 太阳 -->
+        <polygon points="52,32 69,39 76,54 69,69 52,76 35,69 28,54 35,39" fill="#e0804c" opacity="0.92"/>
+        <polygon points="52,40 64,45 70,54 64,63 52,68 40,63 34,54 40,45" fill="#f0a068" opacity="0.88"/>
+        <polygon points="52,32 69,39 52,48 35,39" fill="#f7c99a" opacity="0.78"/>
+        <!-- 云 -->
+        <polygon points="170,42 184,34 204,37 214,45 200,51 178,51" fill="#cfe3e2" opacity="0.16"/>
+        <!-- 100 天日历 -->
+        <g>
+          <rect x="88" y="30" width="52" height="56" rx="6" fill="#f6f2e9" stroke="#cfe3e2" stroke-width="1.4"/>
+          <path d="M88 36 q0-6 6-6 h40 q6 0 6 6 v10 h-52 z" fill="#e0804c"/>
+          <line x1="99" y1="24" x2="99" y2="33" stroke="#123038" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="129" y1="24" x2="129" y2="33" stroke="#123038" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="114" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="700" fill="#123038">100</text>
+          <text x="114" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" letter-spacing="1.4" fill="#3f7d8c">DAYS</text>
+        </g>
+        <!-- CRISPR / DNA 记录纸带（右上） -->
+        <g transform="rotate(-5 256 86)">
+          <rect x="196" y="72" width="126" height="26" rx="5" fill="#fdfbf6" stroke="#cfe3e2" stroke-width="1.4"/>
+          <rect x="203" y="78" width="14" height="14" rx="2" fill="#e0804c"/>
+          <rect x="222" y="78" width="14" height="14" rx="2" fill="#3f7d8c"/>
+          <rect x="241" y="78" width="14" height="14" rx="2" fill="#d9a021"/>
+          <rect x="260" y="78" width="14" height="14" rx="2" fill="#b23a2f"/>
+          <rect x="279" y="78" width="14" height="14" rx="2" fill="#7a5aa0"/>
+          <rect x="298" y="78" width="14" height="14" rx="2" fill="#4f8672"/>
+          <path d="M192 86 q4-4 8 0" fill="none" stroke="#f7c99a" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M324 84 q4-4 8 0" fill="none" stroke="#f7c99a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <path d="M206 108 C196 126 192 144 200 160" fill="none" stroke="#cfe3e2" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.7"/>
+        <path d="M200 160 l-5-6 M200 160 l6-5" fill="none" stroke="#cfe3e2" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <!-- 水面 -->
+        <ellipse cx="170" cy="282" rx="164" ry="19" fill="#1b4b55"/>
+        <ellipse cx="170" cy="278" rx="146" ry="12" fill="#2b6774" opacity="0.85"/>
+        <!-- 小岛 -->
+        <polygon points="24,238 90,198 170,186 250,198 316,238 250,284 90,284" fill="#8a6845"/>
+        <polygon points="24,238 90,198 170,186 170,284 90,284" fill="#9d7a52"/>
+        <polygon points="170,186 250,198 316,238 250,284 170,284" fill="#73543a"/>
+        <polygon points="24,238 90,198 170,186 250,198 316,238 170,250" fill="#5f9a84"/>
+        <polygon points="24,238 90,198 170,186 170,250" fill="#79b199"/>
+        <polygon points="170,186 250,198 316,238 170,250" fill="#4f8672"/>
+        <path d="M24 238 90 198 170 186 250 198 316 238" stroke="#3f7d8c" stroke-width="6" fill="none" stroke-linejoin="round" opacity="0.45"/>
+        <!-- 肠道带（橙色 S 形） -->
+        <path d="M42 238 C68 208 96 198 124 206 C150 214 158 236 186 238 C214 240 228 214 252 212 C276 210 284 228 300 232" fill="none" stroke="#7a3b2e" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" opacity="0.96"/>
+        <path d="M42 238 C68 208 96 198 124 206 C150 214 158 236 186 238 C214 240 228 214 252 212 C276 210 284 228 300 232" fill="none" stroke="#e0804c" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 238 C68 208 96 198 124 206 C150 214 158 236 186 238 C214 240 228 214 252 212 C276 210 284 228 300 232" fill="none" stroke="#f7c99a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+        <g stroke="#c96a3a" stroke-width="1.8" stroke-linecap="round" opacity="0.65">
+          <path d="M58 224 l8 6"/><path d="M78 211 l7 8"/><path d="M106 203 l5 10"/><path d="M136 208 l2 10"/>
+          <path d="M164 225 l-2 10"/><path d="M190 237 l-4 9"/><path d="M218 230 l5 9"/><path d="M244 214 l5 8"/><path d="M272 216 l4 8"/>
+        </g>
+        <!-- 细菌 1（左，奶白） -->
+        <g transform="translate(60 220) rotate(-28)">
+          <path d="M10 0 q8-3 14 0 q6 3 2 6 q-5 3 0 6" fill="none" stroke="#cfe3e2" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <rect x="-10" y="-6" width="22" height="12" rx="6" fill="#f6f2e9" stroke="#3f7d8c" stroke-width="1.4"/>
+          <circle cx="-3" cy="-1" r="1.2" fill="#3f7d8c"/><circle cx="3" cy="2" r="1.2" fill="#e0804c"/>
+        </g>
+        <!-- 细菌 2（中，青色） -->
+        <g transform="translate(142 232) rotate(8)">
+          <path d="M11 0 q8-2 14 1 q5 2 2 5" fill="none" stroke="#cfe3e2" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#3f7d8c" stroke="#123038" stroke-width="1.2"/>
+          <circle cx="-3" cy="-1" r="1.2" fill="#f7c99a"/><circle cx="4" cy="2" r="1.2" fill="#f6f2e9"/>
+        </g>
+        <!-- 细菌 3（右，金色记录员） -->
+        <g transform="translate(260 212) rotate(-12)">
+          <path d="M11 0 q8-3 14 0 q6 3 2 6" fill="none" stroke="#cfe3e2" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#f3d189" stroke="#b4671f" stroke-width="1.3"/>
+          <circle cx="-3" cy="-1" r="1.2" fill="#123038"/><circle cx="4" cy="2" r="1.2" fill="#b23a2f"/>
+          <path d="M-2 -8 q3-7 8-4" fill="none" stroke="#f6f2e9" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+          <polygon points="6,-8 10,-10 11,-6" fill="#f7c99a"/>
+        </g>
+        <!-- 小老鼠（左下） -->
+        <g>
+          <path d="M58 264 C44 260 36 248 40 234 C42 226 48 220 56 218" fill="none" stroke="#5a3f2b" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="60,244 78,236 96,242 104,256 96,268 72,268 60,258" fill="#d9cbb4"/>
+          <polygon points="60,244 78,236 96,242 86,249 66,251" fill="#efe4d2"/>
+          <polygon points="94,244 108,244 118,254 108,262 96,260" fill="#c9b89c"/>
+          <polygon points="100,242 108,230 120,236 116,250" fill="#c9b89c"/>
+          <polygon points="104,240 109,233 116,237 113,245" fill="#e8b7a4"/>
+          <circle cx="111" cy="248" r="1.5" fill="#123038"/>
+          <polygon points="118,254 124,256 118,259" fill="#73543a"/>
+          <line x1="72" y1="266" x2="70" y2="274" stroke="#5a3f2b" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="86" y1="267" x2="87" y2="274" stroke="#5a3f2b" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- 牛奶瓶（左前，暗示乳糖） -->
+        <g>
+          <polygon points="24,252 36,252 38,270 22,270" fill="#f6f2e9" stroke="#cfe3e2" stroke-width="1.2"/>
+          <rect x="25" y="247" width="10" height="5" rx="2" fill="#3f7d8c"/>
+          <rect x="25" y="258" width="12" height="7" rx="1" fill="#f0a068" opacity="0.8"/>
+          <path d="M24 252 h12" stroke="#cfe3e2" stroke-width="1.2"/>
+        </g>
+        <!-- 植物（右后，暗示鼠李糖） -->
+        <g>
+          <path d="M292 244 C288 232 292 222 300 216" fill="none" stroke="#2f7a6a" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="292,238 280,230 286,220 296,228" fill="#4f8672"/>
+          <polygon points="295,232 300,218 310,220 302,234" fill="#79b199"/>
+          <polygon points="286,226 282,214 292,212 294,224" fill="#5f9a84"/>
+        </g>
+        <!-- 前景草丛与小花 -->
+        <g stroke="#4f8672" stroke-width="2" fill="none" opacity="0.9" stroke-linecap="round">
+          <path d="M180 254 C182 247 184 243 187 239"/>
+          <path d="M186 255 C187 250 188 247 190 243"/>
+          <path d="M224 254 C226 247 228 243 231 239"/>
+        </g>
+        <circle cx="187" cy="237" r="2.2" fill="#f7c99a"/>
+        <circle cx="231" cy="237" r="2.1" fill="#e0804c"/>
+        <circle cx="190" cy="241" r="1.7" fill="#f6f2e9" opacity="0.9"/>
+        <!-- 水波 -->
+        <g>
+          <path d="M42 272 q10-6 20 0 t20 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.55"/>
+          <path d="M270 288 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.45"/>
+          <path d="M94 291 q8-5 16 0 t16 0" fill="none" stroke="#cfe3e2" stroke-width="2" opacity="0.35"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#fsw">④ 词汇四步法</a>
+    <a href="#hard">⑤ 长难句</a>
+    <a href="#gist">⑥ 中文总结</a>
+    <a href="#practice">⑦ 学以致用</a>
+    <a href="#further">⑧ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>你的肠道里住着数百种细菌。它们不是“乘客”：你吃下的食物、服用的药物，都会改变它们的活动，而它们的变化又和你的健康密切相关。问题是，我们平时怎么“看见”肠道里发生的事？最常用的粪便检测，只能提供<b>采样那一刻</b>的一张“快照”——就像只看了一眼监控截图，却说不出过去一天发生了什么。</p>
+    <p>2026 年 12 月 27 日，韩国科学技术院（<b>KAIST</b>）宣布，该校工程生物学研究生院的 <b>Sung Sun Yim（林成善）</b>教授团队与美国哥伦比亚大学 <b>Harris H. Wang</b> 教授团队合作，找到了一种让肠道细菌自己做“行车记录仪”的办法：把经历过的环境变化写进 DNA。论文已于 12 月 10 日在线发表于《自然·化学生物学》（<b>Nature Chemical Biology</b>）。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层：从 CRISPR 借来一支“录音笔”。</b>细菌天然有一套免疫系统叫 <b>CRISPR</b>：病毒入侵后，细菌会把病毒 DNA 的一小段存进自己的 CRISPR 阵列，下次再遇到同一种病毒就能认出来。这个“存档”过程由 <b>Cas1 和 Cas2</b> 两种蛋白介导。更妙的是，新片段总被加到已有记录的<b>最前面</b>——于是阵列本身就成了一份按时间排列的“日记”：越靠前越新，越往里面越早。研究者据此提出，把环境信号做成可以写入阵列的片段，就能读出细菌经历过什么。</p>
+    <p><b>第二层：把“录音笔”改得更好用。</b>天然 Cas1–Cas2 的存档效率很低，只有一小部分细菌能留下记录。团队用<b>定向进化</b>（directed evolution）——制造大量蛋白变体、再挑出最能“存档”的版本——改造了这对蛋白。改造后的蛋白记录的 DNA 片段约为原来的 <b>5 倍</b>，成功记录的细菌比例从 <b>12% 提高到 62%</b>（以上为新闻稿口径）；包括大肠杆菌、克雷伯菌在内的 <b>6 种</b>肠道相关菌株都有效。他们把这套系统进一步优化为 <b>TRACE2.1</b>，并给细菌装上能感知不同饮食信号的“传感器”。</p>
+    <p><b>第三层：给小鼠吃不同东西，再看 DNA 里留下什么。</b>小鼠分别摄入<b>乳糖</b>（牛奶里的糖）、<b>鼠李糖</b>（植物里的糖）或<b>高脂饮食</b>。收集粪便、分析 CRISPR 阵列后，出现了与饮食对应的不同 DNA 记录模式——研究者可以<b>回溯性地</b>说出细菌曾对哪种饮食成分作出反应。另一方面，细菌每次分裂，DNA 记录会传给后代；这些不断累积的阵列就像<b>“活条形码”</b>。在抗生素处理过的小鼠肠道里，团队追踪了 <b>100 天</b>的细菌谱系，看到某些谱系先迅速扩张、随后又消失，还发现与 DNA 修复、细菌运动、耐酸相关的基因突变似乎带来生存优势。</p>
+    <p><b>第四层：能做什么，还不能做什么。</b>这项技术只需要<b>粪便样本</b>，不用往肠道插管，也不用处死实验动物，适合长期反复取样。它未来可能帮助研究者理解“为什么同一顿饭、同一种药，不同人反应不同”，以及寻找疾病出现之前肠道里的早期变化。但新闻稿最后说得很清楚：<b>目前只在小鼠身上验证过</b>，应用到人类之前还需要进一步研究，包括安全性评估。论文也提醒，实验前用抗生素处理小鼠本身会扰动肠道菌群，而且“记录员”是经过工程改造的特定细菌，不是所有天然肠道菌都会自动写日记。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一、把“记忆”变成了看得见的 DNA。</b>把病毒免疫系统改造成“录音笔”，再用颜色各异的 DNA 片段记录“吃过什么、什么时候发生”，这个想法既硬核又直观：原来“日记”不一定要写在纸上，也可以写进一小段 DNA。</p>
+    <p><b>二、六级/考研的高频话题。</b>肠道菌群、CRISPR、基因编辑、动物实验、科学伦理与“小鼠到人”的距离，都是阅读和写作常客；文章“问题 → 灵感 → 改造 → 验证 → 边界”的结构，本身就是一篇标准的科学说明文。</p>
+    <p><b>三、数字与边界都重要。</b>5 倍、12%→62%、6 种菌株、100 天、3 种饮食信号——这些数字能回答“有多大用”；而“只在小鼠”“要安全性评估”“需要抗生素预处理”则提醒我们：科学新闻里的 <b>could</b>（可能）和 <b>has been shown</b>（已证明）不是一回事。</p>
+    <p><b>四、词根很能打。</b>cumulative（cumul 堆）、incorporate（corp 身体）、mediate（medi 中间）、chronological（chron 时间）、genome（gen 出生）——五个词各带一串六级/考研词汇；再加上 lineage、inherit、snapshot、retrospectively，都是阅读里“看得懂、写不出”的高频词。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果肠道里有一本“日记”，你最想让它记录什么：吃了什么、吃过药、睡得好不好，还是情绪变化？为什么？</li>
+        <li>除了“此刻拍一张照片”，我们还能怎样知道“过去发生过什么”？想一想树的年轮、冰芯、手机屏幕使用时间、银行流水……它们的“记录”各有什么优点和盲区？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Hundreds of bacterial species inhabit the human gut. These microorganisms respond to the foods we eat and the medications we take, playing an important role in human health. Conventional fecal analysis, however, provides primarily a snapshot of the gut at the time of sample collection, making it difficult to determine what happened between sampling points. The new technology overcomes this limitation by preserving a cumulative record of changes over time.</p>
+      <div class="zh-trans" id="zh-p1" hidden>数百种细菌栖息在人的肠道里。这些微生物会回应我们吃下的食物和服用的药物，在人体健康中扮演重要角色。然而，传统的粪便分析主要只提供采样那一刻肠道的“快照”，让人很难判断两次采样之间发生了什么。新技术通过保存随时间累积的变化记录，克服了这一限制。</div>
+      <div class="notes"><span class="note"><b>Hundreds of bacterial species inhabit the human gut.</b> 数百种细菌栖息在人的肠道里（inhabit 栖息于、居住于；bacterial species 细菌种类）</span><span class="note"><b>provides primarily a snapshot of the gut at the time of sample collection</b> 主要只提供采样那一刻肠道的“快照”（primarily 主要地；snapshot 快照；sample collection 样本采集）</span><span class="note"><b>preserving a cumulative record of changes over time</b> 保存随时间累积的变化记录（preserve 保存、保留；cumulative 累积的；over time 随着时间推移）</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">The researchers drew inspiration from CRISPR, a natural immune system that bacteria use to defend themselves against previously encountered viruses. When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome, enabling it to recognize the same virus during subsequent infections. This process is mediated by two proteins known as Cas1 and Cas2. New DNA fragments are added to the beginning of the existing record, allowing researchers to reconstruct the chronological order of events by analyzing the recorded DNA sequences.</p>
+      <div class="zh-trans" id="zh-p2" hidden>研究者的灵感来自 CRISPR——细菌用来防御曾遇到过的病毒的一种天然免疫系统。当病毒感染细菌时，细菌可以把病毒 DNA 的片段纳入自己的基因组，从而在之后再次感染时认出同一种病毒。这一过程由两种蛋白质 Cas1 和 Cas2 介导。新的 DNA 片段被加到已有记录的最前面，因此研究者只要分析记录下来的 DNA 序列，就能重建事件发生的先后顺序。</div>
+      <div class="notes"><span class="note"><b>incorporate fragments of viral DNA into its own genome, enabling it to recognize the same virus during subsequent infections</b> 把病毒 DNA 片段纳入自己的基因组，从而在后续感染中认出同一种病毒（incorporate...into 把……纳入；fragment 片段；genome 基因组；enable sb to do 使……能够；subsequent 随后的）</span><span class="note"><b>This process is mediated by two proteins known as Cas1 and Cas2.</b> 这一过程由两种名为 Cas1 和 Cas2 的蛋白质介导（mediate 介导、调解；known as 被称为；protein 蛋白质）</span><span class="note"><b>reconstruct the chronological order of events by analyzing the recorded DNA sequences</b> 通过分析记录下来的 DNA 序列，重建事件的时间顺序（reconstruct 重建；chronological 按时间顺序的；analyze 分析；sequence 序列）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The team then conducted experiments in mice to determine whether the technology could capture diet-related changes in the gut. The mice received lactose, a sugar found in milk; rhamnose, a sugar found in plants; or a high-fat diet. Subsequent analysis of fecal samples revealed distinct DNA recording patterns depending on what the mice had consumed. These findings demonstrated that researchers could retrospectively identify the dietary components to which gut bacteria had responded.</p>
+      <div class="zh-trans" id="zh-p3" hidden>随后，团队在小鼠身上做实验，看这项技术能否捕捉肠道里与饮食相关的变化。小鼠分别摄入乳糖（牛奶中的一种糖）、鼠李糖（植物中的一种糖）或高脂饮食。对粪便样本的后续分析显示出不同的 DNA 记录模式，取决于小鼠吃了什么。这些结果表明，研究者可以回溯性地识别出肠道细菌曾对哪些饮食成分作出反应。</div>
+      <div class="notes"><span class="note"><b>lactose, a sugar found in milk; rhamnose, a sugar found in plants</b> 乳糖（牛奶中的糖）；鼠李糖（植物中的糖）（lactose 乳糖；rhamnose 鼠李糖；found in 存在于）</span><span class="note"><b>revealed distinct DNA recording patterns depending on what the mice had consumed</b> 显示出不同的 DNA 记录模式，取决于小鼠吃了什么（reveal 显示；distinct 明显不同的；pattern 模式；depending on 取决于；consume 摄入、吃）</span><span class="note"><b>retrospectively identify the dietary components to which gut bacteria had responded</b> 回溯性地识别肠道细菌曾对哪些饮食成分作出反应（retrospectively 回溯地；identify 识别；dietary 饮食的；component 成分；respond to 对……作出反应）</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">To achieve this, the researchers used the accumulated DNA records as “living barcodes” to identify individual bacterial lineages. When a bacterium divides, its existing DNA records are inherited by its descendants. By comparing these records across bacterial cells, researchers can reconstruct their ancestral relationships. Over a 100-day period, the researchers tracked bacterial lineages in the guts of antibiotic-treated mice and repeatedly observed the rapid expansion and subsequent disappearance of specific lineages.</p>
+      <div class="zh-trans" id="zh-p4" hidden>为了实现这一点，研究者把累积的 DNA 记录当作“活条形码”，用来识别一个个细菌谱系。细菌分裂时，它已有的 DNA 记录会遗传给后代。通过比较不同细菌细胞里的记录，研究者可以重建它们之间的祖先关系。在 100 天的时间里，研究者追踪了抗生素处理过的小鼠肠道中的细菌谱系，并多次观察到特定谱系迅速扩张、随后又消失。</div>
+      <div class="notes"><span class="note"><b>used the accumulated DNA records as "living barcodes" to identify individual bacterial lineages</b> 把累积的 DNA 记录当作“活条形码”，识别一个个细菌谱系（accumulated 累积的；barcode 条形码；living 活的、持续更新的；lineage 谱系、世系）</span><span class="note"><b>its existing DNA records are inherited by its descendants</b> 它已有的 DNA 记录会遗传给后代（existing 现有的；inherit 继承、经遗传获得；descendant 后代；ancestral 祖先的）</span><span class="note"><b>Over a 100-day period, the researchers tracked bacterial lineages in the guts of antibiotic-treated mice</b> 在 100 天的时间里，研究者追踪了抗生素处理过的小鼠肠道中的细菌谱系（over a … period 在……期间；track 追踪；antibiotic-treated 经抗生素处理的）</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">To date, the technology has been tested only in mice. Further research, including safety assessments, will be necessary before it can be applied to humans.</p>
+      <div class="zh-trans" id="zh-p5" hidden>到目前为止，这项技术只在小鼠身上测试过。在应用于人类之前，还需要进一步研究，包括安全性评估。</div>
+      <div class="notes"><span class="note"><b>To date, the technology has been tested only in mice.</b> 到目前为止，这项技术只在小鼠身上测试过（to date 到目前为止；test 测试）</span><span class="note"><b>including safety assessments, will be necessary before it can be applied to humans</b> 包括安全性评估；在应用于人类之前是必要的（assessment 评估；necessary 必要的；be applied to 应用于）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">inhabit</td><td class="ph">/ɪnˈhæbɪt/</td><td class="pos">v.</td><td>栖息于；居住于</td><td class="ex">Hundreds of bacterial species inhabit the human gut.</td></tr>
+        <tr><td class="vw">microorganism</td><td class="ph">/ˌmaɪkrəʊˈɔːɡənɪzəm/</td><td class="pos">n.</td><td>微生物</td><td class="ex">These microorganisms respond to the foods we eat and the medications we take, playing an important role in human health.</td></tr>
+        <tr><td class="vw">snapshot</td><td class="ph">/ˈsnæpʃɒt/</td><td class="pos">n.</td><td>快照；简要印象</td><td class="ex">Conventional fecal analysis, however, provides primarily a snapshot of the gut at the time of sample collection, making it difficult to determine what happened between sampling points.</td></tr>
+        <tr><td class="vw">cumulative</td><td class="ph">/ˈkjuːmjələtɪv/</td><td class="pos">adj.</td><td>累积的；渐增的；累计的</td><td class="ex">The new technology overcomes this limitation by preserving a cumulative record of changes over time.</td></tr>
+        <tr><td class="vw">encounter</td><td class="ph">/ɪnˈkaʊntə(r)/</td><td class="pos">v.</td><td>遇到；遭遇</td><td class="ex">The researchers drew inspiration from CRISPR, a natural immune system that bacteria use to defend themselves against previously encountered viruses.</td></tr>
+        <tr><td class="vw">incorporate</td><td class="ph">/ɪnˈkɔːpəreɪt/</td><td class="pos">v.</td><td>纳入；并入；包含</td><td class="ex">When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome, enabling it to recognize the same virus during subsequent infections.</td></tr>
+        <tr><td class="vw">genome</td><td class="ph">/ˈdʒiːnəʊm/</td><td class="pos">n.</td><td>基因组；染色体组</td><td class="ex">When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome, enabling it to recognize the same virus during subsequent infections.</td></tr>
+        <tr><td class="vw">mediate</td><td class="ph">/ˈmiːdieɪt/</td><td class="pos">v.</td><td>介导；调解；斡旋</td><td class="ex">This process is mediated by two proteins known as Cas1 and Cas2.</td></tr>
+        <tr><td class="vw">reconstruct</td><td class="ph">/ˌriːkənˈstrʌkt/</td><td class="pos">v.</td><td>重建；重构；再现</td><td class="ex">New DNA fragments are added to the beginning of the existing record, allowing researchers to reconstruct the chronological order of events by analyzing the recorded DNA sequences.</td></tr>
+        <tr><td class="vw">chronological</td><td class="ph">/ˌkrɒnəˈlɒdʒɪkl/</td><td class="pos">adj.</td><td>按时间顺序的；年代学的</td><td class="ex">New DNA fragments are added to the beginning of the existing record, allowing researchers to reconstruct the chronological order of events by analyzing the recorded DNA sequences.</td></tr>
+        <tr><td class="vw">distinct</td><td class="ph">/dɪˈstɪŋkt/</td><td class="pos">adj.</td><td>明显不同的；独特的；清楚的</td><td class="ex">Subsequent analysis of fecal samples revealed distinct DNA recording patterns depending on what the mice had consumed.</td></tr>
+        <tr><td class="vw">retrospectively</td><td class="ph">/ˌretrəˈspektɪvli/</td><td class="pos">adv.</td><td>回顾地；追溯地；回溯性地</td><td class="ex">These findings demonstrated that researchers could retrospectively identify the dietary components to which gut bacteria had responded.</td></tr>
+        <tr><td class="vw">component</td><td class="ph">/kəmˈpəʊnənt/</td><td class="pos">n.</td><td>成分；组成部分；部件</td><td class="ex">These findings demonstrated that researchers could retrospectively identify the dietary components to which gut bacteria had responded.</td></tr>
+        <tr><td class="vw">lineage</td><td class="ph">/ˈlɪniɪdʒ/</td><td class="pos">n.</td><td>谱系；世系；血统</td><td class="ex">To achieve this, the researchers used the accumulated DNA records as "living barcodes" to identify individual bacterial lineages.</td></tr>
+        <tr><td class="vw">inherit</td><td class="ph">/ɪnˈherɪt/</td><td class="pos">v.</td><td>继承；经遗传获得</td><td class="ex">When a bacterium divides, its existing DNA records are inherited by its descendants.</td></tr>
+        <tr><td class="vw">assessment</td><td class="ph">/əˈsesmənt/</td><td class="pos">n.</td><td>评估；评价；估价</td><td class="ex">Further research, including safety assessments, will be necessary before it can be applied to humans.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 词汇四步法 ===== -->
+  <section class="block" id="fsw">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">词汇四步法</span>
+      <span class="sec-rule"></span>
+    </div>
+    <p class="fw-lead">从本期词表里挑出词根最丰富的 5 个词，按「构词 → 词源 → 词义 → 辨析」四步拆开看。读图顺序：词根 → 分枝 → 单词卡片；拆解行里 <span class="k-pre">棕色</span> 是前缀，<span class="k-rt">红色</span> 是词根，<span class="k-suf">紫色</span> 是后缀，今天学的词用金色卡片标出。</p>
+
+  <article class="fw" id="fw-cumulative">
+    <h3 class="fw-h"><span class="fw-w">1. cumulative</span><span class="fw-ph">/ˈkjuːmjələtɪv/</span><span class="fw-pos">adj.</span><span class="fw-zh">累积的；渐增的；累计的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">cumul</span>（堆，拉丁 cumulus“堆”）＋ <span class="k-suf">-ative</span>（形容词后缀，……的）。字面义：一堆一堆堆起来的 → 累积的；渐增的；累计的。</p><div class="wt"><div class="wt-root"><b>拉丁 cumulus · 堆、堆积 ｜ 词干 cumul-</b><span>heap —— 一点一点堆起来，就成 cumulative record</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>cumul- · 堆起来（动词）</b><span>ac- 向 · -ate 动词 · -ation 名词 · -ative …的</span></div>
+<div class="wt-card"><div class="wt-cw">accumulate</div><div class="wt-bd"><span class="k-pre">ac-</span>（ad- 向）＋ <span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">往一堆上再堆 → 积累；积聚；增加</div></div>
+<div class="wt-card"><div class="wt-cw">accumulation</div><div class="wt-bd"><span class="k-pre">ac-</span>（向）＋ <span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">堆积；积累；堆积物</div></div>
+<div class="wt-card"><div class="wt-cw">accumulative</div><div class="wt-bd"><span class="k-pre">ac-</span>（向）＋ <span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ative</span>（…的）</div><div class="wt-m">累积的；积聚的（= cumulative，较少用）</div></div>
+<div class="wt-card"><div class="wt-cw">accumulator</div><div class="wt-bd"><span class="k-pre">ac-</span>（向）＋ <span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ator</span>（人或物）</div><div class="wt-m">积累者；蓄电池；累加器</div></div>
+<div class="wt-note"><b>词根画面</b><span>accumulate 是“往一堆上再堆” → 积累</span><span>accumulation 名词 → 积累；accumulator 蓄电池/累加器</span><span>accumulate evidence 搜集证据；accumulate wealth 积累财富</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>cumul- · 越堆越多（形容词）</b><span>cumul 堆 · -ative …的 · -ly 副词 · effect 效应</span></div>
+<div class="wt-card hi"><div class="wt-cw">cumulative <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ative</span>（…的）</div><div class="wt-m">一堆堆累加起来 → 累积的；渐增的；累计的（原文 cumulative record）</div></div>
+<div class="wt-card"><div class="wt-cw">cumulatively</div><div class="wt-bd"><span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ative</span>（…的）＋ <span class="k-suf">-ly</span>（副词）</div><div class="wt-m">累积地；累计地；渐增地</div></div>
+<div class="wt-card"><div class="wt-cw">cumulative effect</div><div class="wt-bd"><span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ative</span>（…的）＋ effect（效应）</div><div class="wt-m">累积效应（一次次小影响叠加成大结果）</div></div>
+<div class="wt-card"><div class="wt-cw">cumulative risk</div><div class="wt-bd"><span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-ative</span>（…的）＋ risk（风险）</div><div class="wt-m">累积风险（随暴露次数/时间累加的风险）</div></div>
+<div class="wt-note"><b>搭配</b><span>cumulative record 累积记录（原文）</span><span>cumulative effect 累积效应；cumulative risk 累积风险</span><span>cumulative total 累计总数；cumulative dose 累积剂量</span><span>cumulatively 副词：Cumulatively, the small delays added up to a week.</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>cumul- · 堆成一团云</b><span>cumulus 堆 · -form 形状 · cloud 云</span></div>
+<div class="wt-card"><div class="wt-cw">cumulus</div><div class="wt-bd">拉丁 <span class="k-rt">cumulus</span>（堆、堆积）</div><div class="wt-m">积云（一堆堆像棉花糖的云）</div></div>
+<div class="wt-card"><div class="wt-cw">cumulus cloud</div><div class="wt-bd">拉丁 <span class="k-rt">cumulus</span>（堆）＋ cloud（云）</div><div class="wt-m">积云（气象学：heap cloud，堆状云）</div></div>
+<div class="wt-card"><div class="wt-cw">cumuliform</div><div class="wt-bd"><span class="k-rt">cumul</span>（堆）＋ <span class="k-suf">-form</span>（形状）</div><div class="wt-m">积云状的；堆状的（气象术语）</div></div>
+<div class="wt-note"><b>彩蛋</b><span>cumulus 在拉丁语里就是“堆” → 积云</span><span>cumulus cloud 是“堆起来的云”；stratus 是“层云”；cirrus 是“卷云”</span><span>注意：cumulus 是名词，cumulous 是形容词“积云的”，别混用</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · heap（堆）与 pile up（堆起来）。</b>拉丁语 cumulus 就是“堆、小堆”，动词 cumulare 是“堆起来、堆积”。c. 1600 年英语从拉丁 cumulatus（cumulare 的过去分词）借来形容词 cumulative，字面意思“堆起来的、叠加起来的”。</p><p><b>历史演变。</b>cumulative 最早用于“由若干部分累加形成的”，后来进入统计、法律、金融和医学：cumulative total 累计总数、cumulative evidence 累积证据、cumulative preferred shares 累积优先股、cumulative dose 累积剂量。气象里的 cumulus（积云，1803 年起用于云名）来自同一个“堆”的意象：一团团堆起来的云。<b>科学/文化彩蛋：</b>原文的 <b>cumulative record</b> 指“随时间一点点累积下来的记录”，和 snapshot（快照）正好相对；cumulative 强调“越堆越多的总量”，accumulated 则更像“已经被收集起来的那一堆”。写作里说 cumulative effect，常用来讲“小习惯天天叠加，最后变成大影响”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>increasing or growing by adding one thing after another; total after successive additions.</p><p><b>基本义 → 衍生义。</b>基本义：堆起来的 → ① 记录/数据逐次累加：cumulative record 累积记录（原文）；② 效应/风险越积越大：cumulative effect / risk / damage；③ 统计上的累计：cumulative total / frequency / score；④ 法律/金融：cumulative sentence（合并计算刑期）、cumulative preferred stock（累积优先股）；⑤ 派生 accumulate（v. 积累）、accumulation（n. 积累）、cumulative（adj.）。</p><ul class="fw-ex"><li>...preserving a cumulative record of changes over time.<span>原文：……保存随时间累积的变化记录。</span></li><li>The cumulative effect of small sleep losses can be serious.<span>每天少睡一点，累积起来的影响可能很严重。</span></li><li>The report gives cumulative figures for the past ten years.<span>这份报告给出了过去十年的累计数字。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>accumulated（已积累的，强调动作完成后的结果）；aggregate（总计的，偏统计汇总）；collective（集体的/共同的，不强调时间累加）；progressive（逐步加重的，强调过程递增）；incremental（增量的，一小步一小步的）。</p><p><b>反义 · </b>single（单次的）；one-off（一次性的）；instantaneous（瞬间的）；decreasing（递减的）；non-cumulative（非累积的，金融术语）。</p><p><b>形近 / 易混 · </b><b>cumulative</b>（adj. 累积的）vs. <b>accumulate</b>（v. 积累）vs. <b>accumulation</b>（n. 积累）vs. <b>accumulative</b>（adj. 累积的，较少用）vs. <b>cumulus</b>（n. 积云）vs. <b>cumulous</b>（adj. 积云的）。tip：cumul- = heap（堆）；cumulative 只有一个 c、一个 m，accumulate 有双 c、双 m；记住“堆起来”的 cumulus 就不会拼错。</p></div>
+  </article>
+
+  <article class="fw" id="fw-incorporate">
+    <h3 class="fw-h"><span class="fw-w">2. incorporate</span><span class="fw-ph">/ɪnˈkɔːpəreɪt/</span><span class="fw-pos">v.</span><span class="fw-zh">纳入；并入；包含；成立公司</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">corpor</span>（身体，拉丁 corpus“身体”）＋ <span class="k-suf">-ate</span>（动词后缀，使……）。字面义：把……放进一个身体里 → 纳入；并入；包含。</p><div class="wt"><div class="wt-root"><b>拉丁 corpus / corporis · 身体 ｜ 词干 corp- / corpor-</b><span>body —— 把零散的东西装进同一个“身体”</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>corp- · 身体 / 尸体</b><span>corp 身体 · -se 名词 · -ulent 多…的 · -al …的</span></div>
+<div class="wt-card"><div class="wt-cw">corpse</div><div class="wt-bd">拉丁 <span class="k-rt">corpus</span>（身体）→ 古法语 cors → corpse</div><div class="wt-m">（尤其指人的）尸体</div></div>
+<div class="wt-card"><div class="wt-cw">corpulent</div><div class="wt-bd"><span class="k-rt">corp</span>（身体）＋ <span class="k-suf">-ulent</span>（多……的）</div><div class="wt-m">脂肪多的 → 肥胖的；臃肿的</div></div>
+<div class="wt-card"><div class="wt-cw">corporal</div><div class="wt-bd"><span class="k-rt">corpor</span>（身体）＋ <span class="k-suf">-al</span>（……的）</div><div class="wt-m">肉体的；身体的（corporal punishment 体罚）</div></div>
+<div class="wt-card"><div class="wt-cw">corporeal</div><div class="wt-bd"><span class="k-rt">corpor</span>（身体）＋ <span class="k-suf">-eal</span>（……的）</div><div class="wt-m">肉体的；物质的（与精神相对）</div></div>
+<div class="wt-note"><b>词根画面</b><span>corpse = 死去的身体 → 尸体</span><span>corpulent = 身体里“堆满”脂肪 → 肥胖的</span><span>corporal = 身体的；corporal punishment 体罚</span><span>corporeal = 肉体的、物质的；与 spiritual 相对</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>corpor- · 一群人的“身体”</b><span>corpor 团体 · -ation 组织 · -ate …的 · corps 军团</span></div>
+<div class="wt-card"><div class="wt-cw">corporation</div><div class="wt-bd"><span class="k-rt">corpor</span>（团体）＋ <span class="k-suf">-ation</span>（组织、机构）</div><div class="wt-m">一群人结成的法人团体 → 公司；大企业</div></div>
+<div class="wt-card"><div class="wt-cw">corporate</div><div class="wt-bd"><span class="k-rt">corpor</span>（团体）＋ <span class="k-suf">-ate</span>（…的）</div><div class="wt-m">公司的；法人的；共同的（corporate culture 企业文化）</div></div>
+<div class="wt-card"><div class="wt-cw">corps</div><div class="wt-bd">法语 <span class="k-rt">corps</span>（身体；团体）</div><div class="wt-m">军团；兵种；（同行业的）团体（press corps 记者团）</div></div>
+<div class="wt-card"><div class="wt-cw">corporatism</div><div class="wt-bd"><span class="k-rt">corpor</span>（团体）＋ <span class="k-suf">-ism</span>（主义）</div><div class="wt-m">社团主义；法团主义（政治/经济术语）</div></div>
+<div class="wt-note"><b>用法提示</b><span>corporation = 法人公司；corporate = 公司的、共同的</span><span>corps 读 /kɔː(r)/，单复数同形；a corps of engineers 工程兵部队</span><span>corporatism 是“按行业团体组织社会”的主义，不是“公司主义”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>in- + corpor- · 装进身体里</b><span>in- 进入 · -ate 动词 · -ion 名词 · -ed 已…的</span></div>
+<div class="wt-card hi"><div class="wt-cw">incorporate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">corpor</span>（身体）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">放进一个整体里 → 纳入；并入；包含（原文 incorporate...into）</div></div>
+<div class="wt-card"><div class="wt-cw">incorporation</div><div class="wt-bd"><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">corpor</span>（身体）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">纳入；合并；公司注册</div></div>
+<div class="wt-card"><div class="wt-cw">incorporated</div><div class="wt-bd"><span class="k-pre">in-</span>（进入）＋ <span class="k-rt">corpor</span>（身体）＋ <span class="k-suf">-ate</span>＋ <span class="k-suf">-ed</span></div><div class="wt-m">已注册为法人公司的（公司名后的 Inc.）</div></div>
+<div class="wt-note"><b>搭配</b><span>incorporate A into B 把 A 纳入 B（原文 incorporate fragments into its genome）</span><span>incorporate feedback 采纳反馈；incorporate features 包含功能</span><span>incorporate a company 注册成立公司；incorporated company 法人公司</span><span>公司名后的 Inc. 就是 Incorporated（美式）；Ltd. 是英式有限公司</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · body（身体）与 put in（放进去）。</b>拉丁语 corpus 是“身体”，也指“整体、团体”；incorporare 由 in-“进入”＋ corporare“使成为一个身体”构成。15 世纪初英语借入，最初意思是“把某物放进一个整体、使之合为一体”。</p><p><b>历史演变。</b>incorporate 的“纳入”义一直保留到今天：incorporate A into B 就是把 A 并进 B 这个整体。另一条线是“组成法人团体”：中世纪欧洲的城市、行会、大学常被称作 corporatio（一群人组成的“团体身体”），后来 corporation 专指“公司、法人”。<b>文化/法律彩蛋：</b>美国公司名后的 <b>Inc.</b> 是 incorporated 的缩写，意思是“已注册为法人公司”；<b>corpus</b> 在语言学里指“语料库”，字面也是“一个文本的身体”；<b>habeas corpus</b>（人身保护令）字面是“你要交出这个人的身体”，是英美法里保护人身自由的重要令状。原文 <b>incorporate fragments of viral DNA into its own genome</b> 用的正是“把……并入……”的动词用法，不是“成立公司”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to include or combine something as part of a larger whole; to legally form a company.</p><p><b>基本义 → 衍生义。</b>基本义：放进一个身体里 → ① 把……纳入/并入：incorporate A into B（原文）；② 包含、体现：incorporate ideas / suggestions / features；③ 混合、掺入：incorporate air into the soil；④ 组成公司、法人：incorporate a business；⑤ 派生 incorporation（纳入；公司注册）、incorporated（Inc.）、corporate、corporation、corpse、corpulent。</p><ul class="fw-ex"><li>When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome.<span>原文：当病毒感染细菌时，细菌可以把病毒 DNA 的片段纳入自己的基因组。</span></li><li>The new plan incorporates suggestions from students and teachers.<span>新方案采纳了师生们的建议。</span></li><li>The company was incorporated in 2010.<span>这家公司于 2010 年注册成立。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>include（包含，最通用）；integrate（整合，强调成为整体并协调运作）；absorb（吸收，强调吞并消化）；merge（合并，偏机构/公司）；embody（体现，偏抽象理念）。</p><p><b>反义 · </b>exclude（排除）；omit（省略）；remove（移除）；separate（分离）；extract（提取）。</p><p><b>形近 / 易混 · </b><b>incorporate</b>（v. 纳入）vs. <b>corporate</b>（adj. 公司的；共同的）vs. <b>corporation</b>（n. 公司）vs. <b>corps</b>（n. 军团；团队，读 /kɔː(r)/）vs. <b>corpse</b>（n. 尸体，读 /kɔːps/）vs. <b>corpus</b>（n. 文集；语料库）。tip：in-（进入）＋ corpor（body）＋ -ate → 放进同一个“身体”里；公司也是由一群人组成的“法人身体”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-mediate">
+    <h3 class="fw-h"><span class="fw-w">3. mediate</span><span class="fw-ph">/ˈmiːdieɪt/</span><span class="fw-pos">v.</span><span class="fw-zh">介导；调解；斡旋</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">medi</span>（中间，拉丁 medius“中间的”）＋ <span class="k-suf">-ate</span>（动词后缀，使……）。字面义：使处在中间 → 调解；斡旋；（生物学）介导。</p><div class="wt"><div class="wt-root"><b>拉丁 medius · 中间的 ｜ 词干 medi-</b><span>middle —— 站在中间，把两边连起来 / 隔开</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>medi- · 站在中间调解</b><span>medi 中间 · -ate 动词 · -ation 名词 · -ator 人/物</span></div>
+<div class="wt-card hi"><div class="wt-cw">mediate <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">站在中间 → 调解；斡旋；介导（原文 is mediated by）</div></div>
+<div class="wt-card"><div class="wt-cw">mediation</div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">调解；仲裁；介导（过程）</div></div>
+<div class="wt-card"><div class="wt-cw">mediator</div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ator</span>（人或物）</div><div class="wt-m">调解人；中介物；（生物）介导物</div></div>
+<div class="wt-note"><b>搭配</b><span>mediate a dispute 调解纠纷；mediate between A and B 在 A 与 B 之间斡旋</span><span>be mediated by 由……介导（原文 This process is mediated by two proteins）</span><span>mediation 调解；mediator 调解人/介导物</span><span>注意：生物语境里的 mediate 不是“劝架”，而是“充当中间环节促成”</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>inter- / im- · 中间的位置</b><span>inter- 之间 · im- 不 · -ate …的/名词 · -ary 人/物</span></div>
+<div class="wt-card"><div class="wt-cw">intermediate</div><div class="wt-bd"><span class="k-pre">inter-</span>（在……之间）＋ <span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ate</span>（…的）</div><div class="wt-m">中间的；中级的；n. 中间物（intermediate level 中级）</div></div>
+<div class="wt-card"><div class="wt-cw">intermediary</div><div class="wt-bd"><span class="k-pre">inter-</span>（之间）＋ <span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ary</span>（人/物）</div><div class="wt-m">中间人；中介机构；adj. 中介的</div></div>
+<div class="wt-card"><div class="wt-cw">immediate</div><div class="wt-bd"><span class="k-pre">im-</span>（不）＋ <span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-ate</span>（…的）</div><div class="wt-m">没有中间间隔的 → 立即的；直接的（immediate feedback）</div></div>
+<div class="wt-note"><b>词根彩蛋</b><span>immediate = im-（不）＋ medi（中间）→ 中间没有间隔 → 立即的</span><span>intermediate = 在两者之间 → 中间的；intermediary = 中间人</span><span>immediate family 直系亲属（中间没有隔一代）不是“立即家庭”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>medi- · 中间物 / 中间时代</b><span>medium 媒介 · media 复数 · -eval 时代 · Mediterranean 地中海</span></div>
+<div class="wt-card"><div class="wt-cw">medium</div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-um</span>（名词）</div><div class="wt-m">中间物 → 媒介；介质；手段；adj. 中等的</div></div>
+<div class="wt-card"><div class="wt-cw">media</div><div class="wt-bd">拉丁 <span class="k-rt">medium</span> 的复数</div><div class="wt-m">媒体；传播媒介（the media 大众媒体）</div></div>
+<div class="wt-card"><div class="wt-cw">medieval</div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-eval</span>（时代，aevum）</div><div class="wt-m">中间时代的 → 中世纪的（约 5—15 世纪）</div></div>
+<div class="wt-card"><div class="wt-cw">Mediterranean</div><div class="wt-bd"><span class="k-rt">medi</span>（中间）＋ <span class="k-suf">-terranean</span>（土地的）</div><div class="wt-m">陆地中间的海 → 地中海；地中海的</div></div>
+<div class="wt-note"><b>文化彩蛋</b><span>medium 的复数是 media（大众媒体）；但 medium 也指“灵媒”</span><span>medieval = 中间的世纪 → 中世纪；拉丁 aevum = age</span><span>Mediterranean = 地球中间的海 → 地中海</span><span>immediate / intermediate / intermediary 都藏着 medi“中间”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · middle（中间）与 between（在……之间）。</b>拉丁语 medius 是“中间的”；动词 mediare 是“处在中间、居中调停”。16 世纪英语借来 mediate，最早的意思是“居中、调和”，后来扩展为“调解争端”和“充当中间媒介”。</p><p><b>历史演变。</b>mediate 的两条线一直并行：一条是人际/政治上的“调解、斡旋”（mediate a dispute, mediate between two sides）；另一条是“作为中间物促成某事”，进入科学后变成高频被动结构 <b>be mediated by</b>——例如“这一效应由某种激素介导”“这一过程由 Cas1 和 Cas2 介导”。<b>科学/文化彩蛋：</b>同根词里藏着很多日常词：immediate 是 im-“不”＋ medi“中间”→ 中间没有间隔 → 立即的、直接的；intermediate 是“在两者之间”→ 中间的；medium 是“中间物”→ 媒介/介质；media 是 medium 的复数 → 媒体；medieval 是“中间的世纪”→ 中世纪；Mediterranean 是“陆地中间的海”→ 地中海。原文 <b>This process is mediated by two proteins known as Cas1 and Cas2</b> 里的 mediated 不是“被调解”，而是“以这两种蛋白为中间环节来完成”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>to try to end a disagreement between two people or groups; to be the means or agency by which a process or effect is achieved.</p><p><b>基本义 → 衍生义。</b>基本义：处在中间 → ① 调解、斡旋：mediate a dispute / mediate between A and B；② 起中间作用、促成：mediate trade / contact；③ 生物化学：介导：a receptor-mediated process；The effect is mediated by a hormone.（原文的被动用法）；④ 派生 mediation（调解；介导）、mediator（调解人；介导物）、immediate、intermediate、medium、media。</p><ul class="fw-ex"><li>This process is mediated by two proteins known as Cas1 and Cas2.<span>原文：这一过程由两种名为 Cas1 和 Cas2 的蛋白质介导。</span></li><li>The United Nations tried to mediate between the two sides.<span>联合国试图在双方之间斡旋。</span></li><li>The effect of the drug is mediated by a hormone in the blood.<span>这种药的作用是由血液中的一种激素介导的。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>intervene（介入、干预，直接插手）；arbitrate（仲裁，第三方作裁决）；negotiate（谈判，当事方直接谈）；facilitate（促进、使便利，不强调中立）；transmit（传递、传导，偏信号/疾病）。</p><p><b>反义 · </b>obstruct（阻挠）；block（阻断）；ignore（忽视）；neglect（不管）；confront（直接对抗）。</p><p><b>形近 / 易混 · </b><b>mediate</b>（v. 调解；介导）vs. <b>meditate</b>（v. 冥想；沉思——多一个 t！）vs. <b>medium</b>（n. 媒介）vs. <b>media</b>（复数；媒体）vs. <b>immediate</b>（adj. 立即的）vs. <b>intermediate</b>（adj. 中间的）。tip：mediate 和 meditate 只差一个 t；mediate 是“站中间”，meditate 是“心里想”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-chronological">
+    <h3 class="fw-h"><span class="fw-w">4. chronological</span><span class="fw-ph">/ˌkrɒnəˈlɒdʒɪkl/</span><span class="fw-pos">adj.</span><span class="fw-zh">按时间顺序的；年代学的</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">chron</span>（时间，希腊 khronos“时间”）＋ <span class="k-suf">-o-</span>（连接元音）＋ <span class="k-rt">log</span>（说话、学问，logos“话语、道理”）＋ <span class="k-suf">-ical</span>（形容词后缀，……的）。字面义：按时间顺序讲述/排列的。</p><div class="wt"><div class="wt-root"><b>希腊 khronos · 时间 ｜ 词干 chron-</b><span>time —— 把事件按先后排成一条线</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>chron- · 时间本身</b><span>chron 时间 · -logy 学问 · -meter 测量 · -graph 记录</span></div>
+<div class="wt-card"><div class="wt-cw">chronology</div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ology</span>（学问、记录）</div><div class="wt-m">年代学；大事年表；时间顺序</div></div>
+<div class="wt-card hi"><div class="wt-cw">chronological <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ological</span>（……的）</div><div class="wt-m">按时间顺序的；年代学的（原文 chronological order）</div></div>
+<div class="wt-card"><div class="wt-cw">chronometer</div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-meter</span>（测量计）</div><div class="wt-m">精密计时器；航海天文钟</div></div>
+<div class="wt-card"><div class="wt-cw">chronograph</div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-graph</span>（写、记录）</div><div class="wt-m">计时器；秒表；录时器</div></div>
+<div class="wt-note"><b>词根画面</b><span>chronology = 时间的学问/记录 → 年代学、年表</span><span>chronological order 按时间顺序；reverse chronological order 倒序</span><span>chronometer 航海天文钟：18 世纪用来测算经度</span><span>chronograph 秒表：把时间“写”下来</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>syn- / ana- · 时间的关系</b><span>syn- 一起 · ana- 向后/错位 · -ize 动词 · -ism 名词</span></div>
+<div class="wt-card"><div class="wt-cw">synchronize</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ize</span>（动词）</div><div class="wt-m">使时间一致 → 使同步；校准（synchronize watches）</div></div>
+<div class="wt-card"><div class="wt-cw">synchronous</div><div class="wt-bd"><span class="k-pre">syn-</span>（一起）＋ <span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ous</span>（…的）</div><div class="wt-m">同步的；同时发生的</div></div>
+<div class="wt-card"><div class="wt-cw">anachronism</div><div class="wt-bd"><span class="k-pre">ana-</span>（向后、错位）＋ <span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ism</span>（名词）</div><div class="wt-m">时代错误；不合时宜的人或物</div></div>
+<div class="wt-note"><b>易混</b><span>synchronize 同步；synchronous 同步的（反义 asynchronous 异步的）</span><span>anachronism：罗马电影里出现手表 → 时代错误</span><span>chronic 是“长期的/慢性的”，不是“按时间顺序的”</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>chron- · 持续很久 / 编年</b><span>chron 时间 · -ic …的 · -icle 小记录 · -er 人</span></div>
+<div class="wt-card"><div class="wt-cw">chronic</div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ic</span>（…的）</div><div class="wt-m">持续很久的 → 慢性的；长期的；积习难改的</div></div>
+<div class="wt-card"><div class="wt-cw">chronically</div><div class="wt-bd"><span class="k-rt">chron</span>（时间）＋ <span class="k-suf">-ically</span>（副词）</div><div class="wt-m">长期地；慢性地；严重地</div></div>
+<div class="wt-card"><div class="wt-cw">chronicle</div><div class="wt-bd">希腊 <span class="k-rt">khronika</span>（按年代记的事）→ chronicle</div><div class="wt-m">n. 编年史；大事记；v. 按时间顺序记录</div></div>
+<div class="wt-card"><div class="wt-cw">chronicler</div><div class="wt-bd"><span class="k-rt">chronicle</span>（编年史）＋ <span class="k-suf">-er</span>（人）</div><div class="wt-m">编年史作者；记录者</div></div>
+<div class="wt-note"><b>搭配</b><span>chronic disease 慢性病；chronic pain 慢性疼痛</span><span>chronicle 编年史；v. 记录（The book chronicles the war.）</span><span>chronically ill 长期患病；chronically short of funds 长期缺钱</span><span>注意：chronic 和 chronological 都有 chron-，但 chronic 强调“时间长”</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · time（时间）与 order（顺序）。</b>希腊语 khronos 是“时间”，logos 是“话语、道理、学问”。khronologia 就是“关于时间的记述/学问”，16 世纪进入英语成为 chronology；chronological 是它的形容词，表示“按时间先后排列的”。</p><p><b>历史演变。</b>chronology 最早指“计算、排列日期”；19 世纪历史学和考古学发展后，chronological 成为标准术语：chronological order 按时间顺序、chronological age 实际年龄（与 mental age 心理年龄相对）。同根词里，chronometer（精密计时器）和 chronograph（秒表）是航海与钟表史的关键词；synchronize 是 syn-“一起”＋ chron“时间”→ 使同步；anachronism 是 ana-“向后/错位”＋ chron“时间”→ 时代错误。<b>文化/科学彩蛋：</b>希腊神话里 Khronos（时间）常被画成拿着镰刀的老人，后来和泰坦神 Kronos（克洛诺斯）混在一起；英语 chronic（慢性的、长期的）也来自 khronos，强调“拖得很久”，所以 <b>chronic</b> 不等于 <b>chronological</b>。原文 <b>reconstruct the chronological order of events</b> 就是“把事件按发生先后重新排出来”。</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>arranged in the order in which things happened; relating to the study or arrangement of time and dates.</p><p><b>基本义 → 衍生义。</b>基本义：按时间排列的 → ① 按时间顺序：chronological order / sequence（原文）；② 按年龄/先后：chronological age 实际年龄；③ 年代学的：chronological research；④ 派生 chronology（年表；年代学）、chronically（长期地）、chronicle（编年史）、synchronize（同步）、anachronism（时代错误）、chronometer（精密计时器）。</p><ul class="fw-ex"><li>New DNA fragments are added to the beginning of the existing record, allowing researchers to reconstruct the chronological order of events.<span>原文：新的 DNA 片段被加到已有记录的开头，使研究者能够重建事件的时间顺序。</span></li><li>The exhibition is arranged in chronological order.<span>展览按时间顺序布置。</span></li><li>Her chronological age is 40, but she feels much younger.<span>她的实际年龄是 40 岁，但她觉得自己年轻得多。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>sequential（按顺序的，不一定按时间）；temporal（时间的；世俗的，偏学术）；linear（线性的，按一条线推进）；ordered（有序的，最泛）；historical（历史的，真实发生过的）。</p><p><b>反义 · </b>random（随机的）；disordered（混乱的）；simultaneous（同时的）；anachronistic（时代错误的）；non-chronological（不按时间顺序的）。</p><p><b>形近 / 易混 · </b><b>chronological</b>（adj. 按时间顺序的）vs. <b>chronology</b>（n. 年表；年代学）vs. <b>chronic</b>（adj. 慢性的；长期的）vs. <b>chronicle</b>（n. 编年史；v. 记录）vs. <b>anachronism</b>（n. 时代错误）vs. <b>synchronize</b>（v. 同步）。tip：chron- = time；-logy = 学问/记述；-ical = ……的；chronic 是“时间长”，chronological 是“按时间排”。</p></div>
+  </article>
+
+  <article class="fw" id="fw-genome">
+    <h3 class="fw-h"><span class="fw-w">5. genome</span><span class="fw-ph">/ˈdʒiːnəʊm/</span><span class="fw-pos">n.</span><span class="fw-zh">基因组；染色体组</span></h3>
+    <div class="fw-step"><span class="fw-tag">一 · 构词</span><p><span class="k-rt">gene</span>（基因）＋ <span class="k-rt">chromosome</span>（染色体）拼合；词根来自希腊 <span class="k-rt">genos</span>（出生、种族）＋ <span class="k-suf">-ome</span>（全体、组）。字面义：一个生物体的全部遗传物质 → 基因组。</p><div class="wt"><div class="wt-root"><b>希腊 genos · 出生、产生、种族 ｜ 词干 gen-</b><span>birth / kind —— 与生俱来的那一整套遗传信息</span></div><svg class="wt-conn" viewBox="0 0 840 28" preserveAspectRatio="none" aria-hidden="true"><path d="M420,0 C420,14 140,10 140,28" fill="none" stroke="#c1572f" stroke-width="2.4" opacity=".6"/><path d="M420,0 L420,28" fill="none" stroke="#7a5aa0" stroke-width="2.4" opacity=".6"/><path d="M420,0 C420,14 700,10 700,28" fill="none" stroke="#2f7a88" stroke-width="2.4" opacity=".6"/></svg><div class="wt-cols"><div class="wt-b b0"><div class="wt-bh"><b>gen- · 产生 / 生出</b><span>gen 产生 · -e 名词 · -erate 动词 · -eration 名词</span></div>
+<div class="wt-card"><div class="wt-cw">generate</div><div class="wt-bd">拉丁 <span class="k-rt">gener</span>（产生）＋ <span class="k-suf">-ate</span>（动词）</div><div class="wt-m">产生；生成；引起（generate electricity 发电）</div></div>
+<div class="wt-card"><div class="wt-cw">generation</div><div class="wt-bd"><span class="k-rt">gener</span>（产生）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">一代人；产生；世代</div></div>
+<div class="wt-card"><div class="wt-cw">regeneration</div><div class="wt-bd"><span class="k-pre">re-</span>（再）＋ <span class="k-rt">gener</span>（产生）＋ <span class="k-suf">-ation</span>（名词）</div><div class="wt-m">再生；重建；更新</div></div>
+<div class="wt-card"><div class="wt-cw">gene</div><div class="wt-bd">希腊 <span class="k-rt">genos</span>（出生、种族）→ gene</div><div class="wt-m">基因（1909 年由遗传学家 Johannsen 定名）</div></div>
+<div class="wt-note"><b>词根画面</b><span>generate 产生；generation 一代/产生；regeneration 再生</span><span>gene 基因：控制遗传性状的基本单位</span><span>记住：gen- = birth → 出生、产生 → 基因/世代/产生都从这里来</span></div></div><div class="wt-b b1"><div class="wt-bh"><b>gen- · 种族 / 家族</b><span>genea 家族 · genus 属 · -cide 杀</span></div>
+<div class="wt-card"><div class="wt-cw">genealogy</div><div class="wt-bd">希腊 <span class="k-rt">genea</span>（家族）＋ <span class="k-suf">-logy</span>（学问）</div><div class="wt-m">家谱；系谱学；血统</div></div>
+<div class="wt-card"><div class="wt-cw">genus</div><div class="wt-bd">拉丁 <span class="k-rt">genus</span>（种族、种类）</div><div class="wt-m">（生物分类）属；种类（复数 genera）</div></div>
+<div class="wt-card"><div class="wt-cw">genocide</div><div class="wt-bd">希腊 <span class="k-rt">genos</span>（种族）＋ <span class="k-suf">-cide</span>（杀）</div><div class="wt-m">种族灭绝；群体屠杀</div></div>
+<div class="wt-note"><b>用法提示</b><span>genealogy 家谱；系谱学；形容词 genealogical</span><span>genus 是“属”（分类：界门纲目科属种），复数 genera</span><span>genocide 种族灭绝；同根 -cide 还见于 suicide（自杀）、pesticide（杀虫剂）</span></div></div><div class="wt-b b2"><div class="wt-bh"><b>genome · 全部遗传信息</b><span>gene 基因 · -ome 全体 · -ic …的 · -ics 学科</span></div>
+<div class="wt-card hi"><div class="wt-cw">genome <span class="wt-badge">本期核心</span></div><div class="wt-bd"><span class="k-rt">gene</span>（基因）＋ <span class="k-suf">-ome</span>（全体、组）</div><div class="wt-m">一个生物体的全部遗传物质 → 基因组（原文 into its own genome）</div></div>
+<div class="wt-card"><div class="wt-cw">genomic</div><div class="wt-bd"><span class="k-rt">genom</span>（基因组）＋ <span class="k-suf">-ic</span>（…的）</div><div class="wt-m">基因组的；基因组学的</div></div>
+<div class="wt-card"><div class="wt-cw">genomics</div><div class="wt-bd"><span class="k-rt">genom</span>（基因组）＋ <span class="k-suf">-ics</span>（学科）</div><div class="wt-m">基因组学（研究基因组的结构、功能与进化）</div></div>
+<div class="wt-card"><div class="wt-cw">genotype</div><div class="wt-bd"><span class="k-rt">geno</span>（基因）＋ <span class="k-suf">-type</span>（类型）</div><div class="wt-m">基因型（与 phenotype 表现型相对）</div></div>
+<div class="wt-note"><b>搭配</b><span>the human genome 人类基因组；bacterial genome 细菌基因组</span><span>sequence a genome 对基因组测序；genome editing 基因组编辑</span><span>genomic data 基因组数据；genomics 基因组学</span><span>genotype 基因型 vs. phenotype 表现型</span></div></div></div></div></div>
+    <div class="fw-step"><span class="fw-tag">二 · 词源</span><p><b>基本词 · birth（出生）与 kind（种类）。</b>希腊语 genos 是“出生、种族、后代”，来自 gignesthai“出生”；拉丁语对应 genus“种族、种类”，gignere“生育、产生”。英语的 gene（基因，1909 年由丹麦遗传学家 Wilhelm Johannsen 定名）就来自 Greek genos 这一支；generate、generation、genus、genealogy 也都同根。</p><p><b>历史演变。</b><b>genome</b> 这个词是 1920 年德国植物学家 Hans Winkler 拼出来的：他把德语 Gen（基因）和 Chromosom（染色体）合成 Genom，后来英语写作 genome，表示“一个生物体的全部基因/遗传物质”。1987 年出现 genomics（基因组学），2003 年人类基因组计划完成，人类基因组约 30 亿个碱基对。<b>科学彩蛋：</b>genome 不等于“一个基因”——基因是 DNA 上有功能的片段，基因组是一整套“说明书”；所以原文说细菌把病毒 DNA 片段 <b>incorporate into its own genome</b>，是写进“整本说明书”，而不只是改一个基因。同根词：generate 产生；generation 一代；genealogy 家谱；genus 属；genocide 种族灭绝；gene 基因。<br>（拼写陷阱：genome 是 g-e-n-o-m-e；gnome 是 g-n-o-m-e“花园小矮人”，只差两个字母的位置。）</p></div>
+    <div class="fw-step"><span class="fw-tag">三 · 词义</span><p><b>英英释义。</b>the complete set of genes or genetic material present in a cell or organism.</p><p><b>基本义 → 衍生义。</b>基本义：全部遗传信息 → ① 生物体的整套基因组：the human genome / a bacterial genome（原文 into its own genome）；② 基因组测序/编辑：sequence / edit a genome；③ 研究领域：genomics（基因组学）、genomic data；④ 派生 genomic（adj.）、genomics（n.）、genotype（n. 基因型）、gene（n. 基因）。</p><ul class="fw-ex"><li>When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome.<span>原文：当病毒感染细菌时，细菌可以把病毒 DNA 的片段纳入自己的基因组。</span></li><li>Scientists have now sequenced the genome of this tiny bacterium.<span>科学家现在已经测出了这种微小细菌的基因组。</span></li><li>The human genome contains about three billion base pairs.<span>人类基因组包含约 30 亿个碱基对。</span></li></ul></div>
+    <div class="fw-step"><span class="fw-tag">四 · 辨析</span><p><b>同义 · </b>genetic material（遗传物质，描述性说法）；DNA（脱氧核糖核酸，分子本身，不等于整套基因组）；chromosome set（染色体组，偏细胞学）；genotype（基因型，与表现型相对）；gene pool（基因库，群体层面）。</p><p><b>反义（相对概念）· </b>phenotype（表现型）；proteome（蛋白质组）；epigenome（表观基因组）；environment（环境）。tip：genome 没有严格反义词，考试常考它和 gene / genetics / genotype / phenotype 的区分。</p><p><b>形近 / 易混 · </b><b>genome</b>（n. 基因组）vs. <b>gnome</b>（n. 花园小矮人；土地神）vs. <b>gene</b>（n. 基因）vs. <b>genetic</b>（adj. 遗传的）vs. <b>genetics</b>（n. 遗传学）vs. <b>genus</b>（n. 属）vs. <b>genomic</b>（adj. 基因组的）。tip：genome = gene + -ome（全体）；gnome 是“小矮人”，拼写顺序是 g-n-o-m-e；genome 是 g-e-n-o-m-e。</p></div>
+  </article>
+
+<div class="fw-step fw-quiz"><span class="fw-tag">五 · 随堂自测（五空，一词一次）</span>
+<ol>
+<li>Unlike a single fecal test, the new method keeps a ______ record of changes in the gut over time.</li>
+<li>When a virus infects a bacterium, the bacterium can ______ pieces of viral DNA into its own genome.</li>
+<li>This process is ______ by two proteins known as Cas1 and Cas2.</li>
+<li>Because new fragments are added at the front, the array reveals events in ______ order.</li>
+<li>The complete set of genetic material in a cell or organism is called its ______.</li>
+</ol>
+<details><summary>查看参考答案</summary>
+<ol>
+<li><b>cumulative</b> — 累积的；渐增的（a cumulative record）。</li>
+<li><b>incorporate</b> — 纳入；并入（incorporate...into...）。</li>
+<li><b>mediated</b> — 由……介导（is mediated by）。</li>
+<li><b>chronological</b> — 按时间顺序的（in chronological order）。</li>
+<li><b>genome</b> — 基因组（its genome）。</li>
+</ol>
+</details>
+</div>
+
+  </section>
+
+
+  <!-- ===== 05 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Conventional fecal analysis, however, provides primarily a snapshot of the gut at the time of sample collection, making it difficult to determine what happened between sampling points.</span></p>
+      <p class="break"><b>结构：</b>① 主干是 <b>Conventional fecal analysis provides a snapshot of the gut</b>“传统粪便分析提供肠道的一张快照”：主语 conventional fecal analysis“传统粪便分析”；provide“提供”；snapshot“快照”。<b>however</b> 插在主语和谓语之间，表转折“然而”；<b>primarily</b>“主要地”，暗示“不是全部”。<br>② <b>at the time of sample collection</b> 是介词短语作后置定语，修饰 snapshot，说明是“采样那一刻的”快照；sample collection“样本采集”。<br>③ 逗号后的 <b>making it difficult to determine what happened between sampling points</b> 是现在分词短语作结果状语：“这使得……很难判断”。<b>make it difficult to do sth</b> 中 it 是形式宾语，真正宾语是 to determine…；<b>what happened between sampling points</b> 是宾语从句，作 determine 的宾语，“两次采样之间发生了什么”。<br>④ 逻辑：一张照片只能看到“现在”，看不到“中间”。读法：however 前后稍停，primarily 重读，making 前停顿，difficult 放慢。</p>
+      <p class="tr"><b>译文：</b>然而，传统的粪便分析主要只提供采样那一刻肠道的“快照”，让人很难判断两次采样之间发生了什么。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">When a virus infects a bacterium, the bacterium can incorporate fragments of viral DNA into its own genome, enabling it to recognize the same virus during subsequent infections.</span></p>
+      <p class="break"><b>结构：</b>① <b>When a virus infects a bacterium</b> 是时间状语从句：“当病毒感染细菌时”；infect 是“感染”，不是“影响”。<br>② 主句用 <b>incorporate A into B</b>“把 A 纳入 B”：主语 the bacterium；A = <b>fragments of viral DNA</b>“病毒 DNA 的片段”；B = <b>its own genome</b>“它自己的基因组”。incorporate 不是“成立公司”，而是“并入、纳入”。<br>③ 逗号后的 <b>enabling it to recognize the same virus during subsequent infections</b> 是现在分词短语作结果状语：enable sb to do“使……能够做”；it 指 bacterium；recognize“认出”；the same virus“同一种病毒”；during subsequent infections“在随后的感染中”，subsequent“随后的、接着的”。<br>④ 逻辑链：病毒感染 → 细菌把病毒 DNA 片段纳入基因组 → 以后能认出同种病毒。读法：When 从句快读，主句在 incorporate 和 into 上重读，enabling 前稍停，读出“从而……”的结果。</p>
+      <p class="tr"><b>译文：</b>当病毒感染细菌时，细菌可以把病毒 DNA 的片段纳入自己的基因组，从而在之后再次感染时认出同一种病毒。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">New DNA fragments are added to the beginning of the existing record, allowing researchers to reconstruct the chronological order of events by analyzing the recorded DNA sequences.</span></p>
+      <p class="break"><b>结构：</b>① 主干是被动语态：<b>New DNA fragments are added to the beginning of the existing record</b>“新的 DNA 片段被加到已有记录的开头”。be added to“被添加到”；the beginning of……“……的开头”；existing“现有的、已有的”。<br>② <b>allowing researchers to reconstruct the chronological order of events</b> 是现在分词短语作结果状语：allow sb to do“使……能够做”；reconstruct“重建、重构”；chronological order“时间顺序”，chronological 来自 chron-“时间”。<br>③ <b>by analyzing the recorded DNA sequences</b> 是方式状语：by + doing“通过做……”；analyze“分析”；recorded“被记录下来的”；sequence“序列”。<br>④ 为什么“加在开头”能读出先后？新片段总在最前面，越靠前越晚、越往里面越早，所以从前往后读就是“从新到旧”。读法：主句读稳，allowing 前稍停；chronological 重音在 lo；by analyzing 放慢。</p>
+      <p class="tr"><b>译文：</b>新的 DNA 片段被加到已有记录的最前面，因此研究者只要分析记录下来的 DNA 序列，就能重建事件发生的先后顺序。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Over a 100-day period, the researchers tracked bacterial lineages in the guts of antibiotic-treated mice and repeatedly observed the rapid expansion and subsequent disappearance of specific lineages.</span></p>
+      <p class="break"><b>结构：</b>① 时间状语 <b>Over a 100-day period</b>“在 100 天的时间里”：over 表“在……期间”；注意 100-day 作定语用连字符，day 用单数。<br>② 主干是两个并列谓语：<b>the researchers tracked ... and repeatedly observed ...</b>：track“追踪”；observe“观察到”。第一个宾语是 <b>bacterial lineages in the guts of antibiotic-treated mice</b>“抗生素处理过的小鼠肠道中的细菌谱系”；antibiotic-treated 是“名词 + 过去分词”构成的复合形容词“经抗生素处理的”。<br>③ 第二个宾语是 <b>the rapid expansion and subsequent disappearance of specific lineages</b>“特定谱系的迅速扩张与随后的消失”：rapid expansion“迅速扩增”；subsequent“随后的”；disappearance“消失”。<br>④ 读法：时间状语后停顿；tracked 和 observed 两个动词重读；rapid expansion 与 subsequent disappearance 先升后降，读出“先扩张、后消失”的对照。注意 lineage 读 /ˈlɪniɪdʒ/，复数为 lineages。</p>
+      <p class="tr"><b>译文：</b>在 100 天的时间里，研究者追踪了抗生素处理过的小鼠肠道中的细菌谱系，并多次观察到特定谱系迅速扩张、随后又消失。</p>
+    </div>
+  </section>
+
+  <!-- ===== 06 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>问题：</b>传统粪便检测只提供采样那一刻的“快照”，无法说明两次采样之间肠道发生了什么；KAIST 与哥伦比亚大学团队想让细菌把经历的变化直接写进 DNA，形成<b>累积记录</b>。</li>
+        <li><b>原理：</b>CRISPR 是细菌的天然免疫系统，Cas1 和 Cas2 会把外源 DNA 片段插入 CRISPR 阵列；新片段总是加在<b>最前面</b>，所以阵列本身就保存了事件的时间顺序。</li>
+        <li><b>改造：</b>团队用<b>定向进化</b>提升 Cas1–Cas2 的插入效率，改造后的蛋白记录量约为原来 <b>5 倍</b>，成功记录比例从 <b>12% 升到 62%</b>（新闻稿口径），并在包括大肠杆菌、克雷伯菌在内的 <b>6 种</b>菌株中有效。</li>
+        <li><b>验证：</b>小鼠摄入乳糖、鼠李糖或高脂饮食后，粪便中的 CRISPR 阵列呈现不同记录模式；在抗生素处理小鼠体内追踪 <b>100 天</b>，看到特定谱系先迅速扩张后消失，并发现与 DNA 修复、运动、耐酸相关的突变。</li>
+        <li><b>前景与边界：</b>只需粪便取样，未来可能帮助研究个性化营养、疾病早期信号和抗生素影响；但目前<b>仅在小鼠</b>中验证，还需要安全性评估等研究，且依赖工程改造的“记录菌”，不能直接当成人类的肠道日记。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 07 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>Conventional fecal tests give only a snapshot, while the new method keeps a <input type="text" data-ans="cumulative" data-alt="accumulated|accumulative|collective|running|progressive|incremental|historical|continuous|ongoing" data-hint="累积的；渐增的"> record of changes over time.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>When a virus attacks, a bacterium can <input type="text" data-ans="incorporate" data-alt="integrate|insert|include|absorb|embed|merge|add|adopt|take" data-hint="纳入；并入"> pieces of viral DNA into its own genome.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>In this process, the viral DNA is <input type="text" data-ans="mediated" data-alt="facilitated|moderated|regulated|orchestrated|driven|catalyzed|guided" data-hint="由……介导"> by two proteins known as Cas1 and Cas2.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Since new fragments are added at the front, the array preserves events in <input type="text" data-ans="chronological" data-alt="temporal|sequential|historical|ordered|linear|logical|time" data-hint="按时间顺序的"> order.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>By comparing their DNA records, the researchers could trace each bacterial <input type="text" data-ans="lineage" data-alt="line|family|strain|ancestry|pedigree|branch|clade|descendant" data-hint="谱系；世系"> back to its ancestors.
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>传统粪便检测只能看到“采样那一刻”，新方法怎么把“过去”保留下来？为什么新片段加在开头反而能读出先后？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>从“照片”到“行车记录仪”：</b>传统粪便分析像在某个时刻拍一张照片，只能看到采样时肠道里的状态；新技术让经过工程改造的细菌把经历的环境信号写进自己的 DNA，形成一份 <b>cumulative record</b>（累积记录），所以理论上可以回看两次采样之间发生过什么。<br><br><b>借用 CRISPR 的“记忆”：</b>CRISPR 是细菌的天然免疫系统：病毒感染细菌后，细菌会把病毒 DNA 的一小段（spacer）存进自己的 CRISPR 阵列。下次遇到同种病毒，就能认出它。这个“存入”过程由 <b>Cas1 和 Cas2</b> 两种蛋白介导。<br><br><b>为什么能读出先后：</b>新的 DNA 片段总是被加到已有记录的<b>最前面</b>。于是，越靠前＝越晚发生，越往里面＝越早发生；只要测出阵列里片段的排列，就能按时间顺序重建事件，像把一张张新照片不断压在最上面。<br><br><b>和“活条形码”：</b>细菌分裂时，已有的 DNA 记录会随基因组复制，遗传给后代；不同细菌带着不同的“条形码”，研究者就能追踪一个个细菌谱系。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>研究团队怎样提高记录效率？为什么用“定向进化”，又为什么说这是一项“非侵入式”的技术？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>原来的瓶颈：</b>天然 Cas1–Cas2 把新片段插入 CRISPR 阵列的效率很低，只有一小部分细菌能成功留下记录，在复杂的肠道环境里更难追踪。<br><br><b>定向进化（directed evolution）：</b>研究者先制造大量 Cas1–Cas2 蛋白变体，再从中筛选出“插入片段能力更强”的版本——不是在实验室外“设计一个完美蛋白”，而是模拟自然选择，在试管里一轮轮挑出表现最好的变体。经过改造的蛋白记录的 DNA 片段约为原来的 <b>5 倍</b>（新闻稿口径；论文正文给出 4.25 倍和 4.93 倍的提升）；成功留下记录的细菌比例从 <b>12% 提高到 62%</b>（新闻稿口径，正文未直接列出该百分比）。研究者在包括大肠杆菌和克雷伯菌在内的 <b>6 种</b>肠道相关菌株中验证了这套系统。<br><br><b>为什么叫“非侵入式”：</b>传统做法有时要插管进肠道，或处死实验动物取组织；新技术只需收集<b>粪便</b>，就能从中测到细菌 DNA 里的记录，可以在同一批小鼠身上连续追踪很久，不用反复开刀或杀鼠。注意：这里的“非侵入”说的是<b>取样方式</b>；细菌本身是经过工程改造并口服导入小鼠的，不是让所有天然肠道菌都自动写日记。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>小鼠实验怎样证明细菌能记录饮食、又能追踪谱系？从“小鼠实验”走到“人类应用”还差什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a"><b>饮食记录：</b>研究者让小鼠分别摄入 <b>乳糖</b>（牛奶里的糖）、<b>鼠李糖</b>（植物里的糖）或<b>高脂饮食</b>。收集粪便、测 CRISPR 阵列后，发现不同饮食留下<b>明显不同的 DNA 记录模式</b>，说明可以回溯性地识别肠道细菌曾对哪些饮食成分作出反应。论文还测试了阿拉伯糖，但没有达到统计显著，新闻稿只列出得到阳性结果的三种信号。<br><br><b>谱系追踪：</b>随着细菌分裂，积累的 DNA 片段像<b>“活条形码”</b>一样传给后代；比较不同细菌的阵列，就能重建它们的祖先关系。研究者用抗生素处理过的小鼠做了 <b>100 天</b>追踪，多次看到特定谱系先迅速扩张、随后又消失；还发现与 DNA 修复、细菌运动、耐酸相关的基因出现突变，这些突变似乎带来生存和生长优势。<br><br><b>还差什么：</b>① 目前<b>只在小鼠</b>身上验证；② 进入人体前需要进一步研究，包括<b>安全性评估</b>；③ 实验里先用抗生素预处理小鼠以帮助工程菌定植，这本身会扰动肠道微生物组，人类肠道更复杂；④ 记录要靠特定工程菌，不是检测所有天然菌；⑤ 现在谈“个性化营养、疾病早期信号”是应用前景，不是已经可用的诊断或饮食记录产品。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>A new study reveals an unexpected trick: ____. At first glance, ____. The secret lies in ____. In the experiment, ____. The findings matter because ____. Still, the researchers caution that ____.</b>”的骨架，写 3–5 句，介绍一个“会记录 / 会记忆”的自然现象或生活小物（比如：树的年轮、冰芯、手机的屏幕使用时间、冰箱里的购物小票），按“<b>现象 → 表面看起来 → 真正原因 → 实验/例子 → 意义 → 边界</b>”的顺序写。</p>
+      <textarea placeholder="在这里写你的句子（3–5 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>（示例一，写本期研究：）A new study reveals an unexpected trick: gut bacteria can write a record of what they have experienced into their DNA. At first glance, a fecal sample seems to show only the gut at one moment. The secret lies in CRISPR arrays: new DNA spacers are added at the front, so the array preserves events in chronological order. In the experiment, mice fed lactose, rhamnose or a high-fat diet left distinct recording patterns, and the team tracked bacterial lineages for 100 days. The findings matter because they could help researchers study personalized nutrition and early signs of disease without inserting tubes or sacrificing animals. Still, the researchers caution that the technology has been tested only in mice and that safety assessments are needed before any human use.</p>
+        <p style="font-size:13px;color:#5b6b68">（示例二，写树的年轮：）A walk in the forest reveals an unexpected trick: a tree keeps a diary of its own in its trunk. At first glance, a tree ring looks like a simple circle. The secret lies in seasonal growth: a wide ring records a good year, while a narrow one records drought or cold. In the experiment, scientists matched ring widths with rainfall records and could retrospectively identify dry years. The findings matter because tree rings help us understand past climates and plan for the future. Still, dendrochronologists caution that a single tree's rings do not tell the whole story, and that missing or damaged rings can distort the record.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>KAIST（韩国科学技术院）官方新闻稿，2026-12-27 发布，Mirage News 以“Public Release”全文转载：<br><a href="https://www.miragenews.com/kaist-develops-gut-bacteria-that-record-1800349/" target="_blank" rel="noopener">KAIST Develops Gut Bacteria That Record Environmental Changes in DNA</a><br>
+      本期为<b>机构新闻稿</b>（KAIST 官方发布；与第 42 期 ScienceAlert 的媒体稿相反）。新闻稿介绍的是 KAIST 工程生物学研究生院 Sung Sun Yim 教授团队与哥伦比亚大学 Harris H. Wang 教授团队的合作研究；Mirage News 页面明确标注内容来自 KAIST 公共稿。</span></div>
+      <div class="frow"><span class="fi">一手来源</span><span>① 论文：<a href="https://doi.org/10.1038/s41589-026-02401-z" target="_blank" rel="noopener">Evolved Cas1–Cas2 enables noninvasive recording and lineage tracing in the gut</a>，<i>Nature Chemical Biology</i>（2026-12-10 在线发表），DOI: 10.1038/s41589-026-02401-z。<br>
+      作者：Sung Sun Yim、Hyeri Jang、Jasmine Wang、Eunseok Cho、Yiming Qu、Yuanyuan Huang、Sung-Gyu Min、Sadhya Garg、Yiming Huang、Andrew Kaufman、Harris H. Wang（共 11 位；Yim 与 Jang 共同第一作者，Yim 与 Wang 共同通讯作者）。<br>
+      ② 开放获取 PDF（Yim Lab 主页）：<a href="https://yimlabkaist.github.io/assets/pdf/37.%20TRACE2.pdf" target="_blank" rel="noopener">37. TRACE2.pdf</a>。该 PDF 在云主机可直接下载，并用 <code>pdftotext</code> 提取 12,391 词正文用于交叉核对。</span></div>
+      <div class="frow"><span class="fi">交叉核对</span><span>KAIST 新闻稿正文清洗为 <b>19 段 779 词</b>（缓存 <code>/tmp/kaist_gut_body.json</code>，取自 Mirage News 页面正文段）。本期五段取第 <b>3、4—5、10、12—13、17</b> 段（1 起算；相邻段合并），合计 <b>325 词 / 全文 779 词 = 41.7%</b>（低于 45% 上限）；未选入的段落包括研究摘要、团队名单、效率提升与 6 种菌株、非侵入式采样和未来应用等，这些内容在导读、问答与总结中概述。<br>
+      <b>论文核对结果：</b>① 论文正文确实给出 <b>4.25 倍与 4.93 倍</b>的间隔序列获取提升，与新闻稿“约 5 倍”一致；② 论文测试了 <b>6 种</b>菌株（包括 E. coli 与 Klebsiella），与新闻稿一致；③ 论文中乳糖、鼠李糖、高脂饮食三种信号均产生显著记录（阿拉伯糖未达显著），与新闻稿列出的三种饮食一致；④ 论文确认在抗生素处理小鼠体内追踪 <b>100 天</b>的谱系动态，并鉴定 DNA 修复、运动、耐酸相关突变；⑤ 新闻稿的“成功记录比例从 12% 提高到 62%”未在提取的正文中找到对应百分数，可能来自图表/补充材料，本页按“新闻稿口径”标注。<br>
+      <b>论文自身的边界提醒：</b>实验先用链霉素、青霉素预处理小鼠并持续使用氯霉素维持质粒，抗生素会扰动肠道微生物组；记录系统也可能给细菌带来适应负担；因此从“小鼠概念验证”到“人类应用”仍需安全性和有效性研究。这些边界在问答中已写明，不把“可能”写成“已经”。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 <b>PARA 01</b>，练“对比 + 转折”：Hundreds of… 平稳开头；Conventional… however… 在 however 处转折，primarily 重读，making it difficult 放慢。<b>再读 <b>PARA 02</b>，练“过程 + 结果”：When 从句轻快，incorporate…into 重读，enabling 前停顿；This process is mediated by… 把 mediated 读清楚；chronological 重音在 lo。<b>最后读 <b>PARA 04</b>，练“时间 + 对照”：Over a 100-day period 后停顿，tracked 与 observed 两个动词重读，rapid expansion / subsequent disappearance 先扬后抑。<br>数字读法：100-day、12 percent、62 percent、five times、six strains、four proteins（Cas1 and Cas2 是两种）——数字和比例要读清楚。专有名词：CRISPR /ˈkrɪspə(r)/、Cas1 /kæz wʌn/、Cas2 /kæz tuː/、E. coli /ˌiː ˈkəʊlaɪ/、Klebsiella /ˌklebsiˈelə/、Saccharomyces cerevisiae 若拓展阅读遇到再练。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用三句话说出“问题是什么、CRISPR 怎么记录、为什么还不能用到人身上”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>CRISPR（成簇规律间隔短回文重复序列）</b>：细菌和古菌的天然免疫系统，能记住入侵过的病毒 DNA 片段；科学家也把它改造成基因编辑工具。<b>Spacer（间隔序列）</b>：CRISPR 阵列里来自外源 DNA 的片段，按入侵先后排列；新片段通常加在阵列前端。<b>Cas1 / Cas2</b>：负责“抓取并插入”新 spacer 的蛋白复合物；本研究用定向进化提高了它们的效率。<b>Directed evolution（定向进化）</b>：在实验室里制造大量基因变体，再选出性能最好的那些，模拟自然选择。<b>Living barcodes（活条形码）</b>：随着细菌分裂而不断累积的 CRISPR 阵列，可用来区分不同细菌谱系、重建亲缘关系。<b>Gut microbiome（肠道微生物组）</b>：居住在消化道里的细菌、真菌等微生物及其基因的总和，与饮食、免疫、药物反应密切相关。<b>Fecal sampling（粪便取样）</b>：非侵入式的取样方式，可在不处死动物的情况下长期追踪同一批小鼠。<b>TRACE2.1</b>：本研究优化的体内 DNA 记录系统名称；TRACE 是“记录/追踪”的缩写（新闻稿未展开全称）。</span></div>
+      <div class="tags">
+        <span class="tag">CRISPR 免疫记忆</span>
+        <span class="tag">Cas1 / Cas2</span>
+        <span class="tag">living barcodes 活条形码</span>
+        <span class="tag">directed evolution 定向进化</span>
+        <span class="tag">gut microbiome 肠道菌群</span>
+        <span class="tag">noninvasive 非侵入式</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 KAIST 2026-12-27 新闻稿（Mirage News 公共稿全文），按原文顺序摘录并合并相邻段为 5 段（对应清洗后第 3、4—5、10、12—13、17 段），未改动任何词句，仅将直引号统一为弯引号排版。中文导读、注释、长难句、总结、四步法为本页编写，非原文全篇翻译。本页仅作语言学习材料；新闻稿版权归 KAIST 所有，论文版权归 Springer Nature / Nature Chemical Biology 所有，具体数据与结论请以论文原文为准。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-27-灰浆里的血.html">← 上一期 · 第 42 期《灰浆里的血：古建筑为什么更防水？》</a>
+    <a class="pg" href="2026-12-29-长寿药还在半路.html">下一期 · 第 44 期《减肥药能当长寿药吗？证据还在半路》 →</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.miragenews.com/kaist-develops-gut-bacteria-that-record-1800349/" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 43 期 · 2026-12-28 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 KAIST 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

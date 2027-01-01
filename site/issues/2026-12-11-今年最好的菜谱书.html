@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第26期 · 今年最好的菜谱书 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">生活 · 饮食与厨房</span>
+          <span class="badge no">第 26 期</span>
+          <span class="badge type" title="媒体独立采写的书评专栏，非机构新闻稿">媒体稿 · NPR 书评</span>
+          <span class="badge">2026-12-11 周五</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          10 creative cookbooks of 2026 — and a book of cocktails, too
+          <span class="zh">今年最好的菜谱书</span>
+        </h1>
+        <div class="meta">
+          来源：<b>NPR</b>（作者 T. Susan Chang，年度“Books We Love”书评专栏）<br>
+          发表日期：<b>2026 年 12 月 10 日</b><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上一只冒着热气的锅、一叠菜谱书、一颗柠檬和一把木勺">
+        <ellipse cx="170" cy="250" rx="152" ry="40" fill="#255f6b"/>
+        <ellipse cx="170" cy="242" rx="132" ry="30" fill="#31737f"/>
+        <polygon points="112,231 232,231 220,217 124,217" fill="#d7c6a8" opacity="0.42"/>
+        <circle cx="56" cy="58" r="15" fill="#f7c99a"/>
+        <circle cx="56" cy="58" r="28" fill="#f7c99a" opacity="0.14"/>
+        <circle cx="56" cy="58" r="42" fill="#f7c99a" opacity="0.06"/>
+        <path d="M96 62q9-10 20-4M124 78q7-7 15-2" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.38"/>
+        <polygon points="62,232 110,158 158,232" fill="#255f6b" opacity="0.8"/>
+        <polygon points="110,158 158,232 134,232" fill="#2b6774" opacity="0.9"/>
+        <polygon points="138,236 210,224 282,236 210,250" fill="#c9b48f" opacity="0.5"/>
+        <rect x="156" y="220" width="108" height="16" rx="3" fill="#e0804c"/>
+        <path d="M162 225h96" stroke="#f6f2e9" stroke-width="1.6" opacity="0.45"/>
+        <rect x="164" y="204" width="92" height="16" rx="3" fill="#f6f2e9" stroke="#cfe3e2" stroke-width="2"/>
+        <path d="M170 209h80M170 214h80" stroke="#3f7d8c" stroke-width="1.4" opacity="0.55"/>
+        <rect x="170" y="168" width="80" height="36" rx="7" fill="#3f7d8c"/>
+        <rect x="170" y="168" width="80" height="36" rx="7" fill="#2b6774" opacity="0.35"/>
+        <path d="M170 180h-11M250 180h11" stroke="#2b6774" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="210" cy="168" rx="40" ry="9" fill="#2b6774"/>
+        <circle cx="210" cy="158" r="5.5" fill="#f7c99a"/>
+        <path d="M196 152c7-11-5-16 2-27M216 150c9-13-3-18 5-29" stroke="#cfe3e2" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.55"/>
+        <path d="M168 208L144 190" stroke="#d7c6a8" stroke-width="4.6" stroke-linecap="round"/>
+        <ellipse cx="139" cy="187" rx="10" ry="6.4" fill="#d7c6a8" transform="rotate(-40 139 187)"/>
+        <circle cx="190" cy="244" r="11" fill="#f7c99a"/>
+        <circle cx="186" cy="240" r="3" fill="#fdf8ef" opacity="0.7"/>
+        <path d="M190 233q10-9 16-3q-9 7-16 3" fill="#3f7d8c" opacity="0.9"/>
+        <path d="M88 132l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#f7c99a" opacity="0.5"/>
+        <path d="M292 140l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#cfe3e2" opacity="0.45"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>纸媒的衰退讲了十几年，可有一样东西一直在逆势生长：<b>菜谱书</b>。美国出版业每年年底盘点，菜谱书是最稳的品类之一——它被当作礼品、当作装饰、当作“我打算好好做饭”的承诺，也被当作真正的工具。</p>
+    <p>NPR 每年年底的 <i>Books We Love</i> 书单里，都有一份菜谱书推荐。这一期由常驻评论员 T. Susan Chang 执笔：她一年要看上百本，最后挑出十本＋一本调酒书。这篇精读选的五段，正好是“<b>现象 → 标准 → 三个样本</b>”的骨架。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p><b>第一层是反差。</b>开头一句反问加一个名词句：“猜猜谁没收到‘纸媒已死’的通知？——菜谱书行业！”接着两句是账面：出书“以近乎滑稽的速度和数量”，2026 年这批“生气勃勃、色彩缤纷”，<b>“有时却几乎没经过试验”</b>。最后半句是全文的良心：作者不吹。</p>
+    <p><b>第二层是标准。</b>最靠得住的书出自哪？资深美食写作者、在职厨师、老牌美食刊物。而“好”的标准不止于“管用”：还要有惊人的创造力，要<b>跨界、破格、技法上别出心裁</b>。最后一句神来之笔——现在是当家常厨师的好时候，<b>这是 AI 至今干不了的一件活</b>。</p>
+    <p><b>第三层是三个样本。</b>克拉克（《纽约时报》老将）代表“<b>可靠</b>”：好不好吃不重要，重要的是比需要的还好；福尔斯（《Chopped》冠军）代表“<b>分寸</b>”：加勒比三个词吓退外地人，他却能做到“文化上具体、厨房里好用”；巴迪埃（素食博主）代表“<b>创意</b>”：核桃配蓝莓、西葫芦配罗望子，把蔬食做成展示橱窗。最后加一本调酒书——不做二选一，两边都占。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是学“具体”。</b>好的美食写作几乎不堆形容词，全靠名词和动词：caper aioli、lemon-thyme panko、tamarind glaze、guava jelly——<b>每一样都能让你在脑子里看见、闻到</b>。这正是六级、考研写作最缺的能力：把“很好吃”换成一个具体的东西。<b>二是学“评价的骨架”。</b>先给标准（reliable / better than they need to be），再给两个例子，最后一句俏皮话收尾——书评、影评、产品评测都通用。<b>三是学“修辞的分寸”。</b>反问作答、省略句、双关（<i>Fancy Plants</i>）、习语（saving our proverbial bacon）——全篇没有一句废话，也没有一句把人夸上天。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>一本菜谱“能用”和“值得推荐”，中间差的是什么？如果你来写推荐，会先给标准还是先给例子？</li>
+        <li>作者说“做饭是 AI 至今干不了的一件活”——你觉得她说的是“动手”，还是别的什么？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Guess who never got the memo about the death of print media? The cookbook industry! It continues to release titles with almost comic speed and profusion. 2026's legion offerings are exuberant, colorful — and sometimes barely tested. The most reliable of the lot come from veteran food writers, working chefs, established food periodicals and yes — a couple faces familiar from TV kitchens. Beyond recipes that work, the year's best cookbooks display astonishing culinary creativity; they're border-crossing, genre-smashing, ingenious with technique. It's a great time to be a home cook (one job AI still can't do!), and an even better time to have a good appetite.</p>
+      <div class="zh-trans" id="zh-p1" hidden>猜猜谁没收到那封“纸媒已死”的通知？——菜谱书行业！它继续以近乎滑稽的速度和数量推出新书。2026 年这批“大军”生气勃勃、色彩缤纷，有时却几乎没经过试验。其中最靠得住的，出自资深美食写作者、在职厨师、老牌美食刊物，以及——没错——几张在电视厨房里早已混熟的面孔。除了“管用的食谱”，年度最好的菜谱书还展现出惊人的烹饪创造力：它们跨界、破格、在技法上别出心裁。如今当个家常厨师正是好时候（这是 AI 至今仍干不了的一件活！），而如果还有一副好胃口，那就是更好的时候了。</div>
+      <div class="notes"><span class="note"><b>never got the memo about the death of print media</b> 没收到“纸媒已死”的通知（= 完全没受影响）</span><span class="note"><b>with almost comic speed and profusion</b> 以近乎滑稽的速度和数量</span><span class="note"><b>border-crossing, genre-smashing</b> 跨界的、打破体裁界限的</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">The New York Times' veteran food columnist Melissa Clark has nothing to prove. Yet here she is again, saving our proverbial bacon at 6 p.m. on a weekday. The thing about these recipes isn't that they're easy and delicious (though they are), but that they're reliably better than they need to be. A caper aioli turns your roasted lemony fish and potatoes into an event. Plain old roasted eggplant pasta, festooned with lemon-thyme panko, transforms into a sly stunner.</p>
+      <div class="zh-trans" id="zh-p2" hidden>《纽约时报》资深美食专栏作者梅丽莎·克拉克（Melissa Clark）早已无需证明什么。可她又来了——工作日下午 6 点，再一次替我们救急（saving our proverbial bacon，字面“救了咱家那条众所周知的培根”，习语意为“解了燃眉之急”）。这些食谱的关键，不在于又好做又好吃（虽然确实如此），而在于它们可靠地“好过必要”——比需要的还要好。一勺刺山柑蒜泥蛋黄酱，就能把你的柠檬烤鱼配土豆变成一件“正事”。普普通通的烤茄子意面，撒上柠檬百里香面包糠，就摇身变成一道不动声色的惊艳之作。</div>
+      <div class="notes"><span class="note"><b>has nothing to prove</b> 无需再证明自己</span><span class="note"><b>saving our proverbial bacon</b> 替我们解围、救急（习语 save one's bacon）</span><span class="note"><b>better than they need to be</b> 好过“需要”的水准（= 超出预期）</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">Caribbean cookbooks can intimidate nonlocal readers in just three words: “ackee,” “callaloo,” “goat.” But chef and Chopped champion Andre Fowles' debut release strikes a finely judged balance between culturally specific and kitchen-friendly. Jerk barbecue ribs? Use store jerk sauce if you have to. Go ahead and upcycle fried rice into a weeknight showstopper with curry powder and succulent crabmeat. And as for those Coffee-Cocoa Lamb Chops, fragrant with rosemary and glistening with guava jelly?</p>
+      <div class="zh-trans" id="zh-p3" hidden>加勒比菜谱只要三个词就能把外地读者吓退：“ackee”“callaloo”“goat”（西非荔枝果、苋菜叶、山羊肉）。但厨师、美食节目《Chopped》冠军安德烈·福尔斯（Andre Fowles）的这本处女作，在“文化上足够具体”与“厨房里足够好用”之间拿捏得恰到好处。烤 jerk 猪肋排？实在不行就用超市买的 jerk 酱，照样好吃。放心把剩炒饭“升级改造”成工作日晚餐的主角，加咖喱粉和鲜甜的蟹肉。至于那道咖啡可可羊排——迷迭香扑鼻、番石榴果冻闪闪发亮？那就要挑个好座位了。</div>
+      <div class="notes"><span class="note"><b>can intimidate nonlocal readers</b> 会让外地读者望而生畏</span><span class="note"><b>strikes a finely judged balance between</b> 在……之间取得拿捏得恰到好处的平衡</span><span class="note"><b>upcycle fried rice into a weeknight showstopper</b> 把炒饭升级改造成工作日餐桌上的主角</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">Vegan cookbooks have been thin on the ground lately, but fortunately 2026 has brought a real contender from foodtuber Sadia Badiei (of the “Pick Up Limes” channel). Badiei has a knack for the unexpected juxtaposition, as in a salad where toasted walnuts and plump blueberries jostle with shaved fennel; or a mujadara zhuzhed up with dollops of tahini and mint-flecked tomato-cucumber salata. Curry-rubbed grilled zucchini slices flaunt a tamarind glaze and a piquant green cashew-mint chutney, putting your soggy stir-fry to shame. In fact, the book is such a showcase for overachieving produce, a better title might be “Fancy Plants.”</p>
+      <div class="zh-trans" id="zh-p4" hidden>纯素菜谱近来少得可怜，所幸 2026 年出现了一位真正的竞争者：美食博主萨迪娅·巴迪埃（Sadia Badiei，频道“Pick Up Limes”）。巴迪埃擅长出人意料的并置：比如一道沙拉里，烤核桃和饱满的蓝莓与刨薄的茴香挤作一处；或是一锅扁豆米饭（mujadara），被几勺芝麻酱和点缀着薄荷的番茄黄瓜沙拉一提亮。咖喱粉擦过的烤西葫芦片，披着一层罗望子釉，配一勺辛辣开胃的青腰果薄荷酸辣酱——让你那份软塌塌的炒菜相形见绌。事实上，这本书简直是“超常发挥的蔬果”的展示橱窗，更好的书名也许该叫《讲究的植物》（Fancy Plants）。</div>
+      <div class="notes"><span class="note"><b>has a knack for the unexpected juxtaposition</b> 擅长出人意料的并置（把不相干的东西放在一起）</span><span class="note"><b>putting your soggy stir-fry to shame</b> 让你那份软塌塌的炒菜相形见绌</span><span class="note"><b>such a showcase for overachieving produce</b> 如此出色的“超常发挥的蔬果”展示</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">Cocktail books typically have to choose: authentic oldies you could look up online? or mad-scientist inventions with scavenger-hunt ingredients? Veteran bartender Toby Maloney splits the difference and serves up your Cosmopolitan, your Last Word, your Mezcal Negroni – but not quite straight up. Recipes include history, variations, practical tips, troubleshooting and not a little entertainment value. A fine gift either for those who already wield a jigger with aplomb or for those who may be taking their first baby step from mixing to mixology.</p>
+      <div class="zh-trans" id="zh-p5" hidden>调酒书通常得二选一：是收录你随手就能上网查到的经典老方子？还是那些配料像“寻宝清单”一样的疯狂科学家式发明？老练的调酒师托比·马洛尼（Toby Maloney）干脆两边都占：给你大都会（Cosmopolitan）、Last Word、梅斯卡尔内格罗尼——但并不完全是原样端上来。每道配方都带历史、变体、实用小贴士、故障排查，还有不少娱乐性。不论送给已经能气定神闲握住量酒器的行家，还是送给刚从“调酒”迈向“调酒学”、才迈出第一步的新手，都是好礼物。</div>
+      <div class="notes"><span class="note"><b>splits the difference</b> 折中，两边各取一半</span><span class="note"><b>not quite straight up</b> 不完全是原样的（straight up 指不加冰、按原方）</span><span class="note"><b>not a little entertainment value</b> 还有不少娱乐性（not a little = 很多）</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">profusion</td><td class="ph">/prəˈfjuːʒn/</td><td class="pos">n.</td><td>大量，丰富（a profusion of…）</td><td class="ex">with almost comic speed and profusion</td></tr>
+        <tr><td class="vw">exuberant</td><td class="ph">/ɪɡˈzjuːbərənt/</td><td class="pos">adj.</td><td>生气勃勃的，热情洋溢的</td><td class="ex">are exuberant, colorful</td></tr>
+        <tr><td class="vw">veteran</td><td class="ph">/ˈvetərən/</td><td class="pos">adj./n.</td><td>资深的；老手</td><td class="ex">come from veteran food writers</td></tr>
+        <tr><td class="vw">genre-smashing</td><td class="ph">/ˈʒɒnrə ˌsmæʃɪŋ/</td><td class="pos">adj.</td><td>打破体裁界限的</td><td class="ex">border-crossing, genre-smashing, ingenious with technique</td></tr>
+        <tr><td class="vw">proverbial</td><td class="ph">/prəˈvɜːbiəl/</td><td class="pos">adj.</td><td>谚语里的；（此处）众所周知的</td><td class="ex">saving our proverbial bacon</td></tr>
+        <tr><td class="vw">aioli</td><td class="ph">/aɪˈəʊli/</td><td class="pos">n.</td><td>蒜泥蛋黄酱（普罗旺斯风味）</td><td class="ex">A caper aioli turns your roasted lemony fish</td></tr>
+        <tr><td class="vw">doppelgänger</td><td class="ph">/ˈdɒplɡæŋə/</td><td class="pos">n.</td><td>相貌极像者；（此处）仿版、替身</td><td class="ex">A shrimp-and-chorizo paella doppelgänger develops</td></tr>
+        <tr><td class="vw">intimidate</td><td class="ph">/ɪnˈtɪmɪdeɪt/</td><td class="pos">v.</td><td>吓住，使望而生畏</td><td class="ex">can intimidate nonlocal readers</td></tr>
+        <tr><td class="vw">upcycle</td><td class="ph">/ˈʌpsaɪkl/</td><td class="pos">v.</td><td>升级改造（把旧物/剩料变成更好的东西）</td><td class="ex">Go ahead and upcycle fried rice</td></tr>
+        <tr><td class="vw">showstopper</td><td class="ph">/ˈʃəʊstɒpə/</td><td class="pos">n.</td><td>极为出彩、能镇场的东西</td><td class="ex">into a weeknight showstopper</td></tr>
+        <tr><td class="vw">juxtaposition</td><td class="ph">/ˌdʒʌkstəpəˈzɪʃn/</td><td class="pos">n.</td><td>并置，并列对照</td><td class="ex">has a knack for the unexpected juxtaposition</td></tr>
+        <tr><td class="vw">piquant</td><td class="ph">/ˈpiːkənt/</td><td class="pos">adj.</td><td>辛辣开胃的，够味的</td><td class="ex">a piquant green cashew-mint chutney</td></tr>
+        <tr><td class="vw">overachieving</td><td class="ph">/ˌəʊvərəˈtʃiːvɪŋ/</td><td class="pos">adj.</td><td>表现超出预期的，超常发挥的</td><td class="ex">such a showcase for overachieving produce</td></tr>
+        <tr><td class="vw">aplomb</td><td class="ph">/əˈplɒm/</td><td class="pos">n.</td><td>沉着，从容自信</td><td class="ex">wield a jigger with aplomb</td></tr>
+        <tr><td class="vw">jigger</td><td class="ph">/ˈdʒɪɡə/</td><td class="pos">n.</td><td>量酒器（调酒用的小量杯）</td><td class="ex">wield a jigger with aplomb</td></tr>
+        <tr><td class="vw">mixology</td><td class="ph">/mɪkˈsɒlədʒi/</td><td class="pos">n.</td><td>调酒学，调酒技艺</td><td class="ex">from mixing to mixology</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig"><span class="hl">Guess who</span> never got the memo about the death of print media? <span class="hl">The cookbook industry!</span></p>
+      <p class="break"><b>结构：</b>这是一组<b>反问 + 省略答句</b>。Guess who…? 字面是“猜猜是谁……？”，实际是<b>设问</b>，不需要读者回答；第二句 The cookbook industry! 是<b>名词短语独立成句</b>，省略了 It is——口语、专栏里极常见。难点在习语：<b>get the memo</b> 原意“收到（公司内部）通知”，引申为“<b>知悉某件大家都在说的事</b>”；never got the memo about the death of print media 就是“压根没听说纸媒要死这回事”，语气带调侃。写作时学会这一招：<b>先抛一个明知答案的问题，再用一个短促的名词句砸下来</b>，比平铺直叙有力得多。</p>
+      <p class="tr"><b>译文：</b>猜猜谁没收到“纸媒已死”的通知？——菜谱书行业！</p>
+    </div>
+    <div class="hard">
+      <p class="orig">The thing about these recipes <span class="hl">isn't that</span> they're easy and delicious (though they are), <span class="hl">but that</span> they're reliably better than they need to be.</p>
+      <p class="break"><b>结构：</b>核心框架是 <b>not that A, but that B</b>：“问题/关键不在于 A，而在于 B”。主语是 The thing about these recipes（关于这些食谱，最要紧的一点），后面接两个 <b>that 引导的表语从句</b>并列。括号里的 <b>(though they are)</b> 是插入语，且是<b>省略式</b>——完整应为 though they are easy and delicious，作者故意先承认再转折，语气更俏皮。better than they need to be 是<b>比较结构</b>，“比它们需要达到的水平还要好”，即“好吃得超出必要”。这类句型在六级写作里非常好用：<b>先否定一个显而易见的原因，再抬出真正的原因</b>。</p>
+      <p class="tr"><b>译文：</b>这些食谱的关键，不在于又好做又好吃（虽然确实如此），而在于它们可靠地“好过必要”——比需要的还要好。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Cocktail books typically have to choose: authentic oldies <span class="hl">you could look up online</span>? <span class="hl">or</span> mad-scientist inventions with scavenger-hunt ingredients?</p>
+      <p class="break"><b>结构：</b>冒号后面<b>不是完整句子，而是两个并列的疑问短语</b>——这是专栏写作的省略手法，等于把要选的两种书直接“摆”在读者面前。第一个选项 authentic oldies 后面跟<b>省略了关系代词 that/which 的定语从句</b> you could look up online（你随手能上网查到的）。第二个选项由 or 引出，mad-scientist inventions 是<b>复合形容词 + 名词</b>（疯狂科学家式的发明），with scavenger-hunt ingredients（配料像寻宝清单）作后置定语。读的时候先找出冒号，就知道后面是“清单”，两个问号则是作者的<b>语气标记</b>，不是真的要你回答。</p>
+      <p class="tr"><b>译文：</b>调酒书通常得二选一：是收录你随手就能上网查到的经典老方子？还是那些配料像“寻宝清单”一样的疯狂科学家式发明？</p>
+    </div>
+    <div class="hard">
+      <p class="orig">A fine gift <span class="hl">either for those who</span> already wield a jigger with aplomb <span class="hl">or for those who</span> may be taking their first baby step from mixing to mixology.</p>
+      <p class="break"><b>结构：</b>主干是一个省略句：A fine gift（是份好礼物），省略了 It is——书评里常见的判断句。后面 either…or… 引出<b>两个平行的 for 短语</b>，各带一个 <b>who 引导的定语从句</b>。注意平行结构要求两边形式一致：either <b>for</b> those who… or <b>for</b> those who…，for 不能只出现一次。两个从句的时态也有讲究：前面 already wield（一般现在时，已是行家），后面 may be taking（现在进行时 + may，正在迈出第一步）——<b>时态在替作者分层：老手 vs 新手</b>。baby step 是“很小的一步”，from mixing to mixology 则是“从调酒到调酒学”的升级，一个词根的两种说法被并置，正是全文的趣味所在。</p>
+      <p class="tr"><b>译文：</b>无论送给已经能气定神闲握住量酒器的行家，还是送给刚从“调酒”迈向“调酒学”、才迈出第一步的新手，都是好礼物。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>现象：</b>纸媒整体衰退，菜谱书却以近乎滑稽的速度和数量继续出版；2026 年这批生气勃勃、色彩缤纷，但作者也直说<b>“有时几乎没经过试验”</b>——先夸繁荣，再留一句冷话。</li>
+        <li><b>标准一：</b>可靠的来源是<b>资深美食写作者、在职厨师、老牌美食刊物</b>；标准二：好过“能用”，还要有惊人的创造力——<b>跨界、破格、技法上别出心裁</b>。</li>
+        <li><b>样本（可靠）：</b>克拉克早已无需证明自己，却仍在工作日下午 6 点救急；她的食谱不是“又好做又好吃”，而是<b>比需要的还好</b>——一勺蒜泥蛋黄酱、一把面包糠，就能把家常菜变成正事。</li>
+        <li><b>样本（分寸）：</b>福尔斯面对“ackee / callaloo / goat”三个吓人的词，做到<b>文化上具体、厨房里好用</b>：该坚持的风味照给，能让的地方就一句“用超市的 jerk 酱也行”。<b>让步句往往就是价值观。</b></li>
+        <li><b>落点：</b>写吃的文章，最高级的夸法不是堆形容词，而是给出<b>具体到能闻到的名词</b>，再补一句俏皮话收尾；“做饭是 AI 至今干不了的一件活”这句玩笑，其实是在说：<b>这件事的价值在判断和手感，不在产能</b>。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>The cookbook industry keeps releasing titles with almost comic speed and <input type="text" data-ans="profusion" data-alt="abundance|plenty|volume|quantity|profuseness" data-hint="大量">.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The cookbook has a knack for the unexpected <input type="text" data-ans="juxtaposition" data-alt="pairing|combination|contrast|mix|union" data-hint="并置"> — walnuts and blueberries in the same salad.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Go ahead and <input type="text" data-ans="upcycle" data-alt="upgrade|transform|turn|convert|elevate" data-hint="升级改造"> fried rice into a weeknight showstopper with curry powder and crabmeat.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>Even a confident host may lack the <input type="text" data-ans="aplomb" data-alt="confidence|poise|assurance|composure|ease" data-hint="沉着自信"> to shake a cocktail in front of guests.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Caribbean cookbooks can <input type="text" data-ans="intimidate" data-alt="scare|frighten|daunt|unnerve|discourage" data-hint="使望而生畏"> nonlocal readers with words like “ackee” and “callaloo.”
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>作者为什么说菜谱书“没收到纸媒已死的通知”？这句话在文章里起什么作用？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">因为它<b>逆着行业大势在长</b>：纸媒整体在收缩，菜谱书却“以近乎滑稽的速度和数量”一本本出。这句话的作用有三层：①<b>抓人</b>——用 get the memo 这个办公室习语 + 反问，第一句就把调子定得轻松；②<b>立靶子</b>——先把“出版业衰退”这个常识摆出来，再用一个反例把它顶回去，读者立刻想往下看“凭什么”；③<b>埋伏笔</b>——紧接着就是那句“sometimes barely tested”（有时几乎没测过），说明作者并不是在吹捧，<b>先夸繁荣，再留一句冷话</b>，这是书评人的分寸。注意：这句话是<b>修辞</b>，不是数据；全文没有给任何销量、品种数，判断全部建立在具体书目和写法上。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>克拉克那本书为什么被说成“reliably better than they need to be”？“reliable”对一本菜谱意味着什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">先看她是谁：《纽约时报》资深美食专栏作者，<b>早已无需证明什么</b>——所以作者的评价标准不是“惊艳”，而是<b>“可靠”</b>。reliably 这个词落在一本菜谱上，指的是<b>你照着做，结果每次都成立</b>：工作日晚上 6 点、又累又饿的时候，翻开就能救急（saving our proverbial bacon）。better than they need to be 则更进一步：它本可以只做到“能用”，却做到“比需要的还好”——<b>多出来的那一层，才是推荐的理由</b>。两个例子都是“加一样东西就升级”：一勺刺山柑蒜泥蛋黄酱（caper aioli）把烤鱼变成“event”；一把柠檬百里香面包糠（panko）让烤茄子意面变成“sly stunner”。<b>“可靠 + 一点点多余的好”</b>，这就是作者给“好菜谱”下的定义。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>一本加勒比菜谱怎样同时做到“文化上具体”和“厨房里好用”？这对读文化类外刊有什么启示？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">作者先摆出难点：加勒比菜谱<b>三个词就能把人吓退</b>——ackee（西非荔枝果）、callaloo（苋菜叶）、goat（山羊肉），外地读者既不会念也不知道去哪买。福尔斯的解法是<b>两条腿走路</b>：①<b>该坚持的坚持</b>——咖啡可可羊排配迷迭香、番石榴果冻，风味照原样给足（fragrant、glistening 两个词就是在替读者“闻”和“看”）；②<b>能让的让</b>——“Jerk 猪肋排？实在不行就用超市的 jerk 酱，照样好吃”，一句话把门槛拆掉。这就是 <b>culturally specific 与 kitchen-friendly 的 finely judged balance</b>。<b>启示</b>：读这类文章要盯住作者的“让步句”——<b>凡是出现 if you have to、go ahead、even if 的地方，往往就是全文价值观最露出来的地方</b>：它承认现实，也尊重来源。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“<b>先承认显而易见的原因、再抬出真正的原因、最后给两个具体事例</b>”的评价句型，写 2–3 句，推荐一样你熟悉的东西（一本书、一款工具、一家店、一道菜）：<br>
+      <b>The thing about ______ isn't that ______, but that ______. ______ turns ______ into ______. ______ transforms ______ into ______.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>The thing about this test-report tool isn't that it saves typing (though it does), but that it refuses to guess: every cell it fills can be traced back to one scanned record. A single timestamp column turns a pile of hand-copied values into an auditable trail. One merge rule, applied at import, transforms a folder of daily sheets into a dataset you can actually trend.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>NPR（2026-12-10，作者 T. Susan Chang）：<br><a href="https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026" target="_blank" rel="noopener">npr.org · 10 creative cookbooks of 2026 — and a book of cocktails, too</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>同一作者的年度书单入口：<br><a href="https://apps.npr.org/best-books/" target="_blank" rel="noopener">NPR Books We Love（年度书单，含历年菜谱书推荐）</a><br>
+      对照：本期五段均为原文节选，未改动任何词；十本书的书名、作者、出版社在原文每条小标题里，本页省略了其中六本（只保留克拉克、福尔斯、巴迪埃与马洛尼四本）。“有时几乎没经过试验”是作者对行业的判断，非统计数据。</span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，练<b>反问句的语调</b>：Guess who never got the memo…? 句尾要上扬，第二句 The cookbook industry! 反而要<b>压低、短促</b>，一扬一抑才有味道。再读 PARA 02，<b>isn't that… (though they are), but that…</b> 是节奏关键：括号里那三个词要快、要轻，仿佛顺口承认。最后读 PARA 05，<b>either for those who… or for those who…</b> 两边对称，重音落在 already wield 与 first baby step 上。<b>三遍法</b>：听一遍 → 跟读一遍 → 合上文本，用中文说出“作者凭什么推荐这几本书”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span><b>Books We Love</b> 是 NPR 每年年底的年度书单，由编辑与评论员分门别类推荐，菜谱书是固定板块。<b>Chopped</b> 是 Food Network 的厨艺竞技节目，每轮给选手一篮“神秘食材”，冠军头衔在餐饮圈颇有分量。<b>jerk</b> 是牙买加特色腌烤法（多香果、苏格兰帽椒、百里香），超市确有现成酱料——这正是文中“让步”的现实依据。<b>ackee</b>（西非荔枝果）是牙买加国果，<b>callaloo</b> 是当地常用的叶菜，两者都是外地读者陌生的词。<b>mujadara</b> 是中东的扁豆米饭，<b>tahini</b> 是芝麻酱——文中用它们说明“并置”的手法。<b>Fancy Plants</b> 是作者给素食书起的谐音书名，借 fancy（讲究的、花哨的）自嘲升级。</span></div>
+      <div class="tags">
+        <span class="tag">cookbook 菜谱书</span>
+        <span class="tag">food writing 美食写作</span>
+        <span class="tag">book review 书评</span>
+        <span class="tag">weeknight cooking 工作日晚餐</span>
+        <span class="tag">jerk seasoning 牙买加腌烤</span>
+        <span class="tag">mixology 调酒学</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 NPR 2026-12-10 的菜谱书专栏，未改动任何词；省略了其余六本书的书目信息与页面内的商品链接。原文仅个别斜体书名与括号在网页源码中带有空白字符，本页引用按正常拼写排版（The New York Times' veteran food columnist / channel），词句未变。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料；原文版权归 NPR 与作者 T. Susan Chang 所有。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-10-等了六十年的新蛇.html">← 上一期 · 第 25 期《等了六十年的新蛇》</a>
+    <a class="pg" href="2026-12-12-月亮的引力在拨你的生物钟.html">下一期 · 第 27 期《月亮的引力在拨你的生物钟》→</a>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.npr.org/2026/12/10/nx-s1-6044788/best-cookbooks-2026" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 26 期 · 2026-12-11 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 NPR / T. Susan Chang 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

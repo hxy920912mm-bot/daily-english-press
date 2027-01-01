@@ -3,9 +3,11 @@
   "short_name": "外刊精读",
   "description": "六级 / 考研每日英文外刊精读库，含词汇四步法与离线朗读。",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f2e9",
   "theme_color": "#123038",
+  "lang": "zh-CN",
   "icons": [
     {
       "src": "icons/icon-192.png",

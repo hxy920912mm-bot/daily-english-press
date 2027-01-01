@@ -25,7 +25,9 @@ CATEGORY_ACCENTS = {
 }
 
 
-def generate_island_svg(seed_str: str, category: str = "生活", compact: bool = False) -> str:
+def generate_island_svg(
+    seed_str: str, category: str = "生活", compact: bool = False, css_class: str = ""
+) -> str:
     """Return a crisp, self-contained inline low-poly floating island SVG."""
     digest = hashlib.sha256(f"{seed_str}:{category}".encode("utf-8")).hexdigest()
     rng = random.Random(int(digest[:12], 16))
@@ -76,8 +78,9 @@ def generate_island_svg(seed_str: str, category: str = "生活", compact: bool =
     # Unique gradient ID per seed
     grad_id = f"bg-{digest[:8]}-{'s' if compact else 'l'}"
 
+    cls_attr = f' class="{css_class}"' if css_class else ""
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="低多边形岛屿插画">',
+        f'<svg{cls_attr} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="低多边形岛屿插画">',
         "<defs>",
         f'<linearGradient id="{grad_id}" x1="0" y1="0" x2="1" y2="1">',
         f'<stop offset="0%" stop-color="{PALETTE["deep"]}"/>',

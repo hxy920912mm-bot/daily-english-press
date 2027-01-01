@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第21期 · 用脑子打游戏，为什么有人一小时就学会 | 每日外刊精读</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123038'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%23e0804c'/%3E%3Cpath d='M6 25h20' stroke='%23f6f2e9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --deep:#123038;
+  --rust:#e0804c;
+  --paper:#f6f2e9;
+  --teal:#3f7d8c;
+  --ink:#1d2b2b;
+  --muted:#6d7d7c;
+  --line:#e2d9c8;
+  --card:#fdfbf5;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(246,242,233,.92);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.brand span{color:var(--rust)}
+.topbar .spacer{flex:1}
+.topbar a{font-size:14px}
+.topbar a.today{
+  background:var(--deep);color:#fdfbf5;padding:7px 13px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+}
+.topbar a.today:hover{text-decoration:none;background:#1b434d}
+
+/* ---------- hero ---------- */
+.hero{
+  margin:26px 0 0;
+  background:linear-gradient(160deg,#123038 0%,#17424d 55%,#1d4f5b 100%);
+  color:#f4efe4;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.35fr .85fr;gap:18px;
+  padding:38px 38px 34px;align-items:center;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.badge{
+  font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;
+  border:1px solid rgba(246,242,233,.35);color:#f0e8d8;
+}
+.badge.cat{background:var(--rust);border-color:var(--rust);color:#fff;font-weight:600}
+.badge.no{background:rgba(246,242,233,.14);font-weight:600}
+h1{
+  font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.28;
+  margin:0 0 12px;letter-spacing:-.01em;
+}
+h1 .zh{
+  display:block;font-family:var(--sans);font-weight:700;font-size:23px;
+  color:#f7c99a;margin-top:10px;letter-spacing:.02em;
+}
+.meta{font-size:13.5px;color:#c8d3d0;line-height:1.9}
+.meta b{color:#efe6d6;font-weight:600}
+.btn-orig{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  background:var(--rust);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;
+}
+.btn-orig:hover{text-decoration:none;background:#cf6f3c}
+.island{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+
+/* ---------- jump nav ---------- */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.jump a{
+  font-size:13px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--deep);
+}
+.jump a:hover{text-decoration:none;border-color:var(--teal);color:var(--teal)}
+
+/* ---------- sections ---------- */
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:30px 34px;margin:22px 0;
+}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-num{
+  font-family:var(--serif);font-size:14px;font-weight:700;color:#fff;
+  background:var(--deep);width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.sec-title{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.sec-rule{flex:1;height:1px;background:var(--line)}
+h3.sub{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 8px;letter-spacing:.04em}
+p{margin:0 0 14px}
+
+/* ---------- 01 导读 ---------- */
+.lead p{font-size:15.5px;color:#2b3a39}
+.qbox{
+  margin-top:16px;padding:16px 18px;border-radius:14px;
+  background:#f1ece0;border-left:4px solid var(--rust);
+}
+.qbox ol{margin:0;padding-left:20px}
+.qbox li{margin:6px 0;font-size:15px}
+
+/* ---------- 02 原文 ---------- */
+.para{
+  border-radius:16px;padding:6px 4px 2px;margin:0 0 8px;
+  transition:background .25s ease;
+}
+.para.speaking{background:#fbf1e4}
+.para-head{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.para-no{
+  font-family:var(--serif);font-size:12.5px;color:#8a6a4e;letter-spacing:.1em;
+}
+.spk{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--teal);cursor:pointer;transition:.2s;
+}
+.spk:hover{border-color:var(--teal);color:var(--deep);background:#f2f7f8}
+.spk.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.en{
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;color:#22302f;
+  margin:0 0 10px;
+}
+.notes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.note{
+  font-size:13px;color:#4b5d5b;background:#fff;border:1px dashed var(--line);
+  border-radius:9px;padding:5px 10px;
+}
+.note b{color:var(--rust);font-family:var(--serif);font-weight:700;margin-right:4px}
+
+/* ---------- 03 词表 ---------- */
+.vocab{width:100%;border-collapse:collapse;font-size:14px}
+.vocab th{
+  text-align:left;font-size:12.5px;letter-spacing:.08em;color:var(--muted);
+  font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);
+}
+.vocab td{padding:10px;border-bottom:1px solid #eee6d8;vertical-align:top}
+.vocab td.vw{font-family:var(--serif);font-weight:700;color:var(--deep);white-space:nowrap}
+.vocab td.ph{font-family:var(--serif);color:#7a6a55;white-space:nowrap;font-size:13px}
+.vocab td.pos{color:var(--teal);font-size:12.5px;white-space:nowrap}
+.vocab td.ex{font-family:var(--serif);color:#4a5a58;font-size:13.5px;line-height:1.6}
+.vocab th:first-child{width:16%}
+.vocab th:nth-child(2){width:12%}
+.vocab th:nth-child(3){width:7%}
+.vocab th:nth-child(4){width:17%}
+
+/* ---------- 04 长难句 ---------- */
+.hard{margin:0 0 14px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.hard .orig{font-family:var(--serif);font-size:16px;line-height:1.85;margin:0 0 8px}
+.hard .hl{background:linear-gradient(transparent 58%,#f7d9c0 58%)}
+.hard .break{font-size:14px;color:#54605f;margin:0 0 6px}
+.hard .break b{color:var(--teal)}
+.hard .tr{font-size:14.5px;color:#2f3e3d;margin:0}
+
+/* ---------- 05 总结 ---------- */
+.gist ul{margin:0;padding-left:22px}
+.gist li{margin:10px 0;font-size:15.5px}
+
+/* ---------- 06 练习 ---------- */
+.fill{margin:0 0 14px;font-size:15px;line-height:2.1}
+.fill .num{color:var(--rust);font-weight:700;margin-right:6px}
+.fill input{
+  font-family:var(--serif);font-size:15px;width:150px;padding:3px 8px;
+  border:0;border-bottom:2px solid #c9bfa9;background:transparent;color:var(--deep);
+  outline:none;
+}
+.fill input:focus{border-bottom-color:var(--teal)}
+.fill input.ok{border-bottom-color:#3f9a6d;color:#2f7a52}
+.fill input.no{border-bottom-color:#c9584a;color:#b0453a}
+.fill .fb{font-size:13px;margin-left:8px}
+.fill .fb.ok{color:#2f7a52}
+.fill .fb.no{color:#b0453a}
+.fill .fb.sof{color:#a4762a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.btn{
+  font-family:var(--sans);font-size:13.5px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--deep);background:var(--deep);color:#fdfbf5;cursor:pointer;
+}
+.btn.ghost{background:#fff;color:var(--deep)}
+.btn:hover{opacity:.9}
+.qa{margin:16px 0 0}
+.qa-item{border-top:1px solid var(--line);padding:14px 0}
+.qa-q{font-size:15px;font-weight:600;color:var(--deep);display:flex;gap:10px;align-items:flex-start}
+.qa-q .t{color:var(--rust)}
+.qa-btn{
+  margin-left:auto;font-size:12.5px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);border-radius:999px;padding:4px 12px;cursor:pointer;white-space:nowrap;
+}
+.qa-a{display:none;margin:10px 0 0;font-size:14.5px;color:#3a4a49;padding-left:26px}
+.qa-item.open .qa-a{display:block}
+.write{margin-top:18px}
+.write textarea{
+  width:100%;min-height:92px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);font-family:var(--serif);font-size:15px;
+  line-height:1.8;background:#fff;color:var(--ink);resize:vertical;outline:none;
+}
+.write textarea:focus{border-color:var(--teal)}
+details.sample{margin-top:12px;background:#f3efe4;border-radius:12px;padding:12px 16px}
+details.sample summary{cursor:pointer;font-size:14px;color:var(--teal);font-weight:600}
+details.sample p{font-family:var(--serif);font-size:15px;margin:10px 0 0;color:#2f3e3d}
+
+/* ---------- 07 拓展 ---------- */
+.frow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #eee6d8;font-size:14.5px}
+.frow:last-of-type{border-bottom:0}
+.fi{
+  flex:0 0 56px;font-size:12.5px;color:#fff;background:var(--teal);
+  border-radius:8px;height:24px;display:flex;align-items:center;justify-content:center;
+  letter-spacing:.06em;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{
+  font-size:12.5px;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:#5a6b69;
+}
+
+/* ---------- pager / footer ---------- */
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 30px;flex-wrap:wrap}
+.pager .pg{
+  font-size:13.5px;padding:11px 16px;border-radius:12px;background:#fff;
+  border:1px solid var(--line);color:var(--deep);
+}
+.pager .pg:hover{text-decoration:none;border-color:var(--teal)}
+.pager .pg.disabled{color:#a9a49a;background:transparent;border-style:dashed}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+.fnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+  background:var(--deep);color:#fdfbf5;border:0;display:none;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(18,48,56,.25);
+}
+.to-top.show{display:flex}
+
+/* ---------- speech bar ---------- */
+.speech-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#f3efe4;border-radius:12px;padding:10px 14px;
+  font-size:13px;color:#4b5d5b;margin:0 0 4px;
+}
+.speech-bar b{color:var(--deep)}
+.speech-bar select{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:#fff;color:var(--deep);font-size:13px;
+}
+.speech-bar label{display:inline-flex;align-items:center;gap:8px}
+.speech-bar input[type=range]{width:110px;accent-color:var(--teal)}
+.speech-bar .hintx{color:#8a8576;font-size:12px}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding:28px 22px 26px}
+  .island{max-width:230px;margin:0 auto}
+  h1{font-size:26px}
+  h1 .zh{font-size:19px}
+  .block{padding:22px 20px;border-radius:16px}
+  .en{font-size:16.5px}
+  .topbar .wrap{gap:8px}
+  .brand{font-size:14px}
+
+  /* 词表改为卡片式堆叠，避免窄屏挤压 */
+  .vocab thead{display:none}
+  .vocab,.vocab tbody,.vocab tr,.vocab td{display:block;width:auto}
+  .vocab tr{padding:12px 0;border-bottom:1px solid #eee6d8}
+  .vocab tr:last-child{border-bottom:0}
+  .vocab td{border:0;padding:1px 0;white-space:normal}
+  .vocab td.vw{display:inline;font-size:16px}
+  .vocab td.ph{display:inline;margin-left:8px;font-size:12.5px;color:#8a7b66}
+  .vocab td.pos{display:inline;margin-left:8px;font-size:12px}
+  .vocab td:nth-child(4){font-size:13.5px;color:#37474a;margin-top:3px}
+  .vocab td.ex{font-size:12.5px;color:#6c7a78;margin-top:2px}
+}
+
+/* 稿源类型徽章（2026-12-05 起） */
+.badge.type{border-style:dashed;color:#cfe3e2}
+/* 段落中文对照（2026-12-05 起） */
+.zh-btn{
+  margin-left:auto;font-family:var(--sans);font-size:12.5px;
+  padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--teal);cursor:pointer;transition:.2s;letter-spacing:.02em;white-space:nowrap;
+}
+.zh-btn:hover{border-color:var(--teal);background:#f2f7f8}
+.zh-trans{
+  font-size:14.5px;line-height:1.95;color:#3b4a48;
+  background:#fdf8ef;border-left:3px solid var(--rust);
+  padding:10px 14px;margin:0 0 10px;border-radius:0 8px 8px 0;
+}
+.zh-trans[hidden]{display:none}
+@media (max-width:560px){.zh-btn{font-size:12px;padding:4px 10px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="brand">每日外刊<span>精读</span></span>
+    <span class="spacer"></span>
+    <a href="../index.html" id="backHome">← 返回主页</a>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge cat">科技 · 脑机接口</span>
+          <span class="badge no">第 21 期</span>
+          <span class="badge type" title="大学新闻稿，机构自述，非媒体独立采写">机构稿 · 大学新闻稿</span>
+          <span class="badge">2026-12-06 周日</span>
+          <span class="badge">难度 ★★★☆☆</span>
+        </div>
+        <h1>
+          Yale scientists develop brain-computer interface that lets you play video games with your mind
+          <span class="zh">用脑子打游戏，为什么有人一小时就学会</span>
+        </h1>
+        <div class="meta">
+          来源：<b>ScienceDaily</b>（耶鲁大学 Yale University 供稿）<br>
+          发表日期：<b>2026 年 12 月 2 日</b> · 论文见 <i>Nature Neuroscience</i><br>
+          本期精读：节选 5 段 · 建议 20 分钟
+        </div>
+        <a class="btn-orig" href="https://www.sciencedaily.com/releases/2026/11/261128193140.htm" target="_blank" rel="noopener">
+          阅读英文原文
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+        </a>
+      </div>
+      <svg class="island" viewBox="0 0 340 300" role="img" aria-label="低多边形岛屿上的一颗大脑、电极与游戏手柄插画">
+        <ellipse cx="170" cy="232" rx="150" ry="44" fill="#255f6b"/>
+        <ellipse cx="170" cy="224" rx="132" ry="36" fill="#31737f"/>
+        <circle cx="62" cy="66" r="18" fill="#f7c99a"/>
+        <circle cx="62" cy="66" r="30" fill="#f7c99a" opacity="0.16"/>
+        <circle cx="62" cy="66" r="42" fill="#f7c99a" opacity="0.07"/>
+        <path d="M86 92q10-12 22-4M236 72q9-9 18-1" stroke="#cfe3e2" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <polygon points="112,148 138,108 186,104 216,134 214,182 188,208 140,206 112,180" fill="#4a8b98"/>
+        <polygon points="168,106 210,132 190,206 152,200" fill="#3f7d8c"/>
+        <path d="M118 150q24-18 50-6M136 176q26-12 52-2" stroke="#cfe3e2" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.75"/>
+        <path d="M112 150q-12 12 0 30" stroke="#cfe3e2" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <circle cx="126" cy="120" r="4.2" fill="#e8a06a"/>
+        <circle cx="196" cy="116" r="4.2" fill="#e8a06a"/>
+        <circle cx="150" cy="196" r="4.2" fill="#e8a06a"/>
+        <path d="M214 150q24-6 40 12M214 168q22 4 36 20" stroke="#e8a06a" stroke-width="2" fill="none" stroke-dasharray="5 5" opacity="0.8"/>
+        <rect x="252" y="166" width="46" height="28" rx="7" fill="#d7c6a8"/>
+        <rect x="252" y="166" width="46" height="8" rx="4" fill="#c3ae8c"/>
+        <path d="M264 180h10M269 175v10" stroke="#123038" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="286" cy="180" r="4.4" fill="#c96b3c"/>
+        <circle cx="286" cy="186" r="4.4" fill="#8d7f66" opacity="0.85"/>
+        <polygon points="96,214 168,206 236,212 226,226 106,228" fill="#d7c6a8"/>
+        <polygon points="106,228 226,226 220,238 112,240" fill="#8d7f66"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="jump">
+    <a href="#lead">① 中文导读</a>
+    <a href="#reading">② 原文精读</a>
+    <a href="#vocab">③ 重点词表</a>
+    <a href="#hard">④ 长难句</a>
+    <a href="#gist">⑤ 中文总结</a>
+    <a href="#practice">⑥ 学以致用</a>
+    <a href="#further">⑦ 拓展跟读</a>
+  </div>
+
+  <!-- ===== 01 导读 ===== -->
+  <section class="block lead" id="lead">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">中文导读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">背景</h3>
+    <p>脑机接口（brain-computer interface, BCI）说了很多年，真正好用的却不多。原因很具体：大多数系统要求人把大脑活动“逼”成某种它本来不常出现的形状，学起来又慢又靠运气。ScienceDaily 这篇耶鲁的稿子，把问题翻了个面——<b>不是让人去适应机器，而是让机器去适应这个人</b>。</p>
+    <p>他们干的事听起来像科幻：让人躺在 fMRI 里，只靠“想”操控屏幕上的小人。但关键不在“能玩”，而在<b>多久能学会</b>，以及<b>为什么有些人怎么都学不会</b>。</p>
+
+    <h3 class="sub">讲了什么</h3>
+    <p>耶鲁团队先给每个被试画一张“脑活动地图”：用 T-PHATE 算法找出这个人做空间导航时，大脑活动最自然的走向，作者称之为<b>神经流形</b>（neural manifold）。然后设计三种“脑活动→移动方向”的翻译方式：顺着最常走的路（intuitive）、走一条走过但不常走的路（within-manifold）、以及硬要大脑走一条它平时不会走的路（outside-manifold）。</p>
+    <p>结果非常干净：<b>顺着来，不到一小时就学会</b>，有人更快；<b>逆着来，同样时间里学不会</b>。对比之下，旧的实时 fMRI 神经反馈系统常要 10 次长训练，约三分之一的人始终学不会。</p>
+    <p>更细的一层：学习不只是“行为变了”，大脑本身也在<b>重组</b>——而且这种重组的程度，能预测一个人任务完成得好不好；变化甚至扩散到与接口不直接相关的脑区。</p>
+
+    <h3 class="sub">为什么值得读</h3>
+    <p><b>一是“适配”这个思路。</b>把“学不会”从“你不够努力”改写成“任务和你的大脑不兼容”，这个转向不只适用于脑机接口，也适用于学习、康复和产品设计。<b>二是科技稿的读法。</b>这类稿子数字不多，但每个数字都承担论证：10 次、三分之一、1 小时、2 秒——把它们串起来，结论才立得住。<b>三是词汇硬。</b>interface、neurofeedback、algorithm、manifold、reorganize、accuracy 都是六级与考研阅读里会反复出现的技术词。</p>
+
+    <div class="qbox">
+      <b>读之前，先想两个问题</b>
+      <ol>
+        <li>如果一项技能“一小时就能学会”，你会认为它简单，还是认为“教法对了”？这两者的区别，对你自己学东西有什么影响？</li>
+        <li>“三分之一的人学不会”这个数字，责任应该算在设备、训练方法，还是学习者身上？</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 02 原文精读 ===== -->
+  <section class="block" id="reading">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">原文精读</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="speech-bar">
+      <b>语音朗读</b>
+      <select id="accent" aria-label="口音">
+        <option value="en-GB">英音 UK</option>
+        <option value="en-US">美音 US</option>
+      </select>
+      <label>语速
+        <input type="range" id="rate" min="0.6" max="1.3" step="0.05" value="0.9" aria-label="语速">
+        <span id="rateVal">0.9×</span>
+      </label>
+      <span class="hintx">点段落右侧的小喇叭开始，再点一次停止</span>
+    </div>
+
+    <div class="para" id="p1">
+      <div class="para-head">
+        <span class="para-no">PARA 01</span>
+        <button class="spk" type="button" data-say="p1" aria-label="朗读第1段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p1" aria-expanded="false" aria-controls="zh-p1">中文翻译</button>
+      </div>
+      <p class="en">Researchers at Yale University have developed a new type of brain-computer interface (BCI) that allows people to control video games using their thoughts alone. By monitoring brain activity with real-time fMRI (functional MRI), the scientists demonstrated a remarkably efficient way for humans to interact with computers using their minds.</p>
+      <div class="zh-trans" id="zh-p1" hidden>耶鲁大学的研究者开发出一种新型脑机接口（BCI），让人只靠“想”就能玩电子游戏。通过用实时功能核磁共振（fMRI）监测大脑活动，科学家展示了一种效率惊人的方式——人可以用脑子与计算机交互。</div>
+      <div class="notes"><span class="note"><b>monitoring brain activity with real-time fMRI</b> 用实时 fMRI 监测大脑活动</span><span class="note"><b>control video games using their thoughts alone</b> 只靠念头操控游戏</span></div>
+    </div>
+
+    <div class="para" id="p2">
+      <div class="para-head">
+        <span class="para-no">PARA 02</span>
+        <button class="spk" type="button" data-say="p2" aria-label="朗读第2段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p2" aria-expanded="false" aria-controls="zh-p2">中文翻译</button>
+      </div>
+      <p class="en">Previous systems that relied on real-time fMRI neurofeedback, which uses MRI scans to track changes in activity across different brain regions, often required as many as 10 lengthy training sessions. Even after extensive practice, users generally showed only modest improvements. Roughly one-third never learned to operate the interface successfully, regardless of how much time they spent training.</p>
+      <div class="zh-trans" id="zh-p2" hidden>以往依赖实时 fMRI 神经反馈的系统（用核磁扫描追踪不同脑区的活动变化），往往需要多达 10 次漫长的训练。即便练了很久，使用者的进步通常也很有限。大约三分之一的人无论练多久，都没能成功操纵接口。</div>
+      <div class="notes"><span class="note"><b>required as many as 10 lengthy training sessions</b> 需要多达 10 次漫长训练</span><span class="note"><b>never learned to operate the interface</b> 始终没能操纵这个接口</span></div>
+    </div>
+
+    <div class="para" id="p3">
+      <div class="para-head">
+        <span class="para-no">PARA 03</span>
+        <button class="spk" type="button" data-say="p3" aria-label="朗读第3段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p3" aria-expanded="false" aria-controls="zh-p3">中文翻译</button>
+      </div>
+      <p class="en">The team examined a network of brain regions involved in spatial navigation. Using a mathematical algorithm called T-PHATE, which the researchers had developed in previous work, they identified the underlying structure of each participant's brain activity. This individualized pattern is known as a “neural manifold.”</p>
+      <div class="zh-trans" id="zh-p3" hidden>团队考察了一个与空间导航有关的脑区网络。他们用一种叫 T-PHATE 的数学算法（此前工作里开发），找出每位参与者大脑活动的底层结构。这种因人而异的模式被称为“神经流形”。</div>
+      <div class="notes"><span class="note"><b>involved in spatial navigation</b> 与空间导航有关</span><span class="note"><b>the underlying structure of each participant's brain activity</b> 每个人大脑活动的底层结构</span></div>
+    </div>
+
+    <div class="para" id="p4">
+      <div class="para-head">
+        <span class="para-no">PARA 04</span>
+        <button class="spk" type="button" data-say="p4" aria-label="朗读第4段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p4" aria-expanded="false" aria-controls="zh-p4">中文翻译</button>
+      </div>
+      <p class="en">When the interface operated within the brain's natural activity patterns, participants mastered control of the virtual character in under an hour of training. Some succeeded considerably faster. However, when the system demanded unfamiliar patterns of brain activity, volunteers were unable to learn how to control it within the same period.</p>
+      <div class="zh-trans" id="zh-p4" hidden>当接口顺着大脑自身的活动模式运行时，参与者在不到一小时的训练里就掌握了对虚拟角色的控制，有些人还快得多。但当系统要求大脑产生不熟悉的模式时，志愿者在同样的时间里怎么都学不会。</div>
+      <div class="notes"><span class="note"><b>mastered control of the virtual character in under an hour</b> 不到一小时掌握控制</span><span class="note"><b>demanded unfamiliar patterns of brain activity</b> 要求不熟悉的脑活动模式</span></div>
+    </div>
+
+    <div class="para" id="p5">
+      <div class="para-head">
+        <span class="para-no">PARA 05</span>
+        <button class="spk" type="button" data-say="p5" aria-label="朗读第5段"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <button class="zh-btn" type="button" data-zh="p5" aria-expanded="false" aria-controls="zh-p5">中文翻译</button>
+      </div>
+      <p class="en">The experiment also revealed that learning to operate a BCI involves more than a change in behavior. As participants practiced, their brains adjusted their activity to better meet the demands of the interface. Under certain experimental conditions, the extent of this neural reorganization predicted how successfully individuals performed the task. Changes also appeared in brain regions beyond those directly involved in the interface, indicating that the effects of BCI training can extend throughout broader brain networks.</p>
+      <div class="zh-trans" id="zh-p5" hidden>实验还显示，学会操作脑机接口不只是行为上的改变。随着练习，参与者的大脑会调整自身活动，以更好地满足接口的要求。在某些实验条件下，这种“神经重组”的程度能预测个人完成任务的好坏。变化还出现在与接口并不直接相关的脑区，说明脑机训练的影响可以扩散到更广的脑网络。</div>
+      <div class="notes"><span class="note"><b>involves more than a change in behavior</b> 不只是行为的改变</span><span class="note"><b>predicted how successfully individuals performed the task</b> 预测个人任务表现</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 03 词表 ===== -->
+  <section class="block" id="vocab">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">重点词汇</span>
+      <span class="sec-rule"></span>
+    </div>
+    <table class="vocab">
+      <thead>
+        <tr><th>单词</th><th>音标</th><th>词性</th><th>释义</th><th>原文例句</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="vw">brain-computer interface</td><td class="ph">/ˌbreɪn kəmˈpjuːtə ˈɪntəfeɪs/</td><td class="pos">n.</td><td>脑机接口</td><td class="ex">a new type of brain-computer interface (BCI)</td></tr>
+        <tr><td class="vw">monitor</td><td class="ph">/ˈmɒnɪtə/</td><td class="pos">v.</td><td>监测</td><td class="ex">monitoring brain activity with real-time fMRI</td></tr>
+        <tr><td class="vw">real-time</td><td class="ph">/ˌriːəl ˈtaɪm/</td><td class="pos">adj.</td><td>实时的</td><td class="ex">real-time fMRI neurofeedback</td></tr>
+        <tr><td class="vw">neurofeedback</td><td class="ph">/ˌnjʊərəʊˈfiːdbæk/</td><td class="pos">n.</td><td>神经反馈</td><td class="ex">Previous systems that relied on real-time fMRI neurofeedback</td></tr>
+        <tr><td class="vw">modest</td><td class="ph">/ˈmɒdɪst/</td><td class="pos">adj.</td><td>有限的，不大的</td><td class="ex">only modest improvements</td></tr>
+        <tr><td class="vw">interface</td><td class="ph">/ˈɪntəfeɪs/</td><td class="pos">n.</td><td>接口，界面</td><td class="ex">never learned to operate the interface successfully</td></tr>
+        <tr><td class="vw">recruit</td><td class="ph">/rɪˈkruːt/</td><td class="pos">v.</td><td>招募</td><td class="ex">recruited healthy young adults</td></tr>
+        <tr><td class="vw">session</td><td class="ph">/ˈseʃn/</td><td class="pos">n.</td><td>一次（实验）时段</td><td class="ex">four fMRI scanning sessions</td></tr>
+        <tr><td class="vw">algorithm</td><td class="ph">/ˈælɡərɪðəm/</td><td class="pos">n.</td><td>算法</td><td class="ex">a mathematical algorithm called T-PHATE</td></tr>
+        <tr><td class="vw">manifold</td><td class="ph">/ˈmænɪfəʊld/</td><td class="pos">n.</td><td>流形（数学结构）</td><td class="ex">This individualized pattern is known as a “neural manifold.”</td></tr>
+        <tr><td class="vw">translate</td><td class="ph">/trænzˈleɪt/</td><td class="pos">v.</td><td>转换，转化</td><td class="ex">translating neural signals into movements</td></tr>
+        <tr><td class="vw">feedback</td><td class="ph">/ˈfiːdbæk/</td><td class="pos">n.</td><td>反馈</td><td class="ex">a feedback system that processed a fresh brain scan</td></tr>
+        <tr><td class="vw">navigate</td><td class="ph">/ˈnævɪɡeɪt/</td><td class="pos">v.</td><td>导航，穿行</td><td class="ex">navigate the digital environment using their thoughts alone</td></tr>
+        <tr><td class="vw">accuracy</td><td class="ph">/ˈækjərəsi/</td><td class="pos">n.</td><td>准确度</td><td class="ex">compare the speed and accuracy of learning</td></tr>
+        <tr><td class="vw">reorganization</td><td class="ph">/ˌriːɔːɡənaɪˈzeɪʃn/</td><td class="pos">n.</td><td>重组</td><td class="ex">the extent of this neural reorganization</td></tr>
+        <tr><td class="vw">considerably</td><td class="ph">/kənˈsɪdərəbli/</td><td class="pos">adv.</td><td>相当地，明显地</td><td class="ex">Some succeeded considerably faster.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== 04 长难句 ===== -->
+  <section class="block" id="hard">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">长难句拆解</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <div class="hard">
+      <p class="orig">Researchers at Yale University <span class="hl">have developed</span> a new type of brain-computer interface (BCI) <span class="hl">that</span> allows people <span class="hl">to control</span> video games using their thoughts alone.</p>
+      <p class="break"><b>结构：</b>主干是 Researchers have developed a new type of BCI：主语后面跟同位语 at Yale University，谓语是现在完成时 have developed，宾语中心词是 interface。that allows people to control... 是定语从句，修饰 interface；allow sb to do sth 是固定搭配，to control 是宾语补足语。句末 using their thoughts alone 是方式状语分词，逻辑主语是 people。整句信息密度高，但骨架只有“谁—做了什么—什么样的东西”三段。</p>
+      <p class="tr"><b>译文：</b>耶鲁大学的研究者开发出一种新型脑机接口（BCI），让人只靠“想”就能玩电子游戏。</p>
+    </div>
+    <div class="hard">
+      <p class="orig">Previous systems <span class="hl">that relied on</span> real-time fMRI neurofeedback, <span class="hl">which uses</span> MRI scans to track changes in activity across different brain regions, often required <span class="hl">as many as</span> 10 lengthy training sessions.</p>
+      <p class="break"><b>结构：</b>主语 Previous systems 后面挂了两层从句：that relied on... 是限定性定语从句，说明“哪一类系统”；中间的 which uses MRI scans... 是插入的非限定定语从句，解释什么是 neurofeedback，读的时候可以先用两个逗号把它括起来整体跳过。主句谓语是 required，宾语是 10 lengthy training sessions，as many as 强调“多达”，暗示这个数字本身就是一个负担——下一句的“进步有限”正是冲着它来的。</p>
+      <p class="tr"><b>译文：</b>以往依赖实时 fMRI 神经反馈的系统（用核磁扫描追踪不同脑区的活动变化），往往需要多达 10 次漫长的训练。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Using</span> a mathematical algorithm called T-PHATE, <span class="hl">which</span> the researchers had developed in previous work, they identified the underlying structure of each participant's brain activity.</p>
+      <p class="break"><b>结构：</b>句首 Using... 是方式状语分词，逻辑主语是后面的 they；called T-PHATE 是过去分词短语后置修饰 algorithm。which the researchers had developed in previous work 是非限定定语从句，插在状语和主句之间，用过去完成时表示“在这项研究之前就已开发”。主句很短：they identified the underlying structure of...。遇到“长状语 + 长插入语 + 短主句”的结构，先把主句找出来，再回头补细节。</p>
+      <p class="tr"><b>译文：</b>他们用一种叫 T-PHATE 的数学算法（此前工作里开发），找出每位参与者大脑活动的底层结构。</p>
+    </div>
+    <div class="hard">
+      <p class="orig"><span class="hl">Under certain experimental conditions</span>, the extent of this neural reorganization <span class="hl">predicted</span> <span class="hl">how successfully</span> individuals performed the task.</p>
+      <p class="break"><b>结构：</b>Under certain experimental conditions 是条件状语前置，限定结论的适用范围——这句话不是无条件成立的。主语是 the extent of this neural reorganization（这种神经重组的程度），谓语 predicted 后面接 how successfully individuals performed the task 这个宾语从句。注意 how successfully 里的副词提前：它不是修饰 predicted，而是修饰从句里的 performed，等于说“表现得多好”。</p>
+      <p class="tr"><b>译文：</b>在某些实验条件下，这种“神经重组”的程度能预测个人完成任务的好坏。</p>
+    </div>
+  </section>
+
+  <!-- ===== 05 总结 ===== -->
+  <section class="block" id="gist">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">中文总结</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="gist">
+      <ul>
+        <li><b>问题：</b>实时 fMRI 脑机接口长期“难学”——常需 10 次长训练，进步有限，约三分之一的人完全学不会，原因是系统要求的大脑活动模式不自然。</li>
+        <li><b>方法：</b>先给每个被试建“神经流形”地图（T-PHATE 算法，4 次扫描，首次用摇杆建图），再比较三种“脑活动→移动”映射：intuitive / within-manifold / outside-manifold。</li>
+        <li><b>结果：</b>顺着大脑自然模式，参与者<b>不到一小时</b>就能用想的操控虚拟角色，有人更快；要求不熟悉的模式时，同样时间内学不会。系统每 2 秒读一次脑扫描并转成方向。</li>
+        <li><b>机制：</b>学习伴随着神经重组，重组的程度可预测任务表现，且变化扩散到与接口不直接相关的脑区。</li>
+        <li><b>意义与边界：</b>作者认为学习困难有时反映“任务与大脑是否兼容”，对抑郁/焦虑的干预提示“渐进改造”优于“推倒重来”；但这是健康年轻人的实验室结果、fMRI 设备昂贵且不可便携，离日常使用仍远。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 06 练习 ===== -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">学以致用</span>
+      <span class="sec-rule"></span>
+    </div>
+
+    <h3 class="sub">A. 词汇填空</h3>
+    <div class="fill" data-item>
+      <span class="num">1.</span>The system works by <input type="text" data-ans="monitoring" data-alt="measuring|tracking|recording|watching" data-hint="监测"> brain activity in real time.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">2.</span>The team <input type="text" data-ans="recruited" data-alt="enrolled|selected|gathered|signed" data-hint="招募"> healthy young adults for four scanning sessions.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">3.</span>Each <input type="text" data-ans="session" data-alt="round|trial|run|test" data-hint="一次实验时段"> tested a different way of turning brain activity into movement.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">4.</span>They used a mathematical <input type="text" data-ans="algorithm" data-alt="method|model|formula|technique" data-hint="算法"> called T-PHATE to map each person's brain activity.
+      <span class="fb"></span>
+    </div>
+    <div class="fill" data-item>
+      <span class="num">5.</span>Each person's pattern of brain activity is known as a “neural <input type="text" data-ans="manifold" data-alt="map|network|pattern|structure" data-hint="流形">.”
+      <span class="fb"></span>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" id="checkFill">核对答案</button>
+      <button class="btn ghost" type="button" id="showAns">显示答案</button>
+    </div>
+
+    <h3 class="sub">B. 理解问答</h3>
+    <div class="qa">
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q1</span><span>这项研究到底做了什么？请说清四件事：被试是谁、做几次扫描、任务是什么、怎么判断“学会了”。</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">被试是<b>健康的年轻成年人</b>，共做 <b>4 次 fMRI 扫描</b>。第一次用摇杆控制虚拟角色走过数字场地，同时记录脑活动，用来给每个人建“神经流形”地图；随后 3 次分别用三种“脑活动→移动方向”的映射方式，让被试<b>只靠想</b>去操控角色。判断标准是<b>速度与准确度</b>：多快能控制住、控制得多准。系统每 <b>2 秒</b>读一次新扫描并立刻转成移动方向。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q2</span><span>以前的脑机接口为什么难学？耶鲁改的到底是哪一步？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">难点不在“人不够努力”，而在<b>接口要求的脑活动模式不自然</b>。旧的实时 fMRI 神经反馈系统常要 <b>10 次</b>长训练、进步有限，约<b>三分之一</b>的人始终学不会。耶鲁的做法是先用 T-PHATE 找出每个人<b>自己</b>的脑活动结构（神经流形），再顺着这个结构设计三种映射：最常走的路（intuitive）、走过但不常走的路（within-manifold）、以及大脑平时根本不会产生的模式（outside-manifold）。结果是：顺着走，<b>不到一小时</b>就学会；要求“新路”，同样时间内学不会。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="t">Q3</span><span>作者说“学不会”可能不怪你——这句话的教学/康复含义是什么？</span>
+          <button class="qa-btn" type="button">看答案</button>
+        </div>
+        <div class="qa-a">研究里有一条很硬的推论：学习困难有时反映的是<b>任务与大脑既有组织的相容性</b>，而不是努力程度或天赋。对教育，这意味着“换个入口”可能比“多练十遍”有效；对抑郁、焦虑这类“大脑卡在固定模式里”的情况，作者的提示是<b>渐进地改造既有模式</b>，而不是推倒重来；对康复，则意味着脑机接口要按使用者的脑活动来定制，才可能让更多人用得上。需要提醒的是：这是健康年轻人的实验室结果，离“临床可用”还有距离。</div>
+      </div>
+    </div>
+
+    <h3 class="sub">C. 仿写</h3>
+    <div class="write">
+      <p>用下面这个“条件一变、结果反转”的对比句型，写 2–3 句，讲一件你身边“换个方式就学得会”的事：<br>
+      <b>When ______ operated within ______, ______ in under ______. However, when ______ demanded ______, ______ were unable to ______ within the same period.</b></p>
+      <textarea placeholder="在这里写你的句子（2–3 句即可）…"></textarea>
+      <details class="sample">
+        <summary>展开参考示例</summary>
+        <p>When the training app introduced new words through stories the learners already cared about, most of them recalled 40 words in under a week. However, when the same app demanded that they memorize the words from an alphabetical list, many were unable to recall even 15 within the same period. The difference was not how hard they tried; it was whether the material met their memory where it already lived.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 07 拓展 ===== -->
+  <section class="block" id="further">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">拓展与跟读</span>
+      <span class="sec-rule"></span>
+    </div>
+    <div class="further">
+      <div class="frow"><span class="fi">原文</span><span>ScienceDaily（耶鲁大学供稿，2026-12-02）：<br><a href="https://www.sciencedaily.com/releases/2026/11/261128193140.htm" target="_blank" rel="noopener">sciencedaily.com · Yale scientists develop brain-computer interface that lets you play video games with your mind</a></span></div>
+      <div class="frow"><span class="fi">一手</span><span>论文 <i>Human learning of noninvasive brain–computer interfaces via manifold geometry</i>，<i>Nature Neuroscience</i>，2026 年，29(10): 2429。作者 Erica L. Busch、E. Chandra Fincke、Guillaume Lajoie、Smita Krishnaswamy、Nicholas B. Turk-Browne。<br><a href="https://doi.org/10.1038/s41593-026-02311-2" target="_blank" rel="noopener">doi.org/10.1038/s41593-026-02311-2</a></span></div>
+      <div class="frow"><span class="fi">跟读</span><span>先读 PARA 01，把 BCI / fMRI 两个缩写读顺（字母逐个念，不要拼成词）；再读 PARA 02 的“两层从句”，在 neurofeedback 后停一下，让 which 从句单独成气群；最后影子跟读 PARA 04，When 从句读完稍顿，重读 under an hour 与 unable to learn 这组对照。<b>三遍法</b>：一遍只听、一遍看文本跟、一遍脱稿复述“他们改了什么、结果怎样”。</span></div>
+      <div class="frow"><span class="fi">背景</span><span>fMRI 脑机接口靠测量血氧信号间接读脑，时间分辨率低，因此本研究的反馈是<b>每 2 秒</b>更新一次，而不是“实时”到毫秒。所谓“神经流形”，可以理解为一群神经活动状态在数学空间里形成的一张曲面：大脑习惯待在这张面上，走面上的老路容易，走面外的新路很难。研究由美国 NSF、加拿大高等研究院（CIFAR）、Sloan 基金会与美国 NIH 资助。</span></div>
+      <div class="tags">
+        <span class="tag">brain-computer interface 脑机接口</span>
+        <span class="tag">neurofeedback 神经反馈</span>
+        <span class="tag">neural manifold 神经流形</span>
+        <span class="tag">spatial navigation 空间导航</span>
+        <span class="tag">neural reorganization 神经重组</span>
+        <span class="tag">fMRI 功能核磁</span>
+      </div>
+      <p class="note"><b>备注：</b>五段英文逐字取自 ScienceDaily 报道，仅按句跳选、未改动任何词；省略了研究者完整头衔、资助细节与文末 FAQ。中文导读、注释、长难句与总结为本页编写，非原文翻译。本页仅作语言学习材料，不构成任何医疗建议。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a class="pg" href="2026-12-05-AI写的数学证明读不懂.html">← 上一期 · 第 20 期《AI 写出的数学证明，为什么没人读得懂》</a>
+    <span class="pg disabled">这是目前最新一期</span>
+  </nav>
+
+</main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="fnav">
+      <a href="../index.html">系统主页</a>
+      <a href="https://www.sciencedaily.com/releases/2026/11/261128193140.htm" target="_blank" rel="noopener">英文原文</a>
+    </div>
+    <div>第 21 期 · 2026-12-06 · 每日外刊精读 · 内容仅作语言学习用途，原文版权归 ScienceDaily / Yale University 所有</div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  /* ---------- 语音朗读 ---------- */
+  var accent = document.getElementById('accent');
+  var rate = document.getElementById('rate');
+  var rateVal = document.getElementById('rateVal');
+  var curBtn = null, curPara = null;
+
+  function stopSpeech(){
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (curBtn) curBtn.classList.remove('on');
+    if (curPara) curPara.classList.remove('speaking');
+    curBtn = null; curPara = null;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.spk'), function(btn){
+    btn.addEventListener('click', function(){
+      var para = document.getElementById(btn.getAttribute('data-say'));
+      var en = para ? para.querySelector('.en') : null;
+      if (!en) return;
+      if (btn === curBtn) { stopSpeech(); return; }
+      stopSpeech();
+      if (!('speechSynthesis' in window)) {
+        alert('当前浏览器不支持语音朗读，请用 Chrome / Edge 打开。');
+        return;
+      }
+      var u = new SpeechSynthesisUtterance(en.textContent.replace(/\s+/g, ' ').trim());
+      u.lang = accent ? accent.value : 'en-GB';
+      u.rate = rate ? parseFloat(rate.value) : 0.9;
+      u.onend = function(){ if (curBtn === btn) stopSpeech(); };
+      u.onerror = function(){ if (curBtn === btn) stopSpeech(); };
+      curBtn = btn; curPara = para;
+      btn.classList.add('on');
+      para.classList.add('speaking');
+      window.speechSynthesis.speak(u);
+    });
+  });
+
+  if (accent) accent.addEventListener('change', stopSpeech);
+  if (rate) rate.addEventListener('input', function(){
+    var v = parseFloat(rate.value);
+    rateVal.textContent = v.toFixed(2).replace(/0$/, '') + '×';
+  });
+
+  /* ---------- 填空核对 ---------- */
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  var items = document.querySelectorAll('.fill[data-item]');
+
+  function checkOne(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    var ans = input.getAttribute('data-ans') || '';
+    var alts = (input.getAttribute('data-alt') || '').split('|');
+    var hint = input.getAttribute('data-hint') || '';
+    var v = norm(input.value);
+    input.classList.remove('ok', 'no');
+    fb.className = 'fb';
+    if (!v) { fb.textContent = ''; return; }
+    if (v === norm(ans)) {
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '✓ 正确';
+      return;
+    }
+    var altHit = alts.some(function(a){
+      var n = norm(a);
+      if (!n) return false;
+      return v === n || v === n.replace(/s$/, '') || v + 's' === n;
+    });
+    if (altHit) {
+      fb.className = 'fb sof';
+      fb.textContent = '该词也对，但本题考查本期词「' + ans + '」（' + hint + '）';
+      return;
+    }
+    input.classList.add('no');
+    fb.className = 'fb no';
+    fb.textContent = '再想想 · 提示：' + hint;
+  }
+
+  Array.prototype.forEach.call(items, function(fill){
+    var input = fill.querySelector('input');
+    var fb = fill.querySelector('.fb');
+    if (!input || !fb) return;
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); checkOne(fill); }
+    });
+    input.addEventListener('blur', function(){
+      if (input.value.trim()) checkOne(fill);
+    });
+  });
+
+  var checkBtn = document.getElementById('checkFill');
+  if (checkBtn) checkBtn.addEventListener('click', function(){
+    var right = 0, filled = 0;
+    Array.prototype.forEach.call(items, function(fill){
+      checkOne(fill);
+      var i = fill.querySelector('input');
+      if (i && i.value.trim()) filled++;
+      if (i && i.classList.contains('ok')) right++;
+    });
+    if (!filled) alert('先把 5 个空都填上，再核对。');
+  });
+
+  var showBtn = document.getElementById('showAns');
+  if (showBtn) showBtn.addEventListener('click', function(){
+    Array.prototype.forEach.call(items, function(fill){
+      var input = fill.querySelector('input');
+      var fb = fill.querySelector('.fb');
+      if (!input || !fb) return;
+      input.value = input.getAttribute('data-ans');
+      input.classList.remove('no');
+      input.classList.add('ok');
+      fb.className = 'fb ok';
+      fb.textContent = '答案已填入';
+    });
+  });
+
+  /* ---------- 问答展开 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.qa-item');
+      if (!item) return;
+      var open = item.classList.toggle('open');
+      btn.textContent = open ? '收起' : '看答案';
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function(){
+      toTop.classList.toggle('show', window.scrollY > 480);
+    });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  window.addEventListener('pagehide', stopSpeech);
+})();
+
+/* 段落中文对照 */
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.zh-btn'), function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById('zh-' + btn.getAttribute('data-zh'));
+      if(!box) return;
+      var show = box.hasAttribute('hidden');
+      if(show){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.textContent = show ? '收起中文' : '中文翻译';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>
