@@ -73,7 +73,11 @@ STAGE_A_SYSTEM_PROMPT = """你是「每日外刊精读」资深主编，专为�
     "blanks": [
       {"sentence": "包含 ______ 的英文句子", "answer": "目标词", "acceptable_alts": ["词1", "词2", "词3", "词4"], "hint": "中文提示"}
     ],
-    "qa": [{"question": "中文理解问答", "answer": "中文参考答案"}],
+    "qa": [
+      {"question": "中文理解问答1", "answer": "中文参考答案1"},
+      {"question": "中文理解问答2", "answer": "中文参考答案2"},
+      {"question": "中文理解问答3", "answer": "中文参考答案3"}
+    ], // 严格 3 题
     "writing": {
       "pattern_formula": "提炼自原文的高分写作句型",
       "pattern_note": "适用场景",
@@ -336,6 +340,41 @@ def _validate_stage_a(data: dict[str, Any], body_words: int) -> list[str]:
             alts = b.get("acceptable_alts") if isinstance(b, dict) else None
             if not isinstance(alts, list) or len(alts) < 3:
                 errs.append(f"practice.blanks[{i}].acceptable_alts must contain at least 3 synonyms.")
+
+    # Check ALL remaining Stage A fields (guide, summary, qa, writing, extend, etc.)
+    # using a lightweight placeholder fsw so nothing slips past Stage A into final merge.
+    placeholder_fsw = {
+        "words": [
+            {
+                "word": w, "phonetic": "/x/", "pos": "v.", "brief_meaning": "x",
+                "morphemes": [{"part": "x", "kind": "rt", "meaning": "x"}],
+                "tree": {"root": "x", "root_meaning": "x", "branches": [
+                    {"label": "b1", "cards": [{"word": w, "pos": "v.", "meaning": "x", "breakdown": "x", "is_core": True}]},
+                    {"label": "b2", "cards": [{"word": "x", "pos": "v.", "meaning": "x", "breakdown": "x", "is_core": False}]},
+                    {"label": "b3", "cards": [{"word": "y", "pos": "v.", "meaning": "x", "breakdown": "x", "is_core": False}]},
+                ]},
+                "etymology": {"anchor_words": ["x"], "origin_story": "x", "fun_fact": "x"},
+                "meanings": {"en_def": "x", "senses": [
+                    {"context": "c", "meaning": "m", "examples": [{"en": "e", "zh": "z"}]},
+                    {"context": "c", "meaning": "m", "examples": [{"en": "e", "zh": "z"}]},
+                    {"context": "c", "meaning": "m", "examples": [{"en": "e", "zh": "z"}]},
+                ]},
+                "discrimination": {
+                    "synonyms": [{"word": "s1", "diff": "d"}, {"word": "s2", "diff": "d"}],
+                    "antonyms": [{"word": "a1", "meaning": "m"}, {"word": "a2", "meaning": "m"}],
+                    "confusables": [{"word": "c1", "tip": "t"}],
+                },
+            }
+            for w in (fsw_list if len(fsw_set) == 5 else ["_p1", "_p2", "_p3", "_p4", "_p5"])
+        ],
+        "quiz": [{"sentence": "______", "answer": "x", "hint": "h", "explanation": "e"} for _ in range(5)],
+    }
+    if len(fsw_set) == 5:
+        probe = {k: v for k, v in data.items() if k != "fsw_words_list"}
+        probe["fsw"] = placeholder_fsw
+        for e in validate_issue_data(probe, source_body_words=body_words, allow_demo=False):
+            if e not in errs:
+                errs.append(e)
 
     # Hard verbatim check during Stage A so we repair immediately before Stage B
     stats = compute_verbatim_stats(data)
