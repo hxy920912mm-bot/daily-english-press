@@ -2,8 +2,8 @@ name: Daily English Press
 
 on:
   schedule:
-    # 每天 UTC 22:30 = 北京时间 06:30 自动执行
-    - cron: "30 22 * * *"
+    # 每天 UTC 22:17 = 北京时间 06:17（避开整点/半点排队高峰）
+    - cron: "17 22 * * *"
   push:
     branches:
       - main
