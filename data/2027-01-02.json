@@ -1,0 +1,23 @@
+{
+  "issue_no": 48,
+  "date": "2027-01-02",
+  "url": "https://www.theguardian.com/lifeandstyle/2027/jan/02/i-attempt-to-follow-australia-diet-health-exercise-guidelines-for-one-week",
+  "http_status": 200,
+  "bytes": 367614,
+  "fetched_at": "2027-01-02T10:41:50+08:00",
+  "title": "‘I feel cursed’: my attempt to follow all of Australia’s diet and exercise guidelines for one week",
+  "author": "Emma Joyce",
+  "published": "2027-01-01",
+  "source": "The Guardian Life & Style",
+  "source_type": "媒体稿",
+  "body_words": 2374,
+  "selected_paragraphs": [
+    3,
+    9,
+    10,
+    16,
+    20
+  ],
+  "selected_words": 320,
+  "quote_ratio": 0.1348
+}

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01 20:54:16",
+  "generated_at": "2027-01-02 10:43:23",
   "title": "每日外刊精读",
-  "issues": 33,
-  "latest": 47,
+  "issues": 34,
+  "latest": 48,
   "missing": [
     1,
     2,
@@ -19,7 +19,7 @@
     17,
     20
   ],
-  "precache_entries": 39,
+  "precache_entries": 40,
   "files": [
     {
       "no": 12,
@@ -281,9 +281,17 @@
       "no": 47,
       "date": "2027-01-01",
       "file": "2027-01-01-新年决心真有用吗.html",
-      "md5": "982bd53070d51724767c89513cdd000b",
+      "md5": "45cc983ac8f19d19b1db24471f0135a4",
       "vocab": 16,
       "url": "https://www.sciencedaily.com/releases/2026/12/261230080910.htm"
+    },
+    {
+      "no": 48,
+      "date": "2027-01-02",
+      "file": "2027-01-02-健康指南一周挑战.html",
+      "md5": "08a68e4225e813809b1d0e500fd03fa9",
+      "vocab": 16,
+      "url": "https://www.theguardian.com/lifeandstyle/2027/jan/02/i-attempt-to-follow-australia-diet-health-exercise-guidelines-for-one-week"
     }
   ]
 }
