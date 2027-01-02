@@ -1,4 +1,4 @@
-const CACHE = "dep-230e3d210c";
+const CACHE = "dep-v2-41974ba860";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -54,6 +54,30 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+
+  const isHtmlOrFeed =
+    e.request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/site.json");
+
+  if (isHtmlOrFeed) {
+    // Network-First: always show today's latest issue when online; fall back to cache offline.
+    e.respondWith(
+      fetch(e.request, { cache: "no-cache" })
+        .then((resp) => {
+          if (resp && resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+
+  // Cache-First with background refresh for static assets (icons, manifest).
   e.respondWith(caches.match(e.request).then((cached) => {
     const net = fetch(e.request).then((resp) => {
       if (resp && resp.ok) {

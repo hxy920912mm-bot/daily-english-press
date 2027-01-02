@@ -449,9 +449,9 @@ def build_index(issues, title, ledger_note, root_dir=ROOT_DIR):
 
 
 def build_sw(precache):
-    h = hashlib.md5("\n".join(precache).encode("utf-8")).hexdigest()[:10]
+    h = hashlib.md5(("nf-v2\n" + "\n".join(precache)).encode("utf-8")).hexdigest()[:10]
     body = json.dumps(precache, ensure_ascii=False, indent=2)
-    return f'''const CACHE = "dep-{h}";
+    return f'''const CACHE = "dep-v2-{h}";
 const PRECACHE = {body};
 
 self.addEventListener("install", (e) => {{
@@ -466,6 +466,30 @@ self.addEventListener("fetch", (e) => {{
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+
+  const isHtmlOrFeed =
+    e.request.mode === "navigate" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/") ||
+    url.pathname.endsWith("/site.json");
+
+  if (isHtmlOrFeed) {{
+    // Network-First: always show today's latest issue when online; fall back to cache offline.
+    e.respondWith(
+      fetch(e.request, {{ cache: "no-cache" }})
+        .then((resp) => {{
+          if (resp && resp.ok) {{
+            const copy = resp.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }}
+          return resp;
+        }})
+        .catch(() => caches.match(e.request))
+    );
+    return;
+  }}
+
+  // Cache-First with background refresh for static assets (icons, manifest).
   e.respondWith(caches.match(e.request).then((cached) => {{
     const net = fetch(e.request).then((resp) => {{
       if (resp && resp.ok) {{

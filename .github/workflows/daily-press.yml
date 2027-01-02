@@ -2,8 +2,8 @@ name: Daily English Press
 
 on:
   schedule:
-    # 每天 UTC 22:17 = 北京时间 06:17（避开整点/半点排队高峰）
-    - cron: "17 22 * * *"
+    # 每天 UTC 18:17 = 北京时间 02:17（提前留足 GitHub Actions 排队缓冲，早上起床即可看）
+    - cron: "17 18 * * *"
   push:
     branches:
       - main
